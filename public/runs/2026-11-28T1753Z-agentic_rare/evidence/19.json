@@ -1,0 +1,537 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [],
+  "context": [],
+  "deepseek": [],
+  "exa": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com/discussion/8034519/upgrade-to-v4-3-16-broke-network-dhcp-fixed",
+      "title": "Upgrade to  V4.3.16 Broke Network/DHCP-Fixed — FlexRadio Community",
+      "snippet": "# Upgrade to V4.3.16 Broke Network/DHCP-Fixed\n\n N2FA Member ✭✭ November 15 in FLEX-8000 Signature Series \n\nPosting this in case someone else goes through this. \n\nI upgraded my Flex 8400 from 4.2.20 to 4.3.16. During the upgrade, the power button went from purple to green then I could hear the relay clicking on and off and the power button would flash on and off. This went on for a while. It never upgraded. I stopped the process. \n\nI tried a power cycle, shut down the power supply, etc., and nothing would stop the power/ clicking condition. I did a factory reset a few times and SSDR could not find the radio. I checked the network port on the switch and I could see the radio had a 169.254.249.221 address. I tried further reboots and factory resets and it would just get a 169.****.****.x address. I added an IP in that subnet to my PC and could ping the radio. SSDR could still not see it. I used AetherSDR to connect to the radio and downgraded the firmware back to 4.2.20. The radio still continued to have a 169.****.****.x address. I did figure out that I needed to disable my firewall temporarily as not all functions were working in AetherSDR since my static IP was gone and I had a software firewall rule to allow inbound from the radio. I guess SSDR does a broadcast to find it. I tried SSDR again and I could see the radio. It still had a 169.****.****.x address though. I reloaded my config and it rebooted. It pulled the correct IP from my DHCP reservation that I just set and seems to be good now. Not sure why it stopped wanting to use DHCP until I went through these steps. \n\n## Comments\n\n- N2FA Member ✭✭ November 15 \n\nOptions\n\nLooks like I can't edit my post. I wanted to clarify why I used AetherSDR. It allowed me to direct connect to the radio via IP. I could not find a way to do it with SSDR unless the radio was connected. Also I tried breaking",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document substantively describes networking and DHCP problems after upgrading SmartSDR to 4.3.16, so its relevance and coverage conditions pass. However, the required site:flexradiocommunity operator fails: the document host is community.flexradio.com, not flexradiocommunity or a subdomain of it, so the operator gate sets the rating to 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://community.flexradio.com/discussion/8034527/flexradio-announces-the-immediate-availability-of-smartsdr-v4-3-19",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19 — FlexRadio Community",
+      "snippet": "# FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19\n\n Tim - W4TME Administrator, FlexRadio Employee admin November 17 in Message Board \n\nFlexRadio is pleased to announce the release of SmartSDR v4.3.19, now available for download. Download link: https://www.flexradio.com/software/smartsdr-v4-3-19/ \n\nSmartSDR v4.3.19 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new SmartSDR+ features in this release is available to all SmartSDR+ feature license holders. We recommend upgrading to v4.3.19 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\n\nVERY IMPORTANT: Before upgrading, please review the SmartSDR v4.3.19 Release Notes for important release-specific information. \n\nVERY IMPORTANT: If you are not running SmartSDR v4.2.18, it is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.3.19. If you are running SmartSDR v4.2.18 or later, skip this notice. Before installing SmartSDR v4.3.19, it is strongly recommended that all previous versions of SmartSDR be completely uninstalled from your PC, including DAX and the FlexVSP driver. SmartSDR v4.2.18 introduces a new software architecture that includes updated DAX and FlexVSP drivers. Retaining older versions on your system may result in installation conflicts or degraded performance. For best results, ensure all earlier SmartSDR versions (v4.1.5 and below) are fully removed before proceeding with the installation. Refer to the HelpDesk article “ How to Install SmartSDR v4.2.18” for detailed uninstallation and installation instructions. Just bear in mind that you will be substituting v4.3.19 for v4.2.18\n\n=========================================",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is a SmartSDR v4.3.19 release announcement, but the visible text does not provide information about networking features or changes, so the coverage condition fails. The site: constraint also fails: community.flexradio.com is not flexradiocommunity or a subdomain of it, requiring a 0 rating despite the topical match."
+    },
+    {
+      "rank": 3,
+      "url": "https://community.flexradio.com/discussion/8033590/flexradio-announces-the-immediate-availability-of-smartsdr-v4-2-18",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.2.18 — FlexRadio Community",
+      "snippet": "Tim - W4TME Administrator, FlexRadio Employee admin April 28 edited April 28 in Message Board \n\nFlexRadio is pleased to announce the release of SmartSDR v4.2.18, now available for download. \n\nSmartSDR Basic™ and SmartSDR+™ v4.2.18 is an Early Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new features introduced in this release is limited to SmartSDR+ Early Access feature license holders unless otherwise noted. We strongly encourage all Aurora, FLEX-8000, and FLEX-6000 owners to keep their systems up to date with the latest SmartSDR v4 release to ensure they receive cumulative fixes, new features, and incremental improvements.\n\nWe recommend upgrading to SmartSDR v4.2.18 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\n\nVERY IMPORTANT: Before upgrading, please review the SmartSDR v4.2.18 Release Notes for important release-specific information. \n\nVERY IMPORTANT: It is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.2.18. Before installing SmartSDR v4.2.18, it is strongly recommended that all previous versions of SmartSDR be completely uninstalled from your PC, including DAX and the FlexVSP driver. SmartSDR v4.2.18 introduces a new software architecture that includes updated DAX and FlexVSP drivers. Retaining older versions on your system may result in installation conflicts or degraded performance. For best results, ensure all earlier SmartSDR versions (v4.1.5 and below) are fully removed before proceeding with the installation. Refer to the HelpDesk article “ How to Install SmartSDR v4.2.18” for detailed uninstallation and installation instructions. \n\n================================================================ Re",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query; the document is about a SmartSDR v4.2.18 release and provides availability and installation guidance, but the visible title and snippet do not cover networking features or changes, so the coverage condition fails. The `site:flexradiocommunity` constraint also fails because the URL host is `community.flexradio.com`, not `flexradiocommunity` or a subdomain of it."
+    },
+    {
+      "rank": 4,
+      "url": "https://community.flexradio.com/discussion/8033558/smartsdr-v4-2-new-features",
+      "title": "SmartSDR v4.2 - New features — FlexRadio Community",
+      "snippet": "SmartSDR v4.2 — Coming April 28, 2026\n\nSmartSDR v4.2 is packed with updates for every FlexRadio operator, delivering meaningful improvements across both SmartSDR Basic and SmartSDR Plus — more performance, broader hardware support, and enhanced control at every level.\n\nWhat's New in SmartSDR Basic (available to all users)\n\n- New DAX Version 2 Architecture\n- New FlexVSP Driver\n- ARM Support for SmartSDR, DAX, and FlexVSP\n- APD External Sampler / PGXL Integration\n- Windows 11 Support\n- USA 60M Turf\n- Numerous under-the-hood performance improvements\n\nSmartSDR Plus Enhancements (for power operators)\n\n- User Configurable RX Filters\n- TX Filter Display During Transmit\n- Band Edge Markers\n\nWhether you're running a FLEX-6000 series radio from the shack or operating remotely via SmartLink, v4.2 brings real-world improvements that matter on the air.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is on-topic for SmartSDR v4.2, so the relevance condition passes. Coverage fails because it lists release features but gives no information about networking features or changes; it only briefly mentions remote operation via SmartLink. The required site:flexradiocommunity operator also fails because the URL host is community.flexradio.com, not flexradiocommunity or a subdomain of it."
+    },
+    {
+      "rank": 5,
+      "url": "https://community.flexradio.com/",
+      "title": "FlexRadio Community",
+      "snippet": "# FlexRadio Community\n\nThe FlexRadio Community is a forum where members can interact with one another and directly with company employees to enhance the operating experience with our products and services.\n\n| Discussion | Started By | Replies | Views | Most Recent |\n| --- | --- | --- | --- | --- |\n| Tailscale Remote Access - Maybe IPv6 too! Announcement in Remote Operation (SmartLink) | Mike-VA3MW October 8 | 12 | 1.3K | m5kvk November 23 |\n| FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19 Announcement in Message Board | Tim - W4TME November 17 | 0 | 1K | Tim - W4TME November 17 |\n\n...\n\n| FlexRadio Announces SmartSDR v4.3.16 Announcement in Message Board | Tim - W4TME October 13 | 0 | 1.4K | Tim - W4TME October 13 |\n\n...\n\n| FlexRadio Announces the Immediate Availability of SmartSDR v4.2.20 Announcement in Message Board | Tim - W4TME June 3 | 0 | 1.8K | Tim - W4TME June 3 |\n\n...\n\n| Lost connection to the radio after router change. in Networking | ka9ees November 25 | 1 | 34 | ka9ees November 26 |\n| V4.3.19 DIV Answered ✓ in SmartSDR+ | Tom C November 23 | 7 | 186 | Tom C November 25 |\n| Radio dysfunctional after upgrade from 4.3.16 to 4.3.19 in SmartSDR for Windows | df4wx November 24 | 4 | 134 | Joe Gann November 25 |\n\n...\n\n| Packets from remote flex being dropped by router \"Fragmentation needed\" in Remote Operation (SmartLink) | m5kvk November 24 | 0 | 35 | m5kvk November 24 |",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is relevant to FlexRadio/SmartSDR, but coverage fails: it lists release announcements and networking-related thread titles without explaining networking features or changes in a release. The required site: operator fails because the URL host community.flexradio.com is not flexradiocommunity or a subdomain of it, so the rating is 0."
+    }
+  ],
+  "exa-lite": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com/discussion/8034519/upgrade-to-v4-3-16-broke-network-dhcp-fixed",
+      "title": "Upgrade to  V4.3.16 Broke Network/DHCP-Fixed — FlexRadio Community",
+      "snippet": "# Upgrade to V4.3.16 Broke Network/DHCP-Fixed\n\n N2FA Member ✭✭ November 15 in FLEX-8000 Signature Series \n\nPosting this in case someone else goes through this. \n\nI upgraded my Flex 8400 from 4.2.20 to 4.3.16. During the upgrade, the power button went from purple to green then I could hear the relay clicking on and off and the power button would flash on and off. This went on for a while. It never upgraded. I stopped the process. \n\nI tried a power cycle, shut down the power supply, etc., and nothing would stop the power/ clicking condition. I did a factory reset a few times and SSDR could not find the radio. I checked the network port on the switch and I could see the radio had a 169.254.249.221 address. I tried further reboots and factory resets and it would just get a 169.****.****.x address. I added an IP in that subnet to my PC and could ping the radio. SSDR could still not see it. I used AetherSDR to connect to the radio and downgraded the firmware back to 4.2.20. The radio still continued to have a 169.****.****.x address. I did figure out that I needed to disable my firewall temporarily as not all functions were working in AetherSDR since my static IP was gone and I had a software firewall rule to allow inbound from the radio. I guess SSDR does a broadcast to find it. I tried SSDR again and I could see the radio. It still had a 169.****.****.x address though. I reloaded my config and it rebooted. It pulled the correct IP from my DHCP reservation that I just set and seems to be good now. Not sure why it stopped wanting to use DHCP until I went through these steps. \n\n## Comments\n\n- N2FA Member ✭✭ November 15 \n\nOptions\n\nLooks like I can't edit my post. I wanted to clarify why I used AetherSDR. It allowed me to direct connect to the radio via IP. I could not find a way to do it with SSDR unless the radio was connected. Also I tried breaking my post up into paragraphs but for some reason once it posted it removed most of the line breaks. \n\n0",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad tech query, and the document gives a detailed community report about SmartSDR 4.3.16 and DHCP/network problems after upgrading, so its topic and main coverage are relevant. However, the required site:flexradiocommunity operator fails: the document host is community.flexradio.com, not flexradiocommunity or a subdomain of it; this hard constraint makes the result fail."
+    },
+    {
+      "rank": 2,
+      "url": "https://community.flexradio.com/discussion/8034527/flexradio-announces-the-immediate-availability-of-smartsdr-v4-3-19",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19 — FlexRadio Community",
+      "snippet": "# FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19\n\n Tim - W4TME Administrator, FlexRadio Employee admin November 17 in Message Board \n\nFlexRadio is pleased to announce the release of SmartSDR v4.3.19, now available for download. Download link: https://www.flexradio.com/software/smartsdr-v4-3-19/ \n\nSmartSDR v4.3.19 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new SmartSDR+ features in this release is available to all SmartSDR+ feature license holders. We recommend upgrading to v4.3.19 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\n\nVERY IMPORTANT: Before upgrading, please review the SmartSDR v4.3.19 Release Notes for important release-specific information. \n\nVERY IMPORTANT: If you are not running SmartSDR v4.2.18, it is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.3.19. If you are running SmartSDR v4.2.18 or later, skip this notice. Before installing SmartSDR v4.3.19, it is strongly recommended that all previous versions of SmartSDR be completely uninstalled from your PC, including DAX and the FlexVSP driver. SmartSDR v4.2.18 introduces a new software architecture that includes updated DAX and FlexVSP drivers. Retaining older versions on your system may result in installation conflicts or degraded performance. For best results, ensure all earlier SmartSDR versions (v4.1.5 and below) are fully removed before proceeding with the installation. Refer to the HelpDesk article “ How to Install SmartSDR v4.2.18” for detailed uninstallation and installation instructions. Just bear in mind that you will be substituting v4.3.19 for v4.2.18\n\n=========================================",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is about a SmartSDR release, but the visible text does not describe any networking features or changes, so coverage fails. The required site:flexradiocommunity operator also fails: the URL host is community.flexradio.com, not flexradiocommunity or a subdomain of it; that constraint makes the result FailsM."
+    },
+    {
+      "rank": 3,
+      "url": "https://community.flexradio.com/discussion/8033590/flexradio-announces-the-immediate-availability-of-smartsdr-v4-2-18",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.2.18 — FlexRadio Community",
+      "snippet": "Tim - W4TME Administrator, FlexRadio Employee admin April 28 edited April 28 in Message Board \n\nFlexRadio is pleased to announce the release of SmartSDR v4.2.18, now available for download. \n\nSmartSDR Basic™ and SmartSDR+™ v4.2.18 is an Early Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new features introduced in this release is limited to SmartSDR+ Early Access feature license holders unless otherwise noted. We strongly encourage all Aurora, FLEX-8000, and FLEX-6000 owners to keep their systems up to date with the latest SmartSDR v4 release to ensure they receive cumulative fixes, new features, and incremental improvements.\n\nWe recommend upgrading to SmartSDR v4.2.18 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\n\n...\n\n================================================================ Release Highlights for SmartSDR+ v4.2.18\n\nSmartSDR for Windows supports both x64 and ARM processor platforms. We are excited to announce expanded platform support for SmartSDR for Windows, DAX, and CAT, including their respective audio and virtual comm port drivers, with the introduction of native compatibility for both x64 (64-bit) and ARM-based processors.\n\nUpgraded DAX to a completely new audio transfer architecture. Starting with SmartSDR v4.2.18, the DAX functionality has been completely re-architected and is now called DAXv2. This update delivers significant architectural improvements, enhanced low-latency performance, and improved compatibility and stability with modern Windows systems. DAXv2 is available for all users. Updated CAT FlexVSP Driver. Starting with SmartSDR v4.2.18, the FlexVSP driver, used to create virtual comm ports, has been upgraded to be fully compatible wit",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad tech query, and the document is about SmartSDR v4.2.18, but the visible text describes platform support and DAX rather than networking features or changes, so coverage fails. The explicit `site:flexradiocommunity` constraint also fails: the document host is `community.flexradio.com`, not `flexradiocommunity` or a subdomain of it."
+    },
+    {
+      "rank": 4,
+      "url": "https://community.flexradio.com/discussion/8033558/smartsdr-v4-2-new-features",
+      "title": "SmartSDR v4.2 - New features — FlexRadio Community",
+      "snippet": "# SmartSDR v4.2 -\n\n...\n\nMike-VA3MW Administrator, FlexRadio Employee, Community Manager, Super Elmer, Moderator admin \n\n April 22 edited April 23 in SmartSDR+\n\n...\n\nSmartSDR v4.2 — Coming April 28, 2026\n\nSmartSDR v4.2 is packed with updates for every FlexRadio operator, delivering meaningful improvements across both SmartSDR Basic and SmartSDR Plus — more performance, broader hardware support, and enhanced control at every level.\n\nWhat's New in SmartSDR Basic (available to all users)\n\n- New DAX Version 2 Architecture\n- New FlexVSP Driver\n- ARM Support for SmartSDR, DAX, and FlexVSP\n- APD External Sampler / PGXL Integration\n- Windows 11 Support\n- USA 60M Turf\n- Numerous under-the-hood performance improvements\n\nSmartSDR Plus Enhancements (for power operators)\n\n- User Configurable RX Filters\n- TX Filter Display During Transmit\n- Band Edge Markers\n\nWhether you're running a FLEX-6000 series radio from the shack or operating remotely via SmartLink, v4.2 brings real-world improvements that matter on the air.\n\nSetting Up WSJT-X for DAX 2\n\nSmartSDR DAX 4.2 introduces new performance changes to the DAX architecture. The following resources will help you get up and running:\n\n- SmartSDR v4.2 Release Notes\n- DAX Version 2 Improvements and Updates\n- Which SmartSDR Installer Do I Need to Download?\n- How to Install SmartSDR v4.2\n- Configuring WSJT-X for Aurora and FLEX-Series Radios using DAX v2",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is broad, and the document is on-topic, but it only mentions remote operation via SmartLink and does not explain networking features or changes in the release, so coverage fails. The required site:flexradiocommunity constraint fails because the URL host is community.flexradio.com; this search-operator mismatch makes the result a 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.flexradio.com/ssdr/",
+      "title": "SmartSDR – FlexRadio",
+      "snippet": "FlexRadio announces the availability of SmartSDR v4.3.19, a Feature Access release containing software fixes.\n\n### What’s new:\n\nSmartSDR v4.3.19 introduces a wide range of usability enhancements across the Aurora, FLEX-8000, and FLEX-6000 series radios. All bug fixes and some minor features are part of the SmartSDR Basic license, while new features require SmartSDR+ or SmartSDR Early Access (EA) licenses.\n\nNote: This SmartSDR download page is for our amateur product line ONLY. This includes the FLEX-6X00, FLEX-8X00 and Aurora Series radios. For commercial radios including our CL-9300 and ML-9600 line, please contact your account rep for the latest information regarding your platform.\n\n### Included in SmartSDR Basic™\n\n- NR (Noise Reduction) – Updated algorithm for improved performance\n- NB (Noise Blanker) – Same as previous release\n- ANF (Automatic Notch Filter) – Updated algorithm for better interference suppression\n- Updated DAX – DAXv2 is a completely updated low-latency DAX driver\n\n### Available with SmartSDR+™ or SmartSDR Early Access™\n\nSmartSDR+™: $199 USD, annual license SmartSDR Early Access™: $299 USD, annual license\n\nPurchase your license from within the SmartSDR software.\n\n- Visual Band Plan, Band Edge Markers, and TX filter – The IARU band plan with band edge markers is now shown on the panadapter. In addition, the TX filter bandwidth can be displayed in the panadapter.\n- Noise Floor Scaling – Visual display of the noise floor location\n- CW AutoTune – Automatically tunes to the loudest CW signal in the passband\n- ESC (Enhanced Signal Clarity / Beam Steering) – Improves clarity using beam steering\n- DVK (Digital Voice Keyer) – Provides built-in digital voice playback\n- NRF / NRL / NRS / RNN / ANFL / ANFT – Multiple advanced noise reduction and filtering options, including LMS-based algorithms, spectral subtraction with voice detection, and AI-driven noise reduction",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad tech query: the document describes SmartSDR v4.3.19 and several features, but does not provide information about networking features or changes, so coverage fails. The page is substantive, but its flexradio.com host does not satisfy the required site:flexradiocommunity operator, which makes the search-operator gate fail."
+    }
+  ],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [],
+  "keenable-realtime": [],
+  "linkup": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com/categories/networking",
+      "title": "Networking — FlexRadio Community",
+      "snippet": "The latest SmartSDR Software: SmartSDR v4.2.20 | SmartSDR v4.2.20 Release Notes SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware · How to Receive Technical Support:: If you are needing assistance with FlexRadio products, please refer to the product documentation or check the Help Center for known solutions. Need technical support from FlexRadio? It's as simple as creating a HelpDesk ticket. This is the category to use for all types of networking questions.\nCategories - This is the category to use for all types of networking questions. They can be related to firewalls, switches, WiFi, and network cabling. If it communicates via TCP/IP, this is the place for them.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is relevant to SmartSDR networking: it identifies the category for networking questions and links to SmartSDR release notes. However, it does not describe networking features or changes in a release, so coverage fails; the site: operator also fails because community.flexradio.com is not flexradiocommunity or a subdomain of it."
+    },
+    {
+      "rank": 2,
+      "url": "https://community.flexradio.com/discussion/8031647/can-smart-sdr-work-directly-with-radio",
+      "title": "Can Smart SDR work directly with radio — FlexRadio Community",
+      "snippet": "Main thing to remember you need to be on the same subnet as the Flex Radio is, and just because you can PING something doesn't mean you'll be able to connect to it with the Maestro or SmartSDR. Below is a Link to the work that has been done. https://community.flexradio.com/discussion/8029743/using-zerotier-one\nPlease review the new Community Rules and other important new Community information on the Message Board. The latest SmartSDR Software: SmartSDR v4.2.20 | SmartSDR v4.2.20 Release Notes SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware\nin other words can you operate without the Flex server? Is there a way to operate remotely and go directly to your Flex radio? Peter\nSorry I didn't explain the Rasp Pi role in the VPN, That's why I attached the link for further questions, the Raspberry Pi sits at your station on the same Internet LAN as the radio using ZeroTier software set for Bridging and once the Travel Router is configured for ZeroTier Bridging it creates a Bridge between your Stations Network and your remote network using say a motel's network or tether to your Cellphone or whatever connection you can find. The Pi end is a bit harder to set up than the BYREL travel Router but it works when you get it right. hope that helps and the link I sent helps to, there are some pretty good step by step instructions on the Flex Community, just do a Google search and they should come up on the topic.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document provides substantive SmartSDR networking guidance about subnet access and ZeroTier bridging, but it does not explain networking features or changes in a SmartSDR release, so coverage fails. The required site:flexradiocommunity operator also fails because the document host is community.flexradio.com, not flexradiocommunity or a subdomain of it; this requires a rating of 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://community.flexradio.com/discussions/tagged/networking",
+      "title": "networking — FlexRadio Community",
+      "snippet": "Please review the new Community Rules and other important new Community information on the Message Board. The latest SmartSDR Software: SmartSDR v4.2.20 | SmartSDR v4.2.20 Release Notes SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the networking-tagged FlexRadio Community page is relevant, but its snippet only lists SmartSDR versions and release-note links, without meaningful details about networking features or changes, so coverage fails. The required `site:flexradiocommunity` operator also fails: the document host is `community.flexradio.com`, not `flexradiocommunity` or a subdomain of it, which requires a rating of 0."
+    },
+    {
+      "rank": 4,
+      "url": "https://community.flexradio.com/discussion/8034477/sudden-network-issue-with-smartsdr",
+      "title": "Sudden network issue with SmartSDR — FlexRadio Community",
+      "snippet": "Please review the new Community Rules and other important updates on the Message Board. The latest SmartSDR Software: SmartSDR v4.3.16 | SmartSDR v4.3.16 Release Notes SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware\nI can still control frequency with SmartSDR and hear signals with headphones plugged directly into the radio\nI haven't used my AU-510 for about a week.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is on-topic for SmartSDR networking but mainly discusses a sudden network issue; it does not explain networking features or changes in a release, so coverage fails. The required site: domain does not match: the URL host is community.flexradio.com, not flexradiocommunity, which triggers the operator gate and a rating of 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://community.flexradio.com/discussions/tagged/network",
+      "title": "network — FlexRadio Community",
+      "snippet": "Please review the new Community Rules and other important new Community information on the Message Board. The latest SmartSDR Software: SmartSDR v4.2.20 | SmartSDR v4.2.20 Release Notes SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad tech query, and the network-tagged FlexRadio Community page mentions current SmartSDR versions and links to release notes, but the snippet provides no networking feature or release-change details, so coverage fails. The required site: operator also fails: the URL host community.flexradio.com is not flexradiocommunity or a subdomain of it; this hard constraint makes the result 0 despite topical relevance."
+    }
+  ],
+  "octen": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com",
+      "title": "FlexRadio Community",
+      "snippet": "Welcome to the FlexRadio Community! Please review the new Community Rules and other important updates on the Message Board.\nThe latest SmartSDR Software:\nSmartSDR v4.3.19 | SmartSDR v4.3.19 Release Notes\nSmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes\nThe latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware\nHow to Receive Technical Support: If you are needing assistance with FlexRadio products, please refer to the product documentation or check the Help Center for known solutions.\nNeed technical support from FlexRadio?  It's as simple as creating a HelpDesk ticket.\nFlexRadio Community\nThe FlexRadio Community is a forum where members can interact with one another and directly with company employees to enhance the operating experience with our products and services.\nDiscussion List\nCategories\n- All Categories\n- 421 Community Topics\n- 2.2K New Ideas\n- 723 The Flea Market\n- 8.7K Software\n- 232 SmartSDR+\n- 6.6K SmartSDR for Windows\n- 213 SmartSDR for Maestro and M models\n- 475 SmartSDR for Mac\n- 282 SmartSDR for iOS\n- 270 SmartSDR CAT\n- 225 DAX\n- 399 SmartSDR API\n- 9.7K Radios and Accessories\n- 145 Aurora\n- 393 FLEX-8000 Signature Series\n- 7.3K FLEX-6000 Signature Series\n- 1K Maestro\n- 58 FlexControl\n- 876 FLEX Series (Legacy) Radios\n- 1K Genius Products\n- 497 Power Genius XL Amplifier\n- 366 Tuner Genius XL\n- 140 Antenna Genius\n- 336 Shack Infrastructure\n- 238 Networking\n- 503 Remote Operation (SmartLink)\n- 150 Contesting\n- 870 Peripherals & Station Integration\n- 149 Amateur Radio Interests\n- 1.2K Third-Party Software",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is a functioning FlexRadio community homepage that lists SmartSDR release-note links and a Networking category, but it does not explain networking features or changes in a release, so coverage fails. The `site:flexradiocommunity` constraint fails because the document host is `community.flexradio.com`, not `flexradiocommunity` or a subdomain of it; this operator failure makes the result 0 despite topical relevance."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.flexradio.com/ssdr",
+      "title": "SmartSDR – FlexRadio",
+      "snippet": "FlexRadio announces the availability of SmartSDR v4.3.19, a Feature Access release containing software fixes.\nWhat’s new:\nSmartSDR v4.3.19 introduces a wide range of usability enhancements across the Aurora, FLEX-8000, and FLEX-6000 series radios.\nAll bug fixes and some minor features are part of the SmartSDR Basic license, while new features require SmartSDR+ or SmartSDR Early Access (EA) licenses.\nNote: This SmartSDR download page is for our amateur product line ONLY. This includes the FLEX-6X00, FLEX-8X00 and Aurora Series radios. For commercial radios including our CL-9300 and ML-9600 line, please contact your account rep for the latest information regarding your platform.\nIncluded in SmartSDR Basic™\n- NR (Noise Reduction) – Updated algorithm for improved performance\n- NB (Noise Blanker) – Same as previous release\n- ANF (Automatic Notch Filter) – Updated algorithm for better interference suppression\n- Updated DAX – DAXv2 is a completely updated low-latency DAX driver\nAvailable with SmartSDR+™ or SmartSDR Early Access™\nSmartSDR+™: $199 USD, annual license\nSmartSDR Early Access™: $299 USD, annual license\nPurchase your license from within the SmartSDR software.\n- Visual Band Plan, Band Edge Markers, and TX filter – The IARU band plan with band edge markers is now shown on the panadapter. In addition, the TX filter bandwidth can be displayed in the panadapter.\n- Noise Floor Scaling – Visual display of the noise floor location\n- CW AutoTune – Automatically tunes to the loudest CW signal in the passband\n- ESC (Enhanced Signal Clarity / Beam Steering) – Improves clarity using beam steering\n- DVK (Digital Voice Keyer) – Provides built-in digital voice playback\n- NRF / NRL / NRS / RNN / ANFL / ANFT – Multiple advanced noise reduction and filtering options, including LMS-based algorithms, spectral subtraction with voice detection, and AI-driven noise reduction\n-\n\n                                              Become an expertDig into the documentation\n-\n\n                  ",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad tech query, and the document is about a SmartSDR release, so the entity is relevant; however, the snippet lists usability, noise-reduction, and other features without describing networking features or changes, so MAIN coverage fails. The URL host is flexradio.com, not flexradiocommunity or a subdomain, which fails the required site: operator and makes the result ineligible."
+    },
+    {
+      "rank": 3,
+      "url": "https://flexradio.com/category/software/smartsdr",
+      "title": "SmartSDR – FlexRadio",
+      "snippet": "Newest release Aurora FLEX-6000 Series FLEX-8000 Series Installers Release Notes SmartSDR SmartSDR+\nSmartSDR v4.2.20 Release Notes\nThe SmartSDR v4.2.20 Release Notes provide important information outlining new software features, bug fixes, and release-specific installation details for SmartSDR.\n\n ... \n\nSmartSDR v4.1.5 Release Notes (includes SmartSDR Basic and SmartSDR+).\n\n ... \n\nSmartSDR v4.1.3 Release Notes (includes SmartSDR Basic and SmartSDR+).\n\n ... \n\nSmartSDR v4.0.1 Release Notes (includes SmartSDR Basic and SmartSDR+).\n\n ... \n\nSmartSDR v3.10.15 Release Notes.\n\n ... \n\nSmartSDR v3.10.10 Release Notes.\n\n ... \n\nSmartSDR v3.9.19 Release Notes.\n\n ... \n\nSmartSDR v3.9.18 Release Notes.\n\n ... \n\nSmartSDR v3.8.23 Release Notes.\n\n ... \n\nSmartSDR v3.8.21 Release Notes.\n\n ... \n\nSmartSDR v3.8.20 Release Notes.\n\n ... \n\nSmartSDR v3.8.19 Release Notes.\n\n ... \n\nSmartSDR v3.7.4 Release Notes.\n\n ... \n\nSmartSDR v2.12.1 Release Notes.\n\n ... \n\nSmartSDR v3.7.3 Release Notes.\n\n ... \n\nSmartSDR v2.12.0 Release Notes.\n\n ... \n\nSmartSDR v3.6.8 Release Notes.\n\n ... \n\nSmartSDR v2.10.1 Release Notes.\n\n ... \n\nSmartSDR v3.5.9 Release Notes.\n\n ... \n\nSmartSDR v2.10.0 Release Notes.\n\n ... \n\nSmartSDR v3.5.8 Release Notes.\n\n ... \n\nSmartSDR v3.4.24 Release Notes.\n\n ... \n\nSmartSDR v2.9.2 Release Notes.\n\n ... \n\nSmartSDR v2.9.1 Release Notes.\n\n ... \n\nSmartSDR v3.4.23 Release Notes.\n\n ... \n\nSmartSDR v3.4.21 Release Notes.\n\n ... \n\nSmartSDR v2.8.1 Release Notes.\n\n ... \n\nSmartSDR v3.3.33 Release Notes.\n\n ... \n\nSmartSDR v2.8.0 Release Notes.\n\n ... \n\nSmartSDR v3.3.32 Release Notes.\n\n ... \n\nSmartSDR v3.3.29 Release Notes.\n\n ... \n\nSmartSDR\n\n\n ... \n\nSmartSDR v2.7.6 Release Notes.\n\n ... \n\nSmartSDR v3.2.39 Release Notes.\n\n ... \n\nSmartSDR v3.2.34 Release Notes.\n\n ... \n\nSmartSDR v2.7.3 Release Notes.\n\n ... \n\nSmartSDR v3.2.31 Release Notes.\n\n ... \n\n \n\nIntroduction FlexRadio Home LAN Networking\n\n\n ... \n\nSmartSDR v2.6.2 Release Notes.\n\n ... \n\nSmartSDR v3.1.12 Release Notes.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is topically relevant, but it only lists SmartSDR release notes and offers no substantive detail about networking features or changes, so the coverage condition fails. The required `site:flexradiocommunity` operator also fails because the document host is flexradio.com; that hard constraint makes the result FailsM."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.flexradio.com/software/smartsdr-v4-2-18/",
+      "title": "SmartSDR v4.2.18 – FlexRadio",
+      "snippet": "Download SmartSDR for Windows:\nFile Download: SmartSDR for Windows v4.2.18 (x64)\nFile Download: SmartSDR for Windows v4.2.18 (ARM64)\nWhich version of the SmartSDR for Windows Installer do I need?For most users, select the standard SmartSDR for Windows (x64) version. If you are using a PC powered by a Qualcomm (Snapdragon) processor or running Windows on an Apple M-series system via Parallels or another hypervisor, choose the SmartSDR for Windows (ARM64) version instead.\nPlease note that while SmartSDR can run in a virtual machine environment, this configuration is not fully supported and may result in limited functionality or performance issues.\nHow to determine which SmartSDR for Windows installer is needed for my PC?In Windows, open Settings > System > About.\nLook under Device specifications for System type.\nIt will say either x64-based processor or ARM-based processor.\nThe SmartSDR for Windows software Installer supports the Aurora, FLEX-8000, and FLEX-6000 series of software defined radios.\n>>> Please refer to the SmartSDR v4.2.18 Release Notes before upgrading the radio firmware!This version contains the following updated SmartSDR Windows-based client software:\n- SmartSDR CAT v4.2.18\n- SmartSDR DAXv2 v4.2.18",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is about a SmartSDR release, but the snippet provides no substantive information about networking features or changes, so coverage fails. The URL host is flexradio.com rather than flexradiocommunity, failing the required site: operator and making the result 0 despite its topical relevance."
+    },
+    {
+      "rank": 5,
+      "url": "https://documents.roskosch.de/smartsdr-ios",
+      "title": "SmartSDR™ for iOS",
+      "snippet": "SmartSDR™ for iOS - Software user guide\n\n\n ... \n\nSmartSDR™ for iOS is an iOS App for your iPhone and iPad to operate your FlexRadio via network either from Home, where your FlexRadio is located or from around the world over the Internet.\n\n ... \n\nI developed this App because I got used to and really like the nice, clean, and straightforward user interface of SmartSDR on my Windows PC and wanted to have the same for my iPad (and iPhone).\n\n ... \n\n I tried to implement as many features as possible of SmartSDR for Windows and as much as would make sense for my App.\n\n ... \n\nAs this App is based on SmartSDR for Windows, this Manual assumes that you are already familiar with SmartSDR for Windows.\n\n ... \n\nFor this reason, please consult the FlexRadio SmartSDR for Windows Manuals which can be found here:\nhttp://www.flexradio.com/support/downloads\n\n\n ... \n\nThere is nothing special regarding this network or WiFi connection and most likely everything is already setup correctly if you are already using your FlexRadio along with SmartSDR and if your iPad or iPhone already uses WiFi.\n\n ... \n\n SmartSDR+ Licensing and Feature Availability in SmartSDR for macOS and iOS\nFlexRadio introduced a new licensing model with SmartSDR Firmware Version 4, called SmartSDR+.\n\n ... \n\nA SmartSDR+ license is tied to the radio itself, not to client software such as SmartSDR for macOS or iOS.\n\n ... \n\nHowever, features introduced with SmartSDR+ still need to be implemented separately in SmartSDR for macOS and iOS. Unlike FlexRadio, I do not charge again for these feature implementations - new SmartSDR+ features are provided in the apps free of charge.\n\n ... \n\n Some features may be ready at or shortly after their FlexRadio release.\n\n ... \n\n0 of SmartSDR installed on your Radio and you will have to Register your Radio for Remote Access via SmartLink™ using SmartSDR for Windows (Please see the separate SmartLink Setup Guide for details.\n\n ... \n\nThe way how SmartSDR for iOS supports such HomeKit Accessories",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query; the guide discusses using SmartSDR for iOS over a network and mentions SmartSDR Firmware Version 4, but it does not explain networking features or changes in a SmartSDR release, so coverage fails. The document is relevant to SmartSDR and the guide is substantive, but its host is documents.roskosch.de rather than flexradiocommunity, violating the required site: operator and resulting in a 0."
+    }
+  ],
+  "parallel": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com/discussion/8034527/flexradio-announces-the-immediate-availability-of-smartsdr-v4-3-19",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19 — FlexRadio Community",
+      "snippet": "FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19\n\nOptions\nTim - W4TME\nTim - W4TME Administrator, FlexRadio Employee admin\nNovember 17 in Message Board\nFlexRadio is pleased to announce the release of SmartSDR v4.3.19 , now available for download.\nDownload link: flexradio.com/software/smartsdr-v4-3-19/\nSmartSDR v4.3.19 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new SmartSDR+ features in this release is available to all SmartSDR+ feature license holders.\nWe recommend upgrading to v4.3.19 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\nVERY IMPORTANT : Before upgrading, please review the SmartSDR v4.3.19 Release Notes for important release-specific information.\nVERY IMPORTANT: If you are not running SmartSDR v4.2.18, it is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.3.19. If you are running SmartSDR v4.2.18 or later, skip this notice. Before installing SmartSDR v4.3.19, it is strongly recommended that all previous versions of SmartSDR be completely uninstalled from your PC, including DAX and the FlexVSP driver. SmartSDR v4.2.18 introduces a new software architecture that includes updated DAX and FlexVSP drivers. Retaining older versions on your system may result in installation conflicts or degraded performance. For best results, ensure all earlier SmartSDR versions (v4.1.5 and below) are fully removed before proceeding with the installation. Refer to the HelpDesk article “ How to Install SmartSDR v4.2.18 ” for detailed uninstallation and installation instructions. Just bear in mind that you will be substituting v4.3.19 for v4.2.18\n=========================================",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query is about networking features or changes in a SmartSDR release. The post announces SmartSDR v4.3.19 and gives upgrade guidance, but the provided snippet contains no networking-feature details, so relevance passes and coverage fails; the `site:flexradiocommunity` operator fails because the URL host `community.flexradio.com` is neither `flexradiocommunity` nor its subdomain."
+    },
+    {
+      "rank": 2,
+      "url": "https://community.flexradio.com/discussion/8034347/yet-another-vpn-radio-tunnel-broadcast-wedge-2-0-see-your-radio-in-smartsdr-over-your-own-vpn",
+      "title": "Yet another VPN Radio Tunnel Broadcast Wedge 2.0 – see your radio in SmartSDR over your own VPN — FlexRadio Community",
+      "snippet": "Options\nMike-VA3MW\nMike-VA3MW Administrator, FlexRadio Employee, Community Manager, Super Elmer, Moderator admin\nOctober 6 edited October 6 in Remote Operation (SmartLink)\nFirst, the important part: SmartLink is the best way to operate your FlexRadio remotely. It is built in, it is supported, and it needs nothing extra. If SmartLink works for you, use it and skip this post.\nThis is for those who already run their own VPN between two locations and want SmartSDR to connect through it.\nTHE PROBLEM A FlexRadio announces itself on its local network once a second, and that is how it shows up in the SmartSDR radio chooser. Those announcements do not pass through a VPN. So even when your VPN can reach the radio perfectly well, SmartSDR at the far end shows an empty list.\nWHAT THIS DOES Broadcast Wedge carries those announcements across the VPN. You run it in two places:\n* Near the radio, on a PC or Raspberry Pi on the same network as the radio (the \"RSC\"). It listens for the radios.\n* Near you, on your own PC or any PC on your network (the \"USC\"). It repeats what the first one hears.\nSmartSDR then lists the radio and connects to it directly through your VPN, as if you were at home.\nSome years ago I posted a Python script that did this for one radio with hand-edited settings. This is a complete rewrite:\n* Windows: one .exe, no installer, no Python\n* Finds every radio by itself; nothing to configure per radio\n* Shows live status, since it passes along the radio's own announcements\n* Several remote users can share one radio site, and one user can see several sites\n* You choose which radios are offered to remote users\nIt does not create a VPN and it cannot fix one that is not working. If you cannot ping the radio across your VPN, this will not help.\nimage.png\nRASPBERRY PI (TEST BUILD) There is also a version for 64-bit Raspberry Pi OS, so you do not have to leave a Windows PC running at the radio site.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document discusses a VPN tool for carrying radio announcements so SmartSDR can discover radios remotely, but it does not describe networking features or changes in a SmartSDR release; the coverage condition fails. The document is informative and on the general topic, but its host community.flexradio.com does not match the required site:flexradiocommunity operator, so the operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://community.flexradio.com/discussion/8034358/smartsdr-4-3-features",
+      "title": "SmartSDR 4.3 features — FlexRadio Community",
+      "snippet": "SmartSDR 4.3 features\n\nOptions\nKD0RC\nKD0RC Member, Super Elmer Moderator\nOctober 10 in SmartSDR for Windows\nFlex released an interesting YouTube video this evening:\nyoutube.com/watch?v=lY0dJjxILY4&pp=ugUEEgJlbg%3D%3D\n1\n\nComments\n\n* Trucker\nTrucker Member ✭✭✭✭\nOctober 10\nOptions\nYes they did. Finally they have brought back the adjustment sliders for the DSP functions among other things. I don't do CW anymore because of my hearing. So the CW improvements are okay, but not something I personally would benefit from.\n\n...\n\n( of course AetherSDR already has them along with other noise reduction features that work extremely well) Something tells me that this is probably the last new,useful, feature release for the rest of the year. Oh well.........\nJames\nWD5GWY\n1\n* Trucker\nTrucker Member ✭✭✭✭\nOctober 11\nOptions\nI want to add one more comment. I am very glad to see the Advanced settings for the DSP functions. That will make fine tuning each algorithm for one's particular noise environment much better. I am glad that Flex Radio decided to make this available in SmartSDR.\n\n...\n\n* Kuno\nKuno Member ✭✭\nOctober 11\nOptions\nAre these new features included in my current SmartSDR+ subscription which expires on Nov, 9th?\nvy 73 de DF1SD, Kuno\n0\n* Trucker\nTrucker Member ✭✭✭✭\nOctober 11\nOptions\nYes , but you will have to wait up to 30 days before they are activated in your Plus license. They will be activated immediately for Early Access license holders. This is to give Flex Radio an expanded group of people to test the new features and allow them time to correct any problems that their Alpha testers might have missed.\nJames\nWD5GWY\n0\n* Geoff AB6BT\nGeoff AB6BT Member ✭✭✭\nOctober 11\nOptions\nSo, let's say my SDR+ subscription expires on 10/30/26. If the 4.3 relase date is 10/13/26, 30 days later is 11/30/26.\nWill I still get the new features?\n0\n* Trucker\nTrucker Member ✭✭✭✭\nOctober 11\nOptions\nYes,as far as I know you should still receive the new features. Hopefully, Mike will chime in and v",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is about SmartSDR 4.3, but the visible discussion covers DSP and CW features rather than networking features or changes, so the coverage condition fails. The page is substantive and relevant to SmartSDR, but its host community.flexradio.com does not satisfy site:flexradiocommunity; that operator mismatch requires a zero rating."
+    },
+    {
+      "rank": 4,
+      "url": "https://community.flexradio.com/discussion/8033810/flexradio-announces-the-immediate-availability-of-smartsdr-v4-2-20",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.2.20 — FlexRadio Community",
+      "snippet": "FlexRadio Announces the Immediate Availability of SmartSDR v4.2.20\n\nOptions\nTim - W4TME\nTim - W4TME Administrator, FlexRadio Employee admin\nJune 3 edited June 3 in Message Board\nFlexRadio is pleased to announce the release of SmartSDR v4.2.20 , now available for download.\nSmartSDR Basic™ and SmartSDR+™ v4.2.20 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new features in this release is available to all SmartSDR+ feature license holders. We recommend upgrading to v4.2.20 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\nVERY IMPORTANT: Before upgrading, please review the SmartSDR v4.2.20 Release Notes for important release-specific information.\nVERY IMPORTANT: If you are not running SmartSDR v4.2.18, it is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.2.20. If you are running SmartSDR v4.2.18, skip this notice. Before installing SmartSDR v4.2.20, it is strongly recommended that all previous versions of SmartSDR be completely uninstalled from your PC, including DAX and the FlexVSP driver. SmartSDR v4.2.18 introduces a new software architecture that includes updated DAX and FlexVSP drivers. Retaining older versions on your system may result in installation conflicts or degraded performance. For best results, ensure all earlier SmartSDR versions (v4.1.5 and below) are fully removed before proceeding with the installation. Refer to the HelpDesk article “ How to Install SmartSDR v4.2.18 ” for detailed uninstallation and installation instructions. Just bear in mind that you will be substituting v4.2.20 for v4.2.18\n================================================================ Release Highlights fo",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is about a SmartSDR release, but the visible snippet gives no substantive information about networking features or changes, so the coverage condition fails. The required site:flexradiocommunity operator also fails because the URL host is community.flexradio.com, not flexradiocommunity or a subdomain of it."
+    },
+    {
+      "rank": 5,
+      "url": "https://community.flexradio.com/discussion/6909901/why-cant-i-use-smartsdr-away-from-my-home",
+      "title": "Why can't I use SMARTSDR away from my home? — FlexRadio Community",
+      "snippet": "* Mark_WS7M\nMark_WS7M ✭✭✭\nJanuary 2016 edited January 2016\nOptions\nRandy,\nYour VPN/Sonicwall as well as networking pieces at your office need to allow UDP packets across the VPN.  If they do not then the radio will not be found.\nUDP packets are how SmartSDR finds the radio.\n1\n* Walt - KZ1F\nWalt - KZ1F ✭✭\nJanuary 2016 edited November 2016\nOptions\nYou actually can, in a fashion, give the radio a perm IP address. Some routers more accurately refer to that as a reservation. You reserve the IP via the radio's MAC address. Is your remote laptop on precisely the same subnet, I.e. 192.168.0.n? Also be sure to opn both TCP an UDP in your router.\n1\n\n...\n\n* Tim - W4TME\nTim - W4TME admin\nJanuary 2016 edited March 2017\nOptions\nFirst, SmartSDR v1 is not WAN enabled.  SmartSDR is designed to operate on a single IP subnet.  We use a broadcast mechanism for radio discovery.  So your VPN must act like a bridged network connection where broadcast packets are forwarded to both ends of the VPN.\nSecond, the radio does have a default gateway if your DHCP server allocates one, which I suspect it does.  The radio queries Internet NTP servers to set it's RTC and this would not be possible without a default GW.\nThird, the radio does not need a reserved IP address.  If it is setup properly, a DHCP IP address allocation will work just fine.\n\n...\n\n* Randy Giffin\nRandy Giffin\nJanuary 2016 edited March 2017\nOptions\nThanks for your reply Tim, my responses follow your order;\n1.) WHY is it NOT WAN enabled? It should be in my opinion because many of us can not have antennas at our homes but can install something at our offices.\n2.) Yes I do allocate a default gateway and I also have a GPS NTP server it would be great is I could enter that IP address directly into the radio.\n3.) This refers to comment 1 since I ideally want to use my rig in different subnets have a static IP is a great help.\n4.) Thanks to you and K0KEV\nBest Regards\nRandy\n0\n* KY6LA_Howard\nKY6LA_Howard ✭✭✭\nJanuary 2016 edited January 201",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query's networking topic is meaningfully addressed: the discussion explains SmartSDR v1's single-subnet design, broadcast-based radio discovery, and VPN requirements, though it is not a release-notes page. The document is otherwise relevant and informative, but it fails the explicit `site:flexradiocommunity` constraint because its host is `community.flexradio.com`, not `flexradiocommunity` or a subdomain of it; this operator failure requires a rating of 0."
+    }
+  ],
+  "parallel-fast": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com/discussion/8034527/flexradio-announces-the-immediate-availability-of-smartsdr-v4-3-19",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19 — FlexRadio Community",
+      "snippet": "* **The latest SmartSDR Software:\n* ** SmartSDR v4.3.19 | SmartSDR v4.3.19 Release Notes\n* SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes\n* The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware\nHow to Receive Technical Support: If you are needing assistance with FlexRadio products, please refer to the product documentation or check the Help Center for known solutions.\nNeed technical support from FlexRadio? It's as simple as creating a HelpDesk ticket.\n\nFlexRadio Announces the Immediate Availability of SmartSDR v4.3.19\n\nOptions\nTim - W4TME\nTim - W4TME Administrator, FlexRadio Employee admin\nNovember 17 in Message Board\nFlexRadio is pleased to announce the release of SmartSDR v4.3.19 , now available for download.\nDownload link: flexradio.com/software/smartsdr-v4-3-19/\nSmartSDR v4.3.19 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new SmartSDR+ features in this release is available to all SmartSDR+ feature license holders.\nWe recommend upgrading to v4.3.19 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\nVERY IMPORTANT : Before upgrading, please review the SmartSDR v4.3.19 Release Notes for important release-specific information.\nVERY IMPORTANT: If you are not running SmartSDR v4.2.18, it is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.3.19. If you are running SmartSDR v4.2.18 or later, skip this notice.\n\n...\n\nFor best results, ensure all earlier SmartSDR versions (v4.1.5 and below) are fully removed before proceeding with the installation. Refer to the HelpDesk article “ How to Install SmartSDR v4.2.18 ” for detailed uninstallation and installation ",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is a SmartSDR v4.3.19 release announcement, but the visible text provides no substantive information about networking features or changes, so the coverage condition fails. The topic and entity are relevant, but the required `site:flexradiocommunity` operator does not match the URL host `community.flexradio.com`, which makes the operator gate fail and the result ineligible."
+    },
+    {
+      "rank": 2,
+      "url": "https://community.flexradio.com/discussion/8032603/smartsdr-license-server-accessible-through-cg-nat-through-vpn-instead",
+      "title": "SmartSDR License Server - Accessible through CG-NAT?  Through VPN instead? — FlexRadio Community",
+      "snippet": "Welcome to the FlexRadio Community! Please review the new Community Rules and other important new Community information on the Message Board .\n* The latest SmartSDR Software:\n* SmartSDR v4.2.20 | SmartSDR v4.2.20 Release Notes\n* SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes\nThe latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware\nHow to Receive Technical Support:: If you are needing assistance with FlexRadio products, please refer to the product documentation or check the Help Center for known solutions. Need technical support from FlexRadio? It's as simple as creating a HelpDesk ticket.\n\nSmartSDR License Server - Accessible through CG-NAT? Through VPN instead?\n\nOptions\nDick Bean\nDick Bean Member ✭✭\nNovember 2025 in Networking\nI plan to go to my remote site the end of this week to install SmartSDR v.4.0.1 on two radios and my Maestro. In reading the release notes it mentions that one must revalidate your radio software license through the SmartSDR License server first (Page 1 of release notes). Will I be able to reach that server if my ISP has CGNAT? Is there a workaround? I plan to install a VPN very soon, but I will add a VPN if needed. Thanks for any input.\n73,\nK1HC\n0\n\nBest Answers\n\n* Mike-VA3MW\nMike-VA3MW Administrator, FlexRadio Employee, Community Manager, Super Elmer, Moderator admin\nNovember 2025 Answer ✓\nOptions\nIf your radios have normal internet access (I suspect they do) then they will quickly update their license.\n0\n* Mike VE3CKO\nMike VE3CKO Member ✭✭✭\nNovember 2025 Answer ✓\nOptions\nI'm on an ISP with cgnat and I've always had no issue getting to through to the license server including with v4.01 SmartSDR+, however SmartLink is does not work. I'm hoping getting SmartLink to work with cgnat ISPs is something developers will be addressing.\n0\n\nAnswers\n\n* Dick Bean\nDick Bean Member ✭✭\nNovember 2025\nOptions\nThanks, Mike and Mike! I'll head to the remote site later this week with greater confidence it will all work w",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is broad, and the discussion provides relevant networking information tied to SmartSDR v4.0.1: license revalidation over CGNAT, normal internet access, and SmartLink limitations. Topic relevance and coverage pass, but the required `site:flexradiocommunity` operator fails because the document host is `community.flexradio.com`, not that domain or a subdomain of it; this forces a zero rating."
+    },
+    {
+      "rank": 3,
+      "url": "https://community.flexradio.com/discussion/8033810/flexradio-announces-the-immediate-availability-of-smartsdr-v4-2-20",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.2.20 — FlexRadio Community",
+      "snippet": "* **The latest SmartSDR Software:\n* ** SmartSDR v4.3.19 | SmartSDR v4.3.19 Release Notes\n* SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes\n* The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware\nHow to Receive Technical Support: If you are needing assistance with FlexRadio products, please refer to the product documentation or check the Help Center for known solutions.\nNeed technical support from FlexRadio? It's as simple as creating a HelpDesk ticket.\n\nFlexRadio Announces the Immediate Availability of SmartSDR v4.2.20\n\nOptions\nTim - W4TME\nTim - W4TME Administrator, FlexRadio Employee admin\nJune 3 edited June 3 in Message Board\nFlexRadio is pleased to announce the release of SmartSDR v4.2.20 , now available for download.\nSmartSDR Basic™ and SmartSDR+™ v4.2.20 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new features in this release is available to all SmartSDR+ feature license holders. We recommend upgrading to v4.2.20 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\nVERY IMPORTANT: Before upgrading, please review the SmartSDR v4.2.20 Release Notes for important release-specific information.\nVERY IMPORTANT: If you are not running SmartSDR v4.2.18, it is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.2.20. If you are running SmartSDR v4.2.18, skip this notice. Before installing SmartSDR v4.2.20, it is strongly recommended that all previous versions of SmartSDR be completely uninstalled from your PC, including DAX and the FlexVSP driver. SmartSDR v4.2.18 introduces a new software architecture that includes updated DAX and FlexVSP drivers. Retaining ol",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document announces SmartSDR v4.2.20, but the visible text does not provide information about networking features or changes, so the coverage condition fails. The required `site:flexradiocommunity` operator also fails: the document host is `community.flexradio.com`, not `flexradiocommunity` or a subdomain of it."
+    },
+    {
+      "rank": 4,
+      "url": "https://community.flexradio.com/discussion/8034391/4-3-16-features-for-smartsdr",
+      "title": "4.3.16 features for SmartSDR+  ? — FlexRadio Community",
+      "snippet": "Welcome to the FlexRadio Community! Please review the new Community Rules and other important updates on the Message Board .\n* **The latest SmartSDR Software:\n* ** SmartSDR v4.3.16 | SmartSDR v4.3.16 Release Notes\n* SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes\n* The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware\nHow to Receive Technical Support: If you are needing assistance with FlexRadio products, please refer to the product documentation or check the Help Center for known solutions.\nNeed technical support from FlexRadio? It's as simple as creating a HelpDesk ticket.\n\n4.3.16 features for SmartSDR+ ?\n\nOptions\nGeorge N1GB\nGeorge N1GB Member ✭✭\nOctober 15 in SmartSDR+\nI'm a SmartSDR+ user. I understand the the features in 4.3.16 will become active around November 13th. Will that be a new version to download or will the features in 4.3.16 simply become active? Even if a new download, do I need to install 4.3.16 or will I miss some of the Basic fixes that are in it?\n1\n\nAnswers\n\n* Mike-VA3MW\nMike-VA3MW Administrator, FlexRadio Employee, Community Manager, Super Elmer, Moderator admin\nOctober 15\nOptions\nHi George\nThere will be a new release.\n73\n0\n* George N1GB\nGeorge N1GB Member ✭✭\nOctober 16\nOptions\nthank you, Mike\n0\n* G3LRC\nG3LRC Member ✭✭\nNovember 13\nOptions\nHi folks. It’s Nov 13th. Microsoft have had a tough day and I’m hoping that FlexRadio are having an awesome day. As a SmartSDR+ user - when can we expect the Early Access features to unlock? 31 days since the firmware update. Many thanks in advance, Dave, G3LRC\n0\n* Trucker\nTrucker Member ✭✭✭✭\nNovember 13\nOptions\nProbably sometime next week.\n1\n\n...\n\n* 1K Maestro\n* 58 FlexControl\n* 876 FLEX Series (Legacy) Radios\n* 1K Genius Products\n* 496 Power Genius XL Amplifier\n* 366 Tuner Genius XL\n* 139 Antenna Genius\n* 334 Shack Infrastructure\n* 237 Networking\n* 97 Computers and Operating Systems\n* 2.8K Operating Activities\n* 500 Remote Operation (SmartLink)\n* 150 Contesting\n*",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is an accessible FlexRadio Community discussion about SmartSDR v4.3.16 and when its features would become active, but it gives no information about networking features or changes, so coverage fails. The required site: host does not match: community.flexradio.com is not flexradiocommunity or a subdomain of it, which makes the result fail the search-operator gate."
+    },
+    {
+      "rank": 5,
+      "url": "https://community.flexradio.com/",
+      "title": "FlexRadio Community",
+      "snippet": "**Welcome to the FlexRadio Community!** Please review the new [Community Rules](community.flexradio.com/discussion/8015717/community-rules) and other important updates on the [Message Board](community.flexradio.com/categories/message-board) .\n\n**The latest SmartSDR Software:  \n** [SmartSDR v4.3.19](community.flexradio.com/home/leaving?allowTrusted=1&target=https%3A%2F%2Fwww.flexradio.com%2Fsoftware%2Fsmartsdr-v4-3-19%2F) | [SmartSDR v4.3.19 Release Notes](community.flexradio.com/home/leaving?allowTrusted=1&target=https%3A%2F%2Fwww.flexradio.com%2Fdocumentation%2Fsmartsdr-v4-3-19-release-notes%2F)  \n[SmartSDR v3.10.15](community.flexradio.com/home/leaving?allowTrusted=1&target=https%3A%2F%2Fwww.flexradio.com%2Fsoftware%2Fsmartsdr-v3-10-15%2F) | [SmartSDR v3.10.15 Release Notes](community.flexradio.com/home/leaving?allowTrusted=1&target=https%3A%2F%2Fwww.flexradio.com%2Fdocumentation%2Fsmartsdr-v3-10-15-release-notes%2F)  \n**The latest 4O3A Genius Product Software:** [The latest 4O3A Genius Product Software and Firmware](community.flexradio.com/home/leaving?allowTrusted=1&target=https%3A%2F%2F4o3a.com%2Fsupport%2Fdownloads)\n\n**How to Receive Technical Support:** If you are needing assistance with FlexRadio products, please refer to the [**product documentation**](community.flexradio.com/home/leaving?allowTrusted=1&target=https%3A%2F%2Fwww.flexradio.com%2Fdocumentation%2F) or check the [**Help Center**](community.flexradio.com/home/leaving?allowTrusted=1&target=https%3A%2F%2Fhelpdesk.flexradio.com%2Fhc%2Fen-us) for known solutions.\n\n...\n\n# FlexRadio Community\n\nThe FlexRadio Community is a forum where members can interact with one another and directly with company employees to enhance the operating experience with our products and services.\n\n« [1](community.flexradio.com/discussions) [2](community.flexradio.com/discussions/p2) [3](community.flexradio.com/discussions/p3) [4](community.flexradio.com/discussions/p4) [5](community.flexradio.com/discussions/p5) [6](community",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is an accessible FlexRadio community homepage that links to SmartSDR releases and their release notes, but it provides no substantive information about networking features or changes. The relevance condition passes, but coverage fails; the `site:flexradiocommunity` operator also fails because the document host is `community.flexradio.com`, not `flexradiocommunity` or a subdomain of it, so the rating is 0."
+    }
+  ],
+  "parallel-turbo": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com/discussion/8034527/flexradio-announces-the-immediate-availability-of-smartsdr-v4-3-19",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19 — FlexRadio Community",
+      "snippet": "* ** SmartSDR v4.3.19 | SmartSDR v4.3.19 Release Notes\n* SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes\n\n...\n\nFlexRadio is pleased to announce the release of SmartSDR v4.3.19 , now available for download.\nDownload link: https://www.flexradio.com/software/smartsdr-v4-3-19/\nSmartSDR v4.3.19 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new SmartSDR+ features in this release is available to all SmartSDR+ feature license holders.\nWe recommend upgrading to v4.3.19 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant to SmartSDR releases, but it only announces v4.3.19 and gives no information about networking features or changes, so the coverage condition fails. The required site:flexradiocommunity operator fails because the URL host community.flexradio.com is not flexradiocommunity or a subdomain of it; this operator mismatch sets the rating to 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://edge.flexradio.com/www/offload/20261116125243/SmartSDR-v4-Changelog.pdf",
+      "title": "SmartSDR v4.x Changelog",
+      "snippet": "The SmartSDR™ v4 changelog lists software and firmware updates and fixes across SmartSDR for Windows, SmartSDR for the M-Models, and Maestro.\n\nSmartSDR v4.3.19 – November 17, 2026\n\nFeature/Defect Description\nSMART-13286 The following features released in v4.3.16 for Early Access are now available to SmartSDR+ licensed radios. - Auto AGC-T - AutoDX\nSMART-13480 New Tune TX Suppression (Tune Supp) column in the TX Band Settings in SmartSDR and Maestro.\n\n...\n\nSMART-13428 Fixed: Radio static IP setup leaving the radio without DNS, which broke SmartLink (FLEX-8000 and Aurora series only)\nSMART-13456 Fixed the radio reporting the wrong subnet mask with a static IP address\nSMART-13458 Fixed a missing space between the Mask label and its value on the Radio Setup Network tab",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is on-topic: its changelog lists SmartSDR v4.3.19 networking fixes involving static-IP DNS, subnet masks, and the Network tab. The document conditions pass, but the required site:flexradiocommunity operator fails because the document host is edge.flexradio.com, so the result is rated 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://community.flexradio.com/discussion/8033810/flexradio-announces-the-immediate-availability-of-smartsdr-v4-2-20",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.2.20 — FlexRadio Community",
+      "snippet": "* ** SmartSDR v4.3.19 | SmartSDR v4.3.19 Release Notes\n* SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes\n\n...\n\nFlexRadio is pleased to announce the release of SmartSDR v4.2.20 , now available for download.\nSmartSDR Basic™ and SmartSDR+™ v4.2.20 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new features in this release is available to all SmartSDR+ feature license holders. We recommend upgrading to v4.2.20 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document announces SmartSDR v4.2.20 but the provided content gives no information about networking features or changes, so the coverage condition fails. The `site:flexradiocommunity` constraint also fails because the URL host is `community.flexradio.com`, not that domain or one of its subdomains; this triggers a 0 rating."
+    },
+    {
+      "rank": 4,
+      "url": "https://edge.flexradio.com/www/offload/20261116125138/SmartSDR-v4.3.19-Release-Notes.pdf",
+      "title": "SmartSDR v4.3.19 Release Notes",
+      "snippet": "SMART-13377 Maestro: Toggle AutoDX no longer appears in the function key menu when AutoDX isn't licensed or functional (e.g., FLEX-6000 Series)\nSMART-13378 Fixed a duplicate separator in the SmartSDR for Windows Panadapter > Display menu (FLEX-6000 series only)\nSMART-13379 Maestro: Fixed the AGC annunciator clipping with Auto AGC-T\nSMART-13428 Fixed: Radio static IP setup leaving the radio without DNS, which broke SmartLink (FLEX-8000 and Aurora series only)\nSMART-13456 Fixed the radio reporting the wrong subnet mask with a static IP address\nSMART-13458 Fixed a missing space between the Mask label and its value on the Radio Setup Network tab\nSMART-13483 Fixed the first link-local connection to a FLEX-6000 series radio failing (FLEX-6000 series only)",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the release notes substantively cover SmartSDR networking changes, including fixes for static-IP DNS and subnet-mask reporting and link-local connections. The topic and coverage conditions pass, but the required site: constraint fails because edge.flexradio.com is not flexradiocommunity or its subdomain, so the result receives 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://community.flexradio.com/",
+      "title": "FlexRadio Community",
+      "snippet": "Welcome to the FlexRadio Community! Please review the new Community Rules and other important updates on the Message Board .\n* **The latest SmartSDR Software:\n* ** SmartSDR v4.3.19 | SmartSDR v4.3.19 Release Notes\n* SmartSDR v3.10.15 | SmartSDR v3.10.15 Release Notes\n* The latest 4O3A Genius Product Software: The latest 4O3A Genius Product Software and Firmware\nHow to Receive Technical Support: If you are needing assistance with FlexRadio products, please refer to the product documentation or check the Help Center for known solutions.\nNeed technical support from FlexRadio? It's as simple as creating a HelpDesk ticket.\n\nFlexRadio Community\n\n...\n\nin Networking | ka9ees ka9ees November 25 | 1 | 33 | ka9ees ka9ees November 26\n* V4.3.19 DIV Answered ✓ in SmartSDR+ | Tom C Tom C November 23 | 7 | 180 | Tom C Tom C November 25",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is topically relevant, but it only lists SmartSDR release-note links and a Networking forum entry without explaining networking features or release changes, so coverage fails. The required site: constraint fails because community.flexradio.com is not flexradiocommunity or a subdomain of it; this makes the result a 0 despite the page being functional."
+    }
+  ],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [],
+  "tavily": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com/discussion/7793166/noob-question-smartsdr-and-operation-w-in-local-network-and-via-internet",
+      "title": "Noob Question - SmartSDR and operation w/in Local Network and via Internet — FlexRadio Community",
+      "snippet": "I can also use the Mac, iPad, iPhone, and Surface Pro and Maestro over the LAN. Remote access via the Internet to just the radio is now possible in 2.x SmartSDR, as you have seen. I say just the radio as it’s possible you can have additional peripherals you need to remotely control (eg, amplifier, antenna rotators, antenna switches, tuners, etc.), where a VPN connection, TeamViewer or some means of Remote Desktop and/or remote serial operation may be desired or required. Because I operate two [...] \\- You'll be able to see in SmartSDR a visual indication of the network link quality between the computer and the rig. If your network does not show all bars green and a &lt;5ms RTT on your LAN, then you will want to troubleshoot and upgrade whatever components are necessary. With a wireless LAN I would consider &lt;15ms RTT acceptable. [...] \\- I have set up a SoftEther VPN which I use for other station control (remote USB ports, etc.). This usually works quite well, but for really bandwidth challenged remote operation I prefer SmartLink in Low Bandwidth mode. I also use SmartSDR iOS from my phone now and then which works nicely. I have not tried other VPN software. SoftEther has been recommended by others on the Flex forum and has various optimizations for low latency UDP traffic. I get RTT latency numbers of &lt;20ms most of",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This broad-query document is relevant and provides substantive SmartSDR networking information, including remote Internet access in version 2.x, LAN link-quality guidance, and VPN/SmartLink options. However, the required site: operator fails: the URL host is community.flexradio.com, not flexradiocommunity or a subdomain of it, so the result is excluded."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.flexradio.com/ssdr/ssdr-for-windows",
+      "title": "SmartSDR for Windows – FlexRadio",
+      "snippet": "- All FLEX-6000 and FLEX-8000 radios must have internet access to complete a purchase.\n- If your radio is connected directly to your PC with a single Ethernet cable, you’ll need to provide a path for the radio to reach the internet.\n- Radios showing an IP address that begins with 169.x.x.x indicate no internet access and will require network configuration before proceeding.\n\nAll purchases of SmartSDR+ and SmartSDR+ Early Access are final. [...] - No‑cost upgrade for all FLEX‑6000 and FLEX‑8000 owners\n- Ongoing stability and bug‑fix updates in 4.x, at no charge\n- One current release\n- Works across your existing ecosystem (where hardware allows)\n\nNew feature unlocks are optional. If you’re happy with the core experience and fixes, SmartSDR Basic has you covered.\n\nTwo optional ways to go further\n\n## 1) SmartSDR+\n\nThe feature add‑on for power users. [...] ## 2) SmartSDR+ Early Access\n\nFor operators who always want the latest — first.\n\n- Get new SmartSDR features ~30 days before general availability.\n- Shape what ships by sharing feedback directly with the team during the initial 30-day Early Access window.\n- Upgrade from SmartSDR+ for guaranteed early access to the next set of feature unlocks. SmartSDR+ Early Access replaces SmartSDR+.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is about SmartSDR; its snippet mentions internet access and network configuration for radios with 169.x.x.x addresses. It does not meaningfully cover networking features or changes in a SmartSDR release, and it fails the required site:flexradiocommunity operator because the URL host is flexradio.com."
+    },
+    {
+      "rank": 3,
+      "url": "https://community.flexradio.com/discussion/8029420/smart-sdr-doesnt-see-my-radio-on-same-network-was-working",
+      "title": "Smart SDR doesn't see my radio on same network, was working — FlexRadio Community",
+      "snippet": "Maybe network problems I guess? I will keep playing with it.0\n- Restarted my wifi access point (which is separate from the router/switch) and now the computer and iOS are working on wifi. But still no Smartlink. I will have to dig into Smartlink setup, I don't think I ever got it to work yet.0\n- Does your router allow setting up a guest WiFi in addition to main WiFi? If so, you might be connecting via WiFi to the guest network which is separate than main network.\n  \n  Dave wo2x\n  \n  0 [...] 0\n- Two routers? Is one in bridge mode? Could dhcp be running on both? Is there wifi on both the mentioned “wifi access point” and the “router/switch”. Knowing the IP addresses of every component and the subnet masks would help. IP address of the IOS devices also (which are wifi only).\n  \n  0 [...] We had that issue a while ago with swedish guy, where AVAST blocked the radio´s packets .\n  \n  0\n- If you are on the same network, then you should not use SmartLink. It is only for remote operation.\n  \n  0\n- OK, I connected the radio to the computer and after a while it found it with multiple reboots of computer, uninstall of SmartSDR and reinstall, and a reset of the radio. Put it back on network and nothing on PC or iOS.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document discusses SmartSDR network-discovery troubleshooting, so it is relevant; however, it does not describe networking features or changes in a SmartSDR release, so coverage fails. The required site: operator also fails because the URL host community.flexradio.com is not flexradiocommunity or a subdomain of it, resulting in a 0 rating."
+    },
+    {
+      "rank": 4,
+      "url": "https://leadiq.com/c/flexradio/5a1da18c2300005c0092f3b3",
+      "title": "FlexRadio Company Overview, Contact Details & Competitors | LeadIQ",
+      "snippet": "Its product trajectory includes a range of SDR platforms developed over the years, with the FLEX-8000 line launched in 2024. In April 2026, FlexRadio released SmartSDR version 4.2.18, a major software update for its SmartSDR ecosystem and compatible radios. The company maintains its operations from Austin and serves its diverse customer base through its website.\n```",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is broad, but the document only mentions a SmartSDR release and provides no information about its networking features or changes, so coverage fails. The document is a company overview rather than a community networking resource, and its URL host is leadiq.com, not flexradiocommunity or a subdomain, violating the site: operator."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.flexradio.com/ssdr",
+      "title": "SmartSDR – FlexRadio",
+      "snippet": "Purchase the iOS app\n View the iOS user guide\n Learn more\n\nFlexRadio announces the availability of SmartSDR v4.3.16, a Feature Access release containing software fixes.\n\n### What’s new:\n\nSmartSDR v4.3.16 introduces a wide range of usability enhancements across the Aurora, FLEX-8000, and FLEX-6000 series radios.  \nAll bug fixes and some minor features are part of the SmartSDR Basic license, while new features require SmartSDR+ or SmartSDR Early Access (EA) licenses. [...] Note: This SmartSDR download page is for our amateur product line ONLY.  This includes the FLEX-6X00, FLEX-8X00 and Aurora Series radios.    For commercial radios including our CL-9300 and ML-9600 line, please contact your account rep for the latest information regarding your platform.\n\nView the SmartSDR v4 Release Notes\n\n### Included in SmartSDR Basic™ [...] NR (Noise Reduction) – Updated algorithm for improved performance\n NB (Noise Blanker) – Same as previous release\n ANF (Automatic Notch Filter) – Updated algorithm for better interference suppression\n Updated DAX – DAXv2 is a completely updated low-latency DAX driver\n\n### Available with SmartSDR+™ or SmartSDR+ Early Access™",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is about SmartSDR releases, but the snippet gives no substantive information about networking features or changes, so the coverage condition fails. The required site:flexradiocommunity operator also fails because the URL host is flexradio.com; this makes the result fail despite its topical relevance."
+    }
+  ],
+  "tinyfish": [],
+  "ultimate": [
+    {
+      "rank": 1,
+      "url": "https://community.flexradio.com/discussion/8034519/upgrade-to-v4-3-16-broke-network-dhcp-fixed",
+      "title": "Upgrade to  V4.3.16 Broke Network/DHCP-Fixed — FlexRadio Community",
+      "snippet": "# Upgrade to V4.3.16 Broke Network/DHCP-Fixed\n\n N2FA Member ✭✭ November 15 in FLEX-8000 Signature Series \n\nPosting this in case someone else goes through this. \n\nI upgraded my Flex 8400 from 4.2.20 to 4.3.16. During the upgrade, the power button went from purple to green then I could hear the relay clicking on and off and the power button would flash on and off. This went on for a while. It never upgraded. I stopped the process. \n\nI tried a power cycle, shut down the power supply, etc., and nothing would stop the power/ clicking condition. I did a factory reset a few times and SSDR could not find the radio. I checked the network port on the switch and I could see the radio had a 169.254.249.221 address. I tried further reboots and factory resets and it would just get a 169.****.****.x address. I added an IP in that subnet to my PC and could ping the radio. SSDR could still not see it. I used AetherSDR to connect to the radio and downgraded the firmware back to 4.2.20. The radio still continued to have a 169.****.****.x address. I did figure out that I needed to disable my firewall temporarily as not all functions were working in AetherSDR since my static IP was gone and I had a software firewall rule to allow inbound from the radio. I guess SSDR does a broadcast to find it. I tried SSDR again and I could see the radio. It still had a 169.****.****.x address though. I reloaded my config and it rebooted. It pulled the correct IP from my DHCP reservation that I just set and seems to be good now. Not sure why it stopped wanting to use DHCP until I went through these steps. \n\n## Comments\n\n- N2FA Member ✭✭ November 15 \n\nOptions\n\nLooks like I can't edit my post. I wanted to clarify why I used AetherSDR. It allowed me to direct connect to the radio via IP. I could not find a way to do it with SSDR unless the radio was connected. Also I tried breaking",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document substantively describes networking and DHCP problems after upgrading SmartSDR to 4.3.16, so its relevance and coverage conditions pass. However, the required site:flexradiocommunity operator fails: the document host is community.flexradio.com, not flexradiocommunity or a subdomain of it, so the operator gate sets the rating to 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://community.flexradio.com/discussion/8034527/flexradio-announces-the-immediate-availability-of-smartsdr-v4-3-19",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19 — FlexRadio Community",
+      "snippet": "# FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19\n\n Tim - W4TME Administrator, FlexRadio Employee admin November 17 in Message Board \n\nFlexRadio is pleased to announce the release of SmartSDR v4.3.19, now available for download. Download link: https://www.flexradio.com/software/smartsdr-v4-3-19/ \n\nSmartSDR v4.3.19 is a SmartSDR+ Feature Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new SmartSDR+ features in this release is available to all SmartSDR+ feature license holders. We recommend upgrading to v4.3.19 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\n\nVERY IMPORTANT: Before upgrading, please review the SmartSDR v4.3.19 Release Notes for important release-specific information. \n\nVERY IMPORTANT: If you are not running SmartSDR v4.2.18, it is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.3.19. If you are running SmartSDR v4.2.18 or later, skip this notice. Before installing SmartSDR v4.3.19, it is strongly recommended that all previous versions of SmartSDR be completely uninstalled from your PC, including DAX and the FlexVSP driver. SmartSDR v4.2.18 introduces a new software architecture that includes updated DAX and FlexVSP drivers. Retaining older versions on your system may result in installation conflicts or degraded performance. For best results, ensure all earlier SmartSDR versions (v4.1.5 and below) are fully removed before proceeding with the installation. Refer to the HelpDesk article “ How to Install SmartSDR v4.2.18” for detailed uninstallation and installation instructions. Just bear in mind that you will be substituting v4.3.19 for v4.2.18\n\n=========================================",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is a SmartSDR v4.3.19 release announcement, but the visible text does not provide information about networking features or changes, so the coverage condition fails. The site: constraint also fails: community.flexradio.com is not flexradiocommunity or a subdomain of it, requiring a 0 rating despite the topical match."
+    },
+    {
+      "rank": 3,
+      "url": "https://community.flexradio.com/discussion/8033590/flexradio-announces-the-immediate-availability-of-smartsdr-v4-2-18",
+      "title": "FlexRadio Announces the Immediate Availability of SmartSDR v4.2.18 — FlexRadio Community",
+      "snippet": "Tim - W4TME Administrator, FlexRadio Employee admin April 28 edited April 28 in Message Board \n\nFlexRadio is pleased to announce the release of SmartSDR v4.2.18, now available for download. \n\nSmartSDR Basic™ and SmartSDR+™ v4.2.18 is an Early Access software and firmware release for Aurora™, FLEX-8000™, and FLEX-6000™ series SDRs, as well as Maestro™. This version supersedes all previous SmartSDR releases and is available to all users. Access to new features introduced in this release is limited to SmartSDR+ Early Access feature license holders unless otherwise noted. We strongly encourage all Aurora, FLEX-8000, and FLEX-6000 owners to keep their systems up to date with the latest SmartSDR v4 release to ensure they receive cumulative fixes, new features, and incremental improvements.\n\nWe recommend upgrading to SmartSDR v4.2.18 at your earliest convenience. Reverting to earlier SmartSDR v4 versions is discouraged, as older releases may reintroduce issues resolved in this update and cause issues with installed drivers.\n\nVERY IMPORTANT: Before upgrading, please review the SmartSDR v4.2.18 Release Notes for important release-specific information. \n\nVERY IMPORTANT: It is highly recommended to uninstall all previous versions of SmartSDR before upgrading to SmartSDR v4.2.18. Before installing SmartSDR v4.2.18, it is strongly recommended that all previous versions of SmartSDR be completely uninstalled from your PC, including DAX and the FlexVSP driver. SmartSDR v4.2.18 introduces a new software architecture that includes updated DAX and FlexVSP drivers. Retaining older versions on your system may result in installation conflicts or degraded performance. For best results, ensure all earlier SmartSDR versions (v4.1.5 and below) are fully removed before proceeding with the installation. Refer to the HelpDesk article “ How to Install SmartSDR v4.2.18” for detailed uninstallation and installation instructions. \n\n================================================================ Re",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query; the document is about a SmartSDR v4.2.18 release and provides availability and installation guidance, but the visible title and snippet do not cover networking features or changes, so the coverage condition fails. The `site:flexradiocommunity` constraint also fails because the URL host is `community.flexradio.com`, not `flexradiocommunity` or a subdomain of it."
+    },
+    {
+      "rank": 4,
+      "url": "https://community.flexradio.com/discussion/8033558/smartsdr-v4-2-new-features",
+      "title": "SmartSDR v4.2 - New features — FlexRadio Community",
+      "snippet": "SmartSDR v4.2 — Coming April 28, 2026\n\nSmartSDR v4.2 is packed with updates for every FlexRadio operator, delivering meaningful improvements across both SmartSDR Basic and SmartSDR Plus — more performance, broader hardware support, and enhanced control at every level.\n\nWhat's New in SmartSDR Basic (available to all users)\n\n- New DAX Version 2 Architecture\n- New FlexVSP Driver\n- ARM Support for SmartSDR, DAX, and FlexVSP\n- APD External Sampler / PGXL Integration\n- Windows 11 Support\n- USA 60M Turf\n- Numerous under-the-hood performance improvements\n\nSmartSDR Plus Enhancements (for power operators)\n\n- User Configurable RX Filters\n- TX Filter Display During Transmit\n- Band Edge Markers\n\nWhether you're running a FLEX-6000 series radio from the shack or operating remotely via SmartLink, v4.2 brings real-world improvements that matter on the air.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is on-topic for SmartSDR v4.2, so the relevance condition passes. Coverage fails because it lists release features but gives no information about networking features or changes; it only briefly mentions remote operation via SmartLink. The required site:flexradiocommunity operator also fails because the URL host is community.flexradio.com, not flexradiocommunity or a subdomain of it."
+    },
+    {
+      "rank": 5,
+      "url": "https://community.flexradio.com/",
+      "title": "FlexRadio Community",
+      "snippet": "# FlexRadio Community\n\nThe FlexRadio Community is a forum where members can interact with one another and directly with company employees to enhance the operating experience with our products and services.\n\n| Discussion | Started By | Replies | Views | Most Recent |\n| --- | --- | --- | --- | --- |\n| Tailscale Remote Access - Maybe IPv6 too! Announcement in Remote Operation (SmartLink) | Mike-VA3MW October 8 | 12 | 1.3K | m5kvk November 23 |\n| FlexRadio Announces the Immediate Availability of SmartSDR v4.3.19 Announcement in Message Board | Tim - W4TME November 17 | 0 | 1K | Tim - W4TME November 17 |\n\n...\n\n| FlexRadio Announces SmartSDR v4.3.16 Announcement in Message Board | Tim - W4TME October 13 | 0 | 1.4K | Tim - W4TME October 13 |\n\n...\n\n| FlexRadio Announces the Immediate Availability of SmartSDR v4.2.20 Announcement in Message Board | Tim - W4TME June 3 | 0 | 1.8K | Tim - W4TME June 3 |\n\n...\n\n| Lost connection to the radio after router change. in Networking | ka9ees November 25 | 1 | 34 | ka9ees November 26 |\n| V4.3.19 DIV Answered ✓ in SmartSDR+ | Tom C November 23 | 7 | 186 | Tom C November 25 |\n| Radio dysfunctional after upgrade from 4.3.16 to 4.3.19 in SmartSDR for Windows | df4wx November 24 | 4 | 134 | Joe Gann November 25 |\n\n...\n\n| Packets from remote flex being dropped by router \"Fragmentation needed\" in Remote Operation (SmartLink) | m5kvk November 24 | 0 | 35 | m5kvk November 24 |",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is relevant to FlexRadio/SmartSDR, but coverage fails: it lists release announcements and networking-related thread titles without explaining networking features or changes in a release. The required site: operator fails because the URL host community.flexradio.com is not flexradiocommunity or a subdomain of it, so the rating is 0."
+    }
+  ],
+  "webiq": [],
+  "you": [],
+  "corpus": [],
+  "corpus-agent": []
+}
