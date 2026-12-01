@@ -1077,6 +1077,30 @@
           "comparisonVersion": 2
         }
       }
+    },
+    "2026-12-01T1625Z-news": {
+      "runId": "2026-12-01T1625Z",
+      "vertical": "news",
+      "slice": null,
+      "outputDir": "public/runs/2026-12-01T1625Z-news",
+      "harnesses": {
+        "needle-compatible": {
+          "status": "completed",
+          "executedAt": "2026-12-01T16:36:32.818Z",
+          "artifactFile": "needle-compatible.json",
+          "corpusVersion": "corpus 0.9.0",
+          "corpusIndexSha256": "67b208f05fb74783e1de3b61732074285447b5f822dddbc65688b50e8874669b",
+          "comparisonVersion": 2
+        },
+        "agent": {
+          "status": "completed",
+          "executedAt": "2026-12-01T16:48:01.249Z",
+          "artifactFile": "agent.json",
+          "corpusVersion": "corpus 0.9.0",
+          "corpusIndexSha256": "67b208f05fb74783e1de3b61732074285447b5f822dddbc65688b50e8874669b",
+          "comparisonVersion": 2
+        }
+      }
     }
   }
 }

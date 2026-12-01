@@ -1,0 +1,198 @@
+{
+  "id": "2026-12-01T1625Z-news",
+  "upstreamRunId": "2026-12-01T1625Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-01T1625Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2026-12-01T16:25:00Z",
+  "corpusRunDate": "2026-12-01T16:36:32.817Z",
+  "vertical": "news",
+  "slice": null,
+  "queryCount": 20,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 0.9.0",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "https://library.runcorpus.com/_/index:latest",
+      "id": "67b208f05fb74783e1de3b61732074285447b5f822dddbc65688b50e8874669b",
+      "uri": "https://library.runcorpus.com/_/index/sha256/67b208f05fb74783e1de3b61732074285447b5f822dddbc65688b50e8874669b",
+      "documents": 20,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index"
+      }
+    },
+    "resolvedCorpora": {
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "https://library.runcorpus.com/_/news:latest",
+        "id": "7821642ab166cf0c7db7df211fa7948c858f33d1c19576ac1fc9a220d3159e21",
+        "uri": "https://library.runcorpus.com/_/news/sha256/7821642ab166cf0c7db7df211fa7948c858f33d1c19576ac1fc9a220d3159e21",
+        "documents": 38091,
+        "labels": {
+          "description": "Search recent news articles across major outlets by headline, summary, author, topic, and publisher.",
+          "language": "en",
+          "name": "News",
+          "window": "30d"
+        }
+      },
+      "usagov/ecfr:latest": {
+        "ref": "usagov/ecfr:latest",
+        "tag": "https://library.runcorpus.com/usagov/ecfr:latest",
+        "id": "05b00bba048d877904581265d7e81a17094627a02dbb9cb0ff2e748aa54fc447",
+        "uri": "https://library.runcorpus.com/usagov/ecfr/sha256/05b00bba048d877904581265d7e81a17094627a02dbb9cb0ff2e748aa54fc447",
+        "documents": 224274,
+        "labels": {
+          "attribution": "Office of the Federal Register and US Government Publishing Office, Electronic Code of Federal Regulations.",
+          "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
+          "name": "Electronic Code of Federal Regulations (eCFR)",
+          "source.complete": "true",
+          "source.offset": "224274",
+          "source.profile": "govinfo-ecfr-section-v1",
+          "source.sha256": "99e590efc670e7ff1afb4ac1e6c7f23acb92b66206e550523ca73cff7459e671",
+          "source.url": "https://www.govinfo.gov/bulkdata/ECFR",
+          "website": "https://www.ecfr.gov/"
+        }
+      },
+      "wikimedia/current-events:latest": {
+        "ref": "wikimedia/current-events:latest",
+        "tag": "https://library.runcorpus.com/wikimedia/current-events:latest",
+        "id": "46f2d63fc63e42b19d460ca5430af5c1cd263d6e74abfd0d29589ad5e9601459",
+        "uri": "https://library.runcorpus.com/wikimedia/current-events/sha256/46f2d63fc63e42b19d460ca5430af5c1cd263d6e74abfd0d29589ad5e9601459",
+        "documents": 7413,
+        "labels": {
+          "description": "Search curated daily world event summaries and cited news sources from English Wikipedia's Portal:Current events.",
+          "language": "en",
+          "name": "Wikimedia Current Events",
+          "window": "365d"
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "https://library.runcorpus.com/wikimedia/enwiki:latest",
+        "id": "f46cbbf960ba882f59cf66d42d640ab777145bb663b406f2e932b46344eae55c",
+        "uri": "https://library.runcorpus.com/wikimedia/enwiki/sha256/f46cbbf960ba882f59cf66d42d640ab777145bb663b406f2e932b46344eae55c",
+        "documents": 7243311,
+        "labels": {
+          "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.language": "en",
+          "source.scope": "full",
+          "source.snapshot": "20261001",
+          "source.url": "https://dumps.wikimedia.org/enwiki/20261001/",
+          "website": "https://en.wikipedia.org/"
+        }
+      },
+      "ror/organizations:v2.15": {
+        "ref": "ror/organizations:v2.15",
+        "tag": "https://library.runcorpus.com/ror/organizations:v2.15",
+        "id": "0ad0bd17df6eac5d1f7f8fcfe5f488605d99ba977ddb09bdcc6910f41c1ebab6",
+        "uri": "https://library.runcorpus.com/ror/organizations/sha256/0ad0bd17df6eac5d1f7f8fcfe5f488605d99ba977ddb09bdcc6910f41c1ebab6",
+        "documents": 146716,
+        "labels": {
+          "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
+          "name": "ROR Organizations",
+          "source.cursor": "146716",
+          "source.last_id": "https://ror.org/03mevbj72",
+          "source.mapping": "0f5811c58fc573b0772031021defffea9b72fe7114994dde465999d3f461992b",
+          "source.sha256": "7a7bf58d5ac18436ed98daf5da906913761d54869edf86d405e51966609dd133",
+          "source.version": "v2.15"
+        }
+      },
+      "freelawproject/courtlistener-opinions:latest": {
+        "ref": "freelawproject/courtlistener-opinions:latest",
+        "tag": "https://library.runcorpus.com/freelawproject/courtlistener-opinions:latest",
+        "id": "9debdf3039a7c8dd56ebc42441cc4f2b2f0852e4e7a25ca9dfa95a81efe46aca",
+        "uri": "https://library.runcorpus.com/freelawproject/courtlistener-opinions/sha256/9debdf3039a7c8dd56ebc42441cc4f2b2f0852e4e7a25ca9dfa95a81efe46aca",
+        "documents": 9290440,
+        "labels": {
+          "attribution": "Free Law Project, CourtListener",
+          "description": "Search CourtListener opinions across courts and years by case name, citation, docket number, court, or language from the decision.",
+          "name": "CourtListener Opinions",
+          "source.complete": "true",
+          "source.offset": "9290440",
+          "source.profile": "courtlistener-bulk-cluster-full-v1",
+          "source.release": "2026-09-30",
+          "source.sha256": "bc43b1c245d22a1c5084ec33724d4b3a07b6caf9806fd780487b9147c8560df3",
+          "website": "https://www.courtlistener.com"
+        }
+      },
+      "gleif/lei:20261020": {
+        "ref": "gleif/lei:20261020",
+        "tag": "https://library.runcorpus.com/gleif/lei:20261020",
+        "id": "255e03a308b38ad5e9e3d6a7742c967c04bd9cb1918176c2d183c95e89492b95",
+        "uri": "https://library.runcorpus.com/gleif/lei/sha256/255e03a308b38ad5e9e3d6a7742c967c04bd9cb1918176c2d183c95e89492b95",
+        "documents": 3466717,
+        "labels": {
+          "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
+          "name": "GLEIF LEI"
+        }
+      },
+      "peopledatalabs/companies:20261020": {
+        "ref": "peopledatalabs/companies:20261020",
+        "tag": "https://library.runcorpus.com/peopledatalabs/companies:20261020",
+        "id": "4779b3286335039a56a37ca95931e46a614ecd27a3d4f03e2b3d4ef609f73d81",
+        "uri": "https://library.runcorpus.com/peopledatalabs/companies/sha256/4779b3286335039a56a37ca95931e46a614ecd27a3d4f03e2b3d4ef609f73d81",
+        "documents": 37209774,
+        "labels": {
+          "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+          "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
+          "name": "PDL Companies",
+          "source": "People Data Labs Free Company Dataset. Snapshot: 20261020. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: 0e0181d735c7d46676ab22ea1a8b6221e3d30ffd795b02cff8dc6d47374ed69f."
+        }
+      },
+      "wikimedia/dewiki:latest": {
+        "ref": "wikimedia/dewiki:latest",
+        "tag": "https://library.runcorpus.com/wikimedia/dewiki:latest",
+        "id": "084687c5a51770468c6564c25ceb0ed460b32e284a60f1d4cd0b6f2ae913135e",
+        "uri": "https://library.runcorpus.com/wikimedia/dewiki/sha256/084687c5a51770468c6564c25ceb0ed460b32e284a60f1d4cd0b6f2ae913135e",
+        "documents": 3157052,
+        "labels": {
+          "description": "Search German Wikipedia articles for background research, factual references, and source discovery.",
+          "name": "German Wikipedia",
+          "source.language": "de",
+          "source.last_page_id": "14020884",
+          "source.parser": "wikimedia-current-articles/1",
+          "source.scope": "full",
+          "source.sha1": "d6d229800f33bd8c96a2d3dee1038e8920632e3a",
+          "source.snapshot": "20261101",
+          "source.url": "https://dumps.wikimedia.org/dewiki/20261101/",
+          "website": "https://de.wikipedia.org/"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "needle-compatible": {
+      "status": "completed",
+      "executedAt": "2026-12-01T16:36:32.818Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1017",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-01T1625Z-news/needle-compatible.json",
+      "retrieval": "/runs/2026-12-01T1625Z-news/needle-compatible.retrieval.jsonl"
+    },
+    "agent": {
+      "status": "completed",
+      "executedAt": "2026-12-01T16:48:01.249Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1017",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-01T1625Z-news/agent.json",
+      "retrieval": "/runs/2026-12-01T1625Z-news/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2026-12-01T1625Z-news/manifest.json",
+    "inputs": "/runs/2026-12-01T1625Z-news/inputs.json",
+    "needleCompatible": "/runs/2026-12-01T1625Z-news/needle-compatible.json",
+    "agent": "/runs/2026-12-01T1625Z-news/agent.json",
+    "scoresCsv": "/runs/2026-12-01T1625Z-news/scores.csv"
+  }
+}
