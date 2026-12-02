@@ -1,4 +1,4 @@
-// Eve 1.4 runtime helpers omit declarations. These contracts match the installed implementations.
+// Eve runtime helpers omit declarations. These contracts match the installed implementations.
 declare module "*node_modules/eve/dist/src/execution/web-fetch/request.js" {
   export function requestPublicUrl(
     urlText: string,
