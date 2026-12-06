@@ -90,7 +90,25 @@ jobs:
             const args = ["run", force ? "bench:run" : "bench:refresh", "--run", env.RUN_ID,
               "--vertical", env.VERTICAL, "--harness", env.HARNESS];
             if (!force && env.UPGRADE_PENDING === "true") args.push("--upgrade-pending");
-            await exec.exec("bun", args, { env });
+            // Stream snapshots into the job log: final artifact steps can be
+            // skipped entirely when the hosted runner receives a shutdown signal.
+            let sampling;
+            const sample = () => {
+              if (sampling) return sampling;
+              sampling = exec.exec("timeout", ["10s", "bash", "scripts/runner-resources.sh"], {
+                ignoreReturnCode: true,
+              }).catch(error => core.warning(`Resource snapshot failed: ${error.message}`))
+                .finally(() => { sampling = undefined; });
+              return sampling;
+            };
+            await sample();
+            const monitor = setInterval(sample, 30_000);
+            try {
+              await exec.exec("bun", args, { env });
+            } finally {
+              clearInterval(monitor);
+              await sample();
+            }
 
       - name: Pack changed benchmark runs
         id: pack

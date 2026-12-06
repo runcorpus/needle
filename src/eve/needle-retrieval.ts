@@ -120,10 +120,11 @@ async function decision<T>(session: EveEvalSession, directory: string, stage: Ph
 export function defineNeedleRetrievalEvals(cases: NeedleEveCase[], options: Pick<NeedleEveAgentOptions, "sessionDir" | "registry" | "indexSnapshot" | "pinnedCorpora" | "k">) {
   const { sessionDir, registry, indexSnapshot, pinnedCorpora = {}, k } = options;
   const client = new CorpusClient(registry, indexSnapshot);
-  return cases.map(({ queryText }) => defineEval({
+  return cases.map(({ queryText, index }) => defineEval({
     description: queryText,
     async test(t) {
       const session = await t.session();
+      console.info(`[eve-qa] Question index=${index} session=${session.id} started.`);
       const directory = sessionPath(sessionDir, session.id);
       await mkdir(directory, { recursive: true });
       const start = performance.now();

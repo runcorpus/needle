@@ -32,11 +32,12 @@ export function budgetedModel(model: Model, options: Omit<ModelSelection, "model
       model,
       usage(ctx.view).total,
       runs(ctx.view).filter((run) => run.usage).at(-1)?.usage?.inputTokens ?? 0,
+      `session=${ctx.session.id} root=${ctx.session.parent?.rootSessionId ?? ctx.session.id}`,
     ),
   }));
 }
 
-export function withAnswerReserve(model: Model, spent: Spent, lastInputTokens: number) {
+export function withAnswerReserve(model: Model, spent: Spent, lastInputTokens: number, identity = "session=unknown") {
   return wrapLanguageModel({
     model,
     middleware: {
@@ -62,7 +63,7 @@ export function withAnswerReserve(model: Model, spent: Spent, lastInputTokens: n
 
         finishing.update(() => true);
         console.info(
-          `[eve-qa] Finishing: ${spent.inputTokens} input tokens used; reserving ~${inputPerCall} for the answer.`,
+          `[eve-qa ${identity}] Finishing: ${spent.inputTokens} input tokens used; reserving ~${inputPerCall} for the answer.`,
         );
         return {
           ...params,
