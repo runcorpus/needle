@@ -1,0 +1,66 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [],
+  "context": [],
+  "deepseek": [],
+  "exa": [],
+  "exa-lite": [],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [],
+  "keenable-realtime": [],
+  "linkup": [],
+  "octen": [],
+  "parallel": [],
+  "parallel-fast": [],
+  "parallel-turbo": [],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [],
+  "tavily": [],
+  "tinyfish": [],
+  "ultimate": [],
+  "webiq": [],
+  "you": [],
+  "corpus": [
+    {
+      "rank": 1,
+      "url": "https://wordpress.org/",
+      "title": "Blog Tool, Publishing Platform, and CMS – WordPress.org",
+      "snippet": "Open source software which you can use to easily create a beautiful website, blog, or app.",
+      "score": 6.6945,
+      "meta": {
+        "title": "Blog Tool, Publishing Platform, and CMS – WordPress.org",
+        "description": "Open source software which you can use to easily create a beautiful website, blog, or app."
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document briefly identifies WordPress as open-source software for creating websites, but provides no meaningful depth about platforms used or offered by the requested site. The required site:clickmediaanddesign.ie operator fails because the document host is wordpress.org, so the result receives 0 despite topical relevance.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://www.drupal.org/",
+      "title": "Home",
+      "snippet": "Build what you want with Drupal. An open source CMS used by millions of people and organizations around the world to create amazing digital experiences.",
+      "score": 4.5958,
+      "meta": {
+        "title": "Home",
+        "description": "Build what you want with Drupal. An open source CMS used by millions of people and organizations around the world to create amazing digital experiences."
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a broad tech query seeking information about website-development platforms, but the required site:clickmediaanddesign.ie constraint fails because the document is on drupal.org. The snippet describes Drupal as an open-source CMS, but provides no information about platforms used or offered by the specified site; the operator failure makes the result 0.",
+      "rating": 0
+    }
+  ],
+  "corpus-agent": []
+}
