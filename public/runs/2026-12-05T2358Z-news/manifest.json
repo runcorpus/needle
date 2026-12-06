@@ -1,0 +1,145 @@
+{
+  "id": "2026-12-05T2358Z-news",
+  "upstreamRunId": "2026-12-05T2358Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-05T2358Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2026-12-05T23:58:00Z",
+  "corpusRunDate": "2026-12-06T01:10:57.807Z",
+  "vertical": "news",
+  "slice": null,
+  "queryCount": 20,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 0.10.1",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "https://library.runcorpus.com/_/index:latest",
+      "id": "69a885e4f8861bfe110e065ba69f31bb4afbf04fcbceeb0d3c3317e6543c8191",
+      "uri": "https://library.runcorpus.com/_/index/sha256/69a885e4f8861bfe110e065ba69f31bb4afbf04fcbceeb0d3c3317e6543c8191",
+      "documents": 21,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index"
+      }
+    },
+    "resolvedCorpora": {
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "https://library.runcorpus.com/_/news:latest",
+        "id": "3e1f4e00aadb7145da6b3a58a98c6c6fb09544dbd50a6342a80c6205734c774c",
+        "uri": "https://library.runcorpus.com/_/news/sha256/3e1f4e00aadb7145da6b3a58a98c6c6fb09544dbd50a6342a80c6205734c774c",
+        "documents": 57319,
+        "labels": {
+          "description": "Search recent news articles across major outlets by headline, summary, author, topic, and publisher.",
+          "language": "en",
+          "name": "News",
+          "window": "7d"
+        }
+      },
+      "wikimedia/current-events:latest": {
+        "ref": "wikimedia/current-events:latest",
+        "tag": "https://library.runcorpus.com/wikimedia/current-events:latest",
+        "id": "b51fb5750dc9aca3348e1e8834e7eddf182addd5774f86be888147ce650f8308",
+        "uri": "https://library.runcorpus.com/wikimedia/current-events/sha256/b51fb5750dc9aca3348e1e8834e7eddf182addd5774f86be888147ce650f8308",
+        "documents": 7436,
+        "labels": {
+          "description": "Search curated daily world event summaries and cited news sources from English Wikipedia's Portal:Current events.",
+          "language": "en",
+          "name": "Wikimedia Current Events",
+          "window": "365d"
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "https://library.runcorpus.com/wikimedia/enwiki:latest",
+        "id": "f46cbbf960ba882f59cf66d42d640ab777145bb663b406f2e932b46344eae55c",
+        "uri": "https://library.runcorpus.com/wikimedia/enwiki/sha256/f46cbbf960ba882f59cf66d42d640ab777145bb663b406f2e932b46344eae55c",
+        "documents": 7243311,
+        "labels": {
+          "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.language": "en",
+          "source.scope": "full",
+          "source.snapshot": "20261001",
+          "source.url": "https://dumps.wikimedia.org/enwiki/20261001/",
+          "website": "https://en.wikipedia.org/"
+        }
+      },
+      "freelawproject/courtlistener-opinions:latest": {
+        "ref": "freelawproject/courtlistener-opinions:latest",
+        "tag": "https://library.runcorpus.com/freelawproject/courtlistener-opinions:latest",
+        "id": "9debdf3039a7c8dd56ebc42441cc4f2b2f0852e4e7a25ca9dfa95a81efe46aca",
+        "uri": "https://library.runcorpus.com/freelawproject/courtlistener-opinions/sha256/9debdf3039a7c8dd56ebc42441cc4f2b2f0852e4e7a25ca9dfa95a81efe46aca",
+        "documents": 9290440,
+        "labels": {
+          "attribution": "Free Law Project, CourtListener",
+          "description": "Search CourtListener opinions across courts and years by case name, citation, docket number, court, or language from the decision.",
+          "name": "CourtListener Opinions",
+          "source.complete": "true",
+          "source.offset": "9290440",
+          "source.profile": "courtlistener-bulk-cluster-full-v1",
+          "source.release": "2026-09-30",
+          "source.sha256": "bc43b1c245d22a1c5084ec33724d4b3a07b6caf9806fd780487b9147c8560df3",
+          "website": "https://www.courtlistener.com"
+        }
+      },
+      "peopledatalabs/companies:20261020": {
+        "ref": "peopledatalabs/companies:20261020",
+        "tag": "https://library.runcorpus.com/peopledatalabs/companies:20261020",
+        "id": "4779b3286335039a56a37ca95931e46a614ecd27a3d4f03e2b3d4ef609f73d81",
+        "uri": "https://library.runcorpus.com/peopledatalabs/companies/sha256/4779b3286335039a56a37ca95931e46a614ecd27a3d4f03e2b3d4ef609f73d81",
+        "documents": 37209774,
+        "labels": {
+          "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+          "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
+          "name": "PDL Companies",
+          "source": "People Data Labs Free Company Dataset. Snapshot: 20261020. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: 0e0181d735c7d46676ab22ea1a8b6221e3d30ffd795b02cff8dc6d47374ed69f."
+        }
+      },
+      "gleif/lei:20261020": {
+        "ref": "gleif/lei:20261020",
+        "tag": "https://library.runcorpus.com/gleif/lei:20261020",
+        "id": "255e03a308b38ad5e9e3d6a7742c967c04bd9cb1918176c2d183c95e89492b95",
+        "uri": "https://library.runcorpus.com/gleif/lei/sha256/255e03a308b38ad5e9e3d6a7742c967c04bd9cb1918176c2d183c95e89492b95",
+        "documents": 3466717,
+        "labels": {
+          "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
+          "name": "GLEIF LEI"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "needle-compatible": {
+      "status": "completed",
+      "executedAt": "2026-12-06T01:10:57.808Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1017",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-05T2358Z-news/needle-compatible.json",
+      "retrieval": "/runs/2026-12-05T2358Z-news/needle-compatible.retrieval.jsonl"
+    },
+    "agent": {
+      "status": "completed",
+      "executedAt": "2026-12-06T01:20:57.158Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1017",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-05T2358Z-news/agent.json",
+      "retrieval": "/runs/2026-12-05T2358Z-news/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2026-12-05T2358Z-news/manifest.json",
+    "inputs": "/runs/2026-12-05T2358Z-news/inputs.json",
+    "needleCompatible": "/runs/2026-12-05T2358Z-news/needle-compatible.json",
+    "agent": "/runs/2026-12-05T2358Z-news/agent.json",
+    "scoresCsv": "/runs/2026-12-05T2358Z-news/scores.csv"
+  }
+}
