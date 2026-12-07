@@ -1,0 +1,2812 @@
+{
+  "upstreamRunId": "2026-12-07T0414Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-07T0414Z",
+  "upstreamRunDate": "2026-12-07T04:14:00Z",
+  "vertical": "finance",
+  "slice": null,
+  "queries": [
+    {
+      "index": 0,
+      "queryId": "d22ccd48969fbcb6_2026-12-07T00",
+      "queryText": "when was costco wholesale founded",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1983",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "COSTCO WHOLESALE CORP /NEW",
+        "ticker": "COST",
+        "cik": 909832,
+        "qid": "Q715583",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q715583"
+      }
+    },
+    {
+      "index": 1,
+      "queryId": "21e28ef749e4231c_2026-12-07T00",
+      "queryText": "Skydance \"Co-Chief Executive Officer\" Ynon Kreiz",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "quoted",
+      "tier": "large",
+      "freshnessWindow": "static",
+      "goldValue": "000110465926112829",
+      "goldAliases": [
+        "0001104659-26-112829",
+        "0001104659-26-113913",
+        "0001193125-26-417081",
+        "0001193125-26-417092",
+        "0001193125-26-418066"
+      ],
+      "provenance": {
+        "entity": "Skydance Corp",
+        "ticker": "SKYD",
+        "cik": 2041610,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926112829/tm2626659d2_8k.htm"
+      }
+    },
+    {
+      "index": 2,
+      "queryId": "58d894c762d9ee9c_2026-12-07T00",
+      "queryText": "Werner Enterprises Goldman Sachs Industrials and Materials Conference site:sec.gov",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "site",
+      "tier": "mid",
+      "freshnessWindow": "static",
+      "goldValue": "000079307426000174",
+      "goldAliases": [
+        "0000793074-26-000174"
+      ],
+      "provenance": {
+        "entity": "WERNER ENTERPRISES INC",
+        "ticker": "WERN",
+        "cik": 793074,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/793074/000079307426000174/wern-20261119.htm"
+      }
+    },
+    {
+      "index": 3,
+      "queryId": "6acdce0e302b86e1_2026-12-07T00",
+      "queryText": "what is the lei code of lam research",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "549300I4GMO6D34U1T02",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "LAM RESEARCH CORP",
+        "ticker": "LRCX",
+        "cik": 707549,
+        "qid": "Q1342041",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q1342041"
+      }
+    },
+    {
+      "index": 4,
+      "queryId": "5d189c10cea79100_2026-12-07T00",
+      "queryText": "Prudential Financial 6.250% Fixed-to-Fixed Reset Rate notes",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "static",
+      "goldValue": "000119312526257475",
+      "goldAliases": [
+        "0001193125-26-257475",
+        "0001193125-26-251697",
+        "0001193125-26-253793"
+      ],
+      "provenance": {
+        "entity": "PRUDENTIAL FINANCIAL INC",
+        "ticker": "PRU",
+        "cik": 1137774,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1137774/000119312526257475/d225577d8k.htm"
+      }
+    },
+    {
+      "index": 5,
+      "queryId": "08649d3c61b51b3c_2026-12-07T00",
+      "queryText": "mitsubishi ufj financial founded year",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "2005",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "MITSUBISHI UFJ FINANCIAL GROUP INC",
+        "ticker": "MUFG",
+        "cik": 67088,
+        "qid": "Q1542175",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q1542175"
+      }
+    },
+    {
+      "index": 6,
+      "queryId": "6dd5d45315400b06_2026-12-07T00",
+      "queryText": "Pfizer Adopt Adopt An Independent Chair Policy after:2026-03-13 before:2026-06-11",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "date",
+      "tier": "mega",
+      "freshnessWindow": "static",
+      "goldValue": "000007800326000044",
+      "goldAliases": [
+        "0000078003-26-000044"
+      ],
+      "provenance": {
+        "entity": "PFIZER INC",
+        "ticker": "PFE",
+        "cik": 78003,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000044/pfe-20260423.htm"
+      }
+    },
+    {
+      "index": 7,
+      "queryId": "9845b589854d534a_2026-12-07T00",
+      "queryText": "verizon communications official website",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "verizon.com",
+      "goldAliases": [
+        "https://www.verizon.com/"
+      ],
+      "provenance": {
+        "entity": "VERIZON COMMUNICATIONS INC",
+        "ticker": "VZ",
+        "cik": 732712,
+        "qid": "Q467752",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q467752"
+      }
+    },
+    {
+      "index": 8,
+      "queryId": "7ea6a34fc12690ff_2026-12-07T00",
+      "queryText": "shopify stock ticker symbol",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "SHOP",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "SHOPIFY INC.",
+        "ticker": "SHOP",
+        "cik": 1594805,
+        "qid": "Q7501150",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=1594805"
+      }
+    },
+    {
+      "index": 9,
+      "queryId": "85b753f25d602308_2026-12-07T00",
+      "queryText": "in which country is walt disney headquartered",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "United States",
+      "goldAliases": [
+        "the States",
+        "the United States of America",
+        "US of America",
+        "the US",
+        "the U.S.",
+        "the US of A",
+        "U.S. of America",
+        "the US of America",
+        "the USA",
+        "the U.S.A.",
+        "the U.S. of A",
+        "US of A",
+        "the U.S. of America",
+        "the United States",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "'Murica"
+      ],
+      "provenance": {
+        "entity": "Walt Disney Co",
+        "ticker": "DIS",
+        "cik": 1744489,
+        "qid": "Q7414",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q7414"
+      }
+    },
+    {
+      "index": 10,
+      "queryId": "8c5b81431f852e7c_2026-12-07T00",
+      "queryText": "revolution medicines q3 fiscal 2025 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "-1.61",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Revolution Medicines, Inc.",
+        "ticker": "RVMD",
+        "cik": 1628171,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001628171.json"
+      }
+    },
+    {
+      "index": 11,
+      "queryId": "7ec8ed90f82bdea9_2026-12-07T00",
+      "queryText": "which company is chuck robbins the ceo of",
+      "field": "ceo_company",
+      "fieldType": "entity",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Cisco",
+      "goldAliases": [
+        "Cisco Systems",
+        "cisco.com"
+      ],
+      "provenance": {
+        "entity": "CISCO SYSTEMS, INC.",
+        "ticker": "CSCO",
+        "cik": 858877,
+        "qid": "Q173395",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q173395"
+      }
+    },
+    {
+      "index": 12,
+      "queryId": "4276c035b53e1aea_2026-12-07T00",
+      "queryText": "citigroup ceo",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Jane Fraser",
+      "goldAliases": [
+        "Jane N. Fraser",
+        "Jane Nind Fraser",
+        "Jane Fraser, DBE"
+      ],
+      "provenance": {
+        "entity": "CITIGROUP INC",
+        "ticker": "C",
+        "cik": 831001,
+        "qid": "Q219508",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q219508"
+      }
+    },
+    {
+      "index": 13,
+      "queryId": "2c3e13727399a835_2026-12-07T00",
+      "queryText": "how many people work at palantir technologies",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "4429",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Palantir Technologies Inc.",
+        "ticker": "PLTR",
+        "cik": 1321655,
+        "qid": "Q2047336",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q2047336"
+      }
+    },
+    {
+      "index": 14,
+      "queryId": "2df9dce9752cb8ba_2026-12-07T00",
+      "queryText": "what is the stock ticker symbol of analog devices",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "ADI",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "ANALOG DEVICES INC",
+        "ticker": "ADI",
+        "cik": 6281,
+        "qid": "Q484930",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=6281"
+      }
+    },
+    {
+      "index": 15,
+      "queryId": "84d4f558d8f7cf06_2026-12-07T00",
+      "queryText": "tarsus pharmaceuticals q2 fiscal 2026 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "-19908000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Tarsus Pharmaceuticals, Inc.",
+        "ticker": "TARS",
+        "cik": 1819790,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001819790.json"
+      }
+    },
+    {
+      "index": 16,
+      "queryId": "2eb44af04ded645f_2026-12-07T00",
+      "queryText": "thor industries q2 fiscal 2025 net income",
+      "field": "net_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "-551000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "THOR INDUSTRIES INC",
+        "ticker": "THO",
+        "cik": 730263,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000730263.json"
+      }
+    },
+    {
+      "index": 17,
+      "queryId": "aa09ef567463d6eb_2026-12-07T00",
+      "queryText": "when did nobuyuki hirano become ceo of mitsubishi ufj financial",
+      "field": "ceo_since",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "2013",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "MITSUBISHI UFJ FINANCIAL GROUP INC",
+        "ticker": "MUFG",
+        "cik": 67088,
+        "qid": "Q1542175",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q1542175"
+      }
+    },
+    {
+      "index": 18,
+      "queryId": "bed223a65a627adf_2026-12-07T00",
+      "queryText": "\"alexanders\" q2 fiscal 2018 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "26353000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "ALEXANDERS INC",
+        "ticker": "ALX",
+        "cik": 3499,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000003499.json"
+      }
+    },
+    {
+      "index": 19,
+      "queryId": "33bc0155e29dac4c_2026-12-07T00",
+      "queryText": "texas instruments headquarters country",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "United States",
+      "goldAliases": [
+        "the States",
+        "the United States of America",
+        "US of America",
+        "the US",
+        "the U.S.",
+        "the US of A",
+        "U.S. of America",
+        "the US of America",
+        "the USA",
+        "the U.S.A.",
+        "the U.S. of A",
+        "US of A",
+        "the U.S. of America",
+        "the United States",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "'Murica"
+      ],
+      "provenance": {
+        "entity": "TEXAS INSTRUMENTS INC",
+        "ticker": "TXN",
+        "cik": 97476,
+        "qid": "Q193412",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q193412"
+      }
+    },
+    {
+      "index": 20,
+      "queryId": "0b97c377b25ef4a2_2026-12-07T00",
+      "queryText": "alphabet lei code",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "5493006MHB84DD0ZWV18",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Alphabet Inc.",
+        "ticker": "GOOGL",
+        "cik": 1652044,
+        "qid": "Q20800404",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q20800404"
+      }
+    },
+    {
+      "index": 21,
+      "queryId": "1f47b5d26fa709b8_2026-12-07T00",
+      "queryText": "\"keysight technologies\" q1 fiscal 2025 net income",
+      "field": "net_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "169000000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Keysight Technologies, Inc.",
+        "ticker": "KEYS",
+        "cik": 1601046,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001601046.json"
+      }
+    },
+    {
+      "index": 22,
+      "queryId": "a9a08f8e779cebad_2026-12-07T00",
+      "queryText": "what is the official website of royal bank of canada",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "rbc.com",
+      "goldAliases": [
+        "https://rbc.com"
+      ],
+      "provenance": {
+        "entity": "ROYAL BANK OF CANADA",
+        "ticker": "RY",
+        "cik": 1000275,
+        "qid": "Q735261",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q735261"
+      }
+    },
+    {
+      "index": 23,
+      "queryId": "ffade85efa094643_2026-12-07T00",
+      "queryText": "sony number of employees",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "112300",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Sony Group Corp",
+        "ticker": "SONY",
+        "cik": 313838,
+        "qid": "Q41187",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q41187"
+      }
+    },
+    {
+      "index": 24,
+      "queryId": "394c40f837f80711_2026-12-07T00",
+      "queryText": "who is the ceo of walmart",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "John Furner",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Walmart Inc.",
+        "ticker": "WMT",
+        "cik": 104169,
+        "qid": "Q483551",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q483551"
+      }
+    },
+    {
+      "index": 25,
+      "queryId": "1603c2791c466f7f_2026-12-07T00",
+      "queryText": "\"hexcel\" q1 fiscal 2016 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "0.59",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "HEXCEL CORP /DE/",
+        "ticker": "HXL",
+        "cik": 717605,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000717605.json"
+      }
+    },
+    {
+      "index": 26,
+      "queryId": "bcf2bb2ae5d1a40e_2026-12-07T00",
+      "queryText": "when was toronto dominion bank founded",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1955",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "TORONTO DOMINION BANK",
+        "ticker": "TD",
+        "cik": 947263,
+        "qid": "Q1194832",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q1194832"
+      }
+    },
+    {
+      "index": 27,
+      "queryId": "b3ce9fc460a8534a_2026-12-07T00",
+      "queryText": "Biglari Holdings \"Proceeds from note payable, net\" 223,000",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "quoted",
+      "tier": "mid",
+      "freshnessWindow": "static",
+      "goldValue": "000162828025050620",
+      "goldAliases": [
+        "0001628280-25-050620"
+      ],
+      "provenance": {
+        "entity": "Biglari Holdings Inc.",
+        "ticker": "BH-A",
+        "cik": 1726173,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1726173/000162828025050620/bh-20250930.htm"
+      }
+    },
+    {
+      "index": 28,
+      "queryId": "e39f55a037c89beb_2026-12-07T00",
+      "queryText": "Humana Frederick J. Crawford Paul J. Smith directors site:sec.gov",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "site",
+      "tier": "large",
+      "freshnessWindow": "static",
+      "goldValue": "000004907126000047",
+      "goldAliases": [
+        "0000049071-26-000047"
+      ],
+      "provenance": {
+        "entity": "HUMANA INC",
+        "ticker": "HUM",
+        "cik": 49071,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/49071/000004907126000047/hum-20260728.htm"
+      }
+    },
+    {
+      "index": 29,
+      "queryId": "b1786037537d02ba_2026-12-07T00",
+      "queryText": "what is the lei code of sony",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "529900R5WX9N2OI2N910",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Sony Group Corp",
+        "ticker": "SONY",
+        "cik": 313838,
+        "qid": "Q41187",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q41187"
+      }
+    },
+    {
+      "index": 30,
+      "queryId": "172579b14d8bd343_2026-12-07T00",
+      "queryText": "MPLX Ray N. Walker, Jr. board director",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "static",
+      "goldValue": "000155200025000030",
+      "goldAliases": [
+        "0001552000-25-000030"
+      ],
+      "provenance": {
+        "entity": "MPLX LP",
+        "ticker": "MPLX",
+        "cik": 1552000,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1552000/000155200025000030/mplx-20250825.htm"
+      }
+    },
+    {
+      "index": 31,
+      "queryId": "7670356de6755b1e_2026-12-07T00",
+      "queryText": "toronto dominion bank founded year",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1955",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "TORONTO DOMINION BANK",
+        "ticker": "TD",
+        "cik": 947263,
+        "qid": "Q1194832",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q1194832"
+      }
+    },
+    {
+      "index": 32,
+      "queryId": "77b74fdcb87de9d1_2026-12-07T00",
+      "queryText": "AMD Net revenue $ 11,536 after:2026-06-21 before:2026-09-19",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "date",
+      "tier": "mega",
+      "freshnessWindow": "static",
+      "goldValue": "000000248826000123",
+      "goldAliases": [
+        "0000002488-26-000123",
+        "0000002488-26-000121"
+      ],
+      "provenance": {
+        "entity": "ADVANCED MICRO DEVICES INC",
+        "ticker": "AMD",
+        "cik": 2488,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm"
+      }
+    },
+    {
+      "index": 33,
+      "queryId": "6d5f65174738b0cc_2026-12-07T00",
+      "queryText": "welltower official website",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "welltower.com",
+      "goldAliases": [
+        "https://welltower.com/"
+      ],
+      "provenance": {
+        "entity": "WELLTOWER INC.",
+        "ticker": "WELL",
+        "cik": 766704,
+        "qid": "Q20486917",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q20486917"
+      }
+    },
+    {
+      "index": 34,
+      "queryId": "7c5b69ce818dad2a_2026-12-07T00",
+      "queryText": "international business machines stock ticker symbol",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "IBM",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "INTERNATIONAL BUSINESS MACHINES CORP",
+        "ticker": "IBM",
+        "cik": 51143,
+        "qid": "Q37156",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=51143"
+      }
+    },
+    {
+      "index": 35,
+      "queryId": "93c1982585cf0644_2026-12-07T00",
+      "queryText": "in which country is deere headquartered",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "United States",
+      "goldAliases": [
+        "the States",
+        "the United States of America",
+        "US of America",
+        "the US",
+        "the U.S.",
+        "the US of A",
+        "U.S. of America",
+        "the US of America",
+        "the USA",
+        "the U.S.A.",
+        "the U.S. of A",
+        "US of A",
+        "the U.S. of America",
+        "the United States",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "'Murica"
+      ],
+      "provenance": {
+        "entity": "DEERE & CO",
+        "ticker": "DE",
+        "cik": 315189,
+        "qid": "Q496302",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q496302"
+      }
+    },
+    {
+      "index": 36,
+      "queryId": "3ab62b60f0544303_2026-12-07T00",
+      "queryText": "general motors q1 fiscal 2026 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "2.82",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "General Motors Co",
+        "ticker": "GM",
+        "cik": 1467858,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467858.json"
+      }
+    },
+    {
+      "index": 37,
+      "queryId": "4f4e1125d0355e44_2026-12-07T00",
+      "queryText": "which company is ryan lance the ceo of",
+      "field": "ceo_company",
+      "fieldType": "entity",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "ConocoPhillips",
+      "goldAliases": [
+        "Conoco Phillips",
+        "Continental Oil Company"
+      ],
+      "provenance": {
+        "entity": "CONOCOPHILLIPS",
+        "ticker": "COP",
+        "cik": 1163165,
+        "qid": "Q214763",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q214763"
+      }
+    },
+    {
+      "index": 38,
+      "queryId": "ebe8466afe39389c_2026-12-07T00",
+      "queryText": "tesla ceo",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Elon Musk",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Tesla, Inc.",
+        "ticker": "TSLA",
+        "cik": 1318605,
+        "qid": "Q478214",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q478214"
+      }
+    },
+    {
+      "index": 39,
+      "queryId": "04d194e6e2331d1d_2026-12-07T00",
+      "queryText": "how many people work at mastercard",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "39800",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Mastercard Inc",
+        "ticker": "MA",
+        "cik": 1141391,
+        "qid": "Q489921",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q489921"
+      }
+    },
+    {
+      "index": 40,
+      "queryId": "b86600babf2052be_2026-12-07T00",
+      "queryText": "what is the stock ticker symbol of royal bank of canada",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "RY",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "ROYAL BANK OF CANADA",
+        "ticker": "RY",
+        "cik": 1000275,
+        "qid": "Q735261",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=1000275"
+      }
+    },
+    {
+      "index": 41,
+      "queryId": "626132f9239f3892_2026-12-07T00",
+      "queryText": "kla q3 fiscal 2015 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "mega",
+      "freshnessWindow": "1y",
+      "goldValue": "194986000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "KLA CORP",
+        "ticker": "KLAC",
+        "cik": 319201,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json"
+      }
+    },
+    {
+      "index": 42,
+      "queryId": "4ffbf533431efbc7_2026-12-07T00",
+      "queryText": "chubb q1 fiscal 2025 net income",
+      "field": "net_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "1331000000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Chubb Ltd",
+        "ticker": "CB",
+        "cik": 896159,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000896159.json"
+      }
+    },
+    {
+      "index": 43,
+      "queryId": "e5da8b6baf6d2893_2026-12-07T00",
+      "queryText": "when did albert bourla become ceo of pfizer",
+      "field": "ceo_since",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "2019",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "PFIZER INC",
+        "ticker": "PFE",
+        "cik": 78003,
+        "qid": "Q206921",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q206921"
+      }
+    },
+    {
+      "index": 44,
+      "queryId": "1e98dd504767f2ec_2026-12-07T00",
+      "queryText": "\"shopify\" q3 fiscal 2026 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "mega",
+      "freshnessWindow": "1y",
+      "goldValue": "568000000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "SHOPIFY INC.",
+        "ticker": "SHOP",
+        "cik": 1594805,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001594805.json"
+      }
+    },
+    {
+      "index": 45,
+      "queryId": "69304ae88377741b_2026-12-07T00",
+      "queryText": "bank of america headquarters country",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "United States",
+      "goldAliases": [
+        "the States",
+        "the United States of America",
+        "US of America",
+        "the US",
+        "the U.S.",
+        "the US of A",
+        "U.S. of America",
+        "the US of America",
+        "the USA",
+        "the U.S.A.",
+        "the U.S. of A",
+        "US of A",
+        "the U.S. of America",
+        "the United States",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "'Murica"
+      ],
+      "provenance": {
+        "entity": "BANK OF AMERICA CORP /DE/",
+        "ticker": "BAC",
+        "cik": 70858,
+        "qid": "Q487907",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q487907"
+      }
+    },
+    {
+      "index": 46,
+      "queryId": "426fdaea017ee287_2026-12-07T00",
+      "queryText": "procter & gamble lei code",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "2572IBTT8CCZW6AU4141",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "PROCTER & GAMBLE Co",
+        "ticker": "PG",
+        "cik": 80424,
+        "qid": "Q212405",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q212405"
+      }
+    },
+    {
+      "index": 47,
+      "queryId": "384553627b250cba_2026-12-07T00",
+      "queryText": "\"skydance\" q2 fiscal 2026 net income",
+      "field": "net_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "41000000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Skydance Corp",
+        "ticker": "SKYD",
+        "cik": 2041610,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002041610.json"
+      }
+    },
+    {
+      "index": 48,
+      "queryId": "a0f3feba6c979300_2026-12-07T00",
+      "queryText": "what is the official website of gilead sciences",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "gilead.com",
+      "goldAliases": [
+        "https://www.gilead.com/"
+      ],
+      "provenance": {
+        "entity": "GILEAD SCIENCES, INC.",
+        "ticker": "GILD",
+        "cik": 882095,
+        "qid": "Q663596",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q663596"
+      }
+    },
+    {
+      "index": 49,
+      "queryId": "19b0bdca0a0e23f5_2026-12-07T00",
+      "queryText": "advanced micro devices number of employees",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "28000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "ADVANCED MICRO DEVICES INC",
+        "ticker": "AMD",
+        "cik": 2488,
+        "qid": "Q128896",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q128896"
+      }
+    },
+    {
+      "index": 50,
+      "queryId": "0371b5891309aa36_2026-12-07T00",
+      "queryText": "who is the ceo of abbott laboratories",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Robert Ford",
+      "goldAliases": [
+        "Robert Ford",
+        "Robert B. Ford"
+      ],
+      "provenance": {
+        "entity": "ABBOTT LABORATORIES",
+        "ticker": "ABT",
+        "cik": 1800,
+        "qid": "Q306764",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q306764"
+      }
+    },
+    {
+      "index": 51,
+      "queryId": "7062b5099c1f1072_2026-12-07T00",
+      "queryText": "\"gates industrial\" q3 fiscal 2026 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "0.34",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Gates Industrial Corp Ltd.",
+        "ticker": "GTES",
+        "cik": 1718512,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001718512.json"
+      }
+    },
+    {
+      "index": 52,
+      "queryId": "e8bd92958acd8a27_2026-12-07T00",
+      "queryText": "when was international business machines founded",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1911",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "INTERNATIONAL BUSINESS MACHINES CORP",
+        "ticker": "IBM",
+        "cik": 51143,
+        "qid": "Q37156",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q37156"
+      }
+    },
+    {
+      "index": 53,
+      "queryId": "b223ed66f6a8084a_2026-12-07T00",
+      "queryText": "QUALCOMM \"Deferred tax assets\" 5,679",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "quoted",
+      "tier": "mega",
+      "freshnessWindow": "static",
+      "goldValue": "000080432826000086",
+      "goldAliases": [
+        "0000804328-26-000086",
+        "0000804328-26-000085"
+      ],
+      "provenance": {
+        "entity": "QUALCOMM INC/DE",
+        "ticker": "QCOM",
+        "cik": 804328,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000086/qcom-20260628.htm"
+      }
+    },
+    {
+      "index": 54,
+      "queryId": "d5fd7684e5a5560a_2026-12-07T00",
+      "queryText": "Argan ValCor Communications acquisition $8.3 million site:sec.gov",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "site",
+      "tier": "mid",
+      "freshnessWindow": "static",
+      "goldValue": "000110465926090398",
+      "goldAliases": [
+        "0001104659-26-090398"
+      ],
+      "provenance": {
+        "entity": "ARGAN INC",
+        "ticker": "AGX",
+        "cik": 100591,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/100591/000110465926090398/agx-20260804x8k.htm"
+      }
+    },
+    {
+      "index": 55,
+      "queryId": "462ae4ece272017c_2026-12-07T00",
+      "queryText": "what is the lei code of union pacific",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "549300LMMRSZZCZ8CL11",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "UNION PACIFIC CORP",
+        "ticker": "UNP",
+        "cik": 100885,
+        "qid": "Q20183163",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q20183163"
+      }
+    },
+    {
+      "index": 56,
+      "queryId": "1e71f4df2e2a35ae_2026-12-07T00",
+      "queryText": "Harrow Randall E. Pollard ceased serving",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "plain",
+      "tier": "mid",
+      "freshnessWindow": "static",
+      "goldValue": "000149315226041569",
+      "goldAliases": [
+        "0001493152-26-041569"
+      ],
+      "provenance": {
+        "entity": "HARROW, INC.",
+        "ticker": "HROW",
+        "cik": 1360214,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1360214/000149315226041569/form8-k.htm"
+      }
+    },
+    {
+      "index": 57,
+      "queryId": "cc32f0bf857d1363_2026-12-07T00",
+      "queryText": "pepsico founded year",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1961",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "PEPSICO INC",
+        "ticker": "PEP",
+        "cik": 77476,
+        "qid": "Q334800",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q334800"
+      }
+    },
+    {
+      "index": 58,
+      "queryId": "9eab11b4ccba1855_2026-12-07T00",
+      "queryText": "Home Depot officer exculpation charter amendment after:2026-04-11 before:2026-07-10",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "date",
+      "tier": "mega",
+      "freshnessWindow": "static",
+      "goldValue": "000035495026000105",
+      "goldAliases": [
+        "0000354950-26-000105"
+      ],
+      "provenance": {
+        "entity": "HOME DEPOT, INC.",
+        "ticker": "HD",
+        "cik": 354950,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000105/hd-20260521.htm"
+      }
+    },
+    {
+      "index": 59,
+      "queryId": "cd3acf30ecce8b82_2026-12-07T00",
+      "queryText": "citigroup official website",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "citigroup.com",
+      "goldAliases": [
+        "http://www.citigroup.com/"
+      ],
+      "provenance": {
+        "entity": "CITIGROUP INC",
+        "ticker": "C",
+        "cik": 831001,
+        "qid": "Q219508",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q219508"
+      }
+    },
+    {
+      "index": 60,
+      "queryId": "cd675a7fd9b772ab_2026-12-07T00",
+      "queryText": "bank of america stock ticker symbol",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "BAC",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "BANK OF AMERICA CORP /DE/",
+        "ticker": "BAC",
+        "cik": 70858,
+        "qid": "Q487907",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=70858"
+      }
+    },
+    {
+      "index": 61,
+      "queryId": "f6e0357079a7d9c3_2026-12-07T00",
+      "queryText": "in which country is mitsubishi ufj financial headquartered",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "Japan",
+      "goldAliases": [
+        "State of Japan",
+        "Land of the Rising Sun",
+        "Nippon-koku",
+        "Nihon-koku",
+        "Iapan",
+        "Iapon",
+        "Land of Rising Sun"
+      ],
+      "provenance": {
+        "entity": "MITSUBISHI UFJ FINANCIAL GROUP INC",
+        "ticker": "MUFG",
+        "cik": 67088,
+        "qid": "Q1542175",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q1542175"
+      }
+    },
+    {
+      "index": 62,
+      "queryId": "7a8ee9b19b9fd801_2026-12-07T00",
+      "queryText": "progressive corp/oh/ q1 fiscal 2026 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "4.8",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "PROGRESSIVE CORP/OH/",
+        "ticker": "PGR",
+        "cik": 80661,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000080661.json"
+      }
+    },
+    {
+      "index": 63,
+      "queryId": "775aecee3e6b1bfb_2026-12-07T00",
+      "queryText": "which company is mike henry the ceo of",
+      "field": "ceo_company",
+      "fieldType": "entity",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "BHP Group",
+      "goldAliases": [
+        "BHP",
+        "BHP Billiton",
+        "BHP Group Plc",
+        "BHP Group Limited",
+        "BHP Billiton Ltd",
+        "Broken Hill Proprietary Company",
+        "BHP Group Ltd",
+        "ASX.BHP"
+      ],
+      "provenance": {
+        "entity": "BHP Group Ltd",
+        "ticker": "BHP",
+        "cik": 811809,
+        "qid": "Q625713",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q625713"
+      }
+    },
+    {
+      "index": 64,
+      "queryId": "4e5ba52ec7f56d57_2026-12-07T00",
+      "queryText": "blackrock ceo",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Larry Fink",
+      "goldAliases": [
+        "Laurence Douglas Fink",
+        "Laurence D. Fink",
+        "Laurence Fink"
+      ],
+      "provenance": {
+        "entity": "BlackRock, Inc.",
+        "ticker": "BLK",
+        "cik": 2012383,
+        "qid": "Q219635",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q219635"
+      }
+    },
+    {
+      "index": 65,
+      "queryId": "b39c5902cc9eaf07_2026-12-07T00",
+      "queryText": "how many people work at advanced micro devices",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "28000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "ADVANCED MICRO DEVICES INC",
+        "ticker": "AMD",
+        "cik": 2488,
+        "qid": "Q128896",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q128896"
+      }
+    },
+    {
+      "index": 66,
+      "queryId": "5989abe4c315eecb_2026-12-07T00",
+      "queryText": "what is the stock ticker symbol of microsoft",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "MSFT",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "MICROSOFT CORP",
+        "ticker": "MSFT",
+        "cik": 789019,
+        "qid": "Q2283",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=789019"
+      }
+    },
+    {
+      "index": 67,
+      "queryId": "2d157ca25ee88235_2026-12-07T00",
+      "queryText": "huron consulting q2 fiscal 2026 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "50248000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Huron Consulting Group Inc.",
+        "ticker": "HURN",
+        "cik": 1289848,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001289848.json"
+      }
+    },
+    {
+      "index": 68,
+      "queryId": "8a0d95100384847d_2026-12-07T00",
+      "queryText": "booking q2 fiscal 2010 net income",
+      "field": "net_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "114957000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Booking Holdings Inc.",
+        "ticker": "BKNG",
+        "cik": 1075531,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001075531.json"
+      }
+    },
+    {
+      "index": 69,
+      "queryId": "edb0a9bf37615a73_2026-12-07T00",
+      "queryText": "when did ron vachris become ceo of costco wholesale",
+      "field": "ceo_since",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "2023",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "COSTCO WHOLESALE CORP /NEW",
+        "ticker": "COST",
+        "cik": 909832,
+        "qid": "Q715583",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q715583"
+      }
+    },
+    {
+      "index": 70,
+      "queryId": "c868dbe9e249c135_2026-12-07T00",
+      "queryText": "\"harrow\" q1 fiscal 2026 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "-22080000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "HARROW, INC.",
+        "ticker": "HROW",
+        "cik": 1360214,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001360214.json"
+      }
+    },
+    {
+      "index": 71,
+      "queryId": "2101c98ba6ddeeb6_2026-12-07T00",
+      "queryText": "goldman sachs headquarters country",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "United States",
+      "goldAliases": [
+        "the States",
+        "the United States of America",
+        "US of America",
+        "the US",
+        "the U.S.",
+        "the US of A",
+        "U.S. of America",
+        "the US of America",
+        "the USA",
+        "the U.S.A.",
+        "the U.S. of A",
+        "US of A",
+        "the U.S. of America",
+        "the United States",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "'Murica"
+      ],
+      "provenance": {
+        "entity": "GOLDMAN SACHS GROUP INC",
+        "ticker": "GS",
+        "cik": 886982,
+        "qid": "Q193326",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q193326"
+      }
+    },
+    {
+      "index": 72,
+      "queryId": "71d94d6d5b227b40_2026-12-07T00",
+      "queryText": "union pacific lei code",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "549300LMMRSZZCZ8CL11",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "UNION PACIFIC CORP",
+        "ticker": "UNP",
+        "cik": 100885,
+        "qid": "Q20183163",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q20183163"
+      }
+    },
+    {
+      "index": 73,
+      "queryId": "946bdbc4cd53d92c_2026-12-07T00",
+      "queryText": "\"interactive brokers\" q3 fiscal 2012 net income",
+      "field": "net_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "12488000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Interactive Brokers Group, Inc.",
+        "ticker": "IBKR",
+        "cik": 1381197,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001381197.json"
+      }
+    },
+    {
+      "index": 74,
+      "queryId": "08d08b6b02e218c2_2026-12-07T00",
+      "queryText": "what is the official website of nvidia",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "nvidia.com",
+      "goldAliases": [
+        "https://www.nvidia.com/"
+      ],
+      "provenance": {
+        "entity": "NVIDIA CORP",
+        "ticker": "NVDA",
+        "cik": 1045810,
+        "qid": "Q182477",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q182477"
+      }
+    },
+    {
+      "index": 75,
+      "queryId": "29d386889250a79b_2026-12-07T00",
+      "queryText": "johnson & johnson number of employees",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "138200",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "JOHNSON & JOHNSON",
+        "ticker": "JNJ",
+        "cik": 200406,
+        "qid": "Q333718",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q333718"
+      }
+    },
+    {
+      "index": 76,
+      "queryId": "b7b46a6dc147ddfc_2026-12-07T00",
+      "queryText": "who is the ceo of amgen",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Robert A. Bradway",
+      "goldAliases": [
+        "Robert Bradway"
+      ],
+      "provenance": {
+        "entity": "AMGEN INC",
+        "ticker": "AMGN",
+        "cik": 318154,
+        "qid": "Q470517",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q470517"
+      }
+    },
+    {
+      "index": 77,
+      "queryId": "db548d9ea03e5308_2026-12-07T00",
+      "queryText": "\"abbott laboratories\" q3 fiscal 2026 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "mega",
+      "freshnessWindow": "1y",
+      "goldValue": "0.53",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "ABBOTT LABORATORIES",
+        "ticker": "ABT",
+        "cik": 1800,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000001800.json"
+      }
+    },
+    {
+      "index": 78,
+      "queryId": "ba8bef80e19d24fc_2026-12-07T00",
+      "queryText": "when was pepsico founded",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1961",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "PEPSICO INC",
+        "ticker": "PEP",
+        "cik": 77476,
+        "qid": "Q334800",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q334800"
+      }
+    },
+    {
+      "index": 79,
+      "queryId": "6970d6804bbe7746_2026-12-07T00",
+      "queryText": "Supernus \"Special Dividend\" $1 billion merger supplement",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "quoted",
+      "tier": "mid",
+      "freshnessWindow": "static",
+      "goldValue": "000110465926113883",
+      "goldAliases": [
+        "0001104659-26-113883",
+        "0001104659-26-103278",
+        "0001104659-26-106390",
+        "0001104659-26-107070",
+        "0001104659-26-113885"
+      ],
+      "provenance": {
+        "entity": "Supernus, Inc.",
+        "ticker": "SUPN",
+        "cik": 1625297,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1625297/000110465926113883/tm2627060d1_8k.htm"
+      }
+    },
+    {
+      "index": 80,
+      "queryId": "1c6d54fafd2fecb4_2026-12-07T00",
+      "queryText": "Blackstone realization activity revenue 2026 site:sec.gov",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "site",
+      "tier": "mega",
+      "freshnessWindow": "static",
+      "goldValue": "000119312526121857",
+      "goldAliases": [
+        "0001193125-26-121857",
+        "0001193125-26-082531",
+        "0001193125-26-214609"
+      ],
+      "provenance": {
+        "entity": "Blackstone Inc.",
+        "ticker": "BX",
+        "cik": 1393818,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526121857/d320450d8k.htm"
+      }
+    },
+    {
+      "index": 81,
+      "queryId": "f23b38d2f5bcc681_2026-12-07T00",
+      "queryText": "what is the lei code of rtx",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "I07WOS4YJ0N7YRFE7309",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "RTX Corp",
+        "ticker": "RTX",
+        "cik": 101829,
+        "qid": "Q89368734",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q89368734"
+      }
+    },
+    {
+      "index": 82,
+      "queryId": "e4b1b53d9e4aa031_2026-12-07T00",
+      "queryText": "Revolution Medicines approximately $ 6.7 billion market value",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "static",
+      "goldValue": "000119312526071563",
+      "goldAliases": [
+        "0001193125-26-071563"
+      ],
+      "provenance": {
+        "entity": "Revolution Medicines, Inc.",
+        "ticker": "RVMD",
+        "cik": 1628171,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm"
+      }
+    },
+    {
+      "index": 83,
+      "queryId": "c37e75ccf617657d_2026-12-07T00",
+      "queryText": "goldman sachs founded year",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1869",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "GOLDMAN SACHS GROUP INC",
+        "ticker": "GS",
+        "cik": 886982,
+        "qid": "Q193326",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q193326"
+      }
+    },
+    {
+      "index": 84,
+      "queryId": "6e69b0ba6f4920e9_2026-12-07T00",
+      "queryText": "THOR Industries Gain on disposition 36,606 after:2026-04-19 before:2026-07-18",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "date",
+      "tier": "mid",
+      "freshnessWindow": "static",
+      "goldValue": "000073026326000018",
+      "goldAliases": [
+        "0000730263-26-000018"
+      ],
+      "provenance": {
+        "entity": "THOR INDUSTRIES INC",
+        "ticker": "THO",
+        "cik": 730263,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/730263/000073026326000018/tho-20260430.htm"
+      }
+    },
+    {
+      "index": 85,
+      "queryId": "801fe3f49ff0a71b_2026-12-07T00",
+      "queryText": "royal bank of canada official website",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "rbc.com",
+      "goldAliases": [
+        "https://rbc.com"
+      ],
+      "provenance": {
+        "entity": "ROYAL BANK OF CANADA",
+        "ticker": "RY",
+        "cik": 1000275,
+        "qid": "Q735261",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q735261"
+      }
+    },
+    {
+      "index": 86,
+      "queryId": "1ffa6677e1eb41a3_2026-12-07T00",
+      "queryText": "sk hynix stock ticker symbol",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "SKHY",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "SK hynix Inc.",
+        "ticker": "SKHY",
+        "cik": 2120882,
+        "qid": "Q370719",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=2120882"
+      }
+    },
+    {
+      "index": 87,
+      "queryId": "0a9c151d99e5b12b_2026-12-07T00",
+      "queryText": "in which country is blackstone headquartered",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "United States",
+      "goldAliases": [
+        "the States",
+        "the United States of America",
+        "US of America",
+        "the US",
+        "the U.S.",
+        "the US of A",
+        "U.S. of America",
+        "the US of America",
+        "the USA",
+        "the U.S.A.",
+        "the U.S. of A",
+        "US of A",
+        "the U.S. of America",
+        "the United States",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "'Murica"
+      ],
+      "provenance": {
+        "entity": "Blackstone Inc.",
+        "ticker": "BX",
+        "cik": 1393818,
+        "qid": "Q880942",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q880942"
+      }
+    },
+    {
+      "index": 88,
+      "queryId": "a7e9e43af3e865c6_2026-12-07T00",
+      "queryText": "american tower q2 fiscal 2026 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "1.86",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "AMERICAN TOWER CORP /MA/",
+        "ticker": "AMT",
+        "cik": 1053507,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001053507.json"
+      }
+    },
+    {
+      "index": 89,
+      "queryId": "9adece860d956ba1_2026-12-07T00",
+      "queryText": "which company is pascal soriot the ceo of",
+      "field": "ceo_company",
+      "fieldType": "entity",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "AstraZeneca",
+      "goldAliases": [
+        "AstraZeneca plc.",
+        "AZ"
+      ],
+      "provenance": {
+        "entity": "ASTRAZENECA PLC",
+        "ticker": "AZN",
+        "cik": 901832,
+        "qid": "Q731938",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q731938"
+      }
+    },
+    {
+      "index": 90,
+      "queryId": "d14624c798843c2b_2026-12-07T00",
+      "queryText": "hsbc ceo",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Noel Quinn",
+      "goldAliases": [
+        "Noel Paul Quinn"
+      ],
+      "provenance": {
+        "entity": "HSBC HOLDINGS PLC",
+        "ticker": "HSBC",
+        "cik": 1089113,
+        "qid": "Q190464",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q190464"
+      }
+    },
+    {
+      "index": 91,
+      "queryId": "7704893b9777b98e_2026-12-07T00",
+      "queryText": "how many people work at gilead sciences",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "17000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "GILEAD SCIENCES, INC.",
+        "ticker": "GILD",
+        "cik": 882095,
+        "qid": "Q663596",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q663596"
+      }
+    },
+    {
+      "index": 92,
+      "queryId": "7d26169eafe10f5a_2026-12-07T00",
+      "queryText": "what is the stock ticker symbol of blackstone",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "BX",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Blackstone Inc.",
+        "ticker": "BX",
+        "cik": 1393818,
+        "qid": "Q880942",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=1393818"
+      }
+    },
+    {
+      "index": 93,
+      "queryId": "a1efcbdfb08b717d_2026-12-07T00",
+      "queryText": "penumbra q1 fiscal 2025 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "40350000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Penumbra Inc",
+        "ticker": "PEN",
+        "cik": 1321732,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321732.json"
+      }
+    },
+    {
+      "index": 94,
+      "queryId": "9d644e10888d371d_2026-12-07T00",
+      "queryText": "columbia banking system q1 fiscal 2026 net income",
+      "field": "net_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "192000000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "COLUMBIA BANKING SYSTEM, INC.",
+        "ticker": "COLB",
+        "cik": 887343,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000887343.json"
+      }
+    },
+    {
+      "index": 95,
+      "queryId": "aa366c6780b2b325_2026-12-07T00",
+      "queryText": "when did mike henry become ceo of bhp",
+      "field": "ceo_since",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "2020",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "BHP Group Ltd",
+        "ticker": "BHP",
+        "cik": 811809,
+        "qid": "Q625713",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q625713"
+      }
+    },
+    {
+      "index": 96,
+      "queryId": "3eff9d2efcc94dc5_2026-12-07T00",
+      "queryText": "\"frontier\" q3 fiscal 2025 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "-77000000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Frontier Group Holdings, Inc.",
+        "ticker": "ULCC",
+        "cik": 1670076,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001670076.json"
+      }
+    },
+    {
+      "index": 97,
+      "queryId": "a0d2e7fc81b06085_2026-12-07T00",
+      "queryText": "advanced micro devices headquarters country",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "United States",
+      "goldAliases": [
+        "the States",
+        "the United States of America",
+        "US of America",
+        "the US",
+        "the U.S.",
+        "the US of A",
+        "U.S. of America",
+        "the US of America",
+        "the USA",
+        "the U.S.A.",
+        "the U.S. of A",
+        "US of A",
+        "the U.S. of America",
+        "the United States",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "'Murica"
+      ],
+      "provenance": {
+        "entity": "ADVANCED MICRO DEVICES INC",
+        "ticker": "AMD",
+        "cik": 2488,
+        "qid": "Q128896",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q128896"
+      }
+    },
+    {
+      "index": 98,
+      "queryId": "bff6af577eaf6e32_2026-12-07T00",
+      "queryText": "sap lei code",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "529900D6BF99LW9R2E68",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "SAP SE",
+        "ticker": "SAP",
+        "cik": 1000184,
+        "qid": "Q552581",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q552581"
+      }
+    },
+    {
+      "index": 99,
+      "queryId": "ed5898ac859508ad_2026-12-07T00",
+      "queryText": "\"northrop grumman\" q3 fiscal 2025 net income",
+      "field": "net_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "large",
+      "freshnessWindow": "1y",
+      "goldValue": "1100000000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "NORTHROP GRUMMAN CORP /DE/",
+        "ticker": "NOC",
+        "cik": 1133421,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001133421.json"
+      }
+    },
+    {
+      "index": 100,
+      "queryId": "1505df5503b51c2c_2026-12-07T00",
+      "queryText": "what is the official website of microsoft",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "microsoft.com",
+      "goldAliases": [
+        "https://www.microsoft.com/"
+      ],
+      "provenance": {
+        "entity": "MICROSOFT CORP",
+        "ticker": "MSFT",
+        "cik": 789019,
+        "qid": "Q2283",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q2283"
+      }
+    },
+    {
+      "index": 101,
+      "queryId": "8d88963df9da4a40_2026-12-07T00",
+      "queryText": "mastercard number of employees",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "39800",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "Mastercard Inc",
+        "ticker": "MA",
+        "cik": 1141391,
+        "qid": "Q489921",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q489921"
+      }
+    },
+    {
+      "index": 102,
+      "queryId": "a1ef7d283e6ddeda_2026-12-07T00",
+      "queryText": "who is the ceo of american express",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Stephen Squeri",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "AMERICAN EXPRESS CO",
+        "ticker": "AXP",
+        "cik": 4962,
+        "qid": "Q194360",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q194360"
+      }
+    },
+    {
+      "index": 103,
+      "queryId": "c445de410f890655_2026-12-07T00",
+      "queryText": "\"abbvie\" q1 fiscal 2025 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "quoted",
+      "tier": "mega",
+      "freshnessWindow": "1y",
+      "goldValue": "0.72",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "AbbVie Inc.",
+        "ticker": "ABBV",
+        "cik": 1551152,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json"
+      }
+    },
+    {
+      "index": 104,
+      "queryId": "c60cf9df1e5876fb_2026-12-07T00",
+      "queryText": "when was johnson & johnson founded",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1886",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "JOHNSON & JOHNSON",
+        "ticker": "JNJ",
+        "cik": 200406,
+        "qid": "Q333718",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q333718"
+      }
+    },
+    {
+      "index": 105,
+      "queryId": "934f6bde29660266_2026-12-07T00",
+      "queryText": "Arhaus \"K.C. Moss\" Chief Digital Officer",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "quoted",
+      "tier": "mid",
+      "freshnessWindow": "static",
+      "goldValue": "000187544426000032",
+      "goldAliases": [
+        "0001875444-26-000032"
+      ],
+      "provenance": {
+        "entity": "Arhaus, Inc.",
+        "ticker": "ARHS",
+        "cik": 1875444,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1875444/000187544426000032/arhs-20260930.htm"
+      }
+    },
+    {
+      "index": 106,
+      "queryId": "e5038332e2b12d65_2026-12-07T00",
+      "queryText": "Microsoft Sixteenth Supplemental Indenture 2026 8-K site:sec.gov",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "site",
+      "tier": "mega",
+      "freshnessWindow": "static",
+      "goldValue": "000119312526447173",
+      "goldAliases": [
+        "0001193125-26-447173"
+      ],
+      "provenance": {
+        "entity": "MICROSOFT CORP",
+        "ticker": "MSFT",
+        "cik": 789019,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm"
+      }
+    },
+    {
+      "index": 107,
+      "queryId": "828fa376b258d78f_2026-12-07T00",
+      "queryText": "what is the lei code of abbvie",
+      "field": "lei",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "FR5LCKFTG8054YNNRU85",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "AbbVie Inc.",
+        "ticker": "ABBV",
+        "cik": 1551152,
+        "qid": "Q14662364",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q14662364"
+      }
+    },
+    {
+      "index": 108,
+      "queryId": "3b545b4fb7072359_2026-12-07T00",
+      "queryText": "NVR Inc 2,869,801 shares",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "plain",
+      "tier": "mid",
+      "freshnessWindow": "static",
+      "goldValue": "000090616325000089",
+      "goldAliases": [
+        "0000906163-25-000089"
+      ],
+      "provenance": {
+        "entity": "NVR INC",
+        "ticker": "NVR",
+        "cik": 906163,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/906163/000090616325000089/nvr-20250630.htm"
+      }
+    },
+    {
+      "index": 109,
+      "queryId": "365832be7060c8d9_2026-12-07T00",
+      "queryText": "nvidia founded year",
+      "field": "founded_year",
+      "fieldType": "year",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "1993",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "NVIDIA CORP",
+        "ticker": "NVDA",
+        "cik": 1045810,
+        "qid": "Q182477",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q182477"
+      }
+    },
+    {
+      "index": 110,
+      "queryId": "a38d51ea22f4e819_2026-12-07T00",
+      "queryText": "NVIDIA reinstated Jen-Hsun Huang after:2026-10-09 before:2027-01-07",
+      "field": "filing",
+      "fieldType": "exact_id",
+      "bucket": "filingdoc",
+      "syntax": "date",
+      "tier": "mega",
+      "freshnessWindow": "static",
+      "goldValue": "000104581026000090",
+      "goldAliases": [
+        "0001045810-26-000090"
+      ],
+      "provenance": {
+        "entity": "NVIDIA CORP",
+        "ticker": "NVDA",
+        "cik": 1045810,
+        "qid": null,
+        "registry": "sec_submissions",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
+      }
+    },
+    {
+      "index": 111,
+      "queryId": "4789f2849b30b060_2026-12-07T00",
+      "queryText": "union pacific official website",
+      "field": "website",
+      "fieldType": "domain",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "up.com",
+      "goldAliases": [
+        "http://www.up.com"
+      ],
+      "provenance": {
+        "entity": "UNION PACIFIC CORP",
+        "ticker": "UNP",
+        "cik": 100885,
+        "qid": "Q20183163",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q20183163"
+      }
+    },
+    {
+      "index": 112,
+      "queryId": "5e666481677e6b30_2026-12-07T00",
+      "queryText": "goldman sachs stock ticker symbol",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "GS",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "GOLDMAN SACHS GROUP INC",
+        "ticker": "GS",
+        "cik": 886982,
+        "qid": "Q193326",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=886982"
+      }
+    },
+    {
+      "index": 113,
+      "queryId": "050c22507eede6f2_2026-12-07T00",
+      "queryText": "in which country is abbott laboratories headquartered",
+      "field": "hq_country",
+      "fieldType": "country",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "United States",
+      "goldAliases": [
+        "the States",
+        "the United States of America",
+        "US of America",
+        "the US",
+        "the U.S.",
+        "the US of A",
+        "U.S. of America",
+        "the US of America",
+        "the USA",
+        "the U.S.A.",
+        "the U.S. of A",
+        "US of A",
+        "the U.S. of America",
+        "the United States",
+        "Merica",
+        "Murica",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "'Murica"
+      ],
+      "provenance": {
+        "entity": "ABBOTT LABORATORIES",
+        "ticker": "ABT",
+        "cik": 1800,
+        "qid": "Q306764",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q306764"
+      }
+    },
+    {
+      "index": 114,
+      "queryId": "24e517459481391d_2026-12-07T00",
+      "queryText": "werner enterprises q3 fiscal 2025 diluted eps",
+      "field": "eps_diluted",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "mid",
+      "freshnessWindow": "1y",
+      "goldValue": "-0.34",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "WERNER ENTERPRISES INC",
+        "ticker": "WERN",
+        "cik": 793074,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000793074.json"
+      }
+    },
+    {
+      "index": 115,
+      "queryId": "ff43fbdc28b4c0a3_2026-12-07T00",
+      "queryText": "which company is vincent roche the ceo of",
+      "field": "ceo_company",
+      "fieldType": "entity",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Analog Devices",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "ANALOG DEVICES INC",
+        "ticker": "ADI",
+        "cik": 6281,
+        "qid": "Q484930",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q484930"
+      }
+    },
+    {
+      "index": 116,
+      "queryId": "120ba1a6c62af2b6_2026-12-07T00",
+      "queryText": "johnson & johnson ceo",
+      "field": "ceo",
+      "fieldType": "person",
+      "bucket": "finance",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "Joaquin Duato",
+      "goldAliases": [
+        "Joaquín Duato Boix"
+      ],
+      "provenance": {
+        "entity": "JOHNSON & JOHNSON",
+        "ticker": "JNJ",
+        "cik": 200406,
+        "qid": "Q333718",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q333718"
+      }
+    },
+    {
+      "index": 117,
+      "queryId": "9385da30ae810a83_2026-12-07T00",
+      "queryText": "how many people work at cisco systems",
+      "field": "employees",
+      "fieldType": "numeric_band",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "1y",
+      "goldValue": "86200",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "CISCO SYSTEMS, INC.",
+        "ticker": "CSCO",
+        "cik": 858877,
+        "qid": "Q173395",
+        "registry": "wikidata",
+        "sourceUrl": "https://www.wikidata.org/wiki/Q173395"
+      }
+    },
+    {
+      "index": 118,
+      "queryId": "4053ac9c1198e851_2026-12-07T00",
+      "queryText": "what is the stock ticker symbol of abbott laboratories",
+      "field": "ticker",
+      "fieldType": "exact_id",
+      "bucket": "finance_nl",
+      "syntax": "plain",
+      "tier": "",
+      "freshnessWindow": "static",
+      "goldValue": "ABT",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "ABBOTT LABORATORIES",
+        "ticker": "ABT",
+        "cik": 1800,
+        "qid": "Q306764",
+        "registry": "sec",
+        "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=1800"
+      }
+    },
+    {
+      "index": 119,
+      "queryId": "4b8959e3f2167cd7_2026-12-07T00",
+      "queryText": "thermo fisher scientific q3 fiscal 2026 operating income",
+      "field": "operating_income",
+      "fieldType": "money",
+      "bucket": "filings",
+      "syntax": "plain",
+      "tier": "mega",
+      "freshnessWindow": "1y",
+      "goldValue": "2263000000",
+      "goldAliases": [],
+      "provenance": {
+        "entity": "THERMO FISHER SCIENTIFIC INC.",
+        "ticker": "TMO",
+        "cik": 97745,
+        "qid": null,
+        "registry": "sec_xbrl",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097745.json"
+      }
+    }
+  ]
+}
