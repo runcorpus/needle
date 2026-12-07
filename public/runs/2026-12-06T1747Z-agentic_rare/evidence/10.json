@@ -1,0 +1,184 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [],
+  "context": [],
+  "deepseek": [],
+  "epochal": [],
+  "exa": [],
+  "exa-lite": [],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [],
+  "keenable-realtime": [],
+  "linkup": [],
+  "octen": [],
+  "parallel": [],
+  "parallel-fast": [],
+  "parallel-turbo": [],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [],
+  "tavily": [],
+  "tinyfish": [],
+  "ultimate": [],
+  "webiq": [],
+  "you": [],
+  "corpus": [
+    {
+      "rank": 1,
+      "url": "https://www.courtlistener.com/opinion/4687954/office-of-lawyer-regulation-v-beth-m-bant/",
+      "title": "Office of Lawyer Regulation v. Beth M. Bant",
+      "snippet": "",
+      "score": 40.3418,
+      "meta": {
+        "title": "Office of Lawyer Regulation v. Beth M. Bant",
+        "description": "",
+        "cluster_id": 4687954,
+        "court": "wis",
+        "date_filed": "2019-12-18",
+        "docket_number": "2018AP000540-D",
+        "opinion_ids": [
+          4465207
+        ]
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query, and the case title identifies Beth M. Bant in an Office of Lawyer Regulation matter, but the document does not establish whether she appears on the requested public list. The URL host is courtlistener.com rather than wisconsincourtsystem.gov, so the required site: operator fails and the rating is 0.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://www.courtlistener.com/opinion/4688362/office-of-lawyer-regulation-v-beth-m-bant/",
+      "title": "Office of Lawyer Regulation v. Beth M. Bant",
+      "snippet": "",
+      "score": 40.3418,
+      "meta": {
+        "title": "Office of Lawyer Regulation v. Beth M. Bant",
+        "description": "",
+        "cluster_id": 4688362,
+        "court": "wis",
+        "date_filed": "2019-12-18",
+        "docket_number": "2018AP000540-D",
+        "opinion_ids": [
+          4465615
+        ]
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query: the document title names Beth M. Bant in an Office of Lawyer Regulation proceeding, but it does not establish whether her record appears on the requested public list. The required site:wisconsincourtsystem.gov operator fails because the URL host is courtlistener.com, so the search-operator gate requires a 0 rating.",
+      "rating": 0
+    },
+    {
+      "rank": 3,
+      "url": "https://www.courtlistener.com/opinion/4850749/office-of-lawyer-regulation-v-beth-m-bant/",
+      "title": "Office of Lawyer Regulation v. Beth M. Bant",
+      "snippet": "",
+      "score": 35.8894,
+      "meta": {
+        "title": "Office of Lawyer Regulation v. Beth M. Bant",
+        "description": "",
+        "citations": [
+          "2021 WI 3",
+          "395 Wis. 2d 331",
+          "953 N.W.2d 866"
+        ],
+        "cluster_id": 4850749,
+        "court": "wis",
+        "date_filed": "2021-01-26",
+        "docket_number": "2018AP000540-D",
+        "opinion_ids": [
+          4654528
+        ]
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific legal query, and the title identifies a Wisconsin lawyer-discipline case involving Beth M. Bant, but it does not establish whether the Wisconsin courts’ public list contains her record. The required site:wisconsincourtsystem.gov operator fails because the document is hosted on courtlistener.com; this hard constraint makes the result fail regardless of its topical relevance.",
+      "rating": 0
+    }
+  ],
+  "corpus-agent": [
+    {
+      "rank": 1,
+      "url": "https://www.courtlistener.com/opinion/4687954/office-of-lawyer-regulation-v-beth-m-bant/",
+      "title": "Office of Lawyer Regulation v. Beth M. Bant",
+      "snippet": "",
+      "score": 40.3418,
+      "meta": {
+        "title": "Office of Lawyer Regulation v. Beth M. Bant",
+        "description": "",
+        "cluster_id": 4687954,
+        "court": "wis",
+        "date_filed": "2019-12-18",
+        "docket_number": "2018AP000540-D",
+        "opinion_ids": [
+          4465207
+        ]
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific legal query. The title identifies a Wisconsin lawyer-regulation case involving Beth M. Bant, but the supplied document details do not establish that the official public list contains her record; the URL also fails the required site:wisconsincourtsystem.gov operator.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://www.courtlistener.com/opinion/4688362/office-of-lawyer-regulation-v-beth-m-bant/",
+      "title": "Office of Lawyer Regulation v. Beth M. Bant",
+      "snippet": "",
+      "score": 40.3418,
+      "meta": {
+        "title": "Office of Lawyer Regulation v. Beth M. Bant",
+        "description": "",
+        "cluster_id": 4688362,
+        "court": "wis",
+        "date_filed": "2019-12-18",
+        "docket_number": "2018AP000540-D",
+        "opinion_ids": [
+          4465615
+        ]
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific legal query about whether Wisconsin’s public disciplinary list contains a record for Beth M. Bant. The title identifies an Office of Lawyer Regulation case involving Bant, but the document is on CourtListener rather than the required wisconsincourtsystem.gov host, and the provided information does not show that the official public list contains her record.",
+      "rating": 0
+    },
+    {
+      "rank": 3,
+      "url": "https://www.courtlistener.com/opinion/4850749/office-of-lawyer-regulation-v-beth-m-bant/",
+      "title": "Office of Lawyer Regulation v. Beth M. Bant",
+      "snippet": "",
+      "score": 35.8894,
+      "meta": {
+        "title": "Office of Lawyer Regulation v. Beth M. Bant",
+        "description": "",
+        "citations": [
+          "2021 WI 3",
+          "395 Wis. 2d 331",
+          "953 N.W.2d 866"
+        ],
+        "cluster_id": 4850749,
+        "court": "wis",
+        "date_filed": "2021-01-26",
+        "docket_number": "2018AP000540-D",
+        "opinion_ids": [
+          4654528
+        ]
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This specific query asks whether the Wisconsin courts' public list contains a disciplinary record for Beth M. Bant; the title names an Office of Lawyer Regulation case, but no page content confirms her listing or the action's details, so coverage fails. The URL is on courtlistener.com, not the required wisconsincourtsystem.gov host, so the site: operator gate fails; only the title and URL are available for review.",
+      "rating": 0
+    }
+  ]
+}

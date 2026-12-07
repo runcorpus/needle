@@ -1,0 +1,206 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [],
+  "context": [],
+  "deepseek": [],
+  "epochal": [],
+  "exa": [],
+  "exa-lite": [],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [],
+  "keenable-realtime": [],
+  "linkup": [],
+  "octen": [],
+  "parallel": [],
+  "parallel-fast": [],
+  "parallel-turbo": [],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [],
+  "tavily": [],
+  "tinyfish": [],
+  "ultimate": [],
+  "webiq": [],
+  "you": [],
+  "corpus": [
+    {
+      "rank": 1,
+      "url": "https://en.wikipedia.org/wiki/Tom_Fitzgerald_%28Irish_politician%29",
+      "title": "Tom Fitzgerald (Irish politician)",
+      "snippet": "Thomas Fitzgerald (25 March 1939 – 7 June 2013) was an Irish Fianna Fáil politician who served for 13 years in Seanad Éireann.",
+      "snippetSource": {
+        "type": "web_fetch",
+        "startLine": 153,
+        "endLine": 153
+      },
+      "score": 37.4349,
+      "meta": {
+        "title": "Tom Fitzgerald (Irish politician)",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "The query is specific, but the document is about Tom Fitzgerald, not Eduardo Fitzgerald, so it does not establish the requested connection. Although the snippet says Tom Fitzgerald served in Seanad Éireann, the URL is on wikipedia.org rather than the required corkcitycouncil.ie host; the relevance and search-operator gates fail.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://en.wikipedia.org/wiki/Alexis_FitzGerald_Jnr",
+      "title": "Alexis FitzGerald Jnr",
+      "snippet": "",
+      "score": 36.6081,
+      "meta": {
+        "title": "Alexis FitzGerald Jnr",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query about Eduardo Fitzgerald's connection to Seanad Éireann, but the document is titled “Alexis FitzGerald Jnr” and provides no evidence of the requested connection, so relevance and coverage fail. Its host is wikipedia.org rather than the required corkcitycouncil.ie, violating the site: operator.",
+      "rating": 0
+    },
+    {
+      "rank": 3,
+      "url": "https://en.wikipedia.org/wiki/Jack_Fitzgerald_%28Irish_politician%29",
+      "title": "Jack Fitzgerald (Irish politician)",
+      "snippet": "",
+      "score": 38.325,
+      "meta": {
+        "title": "Jack Fitzgerald (Irish politician)",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking Eduardo Fitzgerald’s connection to Seanad Éireann, but the document title identifies Jack Fitzgerald and provides no evidence about the requested connection. The URL also fails the required site:corkcitycouncil.ie operator, so the document does not meet the relevance or coverage requirements.",
+      "rating": 0
+    },
+    {
+      "rank": 4,
+      "url": "https://en.wikipedia.org/wiki/Martin_Fitzgerald_%28politician%29",
+      "title": "Martin Fitzgerald (politician)",
+      "snippet": "",
+      "score": 36.622,
+      "meta": {
+        "title": "Martin Fitzgerald (politician)",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query, but the document is titled “Martin Fitzgerald (politician)” and provides no evidence about Eduardo Fitzgerald’s connection to Seanad Éireann, so relevance and coverage fail. Its Wikipedia host also does not satisfy the required site:corkcitycouncil.ie operator.",
+      "rating": 0
+    },
+    {
+      "rank": 5,
+      "url": "https://rip.ie/death-notice/michael-murphy-cork-fermoy-649821",
+      "title": "Death Notice of Michael Murphy (Fermoy, Cork)",
+      "snippet": "",
+      "score": 10.4543,
+      "meta": {
+        "title": "Death Notice of Michael Murphy (Fermoy, Cork)",
+        "description": "",
+        "category": "general",
+        "date": "2026-12-01T05:30:00.000Z",
+        "first_seen_at": "2026-12-01T07:11:15.730Z",
+        "publisher": "RIP.ie",
+        "source": "Google Trends Ireland"
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query, but the document is a death notice for Michael Murphy and provides no information about Eduardo Fitzgerald's connection to Seanad Éireann, so relevance and coverage fail. The URL is on rip.ie rather than corkcitycouncil.ie, violating the site: operator; no staleness penalty applies.",
+      "rating": 0
+    }
+  ],
+  "corpus-agent": [
+    {
+      "rank": 1,
+      "url": "https://en.wikipedia.org/wiki/Jack_Fitzgerald_%28Irish_politician%29",
+      "title": "Jack Fitzgerald (Irish politician)",
+      "snippet": "",
+      "score": 38.325,
+      "meta": {
+        "title": "Jack Fitzgerald (Irish politician)",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query, but the document title identifies Jack Fitzgerald and provides no evidence that he is Eduardo Fitzgerald or that it covers the requested connection to Seanad Éireann. The site: operator also fails because the URL is on wikipedia.org, not corkcitycouncil.ie; these failures make the document irrelevant to the request.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://en.wikipedia.org/wiki/Martin_Fitzgerald_%28politician%29",
+      "title": "Martin Fitzgerald (politician)",
+      "snippet": "",
+      "score": 36.622,
+      "meta": {
+        "title": "Martin Fitzgerald (politician)",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query, but the document title identifies Martin Fitzgerald and provides no evidence about Eduardo Fitzgerald’s connection to Seanad Éireann, so relevance and coverage fail. The URL is on wikipedia.org rather than corkcitycouncil.ie, violating the required site: operator and making the rating 0; only the title and URL are provided, limiting content assessment.",
+      "rating": 0
+    },
+    {
+      "rank": 3,
+      "url": "https://en.wikipedia.org/wiki/Tom_Fitzgerald_%28Irish_politician%29",
+      "title": "Tom Fitzgerald (Irish politician)",
+      "snippet": "",
+      "score": 37.4349,
+      "meta": {
+        "title": "Tom Fitzgerald (Irish politician)",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query, and the document does not provide evidence that Eduardo Fitzgerald was connected to Seanad Éireann; its title instead names Tom Fitzgerald. The required site:corkcitycouncil.ie operator fails because the URL is on wikipedia.org, so the result is rated 0.",
+      "rating": 0
+    },
+    {
+      "rank": 4,
+      "url": "https://en.wikipedia.org/wiki/Alexis_FitzGerald_Jnr",
+      "title": "Alexis FitzGerald Jnr",
+      "snippet": "",
+      "score": 36.6081,
+      "meta": {
+        "title": "Alexis FitzGerald Jnr",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query, and the document title names Alexis FitzGerald Jnr without evidence connecting Eduardo Fitzgerald to Seanad Éireann, so relevance and coverage fail. The URL is on wikipedia.org rather than the required corkcitycouncil.ie host, which independently triggers a 0 rating.",
+      "rating": 0
+    },
+    {
+      "rank": 5,
+      "url": "https://en.wikipedia.org/wiki/1930_in_Ireland",
+      "title": "1930 in Ireland",
+      "snippet": "",
+      "score": 38.9965,
+      "meta": {
+        "title": "1930 in Ireland",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking Eduardo Fitzgerald's connection to Seanad Éireann, but the document title only identifies a general Ireland-in-1930 article and provides no evidence of that connection. Its Wikipedia host also fails the required site:corkcitycouncil.ie operator, so the relevance, coverage, and search-operator conditions fail.",
+      "rating": 0
+    }
+  ]
+}

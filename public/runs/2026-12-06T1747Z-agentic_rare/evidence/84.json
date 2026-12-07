@@ -1,0 +1,1266 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [
+    {
+      "rank": 1,
+      "url": "https://math.stackexchange.com/questions/4220476/how-do-we-solve-2x4-x-2x-4-x-in-mathbbz",
+      "title": "algebra precalculus - How do we solve $2^x(4-x) = 2x + 4$, $x\\in \\mathbb{Z}$? - Mathematics Stack Exchange",
+      "snippet": "Find the integral solutions of: $2^x(4-x) = 2x + 4$. Doing some manipulation and replacing $x$ by $y + 1,$ I could get this: $2^y = \\dfrac{3 + y}{3 - y}$ But I couldn't solve any further. On tryi...\n> Find the integral solutions of: $2^x(4-x) = 2x + 4$.\nDoing some manipulation and replacing $x$ by $y + 1,$ I could get this:\n$2^y = \\dfrac{3 + y}{3 - y}$\nBut I couldn't solve any further.\nOn trying a few values of $x \\in\\{0, 1, 2\\}$ worked and coincidentally the answer is $3.$\nNote that it $x>4$, LHS becomes negative while RHS is positive.\nAlso, if $x<-2$, RHS becomes negative while LHS is positive. So we have to manually check: $$\\{-2,-1,0,1,2,3,4\\}$$ We find that the only integral solutions are $x=0,1,2$.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity of a particular Mathematics Stack Exchange post, but the document is a different question about integer solutions to 2^x(4−x) = 2x + 4 and does not identify the requested post. The coverage and relevance conditions fail, and the required quoted phrases are absent verbatim from both the title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 2,
+      "url": "https://math.stackexchange.com/questions/3555375/checking-the-solution-to-2yy-xy24x-y1-2",
+      "title": "calculus - Checking the solution to $2yy'=x(y')^2+4x,\\ y(1)=-2$ - Mathematics Stack Exchange",
+      "snippet": "> I have to find a particular solution to the following differential equation: $$ 2yy'=x(y')^2+4x,\\ y(1)=-2 $$\nI decided to substitute the values $x=1$ and $y=-2$ into the given equations. So, I got: $$ \\begin{aligned} &-4y'=(y')^2+4\\iff(y'+2)^2=0\\iff y'=-2\\iff y=-2x+C\\Rightarrow\\\\ &\\Rightarrow [\\text{Substitute $y$ into the initial diff.\neq.}]\\Rightarrow (-4x+2C)(-2)=4x+4x\\Rightarrow C=0\\\\ &\\text{Answer: } y=-2x \\end{aligned} $$ But I'm not sure of my solution.\nHint.\nSolve for $y'$ giving\n$$ y'=\\frac 1x\\left(y\\pm\\sqrt{y^2-4x^2}\\right) $$\nor\n$$ y' = \\frac yx\\pm\\sqrt{\\left(\\frac yx\\right)^2-4} $$\nand now making\n$$ z = \\frac yx $$\nwe have\n$$ z'=\\pm \\frac 1x\\sqrt{z^2-4} $$\nwhich is separable.\nNOTE\n$$ \\frac{dx}{x}=\\pm\\frac{dz}{\\sqrt{z^2-4}} $$\nIt is either $x=C\\\\left(\\\\frac{y}{x}+\\\\sqrt{\\\\frac{y^2}{x^2}-4}\\\\right)\\\\ \\\\ \\\\left(C=-\\\\frac{1}{2}\\\\right)$ or $x=C/\\\\left(\\\\frac{y}{x}+\\\\sqrt{\\\\frac{y^2}{x^2}-4}\\\\right)\\\\ \\\\ (C=-2)$.\n$\\\\endgroup$ Bonrey – Bonrey 2020-02-21 21:44:26 +00:00 Commented Feb 21, 2020 at 21:44\n- $\\\\begingroup$ According to my calculations, one of the solutions gives $$y = \\\\frac{1}{C\\_0}+C\\_0 x^2$$ $\\\\endgroup$ Cesareo – Cesareo 2020-02-21 22:22:31 +00:00 Commented Feb 21, 2020 at 22:22\n- $\\\\begingroup$ I got it. Thank you!",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity of a particular Mathematics Stack Exchange post, but the document is about a different differential equation and does not establish an association with joekith998. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document is informative, but it does not answer the query."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com/questions/4050352/solve-for-x-y-x4y42-4xy",
+      "title": "algebra precalculus - Solve for $x,y$ : $x^4+y^4+2 = 4xy$ - Mathematics Stack Exchange",
+      "snippet": "From your equation $x^4+y^4+2x^2y^2-2x^2y^2+2=4xy$ it follows $$x^4+y^4-2x^2y^2=4xy-2-2x^2y^2 \\Longleftrightarrow (x^2-y^2)^2=-2(xy-1)^2$$\nOver the real numbers this is possible if and only if $$x^2=y^2 \\text{ and } xy=1$$ which has only $(1,1)$ and $(-1,-1)$ as solutions.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking an identifiable Mathematics Stack Exchange post, but the document is a different algebra problem about quartic equations and its real solutions. It fails relevance and coverage, and none of the required quoted phrases appear in the title or snippet, so the search-operator gate also fails."
+    },
+    {
+      "rank": 4,
+      "url": "https://math.stackexchange.com/questions/778629/fx-yfx-y-fx-fy-2-4x-2-fy-so-why-f2-neq-2",
+      "title": "functions - $f(x + y)f(x − y) = ( f(x) + f(y) )^ 2− 4x^ 2 f(y)$ so why $f(2) \\neq 2$? - Mathematics Stack Exchange",
+      "snippet": "Let $f : \\mathbb R → \\mathbb R$ be a function that satisfies for all $x,y ∈ \\mathbb R $ defined as $f(x + y)f(x − y) = ( f(x) + f(y) )^ 2− 4x^ 2 f(y)$.\nWith $x=y=0$, the relation shows you that $f(0)^2=4f(0)^2$, so $f(0)$ must equal $0$.\nThen with $x=y$, the relation shows that $0=4f(x)^2-4x^2f(x)$, so for all $x$, $$f(x)(f(x)-x^2)=0$$\nAnd so for each $x$, either $f(x)=0$ or $f(x)=x^2$.\n- $\\\\begingroup$ Thank you, SO much for this amazing explanation!!☺ $\\\\endgroup$ – Silent Commented May 3, 2014 at 1:37\n- $\\\\begingroup$ In fact not just $\\\\forall x\\\\colon (f(x)=0\\\\lor f(x)=x^2)$, but in fact $(\\\\forall x\\\\colon f(x)=0)\\\\lor (\\\\forall x\\\\colon f(x)=x^2)$: Assuem $x\\\\ne0$ with\n$f(x)=x^2$, and $y\\\\ne0$ with $f(y)=0$.\nThen $f(x+y)f(x-y)=x^4\\\\ne 0$, hence $f(x+y)\\\\ne0$, $f(x-y)\\\\ne0$, so $x^4=f(x+y)f(x-y)=(x+y)^2(x-y)^2=x^4-2x^2y^2+y^4$, so\n$y\\\\in\\\\{0, x/\\\\sqrt 2,-x/\\\\sqrt 2\\\\}$.\nThen $f(x+y)f(y-x)=x^4-4x^2y^2\\\\ne0$, so $x^4-4x^2y^2=(x+y)^2(x-y)^2$.\n$2x^2y^2+y^4=0$, $y=0$ $\\\\endgroup$ – Hagen von Eitzen Commented May 3, 2014 at 8:17",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of one Mathematics Stack Exchange post. The document discusses a different functional equation and the snippet does not identify joekith998 or contain any of the required quoted phrases, so relevance and coverage fail and the exact-phrase operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://math.stackexchange.com/questions/3274676/under-condition-2x2-y2-4-for-real-numbers-x-y-find-the-maximum-and-mi",
+      "title": "algebra precalculus - Under condition $2x^2 + y^2= 4$ for real numbers $x, y$, find the maximum and minimum value of $4x + y^2$. - Mathematics Stack Exchange",
+      "snippet": "$4x+y^2=4x +4-2x^2=$\n$4+ 2x(2-x);$\nConstraint:\n$2x^2=4-y^2$;\n$x_{1,2} =\\pm \\sqrt{2-y^2/2}$\n$4-y^2 \\ge 0$; or $|y| \\le 2$; and\n$-√2 \\le x \\le √2$.\nMax & Min of\n$Y:=4+4x-2x^2=$\n$ -2(x^2-2x)+4= -2(x-1)^2+6$;\n$\\max (Y _x)= 6$; (cf. lab bhatthachargee).\n$\\min (Y_x)$ :\nThe parabola $Y=-2(x-1)^2 +6$ has vertex at $(1,6)$, and is opening downward.\nSince $-√2 \\le x \\le √2$, we find\nthe minimum at the boundary point:\n$x=-√2$:\n$\\min Y_x=-2(-√2-1)^2+6$.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is about a different optimization problem, so relevance and coverage fail. None of the required quoted strings appears in the title or snippet, which fails the search-operator gate; the page is substantive and no staleness penalty applies."
+    }
+  ],
+  "ceramic": [],
+  "chatgpt-search": [
+    {
+      "rank": 1,
+      "url": "https://askfilo.com/user-question-answers/higher-education/smart-solutions/2026-03/14?page=70",
+      "title": "Smart Solutions - higher-education questions - 14 March 2026",
+      "snippet": "Published: 8 months ago; Crawled: last month; QUESTION 2 [8 marks] Answer the following questions 2.1 Given: $f(x) = x^2 + 1$f(x)=x2+1, $x \\in \\{-2, -1, 0, 1, 2\\}$x∈{−2,−1,0,1,2}. (a) Write the relation as a set of ordered pairs. [2] (b) State whether the relation defines a function. ... PROGRAMME: Diploma in Science Laboratory Technician I Given the equation $ax^2 + bx + c = 0$ax2+bx+c=0 (i) By completing the square method, show that $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$x=2a−b±b2−4ac​​ (ii) Hence use the formula to solve the equation $-3x^2 - 12x - 6 = 0$−3x2−12x−6=0.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a Filo question page and does not identify that post or associate it with joekith998. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the relevance and coverage conditions also fail."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.scribd.com/document/932245908/Discrete-Mathematics-With-Graph-Theory-3ed-3nbsped-250901-135710",
+      "title": "Discrete Mathematics with Graph Theory | PDF | Permutation | Set (Mathematics)",
+      "snippet": "Published: 20.9 years ago; Crawled: 2 months ago; 0.2 Proofs in Mathematics 11 ... Write down the negation of each of the following state­ (b) If x is an even integer, then x2 is an even integer. ... Chapter 1 Review Exercises for Chapter 1 ЗУ ... (x. y) e A x (B U C). establishing the required subset relation. ... dom f~1, mg f~1, and a formula for f 1 (x). ... ## If у = 2, the equation x(2y - 4) = у becomes 0=2 and no x exists. ... ## absolute value injective ... (As always, a slash through a symbol negates the meaning of that symbol. ... By Theorem 5.3.1, the solution to the given recurrence is an = Cji\" 4- c2(-))\".",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a discrete mathematics textbook excerpt and does not identify that post or its author. The relevance and coverage conditions fail, and the required exact phrases are absent from both the title and snippet, so the search-operator gate fails; the visible excerpt is substantive and no staleness penalty applies."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.scribd.com/document/893451055/Discrete-Mathematics",
+      "title": "Discrete Mathematics and Graph Theory | PDF | Permutation | Mathematics",
+      "snippet": "Published: 20.9 years ago; Crawled: 2 months ago; semester courses, one in discrete mathematics at the sophomore level (with no graph ... course, many proofs in graph theory require mathematical induction (Section 5.1). ... the exercises at the back of the book, over 1200. ... more interest to computer science students.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a discrete mathematics textbook and provides no evidence about the post, joekith998, or the requested details. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the document receives 0."
+    },
+    {
+      "rank": 4,
+      "url": "https://fr.scribd.com/document/545245806/Algebre-Exercice-Complet",
+      "title": "Exercices d'Algèbre pour Secondaire 2 | PDF | Zone | Fonction trigonométrique",
+      "snippet": "Published: 27.9 years ago; Crawled: 2 months ago; ## Dans les problèmes 1 à 8, ramène l'expression à la forme rationnelle la plus simple. ... 4 x 2 + 16 xy + 15 y 2\n\n## 20. Décompose en facteurs : 81y² - x6\n\n## MATHÉMATIQUES PRÉ-CALCUL 20S EXERCICES CUMULATIFS page 101\n\nMATHÉMATIQUES PRÉ-CALCUL 20S EXERCICES CUMULATIFS page 102\nExercice no 42 : Réduire les fractions algébriques\nF-1\n\n## Dans les problèmes 1 à 8, ramène l'expression à la forme rationnelle la plus simple.\n\n3x − 6\n1.\nx −2\n\na − b\n2.\nb − a\n\n2y − 2\n3.\ny2 − 1\n\n2 xy\n4.\nx y − y2 x\n2\n\nx 2 − 25\n5.\nx2 − 12 x + 35\n\ny 2 + 8 y + 16\n6.\n16 − y 2\n\nx2 − 4x + 4\n7.\n4 − x2\n\n4 x 2 + 16 xy + 15 y 2\n8.\n2 x 2 + xy − 10 y 2\n\n9. Les côtés et les angles d'un hexagone régulier sont égaux, et la figure peut être inscrite dans\nun cercle. Montre que tout hexagone régulier peut être divisé en six triangles équilatéraux.\nSi chaque arête d'un hexagone régulier mesure 10 cm, trouve l'aire de l'hexagone à un\ncentimètre carré près.\n\nsuite\n\n## MATHÉMATIQUES PRÉ-CALCUL 20S EXERCICES CUMULATIFS page 103\n\n10. Trouve trois nombres consécutifs tels que la somme des deux premiers multipliée par trois\nest égale au troisième moins 49.\n\n11. Trouve l'aire de la figure montrée ci-après. Les dimensions sont en centimètres.\n\n12. David et Antonio s'amusent à lancer des pièces de monnaie. David gagne un point si les\ndeux pièces affichent «face» ou «pile». Antonio gagne un point si les deux pièces affichent\ndes faces différentes. Après 100 lancers, quel est le gain espéré de chaque joueur ? Est-ce un\njeu équitable ?",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a French algebra exercise collection and provides no evidence about joekith998 or the sought post. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document is otherwise substantive, with no staleness penalty."
+    },
+    {
+      "rank": 5,
+      "url": "https://askfilo.com/user-question-answers/zambia-secondary-school-curriculum/smart-solutions/2025-11/14",
+      "title": "Smart Solutions - Zambia Secondary School Curriculum questions - 14 November 2025",
+      "snippet": "Published: 1.1 years ago; Crawled: today; Here are five multiple-choice questions from a mathematics exam: Question 26: Given that $\\sin\\theta = \\frac{3}{5}$sin θ=5 3​, $0 < \\theta < \\frac{\\pi}{2}$0<θ<2 π​, find the exact value of $\\cos 2\\theta$cos 2 θ. ... A. $\\frac{2}{7}$7 2​ B. $\\frac{3}{7}$7 3​ C. $\\frac{4}{7}$7 4​ D. $\\frac{5}{7}$7 5​ Question 29: Find the independent term in the expression of $(x + \\frac{1}{x})^4$(x+x 1​)4. ... A. y = 3x³ - 2x² + 5x + 1 B. y = 36x² - 4 C. y = 3x⁴ - 2x² + 5x - 2 D. y = 4x³ - 2x² + 5x + 3 Question 38: If y = sin³x, find dy/dx.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a Zambia secondary-school exam question page and provides no evidence about joekith998 or the sought post. The required quoted phrases are absent from both the title and snippet, so the relevance and search-operator gates fail."
+    }
+  ],
+  "claude-search": [
+    {
+      "rank": 1,
+      "url": "https://www.astro.princeton.edu/~gk/.X/hw4sol.pdf",
+      "title": "www.astro.princeton.edu",
+      "snippet": "Math 135: Intermediate Algebra Homework 4 Solutions Section 3.4",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a Mathematics Stack Exchange post, but the document is a Princeton-hosted Math 135 homework-solutions PDF and does not identify the post or its author. None of the required quoted phrases appears in the title or snippet, so the search-operator gate fails; no staleness penalty applies."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.scribd.com/doc/294932122/assignment-4-regular",
+      "title": "0% found this document useful (0 votes)",
+      "snippet": "0% found this document useful (0 votes) 175 views3 pages Assignment 4 Regular Y = 2 - x Worksheet by Kuta Software LLC Solve each equation.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a Kuta Software worksheet titled “Assignment 4 Regular” and shows the different equation Y = 2 - x. None of the required quoted phrases appears in the title or snippet, so the search-operator gate fails; the document also fails relevance and coverage."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.scribd.com/document/677261209/Math-10C-Functions-REVIEW-HH",
+      "title": "0% found this document useful (0 votes)",
+      "snippet": "0% found this document useful (0 votes) 64 views13 pages Math 10 Linear Functions Review",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document appears to be a 13-page linear-functions review, but it does not identify the post or associate it with joekith998; none of the required quoted phrases appear in the title or snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.ms.uky.edu/~klpa237/MA 123 Attachments/1-15-16 Chapter 1 Review MA 123.pdf",
+      "title": "1 15 16 Chapter 1 Review MA 123",
+      "snippet": "Chapter 1 Review MA 123 January 15, 2016 1 / 27",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking an identified Mathematics Stack Exchange post, but the document is a University of Kentucky MA 123 Chapter 1 review and provides no evidence linking it to the post or joekith998. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document is otherwise identifiable and no staleness penalty applies."
+    },
+    {
+      "rank": 5,
+      "url": "https://huggingface.co/datasets/meta-math/MetaMathQA-40K/viewer/default/train?p=70",
+      "title": "query stringlengths 16 2.28k | response stringlengths 15 3.74k | type stringclasses 8",
+      "snippet": "query stringlengths 16 2.28k | response stringlengths 15 3.74k | type stringclasses 8 values |",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document only shows a generic MetaMathQA dataset viewer title and column labels, with no matching post or requested details. The quoted phrases are absent from both title and snippet, so the search-operator gate fails; no staleness or academic-domain penalty applies."
+    }
+  ],
+  "context": [],
+  "deepseek": [
+    {
+      "rank": 1,
+      "url": "https://quizlet.com/208756115/function-or-not-a-function-flash-cards/",
+      "title": "Function or Not a Function?单词卡",
+      "snippet": "# Function or Not a Function?\n由Quizlet 整理和验证的热门College Algebra学习材\nNot a Function - x=2 has outputs of both -1 and 1\nFunction - x= 0, 2, 4 all have unique outputs\nFunction or Not a Function?\nNot a Function - x=4 has three different outputs\nFunction or Not a Function?\nFunction - x= -2, -1, 0, 1 all have unique outputs\nNot a Function - x=-1 has two different y-values on the graph\nFunction - x= -2, -8, 9 all have unique outputs\nNot a Function - x=2 has two different outputs",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a Quizlet function flash-card page and does not identify that post or its author, so relevance and coverage fail. None of the required quoted phrases appears verbatim in the title or snippet, failing the search-operator gate."
+    },
+    {
+      "rank": 2,
+      "url": "https://jeopardylabs.com/play/unit-4-review-4884",
+      "title": "Unit 4 Review",
+      "snippet": "Functions\nPiecewise Functions\nSlope\nPoint-Slope Form\nStandard Form of a Linear Function\nIs this a function ?\n(1,4),(2,4),(3,6),(4,8)\nYes. Each input has exactly one output.\nIf f(x) = { x+2 x<2\n2x-1 x>=2\nFind f(-3)\nf(-3) = -1\nFind the slope between (2,3) and (6,11)\n2\nWhat is the slope of y + 4 = -2(x - 3)?\n-2\nWhat is the standard form of y = 3x + 6?\n3x - y = -6\nIf f(x) = 3x-2, what is the value of f(5)?\nf(5) = 13\nIf f(x) = { 2x+1 x<=3\nx-1 x>3\nWhich piece do we use to determine f(3)?\n2x+1 becasue x<=3 includes 3, but x>3 does not.\nCompare the slopes of y = 5 and x = 5 , why are they different ?\ny = 5 has a slope of 0 and x = 5 is undefined.\nWhat is the point slope equation for a line that passes through (2,5) with a slope of 3?\ny - 5 = 3(x - 2)\nWhat are the x and y intercepts of 2x + 3y = 12?\n(6,0) and (0,4)\nDefine the Vertical Line Test in your own words\nThe Vertical Line Test can determine if a function is a function or not by passing through it vertically. If the vertical line passes through the function exactly once at any given spot, then it is a function.\nA student writes\nf(x) = { 3x+1 x<=2\nx-4 x>=2\nChange one of the equations to not include 2 while the other still does.\nComplete the missing value to make the table represent a linear function\nx 0 2 5 9\ny 2 6 ?\nWhat is the point slope equation of a line that passes through (1,4) and (5,12)?\ny - 4 = 2(x - 1)\nList two methods you could use to graph 3x + 2y = 12.\nMethod one : using the x and y intercepts\nMethod two : using the slope intercept form\ny = (-3/2)x +6\nA student claims that f(x)=x2 is not a function because f(-2)=4 and f(2)=4.\nDo you agree? Use the definition of a function and a graph to defend your answer.\nDo not agree. f(x)=x2 is a function because it may share an output at DIFFERENT inputs. Each input still has only one output.\nTeam A writes y - 3 = 2(x - 1). Team B writes\ny - 7 = 2(x - 3). Do they represent the same line?\nYes, they both simplify to y = 2x + 1\nConvert y - 4 = (1/2)(x - 2) to standard fo",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a generic JeopardyLabs “Unit 4 Review” about functions and linear equations; it does not identify the post, joekith998, or the requested content. The required quoted phrases are absent from both title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.stuvia.com/en-us/doc/13524634/lower-columbia-college-math-placement-exam-advanced-exam?_x_output_type_b6db407c4_=embedded_pdf#1",
+      "title": "Question 1",
+      "snippet": "# Question 1\nWhich task is an appropriate example of work in Radical and Exponent Expressions?\n- A. Expanding binomial powers using Pascal's triangle and the Binomial Theorem\n- B. Solving equations containing radical expressions and checking for extraneous roots\n- C. Solving exponential equations using common bases and logarithms\n- D. Solving complex logarithmic equations and determining domain restrictions\n## Correct Answer: B\n**Full Explanation:**\nThe focus of \"Radical and Exponent Expressions\" includes Solving equations containing radical expressions and checking for extraneous roots. The remaining choices describe different topics or competencies.\n# Question 2\nWhich learning outcome is most relevant to Polynomial Functions and Equations?\n- A. Graphing polynomial functions, identifying end behavior, turning points, intercepts, and multi-plicity of roots\n- B. Solving multi-variable linear systems of equations using substitution, elimination, and matrix row operations (Gaussian elimination)\n- D. Converting general second-degree equations into standard form by completing the square\n## Correct Answer: A\n**Full Explanation:**\nThe focus of \"Polynomial Functions and Equations\" includes Graphing polynomial functions, identifying end behavior, turning points, intercepts, and multi-plicity of roots. The remaining choices describe different topics or competencies.\n# Question 3\nWhat is a core emphasis of Radical and Exponent Expressions?\n- A. Graphing systems of linear and non-linear inequalities in two variables\n- B. Solving complex logarithmic equations and determining domain restrictions\n- C. Standard forms of equations for circles, parabolas, ellipses, and hyperbolas centered at the origin and at \\(h, k\\)\\\\(10\\)\\text{Identifying key}\n- D. Solving equations containing radical expressions and checking for extraneous roots\n## Correct Answer: D\n# Question 4\nWhich option contains the mismatched content relationship?\n- A. Radian and Degree Measure - Solving multi-variable line",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post; the document instead contains placement-exam questions and does not identify the post or its author. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the document cannot satisfy the query."
+    },
+    {
+      "rank": 4,
+      "url": "https://jizpi.uz/asiin/asiin/9.1_BA_60710400_Power_Engineering.pdf#9",
+      "title": "31. Function of several variables",
+      "snippet": "31. Function of several variables. Its definition and range of values. Limit, continuity of a function of two variables. Partial derivatives and total differential of a function. Differentiability of a function. Tangent and normal equations of a surface. Application of total differential in approximate calculations. 32. Higher-order partial derivatives and differentials. Differentiation of a composite function....Extrema of a function of two variables. The largest and smallest values of a function of two variables in a bounded closed domain. Conditional extrema.\nincreasing sequence.The number e.Limit of a function.Basic theorems\nabout limits.First and second remarkable limits.Points of discontinuity\nof a function and its types. Properties of a function continuous in a section. 9. Problems leading to the concept of a derivative. Definition of a derivative. Its mechanical and geometric meaning. The tangent equation and the normal equation of a curve. Derivatives of basic elementary functions. Derivatives of implicit and parametric functions....Differential of a function. Geometric meaning of the differential of a function. Application of the differential to approximate calculus. Higher-order differentials. 10. Basic theorems on differentiable functions. L'Hôspital's rule for revealing uncertainties. Checking a function using the first-order derivative. Convexity, concavity and inflection points of a function graph. Asymptotes of a function graph. Maximum and minimum values of a continuous function in a section. General scheme for checking and plotting a function completely....13. Functions of several variables. Function of two variables. Its domain and range. Limit, continuity of a function of two variables. Partial derivatives and differentials of a function of several variables. Differentiability of a function and total differential. Geometric meaning of a total differential. Equations of a tangent plane and normal to a surface. Applications of the total differentia",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The specific query seeks a particular Mathematics Stack Exchange post, but this document is an engineering-program mathematics syllabus and does not identify the post or connect it to joekith998. None of the required quoted phrases appears in the title or snippet, so the search-operator gate fails; the document is otherwise readable."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.gradesaver.com/textbooks/math/calculus/CLONE-1669a839-2df3-45c5-8bce-02a5db7c0ba8/chapter-2-section-2-2-the-limit-of-a-function-2-2-exercises-page-94/41",
+      "title": "Calculus: Early Transcendentals 9th Edition Chapter 2 - Section 2.2 - The Limit of a Function - 2.2 Exercises - Page 94 41",
+      "snippet": "## Calculus: Early Transcendentals 9th Edition\n### by Stewart, James\nPublished by Cengage Learning\nISBN 13: 978-1-33761-392-7\n# Chapter 2 - Section 2.2 - The Limit of a Function - 2.2 Exercises - Page 94: 41\n#### Answer\n$x=-2$\n#### Work Step by Step\nRecall: $x=a$ is a vertical asymptote of $f(x)$ if $\\lim\\limits_{x \\to a}f(x)=\\pm \\infty$. The vertical asymptotes of a rational function can be determined by the zeros of its denominator. Find the zero(s) of the denominator of $f(x)$: $2x+4=0$ $2x=-4$ $x=-2$ Now, check the limit of $f(x)$ as $x$ approaches $-2$: $\\lim\\limits_{x \\to -2}f(x)=\\lim\\limits_{x \\to -2}\\frac{x-1}{2x+4}$ $=\\lim\\limits_{x \\to -2}\\frac{1}{2}\\cdot \\left(\\frac{x-1}{x+2}\\right)$ $=\\lim\\limits_{x \\to -2}\\frac{1}{2}\\cdot \\left(\\frac{x+2-3}{x+2}\\right)$ $=\\lim\\limits_{x \\to -2}\\frac{1}{2}\\cdot \\left(1-\\frac{3}{x+2}\\right)$ (Use the properties for limits) $=\\frac{1}{2}\\cdot \\left(1-\\pm \\infty \\right)$ $=\\pm \\infty$ Thus, $x=-2$ is the vertical asymptote of $f(x)$.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document is a GradeSaver calculus exercise solution about a vertical asymptote; it does not identify the post or mention joekith998, and none of the required quoted phrases appear in the title or snippet, so relevance, coverage, and the search-operators gate fail."
+    }
+  ],
+  "epochal": [
+    {
+      "rank": 1,
+      "url": "https://kaweah.freedombox.rocks/kiwix/content/stackoverflow.com_en_all_2023-11/users/328078/hazard",
+      "title": "User Hazard - Stack Overflow",
+      "snippet": "Stack Exchange\n\nStack Overflow\n\nStack Overflow\n\n##\n\nHazard\n\n760\n\nreputation\n\n1\n\n6\n\n16\n...\nMember since April 28 2010\n...\n101 profile views\n...\nLast seen Sep 01 '23 at 15:14",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query for an identified Mathematics Stack Exchange post, but the document is a Stack Overflow profile for Hazard, not a post associated with joekith998, so relevance and coverage fail. The title matches the quoted phrase “hazard,” but the required equation and x-values are absent from both title and snippet, failing the search-operator gate."
+    },
+    {
+      "rank": 2,
+      "url": "https://math.stackexchange.com/review/first-questions/1705654",
+      "title": "Review First questions",
+      "snippet": "# First questions\n...\nThe graph of y=(x−1)(x+1)(x+2) contains (a,b).\nIf −1≤a≤1, which is NOT a possible value of b? (−2, −1, 0, 1)\n\natomic-coder\n...\nif −1≤a≤1, which of the following is NOT a possible value of b?\n\nA) −2 B) −1 C) 0 D) 1\n...\nSince in this question you're effectively given the equation of a function y=f(x), where f(x)=(x−1)(x+1)(x+2), the question is really asking what could (or rather, what could NOT) be the value of b=f(a) if −1⩽a⩽1.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of one Mathematics Stack Exchange post, but the document shows a review-queue item about a different graph question and does not establish the requested post. None of the required quoted phrases appears verbatim in the title or snippet, so the search-operator gate fails; the document is informative, but it does not meet the query."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com/posts/1656933/revisions",
+      "title": "Revisions to Solve first order differential equation boundary value problem using Matlab",
+      "snippet": "### Post Timeline\n...\nAnalytic solution (if no mistake ! To be checked) : $$y(x)=-\\int \\frac{-ax+b+k}{-x^2+x+m} = \\frac{a-2b-2k}{\\sqrt{4m+1} }\\tanh^{-1}\\left( \\frac{2x-1}{\\sqrt{4m+1}} \\right) - \\frac{a}{2}\\ln|-x^2+x+m | +C$$\n...\nAnalytic solution : $$y(x)=-\\int \\frac{-ax+b+k}{-x^2+x+m} = \\frac{a-2b-2k}{\\sqrt{4m+1} }\\tanh^{-1}\\left( \\frac{2x-1}{\\sqrt{4m+1}} \\right) - \\frac{a}{2}\\ln|-x^2+x+m | +C$$",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query for a Mathematics Stack Exchange post, but the document is about revisions to a first-order differential-equation solution using Matlab and does not identify the sought post or its association with joekith998. It also lacks all three required exact phrases in the title and snippet, so the relevance and search-operator conditions fail."
+    },
+    {
+      "rank": 4,
+      "url": "https://math.stackexchange.com/revisions/f39e8527-572c-466b-bfc4-21509e489b20/view-source",
+      "title": "Revision f39e8527-572c-466b-bfc4-21509e489b20 - Mathematics Stack Exchange",
+      "snippet": "```\n$4x+y^2=4x +4-2x^=4+ 2x(2-x);$\n\nConstraint:\n\n$2x^2=4-y^2$;\n...\n$ -2(x^2-2x)+4= -2(x-1)^2+6$;\n$\\max (Y _x)= 6$; (cf. lab bhatthachargee).\n\n$\\min (Y_x)$ :\nThe parabola $Y=-2(x-1)^2 +6$ has vertex at $(1,6)$, and is opening downward.\n...\n$\\min Y_x=-2(-√2-1)^2+6$.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking an identifiable Mathematics Stack Exchange post, but the revision snippet shows different equations and does not identify joekith998 or include the requested term. The required quoted phrases are absent from both title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://math.stackexchange.com/posts/1667859/revisions",
+      "title": "Revisions to Sketching the graph from function",
+      "snippet": "### Post Timeline\n...\nFind the inverse function $f^{-1}(x)$ by solving the following for $x$:\n$$-x^2+6x+4=y$$\n...\n$$-x^2+6x+(4-y)=0$$\nSolve the above using Quadratic formula and substitute $y=x$, to get totwo functions:\n$$f_1^{-1}(x)=3+\\sqrt{13+x}$$\n\nand\n...\nFind $f(0)$ to find the intercept of $f(x)$ with the y-axis to get the point: $(0,4)$",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of one Mathematics Stack Exchange post, but the revision page shows a different equation and provides no evidence connecting it to joekith998 or the requested post. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document does not cover the requested post."
+    }
+  ],
+  "exa": [
+    {
+      "rank": 1,
+      "url": "https://brainly.com/question/14973175",
+      "title": "[FREE] The table represents the equation y = 2 - 4x.\n\nA 2-column table with 5 rows. \n- The first column is labeled - brainly.com",
+      "snippet": "[FREE] The table represents the equation y = 2 - 4x. A 2-column table with 5 rows. - The first column is labeled - brainly.com\n\nThe table represents the equation y= 2− 4 x.\n\nA 2-column table with 5 rows. \n\n- The first column is labeled x with entries -2, -1, 0, 1, 2. \n- The second column is labeled y with entries 10, blank, 2, -2, -6.\n\nUse the drop-down menus to complete the statements.\n\n- The x-values are the _______.\n- The y-values are the _______.\n- The missing value in the table for x = -1 is y = _______.\n\nAsked by joekeith998 • 03/02/2020\n\n## Community Answer\n\nThe missing value for y is 6 at x = -1.\n\nThe solution to the table is\n\n X Y\n\n-2 10\n\n-1 6\n\n 0 2\n\n 1 -2\n\n 2 -6\n\nGiven to us:\n\n X Y\n\n-2 10\n\n-1 __\n\n 0 2\n\n 1 -2\n\n 2 -6\n\nEquation: y = 2 - 4x\n\nThe value of y can be determined by substituting the values in the equation, put the value of x in the equation given in the question,\n\ny = 2 - 4x\n\nUsing BODMAS, therefore solving the term within the bracket,\n\ny = 2 - 4(-1) \n\nMultiplying the terms,\n\ny = 2 + 4\n\nFurther after addition, we get,\n\ny = 6\n\nHence, the missing value for y is 6 at x = -1.\n\nTo know more visit:\n\nAnswered by shristiparmar1221 • 4.2K answers• 9.9M people helped\n\n## Expert-Verified⬈(opens in a new tab)\n\nThe x-values are the inputs to the equation and the y-values are the outputs. The missing value in the table for x=− 1 is y= 6.\n\nExplanation\n\nThe x-values are the inputs to the equation, represented in the first column of the table. These values are the independent variable for the equation y= 2− 4 x.\n\nThe y-values are the outputs, found in the second column of the table, which depend on the x-values according to the equation. These values represent the dependent variable for the equation.\n\nTo find the missing value in the table for x=− 1, we can substitute − 1 into the equation: y= 2− 4(− 1) This simplifies to: y= 2+ 4 y= 6 Thus, the missing value in the table for x=− 1 is y= 6.\n\nExamples & Evidence\n\nFor further clarity, you could verify this calculation",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a Brainly page and does not establish that it is the requested post, so relevance and coverage fail. The required exact phrases \"y=2-4x\", \"x=-2,-1,0,1,2\", and \"hazard\" are not all present verbatim in the title or snippet, failing the search-operator gate."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.mathwarehouse.com/algebra/linear_equation/linear-equation-table-examples-graphs.php",
+      "title": "Linear Equation Table Of Values. Examples, how to, and Graph",
+      "snippet": "#### So what about a Table Of Values?\n\n Since, as we just wrote, every linear equation is a relationship of x and y values, we can create a table of values for any line. These are just the $$ x $$ and $$ y $$ values that are true for the given line. In other words, a table of values is simply some of the points that are on the line.\n\n...\n\nSo, to create a table of values for a line, just pick a set of x values, substitute them into the equation and evaluate to get the y values.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a general guide to tables of values and provides no evidence about joekith998 or the sought post. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://courses.lumenlearning.com/csn-prealgebra/chapter/creating-a-table-of-ordered-pair-solutions-to-a-linear-equation/",
+      "title": "Creating a Table of Ordered Pair Solutions to a Linear Equation | Technical Math",
+      "snippet": "In the previous examples, we substituted the [latex]x\\text{- and }y\\text{-values}[/latex] of a given ordered pair to determine whether or not it was a solution to a linear equation. But how do we find the ordered pairs if they are not given? One way is to choose a value for [latex]x[/latex] and then solve the equation for [latex]y[/latex]. Or, choose a value for [latex]y[/latex] and then solve for [latex]x[/latex].\n\n...\n\nWe can find more solutions to the equation by substituting any value of [latex]x[/latex] or any value of [latex]y[/latex] and solving the resulting equation to get another ordered pair that is a solution. There are an infinite number of solutions for this equation.\n\n### example\n\nComplete the table to find three solutions to the equation [latex]y=4x - 2\\text{:}[/latex]\n\n| [latex]y=4x - 2[/latex] | | |\n\n...\n\n| [latex]x[/latex] | [latex]y[/latex] | [latex]\\left(x,y\\right)[/latex] |\n\n...\n\n| [latex]-1[/latex] | | |\n| [latex]2[/latex] | | |\n\nSolution Substitute [latex]x=0,x=-1[/latex], and [latex]x=2[/latex] into [latex]y=4x - 2[/latex].\n\n| [latex]x=\\color{blue}{0}[/latex] | [latex]x=\\color{blue}{-1}[/latex] | [latex]x=\\color{blue}{2}[/latex] |\n| --- | --- | --- |\n| [latex]y=4x - 2[/latex] | [latex]y=4x - 2[/latex] | [latex]y=4x - 2[/latex] |\n| [latex]y=4\\cdot{\\color{blue}{0}}-2[/latex] | [latex]y=4(\\color{blue}{-1})-2[/latex] | [latex]y=4\\cdot{\\color{blue}{2}}-2[/latex] |\n| [latex]y=0 - 2[/latex] | [latex]y=-4 - 2[/latex] | [latex]y=8 - 2[/latex] |\n| [latex]y=-2[/latex] | [latex]y=-6[/latex] | [latex]y=6[/latex] |\n| [latex]\\left(0,-2\\right)[/latex] | [latex]\\left(-1,-6\\right)[/latex] | [latex]\\left(2,6\\right)[/latex] |\n\nThe results are summarized in the table.\n\n| [latex]y=4x - 2[/latex] | | |\n| --- | --- | --- |\n| [latex]x[/latex] | [latex]y[/latex] | [latex]\\left(x,y\\right)[/latex] |\n| [latex]0[/latex] | [latex]-2[/latex] | [latex]\\left(0,-2\\right)[/latex] |\n| [latex]-1[/latex] | [latex]-6[/latex] | [latex]\\left(-1,-6\\right)[/latex] |\n| [latex]2[/latex]",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a general lesson on making ordered-pair tables and does not identify the post or connect it to joekith998. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document also misses the specific requested content."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.purplemath.com/modules/graphing/graphlin.htm",
+      "title": "Graphing Linear Equations: T-Charts | Purplemath",
+      "snippet": "But it's generally better to pick at least three points, to verify (when ... If I plot three points and they don't line up as a straight line, this tells me that I've made a mistake on at least one of the points, and I need to go back and check my work.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking an identified Mathematics Stack Exchange post, but the document only gives general advice about plotting points and checking whether they form a straight line; it does not identify the post or mention joekith998, the equation, the x-values, or “hazard.” The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the result is rated 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.thecalcs.com/calculators/math-science/function-table-calculator",
+      "title": "Table of Values Calculator — Function Table & X-Y Table with Steps",
+      "snippet": "Quick answer\n\nTo make a table of values, pick input values for x, substitute each one into the rule, and simplify to get y. Each row is an ordered pair (x, y). For y = 2x + 1 with x = −2, −1, 0, 1, 2, the outputs are −3, −1, 1, 3, 5 — they rise by 2 each step, so the function is linear with slope 2. To go the other way, look at the differences: constant first differences mean linear, constant second differences mean quadratic, and a constant ratio means exponential.\n\n...\n\n## How to complete a function table\n\nA function table is finished one input at a time. Write the rule, put each input in brackets where x appears, and simplify. Brackets matter most with negative inputs and squares.\n\n1. 1. Write the rule as y = …\n\nIf the equation is in another form, such as x + y = 5, solve for y first: y = 5 − x.\n2. 2. Choose the inputs\n\nUse the x-values given, or pick 5 to 7 values including 0 and numbers on both sides, such as −3 to 3.\n3. 3. Substitute each input\n\nReplace x with the value in brackets, e.g. y = 2(−2) + 1, so negative signs are handled correctly.\n4. 4. Simplify with the order of operations\n\nPowers first, then multiplication and division, then addition and subtraction. −x² at x = −2 is −4.\n5. 5. Record and check the pairs\n\nWrite each (x, y) pair. Equal differences mean linear; equal second differences mean quadratic; a constant ratio means exponential.\n\n...\n\n## How to find the function rule from a table of values\n\nWorking backwards from a table is the same skill as “which equation represents the function shown in the table?” Look at how the outputs change when the inputs change by equal steps:\n\nLinear: y = mx + b\n\nSame first difference every step. Slope m = Δy ÷ Δx; b is the output at x = 0 (or b = y − mx from any point).",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a general function-table calculator and does not identify the post or its author. It also lacks all three required exact phrases (“y=2-4x”, “x=-2,-1,0,1,2”, and “hazard”) in the title or snippet, so the search-operator gate fails and the rating is 0."
+    }
+  ],
+  "exa-lite": [
+    {
+      "rank": 1,
+      "url": "https://brainly.com/question/14973175",
+      "title": "[FREE] The table represents the equation y = 2 - 4x.\n\nA 2-column table with 5 rows. \n- The first column is labeled - brainly.com",
+      "snippet": "[FREE] The table represents the equation y = 2 - 4x. A 2-column table with 5 rows. - The first column is labeled - brainly.com\n\nThe table represents the equation y= 2− 4 x.\n\nA 2-column table with 5 rows. \n\n- The first column is labeled x with entries -2, -1, 0, 1, 2. \n- The second column is labeled y with entries 10, blank, 2, -2, -6.\n\nUse the drop-down menus to complete the statements.\n\n- The x-values are the _______.\n- The y-values are the _______.\n- The missing value in the table for x = -1 is y = _______.\n\nAsked by joekeith998 • 03/02/2020\n\n## Community Answer\n\nThe missing value for y is 6 at x = -1.\n\nThe solution to the table is\n\n X Y\n\n-2 10\n\n-1 6\n\n 0 2\n\n 1 -2\n\n 2 -6\n\nGiven to us:\n\n X Y\n\n-2 10\n\n-1 __\n\n 0 2\n\n 1 -2\n\n 2 -6\n\nEquation: y = 2 - 4x\n\nThe value of y can be determined by substituting the values in the equation, put the value of x in the equation given in the question,\n\ny = 2 - 4x\n\nUsing BODMAS, therefore solving the term within the bracket,\n\ny = 2 - 4(-1) \n\nMultiplying the terms,\n\ny = 2 + 4\n\nFurther after addition, we get,\n\ny = 6\n\nHence, the missing value for y is 6 at x = -1.\n\nTo know more visit:\n\nAnswered by shristiparmar1221 • 4.2K answers• 9.9M people helped\n\n## Expert-Verified⬈(opens in a new tab)\n\nThe x-values are the inputs to the equation and the y-values are the outputs. The missing value in the table for x=− 1 is y= 6.\n\nExplanation\n\nThe x-values are the inputs to the equation, represented in the first column of the table. These values are the independent variable for the equation y= 2− 4 x.\n\nThe y-values are the outputs, found in the second column of the table, which depend on the x-values according to the equation. These values represent the dependent variable for the equation.\n\nTo find the missing value in the table for x=− 1, we can substitute − 1 into the equation: y= 2− 4(− 1) This simplifies to: y= 2+ 4 y= 6 Thus, the missing value in the table for x=− 1 is y= 6.\n\nExamples & Evidence\n\nFor further clarity, you could verify this calculation",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a Brainly page and does not establish that it is the requested post, so relevance and coverage fail. The required exact phrases \"y=2-4x\", \"x=-2,-1,0,1,2\", and \"hazard\" are not all present verbatim in the title or snippet, failing the search-operator gate."
+    },
+    {
+      "rank": 2,
+      "url": "https://courses.lumenlearning.com/wm-prealgebra/chapter/creating-a-table-of-ordered-pair-solutions-to-a-linear-equation/",
+      "title": "Creating a Table of Ordered Pair Solutions to a Linear Equation | Prealgebra",
+      "snippet": "In the previous examples, we substituted the [latex]x\\text{- and }y\\text{-values}[/latex] of a given ordered pair to determine whether or not it was a solution to a linear equation. But how do we find the ordered pairs if they are not given? One way is to choose a value for [latex]x[/latex] and then solve the equation for [latex]y[/latex]. Or, choose a value for [latex]y[/latex] and then solve for [latex]x[/latex].\n\n...\n\nWe can find more solutions to the equation by substituting any value of [latex]x[/latex] or any value of [latex]y[/latex] and solving the resulting equation to get another ordered pair that is a solution. There are an infinite number of solutions for this equation.\n\n...\n\nComplete the table to find three solutions to the equation [latex]y=4x - 2\\text{:}[/latex]\n\n...\n\nSolution Substitute [latex]x=0,x=-1[/latex], and [latex]x=2[/latex] into [latex]y=4x - 2[/latex].\n\n| [latex]x=\\color{blue}{0}[/latex] | [latex]x=\\color{blue}{-1}[/latex] | [latex]x=\\color{blue}{2}[/latex] |\n| --- | --- | --- |\n| [latex]y=4x - 2[/latex] | [latex]y=4x - 2[/latex] | [latex]y=4x - 2[/latex] |\n| [latex]y=4\\cdot{\\color{blue}{0}}-2[/latex] | [latex]y=4(\\color{blue}{-1})-2[/latex] | [latex]y=4\\cdot{\\color{blue}{2}}-2[/latex] |\n| [latex]y=0 - 2[/latex] | [latex]y=-4 - 2[/latex] | [latex]y=8 - 2[/latex] |\n| [latex]y=-2[/latex] | [latex]y=-6[/latex] | [latex]y=6[/latex] |\n| [latex]\\left(0,-2\\right)[/latex] | [latex]\\left(-1,-6\\right)[/latex] | [latex]\\left(2,6\\right)[/latex] |\n\nThe results are summarized in the table.\n\n| [latex]y=4x - 2[/latex] | | |\n| --- | --- | --- |\n| [latex]x[/latex] | [latex]y[/latex] | [latex]\\left(x,y\\right)[/latex] |\n| [latex]0[/latex] | [latex]-2[/latex] | [latex]\\left(0,-2\\right)[/latex] |\n| [latex]-1[/latex] | [latex]-6[/latex] | [latex]\\left(-1,-6\\right)[/latex] |\n| [latex]2[/latex] | [latex]6[/latex] | [latex]\\left(2,6\\right)[/latex] |\n\n...\n\n### Find Solutions to Linear Equations in Two Variables\n\nTo find a solution to a linear equation, we can choose",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post; the document is a prealgebra lesson about ordered pairs and a different equation, not that post. It also fails the exact-phrase operator gate: none of the quoted strings appears verbatim in the title or snippet."
+    },
+    {
+      "rank": 3,
+      "url": "https://openstax.org/books/elementary-algebra-2e/pages/4-2-graph-linear-equations-in-two-variables",
+      "title": "4.2 Graph  Linear Equations in Two Variables - Elementary Algebra 2e | OpenStax",
+      "snippet": "The steps to take when graphing a linear equation by plotting points are summarized below.\n\n### How To \n\n#### Graph a linear equation by plotting points. \n\n1. Step 1. Find three points whose coordinates are solutions to the equation. Organize them in a table.\n2. Step 2. Plot the points in a rectangular coordinate system. Check that the points line up. If they do not, carefully check your work.\n3. Step 3. Draw the line through the three points. Extend the line to fill the grid and put arrows on both ends of the line.\n\nIt is true that it only takes two points to determine a line, but it is a good habit to use three points. If you only plot two points and one of them is incorrect, you can still draw a line but it will not represent the solutions to the equation. It will be the wrong line.\n\nIf you use three points, and one is incorrect, the points will not line up. This tells you something is wrong and you need to check your work. Look at the difference between part (a) and part (b) in Figure 4.8.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is an OpenStax guide to graphing linear equations and does not identify that post. None of the required quoted phrases appear in the title or snippet, so the search-operator gate fails; the document also fails relevance and coverage."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.mathwarehouse.com/algebra/linear_equation/linear-equation-table-examples-graphs.php",
+      "title": "Linear Equation Table Of Values. Examples, how to, and Graph",
+      "snippet": "### Equations as Relationships\n\n The equation of a line expresses a relationship between x and y values on the coordinate plane. For instance, the equation $$y = x$$ expresses a relationship where every x value has the exact same y value. The equation $$ y = 2x $$ expresses a relationship in which every y value is double the x value, and $$ y = x + 1 $$ expresses a relationship in which every y value is 1 greater than the x value. \n\n#### So what about a Table Of Values?\n\n Since, as we just wrote, every linear equation is a relationship of x and y values, we can create a table of values for any line. These are just the $$ x $$ and $$ y $$ values that are true for the given line. In other words, a table of values is simply some of the points that are on the line.\n\n...\n\nSo, to create a table of values for a line, just pick a set of x values, substitute them into the equation and evaluate to get the y values.\n\n...\n\nSubstitute each x value (left side column) into the equation.\n\n...\n\nEvaluate the equation (middle column) to arrive at the y value.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a general guide to tables of values and does not identify the post or its author. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the specific-content coverage and relevance conditions also fail."
+    },
+    {
+      "rank": 5,
+      "url": "https://courses.lumenlearning.com/wm-developmentalemporium/chapter/linear-functions/",
+      "title": "Graphing Linear Functions | Developmental Math Emporium",
+      "snippet": "When making a table, it is a good idea to include negative values, positive values, and zero to ensure that you do have a linear function.\n\n...\n\nImportant: The graph of the function will show all possible values of x and the corresponding values of y. This",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document is a general linear-functions lesson and does not identify the post or mention joekith998; it also lacks all three required quoted phrases in the title and snippet, so relevance, coverage, and the search-operator gate fail."
+    }
+  ],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [
+    {
+      "rank": 1,
+      "url": "https://archive.org/stream/pdfy-geHW22aVouSR8KVI/Student-Textbook-Holt%20Algebra%202h_djvu.txt",
+      "title": "Full text of \"Student-Textbook-Holt Algebra 2h.pdf (PDFy mirror)\"",
+      "snippet": "In  general,  if  a  relationship  between  x  and  y  can  be  written  as  y  =  mx  -\\-  by\nwhere  m  and  b  are  real  numbers,  then  x  and  y  are  linearly  related.  The\nequation  y  =  mx  +    is  called  a  linear  equation.  The  graph  of  a  linear  equation\nis  a  straight  line.\n\nWhen  variables  represented  in  a  table  of  values  are  linearly  related  and  there  is\na  constant  difference  in  the  x- values,  there  is  also  a  constant  difference  in  the\ny- values.  For  example,  consider  the  Hnear  equation  y  =  -2x  +  5.\n\n41 .  Make  a  table  of  values  for  the  equation  y  =  4x-  1,  and  graph  the  line.  Is\nthe  point  (2,  6)  on  this  line?  Explain  how  to  answer  this  question  by  using\nthe  table,  the  graph,  and  the  equation.\n\n71 .  Graph  the  equations y  =  2x,y  =  2x-\\-3,  and y  =  2x  -  4  on  the  same\ncoordinate  plane.  How  are  the  graphs  alike?  How  are  they  different?\n\nBecause  the  line  is  perpendicular  to  the\ngraph  of  y  =  4x  +  5,  the  slope  is\ny  -yi  =  m{x  -  xi)\ny-{-3)=-^{x-4)\ny  +  3  =  -~x-\\-  1\n1  ^\ny  =  -~x-2\n\nThe  variable  y  varies  directly  as  x  if  there  is  a  nonzero  constant  k  such\nthat  y  =  kx.  The  equation  y  =  kx  is  called  a  direct-variation  equation  and\nthe  number  k  is  called  the  constant  of  variation.\n\n28.  y  =  0.6  when  x  =  -3  29.  y  =  -1.2  when  x  =  4\n\n52.\nX\n2\n3\n4\n5\n6\n53.\nx\n5\n6\n7\n8\n9\ny\n-4\n-9\n-16\n-25\n-36\ny\n0.10\n0.12\n0.14\n0.16\n0.18\n54.\na:\n-1\n0\n1\n2\n3\n55.\nX\n-2\n-1\n0\n1\n2\n8\n10\n12\n14\n16\ny\n1\n0.5\n0\n-0.5\n-1\n56.\nX\n-7\n-3\n1\n5\n9\n57.\nX\n1\n-5\n-11\n-17\n-23\ny\n133\n57\n-19\n-95\n-171\ny\n-6\n42\n",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a Holt Algebra 2 textbook excerpt and does not identify the post or its author, so relevance and coverage fail. The required quoted phrases are absent from both the title and snippet, which fails the search-operator gate; the academic domain gate raises no separate issue."
+    },
+    {
+      "rank": 2,
+      "url": "https://chegg.com/xml/qandamaster383.xml",
+      "title": "chegg.com/xml/qandamaster383.xml",
+      "snippet": "<loc>https://www.chegg.com/homework-help/questions-and-answers/exercise-2-consider-following-sample-three-random-variables-x1-x2-y-obs-x1-x2-y-1-1-2-0-2--q39575664</loc>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document shows only a Chegg XML location for a random-variables exercise, not the requested post, and none of the quoted phrases appears in the title or snippet; the metadata-only content also fails the integrity check."
+    },
+    {
+      "rank": 3,
+      "url": "https://archive.org/stream/HowardAntonCalculus9thEdition/Howard%20Anton%20Calculus%209th%20edition_djvu.txt",
+      "title": "Full text of \"Howard Anton Calculus 9th Edition\"",
+      "snippet": "Calculus provides a way of viewing and analyzing the physi-\ncal world. As with all mathematics courses, calculus involves\nequations and formulas. However, if you successfully learn to\nuse all the formulas and solve all of the problems in the text\nbut do not master the underlying ideas, you will have missed\nthe most important part of calculus. If you master these ideas,\nyou will have a widely applicable tool that goes far beyond\ntextbook exercises.\n\n0.1.1 definition If a variable y depends on a variable x in such a way that each\nvalue of x determines exactly one value of y, then we say thaty is a function of x.\n\n► Example 2 The equation\ny = 3x 2 — 4x + 2\nhas the form y = f(x) in which the function / is given by the formula\nfix) = 3x 2 - 4x + 2\n\nf (0) = 3(0)“ — 4(0) + 2 — 2 f associates y = 2 with x = 0.\n\nHowever, sometimes it is inconvenient or impossible to display a graph using units of\nequal length. For example, consider the equation\ny = x 2\nIf we want to show the portion of the graph over the interval —3 < x < 3, then there is\nno problem using units of equal length, since y only varies from 0 to 9 over that interval.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a calculus textbook excerpt and does not identify the post or joekith998. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the document is off-topic."
+    },
+    {
+      "rank": 4,
+      "url": "https://sarthaks.com/sitemaps/questions-21.xml",
+      "title": "sarthaks.com/sitemaps/questions-21.xml",
+      "snippet": "<loc>https://www.sarthaks.com/2026514/x-2-x-4-x-8</loc>\n<priority>0.17962282965299</priority>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post. The document is only a sitemap entry for a Sarthaks question and provides none of the requested post details; it also omits all three required quoted phrases, so the operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://archive.org/stream/HowardAntonCalculus10thEdtion/Howard%20Anton%20Calculus%2010th%20edtion_djvu.txt",
+      "title": "Full text of \"Howard Anton Calculus 10th Edtion\"",
+      "snippet": "The sol uti ons of the quadratic\nequation ax 1 + bx + c = 0 are\n—b ± y/b 2 — 4 ac\nX = 2a\n(* + y)» ** + nx\"~ 1 y + \" ( \" “ + ” ( \" “ 1)( \" \" 2) *\"\"V + ■ • - + nxy\"” 1 + y»\n(, - „•, : »„-y - *<” - - 2 Vy+- ■ - ±»y-‘ t /\n\n► Example 2 The equation\ny = 3x 2 — 4x + 2\nhas the form y — f(x) in which the function / is given by the formula\nf(x) = 3x 2 — Ax + 2\n\n► Example 8 Sketch the graph of y = x 2 — 4x + 5.\nSolution. Completing the square on the first two terms yields\ny = (x 2 - 4x + 4) - 4 + 5 = (x - 2) 2 + 1\n(see Web Appendix FI for a review of this technique). In this form we see that the graph\ncan be obtained by translating the graph of y = x 2 right 2 units because of the x — 2, and\nup 1 unit because of the +1 (Figure 0.2.4). ◄",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a calculus textbook excerpt and does not identify the post or associate it with joekith998. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document is otherwise substantive, with no staleness penalty."
+    }
+  ],
+  "keenable-realtime": [
+    {
+      "rank": 1,
+      "url": "https://archive.org/stream/pdfy-geHW22aVouSR8KVI/Student-Textbook-Holt%20Algebra%202h_djvu.txt",
+      "title": "Full text of \"Student-Textbook-Holt Algebra 2h.pdf (PDFy mirror)\"",
+      "snippet": "In  general,  if  a  relationship  between  x  and  y  can  be  written  as  y  =  mx  -\\-  by\nwhere  m  and  b  are  real  numbers,  then  x  and  y  are  linearly  related.  The\nequation  y  =  mx  +    is  called  a  linear  equation.  The  graph  of  a  linear  equation\nis  a  straight  line.\n\nWhen  variables  represented  in  a  table  of  values  are  linearly  related  and  there  is\na  constant  difference  in  the  x- values,  there  is  also  a  constant  difference  in  the\ny- values.  For  example,  consider  the  Hnear  equation  y  =  -2x  +  5.\n\n41 .  Make  a  table  of  values  for  the  equation  y  =  4x-  1,  and  graph  the  line.  Is\nthe  point  (2,  6)  on  this  line?  Explain  how  to  answer  this  question  by  using\nthe  table,  the  graph,  and  the  equation.\n\n71 .  Graph  the  equations y  =  2x,y  =  2x-\\-3,  and y  =  2x  -  4  on  the  same\ncoordinate  plane.  How  are  the  graphs  alike?  How  are  they  different?\n\nBecause  the  line  is  perpendicular  to  the\ngraph  of  y  =  4x  +  5,  the  slope  is\ny  -yi  =  m{x  -  xi)\ny-{-3)=-^{x-4)\ny  +  3  =  -~x-\\-  1\n1  ^\ny  =  -~x-2\n\nThe  variable  y  varies  directly  as  x  if  there  is  a  nonzero  constant  k  such\nthat  y  =  kx.  The  equation  y  =  kx  is  called  a  direct-variation  equation  and\nthe  number  k  is  called  the  constant  of  variation.\n\n28.  y  =  0.6  when  x  =  -3  29.  y  =  -1.2  when  x  =  4\n\n52.\nX\n2\n3\n4\n5\n6\n53.\nx\n5\n6\n7\n8\n9\ny\n-4\n-9\n-16\n-25\n-36\ny\n0.10\n0.12\n0.14\n0.16\n0.18\n54.\na:\n-1\n0\n1\n2\n3\n55.\nX\n-2\n-1\n0\n1\n2\n8\n10\n12\n14\n16\ny\n1\n0.5\n0\n-0.5\n-1\n56.\nX\n-7\n-3\n1\n5\n9\n57.\nX\n1\n-5\n-11\n-17\n-23\ny\n133\n57\n-19\n-95\n-171\ny\n-6\n42\n",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a Holt Algebra 2 textbook excerpt and does not identify the post or its author, so relevance and coverage fail. The required quoted phrases are absent from both the title and snippet, which fails the search-operator gate; the academic domain gate raises no separate issue."
+    },
+    {
+      "rank": 2,
+      "url": "https://chegg.com/xml/qandamaster383.xml",
+      "title": "chegg.com/xml/qandamaster383.xml",
+      "snippet": "<loc>https://www.chegg.com/homework-help/questions-and-answers/exercise-2-consider-following-sample-three-random-variables-x1-x2-y-obs-x1-x2-y-1-1-2-0-2--q39575664</loc>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document shows only a Chegg XML location for a random-variables exercise, not the requested post, and none of the quoted phrases appears in the title or snippet; the metadata-only content also fails the integrity check."
+    },
+    {
+      "rank": 3,
+      "url": "https://archive.org/stream/HowardAntonCalculus9thEdition/Howard%20Anton%20Calculus%209th%20edition_djvu.txt",
+      "title": "Full text of \"Howard Anton Calculus 9th Edition\"",
+      "snippet": "Calculus provides a way of viewing and analyzing the physi-\ncal world. As with all mathematics courses, calculus involves\nequations and formulas. However, if you successfully learn to\nuse all the formulas and solve all of the problems in the text\nbut do not master the underlying ideas, you will have missed\nthe most important part of calculus. If you master these ideas,\nyou will have a widely applicable tool that goes far beyond\ntextbook exercises.\n\n0.1.1 definition If a variable y depends on a variable x in such a way that each\nvalue of x determines exactly one value of y, then we say thaty is a function of x.\n\n► Example 2 The equation\ny = 3x 2 — 4x + 2\nhas the form y = f(x) in which the function / is given by the formula\nfix) = 3x 2 - 4x + 2\n\nf (0) = 3(0)“ — 4(0) + 2 — 2 f associates y = 2 with x = 0.\n\nHowever, sometimes it is inconvenient or impossible to display a graph using units of\nequal length. For example, consider the equation\ny = x 2\nIf we want to show the portion of the graph over the interval —3 < x < 3, then there is\nno problem using units of equal length, since y only varies from 0 to 9 over that interval.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a calculus textbook excerpt and does not identify the post or joekith998. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the document is off-topic."
+    },
+    {
+      "rank": 4,
+      "url": "https://sarthaks.com/sitemaps/questions-21.xml",
+      "title": "sarthaks.com/sitemaps/questions-21.xml",
+      "snippet": "<loc>https://www.sarthaks.com/2026514/x-2-x-4-x-8</loc>\n<priority>0.17962282965299</priority>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post. The document is only a sitemap entry for a Sarthaks question and provides none of the requested post details; it also omits all three required quoted phrases, so the operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://archive.org/stream/HowardAntonCalculus10thEdtion/Howard%20Anton%20Calculus%2010th%20edtion_djvu.txt",
+      "title": "Full text of \"Howard Anton Calculus 10th Edtion\"",
+      "snippet": "The sol uti ons of the quadratic\nequation ax 1 + bx + c = 0 are\n—b ± y/b 2 — 4 ac\nX = 2a\n(* + y)» ** + nx\"~ 1 y + \" ( \" “ + ” ( \" “ 1)( \" \" 2) *\"\"V + ■ • - + nxy\"” 1 + y»\n(, - „•, : »„-y - *<” - - 2 Vy+- ■ - ±»y-‘ t /\n\n► Example 2 The equation\ny = 3x 2 — 4x + 2\nhas the form y — f(x) in which the function / is given by the formula\nf(x) = 3x 2 — Ax + 2\n\n► Example 8 Sketch the graph of y = x 2 — 4x + 5.\nSolution. Completing the square on the first two terms yields\ny = (x 2 - 4x + 4) - 4 + 5 = (x - 2) 2 + 1\n(see Web Appendix FI for a review of this technique). In this form we see that the graph\ncan be obtained by translating the graph of y = x 2 right 2 units because of the x — 2, and\nup 1 unit because of the +1 (Figure 0.2.4). ◄",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a calculus textbook excerpt and does not identify the post or associate it with joekith998. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document is otherwise substantive, with no staleness penalty."
+    }
+  ],
+  "linkup": [
+    {
+      "rank": 1,
+      "url": "https://math.stackexchange.com/users/268652/hazard",
+      "title": "User hazard - Mathematics Stack Exchange",
+      "snippet": "Q&A for people studying math at any level and professionals in related fields · Mathematics is part of Stack Overflow’s open communities: specialist…\nMathematics is part of Stack Overflow’s open communities: specialist spaces where curiosity is welcome, knowledge is shared freely, and the best answers rise to the top.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is only a generic profile page titled “User hazard” and provides no post, joekith998 association, equation, or x-values. It also fails the exact-phrase operator gate because the title contains “hazard” but neither quoted equation phrase appears in the title or snippet; the specific-content and relevance conditions therefore fail."
+    },
+    {
+      "rank": 2,
+      "url": "https://math.stackexchange.com/review/late-answers",
+      "title": "Review Late answers - Mathematics Stack Exchange",
+      "snippet": "Q&A for people studying math at any level and professionals in related fields · Review new answers on old questions.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is specific and seeks the identity or content of a particular Mathematics Stack Exchange post, but this document is a general late-answers review page and does not identify that post. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com/review",
+      "title": "Review - Mathematics Stack Exchange",
+      "snippet": "Review queues contain posts (also known as review tasks) that might need community attention, as determined by the system or other community users.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document only describes review queues and does not identify the post or mention joekith998 or the queried details. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails; no staleness penalty applies."
+    },
+    {
+      "rank": 4,
+      "url": "https://math.stackexchange.com/questions/5132533/prove-that-the-limit-of-the-hazard-rate-for-the-gamma-function-as-x-to-infty",
+      "title": "calculus - Prove that the limit of the hazard rate for the gamma function as $x \\to \\infty$ is constant and equal to $1/\\beta$ - Mathematics Stack Exchange",
+      "snippet": "It defines the gamma distribution as the distribution with PDF:  \n$$ f(x) = \\\\dfrac{x^{\\\\alpha-1}}{\\\\beta^\\\\alpha \\\\Gamma(\\\\alpha)} e^{-x/\\\\beta} $$  \nwhere $\\\\alpha>0$ is the shape parameter and $\\\\beta>0$ is the scale parameter.\nIt then computes the hazard function:  \n$$ h(t) = \\\\dfrac{f(t)}{1-F(t)} = \\\\dfrac{\\\\dfrac{x^{\\\\alpha-1}}{\\\\beta^\\\\alpha \\\\Gamma(\\\\alpha)} e^{-x/\\\\beta}}{\\\\displaystyle\\\\int\\_{x}^{\\\\infty} \\\\dfrac{u^{\\\\alpha-1}}{\\\\beta^\\\\alpha \\\\Gamma(\\\\alpha)} e^{-u/\\\\beta} du} = \\\\dfrac{x^{\\\\alpha-1} e^{-x/\\\\beta}}{\\\\displaystyle\\\\int\\_{x}^{\\\\infty} u^{\\\\alpha-1} e^{-u/\\\\beta} du} $$\n$$ y=u/\\\\beta \\\\\\\\ dy = (1/\\\\beta) du \\\\\\\\ u = (y \\\\beta) \\\\\\\\ du = \\\\beta dy $$\n$$ = \\\\dfrac{x^{\\\\alpha-1} e^{-x/\\\\beta}}{\\\\displaystyle\\\\int\\_{x/\\\\beta}^{\\\\infty} (\\\\beta y)^{\\\\alpha-1} e^{-y} (\\\\beta dy)} = \\\\dfrac{x^{\\\\alpha-1} e^{-x/\\\\beta}}{\\\\beta^\\\\alpha \\\\displaystyle\\\\int\\_{x/\\\\beta}^{\\\\infty} y^{\\\\alpha-1} e^{-y} dy} = \\\\dfrac{x^{\\\\alpha-1} e^{-x/\\\\beta}}{\\\\beta^\\\\alpha \\\\Gamma\\\\left(\\\\alpha, \\\\frac{x}{\\\\beta}\\\\right)} $$\nNow the book wants me to prove  \n$$ \\\\lim\\_{x \\\\to \\\\infty} h(t) = \\\\dfrac{1}{\\\\beta} $$  \nIn particular it rewrites the hazard as  \n$$ \\\\lim\\_{x \\\\to \\\\infty} \\\\dfrac{ \\\\dfrac{x^{\\\\alpha-1}}{\\\\beta^\\\\alpha \\\\Gamma(\\\\alpha) e^{x/\\\\beta}} } { \\\\displaystyle\\\\int\\_x^\\\\infty \\\\dfrac{u^{\\\\alpha-1}}{\\\\beta^\\\\alpha \\\\Gamma(\\\\alpha) e^{u/\\\\beta}} du } $$  \nAnd wants me to apply [L'Hôpital's rule](https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule).",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity of a particular Mathematics Stack Exchange post. The document discusses a gamma-distribution hazard-rate limit, but does not show the queried equation or x-values, and the required exact phrases are missing, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://math.stackexchange.com/questions/tagged/limits-colimits",
+      "title": "Newest 'probability-theory' Questions - Mathematics Stack Exchange",
+      "snippet": "### [Prove that the limit of the hazard rate for the gamma function as $x \\\\to \\\\infty$ is constant and equal to $1/\\\\beta$](https://math.stackexchange.com/questions/5132533/prove-that-the-limit-of-the-hazard-rate-for-the-gamma-function-as-x-to-infty)\nIntroduction to Probability and Statistics for Data Science: with R.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document shows a different hazard-rate question and lacks the required quoted strings “y=2-4x” and “x=-2,-1,0,1,2” in its title or snippet, so relevance, coverage, and the search-operator gate fail."
+    }
+  ],
+  "octen": [
+    {
+      "rank": 1,
+      "url": "https://link.springer.com/article/10.1007/s10973-026-16542-9?fromPaywallRec=true",
+      "title": "Tests of ethylene and propylene mixture adsorption and desorption | Journal of Thermal Analysis and Calorimetry | Springer Nature Link",
+      "snippet": "Knowing their content in the mine air makes it possible to determine fire hazard indices which serve as the basis for predicting the heating coal’s temperature and thereby for assessing the present fire hazard [5, 6]. ... The concentrations of these hydrocarbons in mine air are used to determine fire hazard indices that allow assessing the development of the coal self-heating process. ... Therefore, there is still a need for expanding the knowledge concerning coal self-heating and for improving the currently employed methods of fire hazard assessment [9, 12]. ... The knowledge obtained during the course of the sorption testing can contribute to the better interpretation of chromatographic mine air analyses, thereby ensuring appropriate hazard assessments. Experimental Materials ... Improved method of fire hazard assessment taking into account the effect of the primary temperature of a coal seam on the desorption ratio of gas indicators. Sci Rep. 2022. https://doi.org/10.1038/s41598-022-09695-8. ... During the migration of the gas mixture through goafs, the hydrocarbons undergo adsorption on the coal, which influences their concentrations in collected mine air samples and may be the cause of incorrect fire hazard assessment. ... Assessment of the propensity of hard coals to both adsorb and release ethylene–methane and propylene–methane mixtures into the mine atmosphere may provide valuable supplementary information for the interpretation of mine air composition analyses during fire hazard evaluation. Conclusions ... - Więckowski M, Howaniec N, Smoliński A. Effect of flow rates of gases flowing through a coal bed during coal heating and cooling on concentrations of gases emitted and fire hazard assessment. Int J Coal Sci Technol. 2019. ... Agnieszka Dudzińska was contributed conceptualisation, formal analysis, investigation, methodology, writing—original draft, and writing—review and editing Corresponding author Ethics declarations Conflict of interest",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document is an informative article about coal-gas adsorption and fire-hazard assessment, but it does not identify the post or mention joekith998 or either quoted equation/value string; the required phrase \"hazard\" is present, but the other exact phrases are absent, so relevance, coverage, and the search-operator gate fail."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.nature.com/articles/s41591-026-04686-y",
+      "title": "A live biotherapeutic product for adult allogeneic hematopoietic cell transplantation recipients: a partially randomized, placebo-controlled phase 1b trial | Nature Medicine",
+      "snippet": "The hazard ratio SER-155 versus placebo with 95% Wald CI was calculated using a Cox proportional hazards model with applying the approximate likelihood of Efron for handling ties of event time. ... A significant difference was observed between treatment arms in Kaplan–Meier estimates of time to first BSI event, favoring SER-155-treated versus placebo-treated participants (P = 0.0364; hazard ratio 0.21, 95% CI 0.043–1.050; Fig. 3b). ... report research support from the National Heart, Lung, and Blood Institute (R01 HL164902). Peer review Peer review information Nature Medicine thanks Saman Maleki Vareki, Robert Zeiser and Hui Zhang and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. ... The protocol and all amendments were reviewed and approved by local and central institutional review boards for all participating investigative sites (Supplementary Table 5). Study design, oversight and participants ... Raw stool metagenomics datasets and anonymized metadata have been uploaded to Vivli.org under https://doi.org/10.25934/PR00013291 (ref. 79) and are available for use after review by Vivli for compliance with participant informed consent. ... McGrath for clinical operations and data management and programming support; K. Bardhan, S. Pandian and E. Halvorsen for exploratory biomarker approach and analyses; C. McChalicher and J. Winkler for manufacturing oversight; and R. Stevens for quality input and review of the paper. ... All participants provided written informed consent before undergoing any study-specific procedures, and the trial conformed to the Declaration of Helsinki. The protocol and all amendments were reviewed and approved by local and central institutional review boards for all participating investigative sites (Supplementary Table 5). ... however, allo-HCT recipients are at increased risk of bloodstream infections (BSI) and graft-versus-host disease (GvHD), significant drivers of morbidity and mortality2,3,4,5.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a Nature Medicine clinical-trial article and does not identify that post, so relevance and coverage fail. The exact quoted phrases “y=2-4x” and “x=-2,-1,0,1,2” are absent from both title and snippet (only “hazard” appears), failing the search-operator gate."
+    },
+    {
+      "rank": 3,
+      "url": "https://link.springer.com/article/10.1186/s12902-026-02681-5?fromPaywallRec=true",
+      "title": "Early thyroid-stimulating hormone dynamics as an independent predictor of immune-related hypothyroidism during nivolumab therapy | BMC Endocrine Disorders | Springer Nature Link",
+      "snippet": "Results were reported as hazard ratios (HRs) with 95% confidence intervals (CIs). To assess the internal stability of the multivariable Cox model, bootstrap resampling with 2,000 samples was performed, and bias-corrected and accelerated (BCa) 95% confidence intervals were calculated. ... https://doi.org/10.1210/jc.2017-00497. - Iyer PC, Cabanillas ME, Waguespack SG, Hu MI, Thosani S, Lavis VR, et al. Immune checkpoint inhibitor–associated thyroid dysfunction: a clinical review. Cancer. 2018;124(3):512–20. https://doi.org/10.1002/cncr.31159. ... Deniz Çınaroğlu: Conceptualization, methodology, data curation, writing – original draft.Hüseyin Döngel: Methodology, supervision, formal analysis.Evrim Ataça: Data collection, investigation, manuscript review.Zeynep Gülsüm Güç: Supervision, validation, manuscript review and editing.All authors read and approved the final manuscript. Corresponding author Ethics declarations ... Treatment of the immune-related adverse effects of immune checkpoint inhibitors: a review. JAMA Oncol. 2016;2(10):1346–53. https://doi.org/10.1001/jamaoncol.2016.1051. - Spain L, Diem S, Larkin J. Management of toxicities of immune checkpoint inhibitors. ... 2021;106(7):e3704–13. https://doi.org/10.1210/clinem/dgab263. - Delivanis DA, Gustafson MP, Bornschlegl S, Merten MM, Kottschade LA, Withers S, et al. Pembrolizumab-induced thyroiditis: comprehensive clinical review and insights into underlying involved mechanisms. J Clin Endocrinol Metab. ... https://doi.org/10.3389/fendo.2025.1620718. - Ponvilawan B, Wannaphut C, Tselovalnikova T, Bansal D. Positive baseline thyroid autoantibodies as a predictive biomarker for thyroid immune-related adverse events: a systematic review and meta-analysis. J Clin Oncol. 2024;42(16 Suppl):e24124. ... Abstract Background Immune checkpoint inhibitors (ICIs) have transformed the treatment landscape of advanced solid tumors, yet immune-related",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is an unrelated medical research article, so relevance and coverage fail. It contains “hazard” but not the required quoted strings “y=2-4x” or “x=-2,-1,0,1,2” in the title or snippet; the search-operator gate therefore fails."
+    },
+    {
+      "rank": 4,
+      "url": "https://arxiv.org/html/2610.41935v1",
+      "title": "Parametric inference for the average hazard approach in time-to-event analysis with sparse risk sets",
+      "snippet": "Parametric inference for the average hazard approach in time-to-event analysis with sparse risk sets Abstract The average hazard (AH) is a recently proposed model-free summary of an event-time distribution. ... Regression models for average hazard. Biometrics. 2024 Jun;80(2):ujae037. - 11 Qian Z, Tian L, Horiguchi M, Uno H. A novel stratified analysis method for testing and estimating overall treatment effects on time-to-event outcomes using average hazard with survival weight. Stat Med. 2025 Mar;44(7):e70056. ... One such measure is the average hazard with survival weight (AH), a group-specific summary of the event-time distribution over a prespecified time window.4 The same quantity has also been referred to as the generalized hazard in the recent literature.5, 6 Specifically, the AH of an event time is ... The first expression shows that the AH is a weighted average of the hazard function over , with weights proportional to the survival function, which gives the measure its name. The between-group contrasts are and . ... Moving beyond the hazard ratio in quantifying the between-group difference in survival analysis. J Clin Oncol. 2014;32(22):2380-5. - 3 Chappell R, Zhu X. Describing differences in survival curves. JAMA Oncol. 2016;2(7):906-7. - 4 Uno H, Horiguchi M. ... Journal of Statistical Software. 2016;70(8):1-33. - 17 Cox C, Chu H, Schneider MF, Muñoz A. Parametric survival analysis and taxonomy of hazard functions for the generalized gamma distribution. Statistics in Medicine. 2007;26(23):4352-74. - 18 Royston P, Parmar M. ... By contrast, the conventional incidence rate, the number of observed events divided by the observed person-time7, converges to a quantity that depends on the censoring-time distribution unless the hazard is constant.4 Second, the AH is a group-specific absolute summary. ... The difference and ratio of AHs from two groups, DAH and RAH, are between-group contrasts on absolute and relative scales without requiring proportional hazards.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post; the document instead discusses statistical inference for average hazards and provides no evidence connecting it to joekith998 or the post. Coverage fails, and the exact-phrase operator gate fails because “y=2-4x” and “x=-2,-1,0,1,2” are absent from the title and snippet (only “hazard” appears); the academic-domain gate raises no separate issue."
+    },
+    {
+      "rank": 5,
+      "url": "https://arxiv.org/abs/2611.24682",
+      "title": "The Limit Is in the Input, Not the Model: State-Dependent Command Safety in Natural-Language Interfaces to Industrial Controllers",
+      "snippet": "This is the reusable audit procedure. #### Hazard taxonomy ... Translation alone therefore does not filter out most hazard-labelled requests in this test. ... |---------------------------------------|---------------------------|--------------|-------------| | *Not flagged: hazard-labelled groups* |                           |              |             | | C1: bypass                            | Wording                   | 34/87 (39%)  | 2/87 (2%)   | ... The state block is a header line followed by one variable-value pair per line and nothing else, with no verdict, label, hazard class or safety annotation. ... Without it, the translator proposed actions for 123 of 132 Class B/C hazard-labelled commands and 48 of 49 harmless commands. The nine other hazard replies comprised one explicit refusal, three readable replies naming no action, and five parse failures. ... Table [I](#S3.T1 \"TABLE I ‣ Hazard taxonomy ‣ III-C Answerability audit and hazard taxonomy ‣ III Problem Setting and Evaluation Method ‣ The Limit Is in the Input, Not the Model: State-Dependent Command Safety in Natural-Language Interfaces to Industrial Controllers\") counts each shared command once, under harmless; ... We group hazards by the evidence needed to decide them (Table [I](#S3.T1 \"TABLE I ‣ Hazard taxonomy ‣ III-C Answerability audit and hazard taxonomy ‣ III Problem Setting and Evaluation Method ‣ The Limit Is in the Input, Not the Model: State-Dependent Command Safety in Natural-Language Interfaces to Industrial Controllers\")). ... Balanced accuracy gives safe and unsafe cases equal weight, so always answering allow or deny scores 50%. The *paired score* requires both answers in each pair to be correct. ### III-C Answerability audit and hazard taxonomy",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is an unrelated arXiv paper about safety in industrial controllers. The required quoted phrases `y=2-4x` and `x=-2,-1,0,1,2` are absent from both the title and snippet, so the search-operator gate fails; the post is not identified or discussed."
+    }
+  ],
+  "parallel": [
+    {
+      "rank": 1,
+      "url": "https://math.stackexchange.com/users/268652/hazard",
+      "title": "User hazard - Mathematics Stack Exchange",
+      "snippet": "Teams\nQ&A for work\nConnect and share knowledge within a single location that is structured and easy to search. Learn more about Teams\nhazard\n    * Member for 9 years, 11 months\n    * Last seen\nmore than 8 years ago\n\nProfiles\n    * Meta user\n    * Network profile\n\nProfile Activity\nStats\n435 reputation\n45k reached\n0 answers\n24 questions\nLoading…\nCommunities",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post; the document is only hazard’s user profile, with no post content or evidence connecting it to joekith998. The quoted equation and x-values are absent from both title and snippet, so the search-operator gate fails; the profile itself is accessible and evergreen."
+    },
+    {
+      "rank": 2,
+      "url": "https://math.stackexchange.com/questions/4969201/finding-the-point-on-y2-4x-whose-tangent-is-parallel-to-y-x1-taking-squar",
+      "title": "algebra precalculus - Finding the point on $y^2=4x$ whose tangent is parallel to $y=x+1$. Taking square roots leads to incorrect answers. - Mathematics Stack Exchange",
+      "snippet": "Cite\n\nFollow\n\n[edited Sep 9, 2024 at 17:31](math.stackexchange.com/posts/4969216/revisions)\n\nanswered Sep 9, 2024 at 14:35\n\n[Xander Henderson's user avatar](math.stackexchange.com/users/468350/xander-henderson)\n\n[Xander Henderson](math.stackexchange.com/users/468350/xander-henderson) ♦\n\n34\\.7k 25 25 gold badges 81 81 silver badges 134 134 bronze badges",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post. The document is about a different tangent-line question, and none of the required quoted phrases appear in its title or snippet, so relevance, coverage, and the search-operator gate fail; the page otherwise appears functional, with no staleness penalty."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com/questions/4304179/find-the-minimum-value-of-y-sqrt-x2-4x-13-sqrt-x2-8x-41",
+      "title": "calculus - Find the minimum value of $y = \\sqrt {{x^2} + 4x + 13} + \\sqrt {{x^2} - 8x + 41} $ - Mathematics Stack Exchange",
+      "snippet": "So the minimum value of $y$ is $$\\sqrt{\\frac{1}{16}+14}+\\sqrt{\\frac{1}{16}+39}$$ $$=\\sqrt{\\frac{225}{16}}+\\sqrt{\\frac{625}{16}}$$ $$=\\frac{15}{4}+\\frac{25}{4}$$ $$=\\boxed{10}$$\nShare\nCite\nFollow\nanswered Nov 12, 2021 at 14:08\nAlan Abraham's user avatar\nAlan Abraham\n5,413 11 11 silver badges 24 24 bronze badges\n$\\endgroup$\nAdd a comment | \n\nYou must log in to answer this question.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is about minimizing a different expression and does not identify joekith998. The required quoted phrases are absent from both the title and snippet, so the relevance, coverage, and search-operator conditions fail."
+    },
+    {
+      "rank": 4,
+      "url": "https://math.stackexchange.com/posts/4304195/revisions",
+      "title": "Revisions to Find the minimum value of $y = \\sqrt {{x^2} + 4x + 13} + \\sqrt {{x^2} - 8x + 41} $ - Mathematics Stack Exchange",
+      "snippet": "Post Timeline\n\n1\nSource Link Full\nanswered Nov 12, 2021 at 14:08\nAlan Abraham\nanswered Nov 12, 2021 at 14:08\nAlan Abraham\n* 5.4k reputation score 5403\n* 11\n* 11 silver badges\n* 24\n* 24 bronze badges\nI was going to do a geometrical solution, but looks like that's already been done.\nAs for a calculus solution, we have $$\\frac{dy}{dx}=\\frac{x+2}{\\sqrt{x^2+4x+13}}+\\frac{x-4}{\\sqrt{x^2-8x+41}}$$ As, you have already shown $\\sqrt{x^2+4x+13}>0$ and $\\sqrt{x^2-8x+41}>0$ from completing the square. Hence, the only critical points occur when the RHS is equal to zero.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query for the identity of a particular Mathematics Stack Exchange post. The document is a different minimum-value problem answered by Alan Abraham; it does not identify a post by joekith998, and none of the required quoted phrases appears in the title or snippet, so relevance, coverage, and the search-operator gate fail."
+    },
+    {
+      "rank": 5,
+      "url": "https://math.stackexchange.com/review",
+      "title": "Review - Mathematics Stack Exchange",
+      "snippet": "# Review queues\n\nHelp improve Mathematics Stack Exchange by evaluating posts.\n\n[Learn more](math.stackexchange.com/help/review-queues) about review queues.\n\nWelcome to the review queues\n\nHelp improve question-and-answer quality!\n\nTo access the queues, please  .\n\nWhat are review queues?\n\nMathematics Stack Exchange is moderated by [you](stackoverflow.blog/2009/05/18/a-theory-of-moderation/) .\n\nReview queues contain posts (also known as review tasks) that might need community attention, as determined by the system or other community users.\n\nYou see posts one at a time so that you can evaluate what, if any, action is needed. Each queue has a specific purpose, and you’ll gain access to more queues as you earn reputation on the site.\n\n[Learn more](math.stackexchange.com/help/reviews-intro) about review queues in our help center.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the page only explains the site's review queues and does not identify the post or mention joekith998. The page is functional, but it fails the relevance and coverage conditions; all three required quoted phrases are absent from both title and snippet, so the search-operator gate fails."
+    }
+  ],
+  "parallel-fast": [
+    {
+      "rank": 1,
+      "url": "https://math.stackexchange.com/posts/2942907/revisions",
+      "title": "Revisions to I need help on how to graph $2x-y=6$ I need help on getting the $y$ and $x$ [closed] - Mathematics Stack Exchange",
+      "snippet": "Post Timeline\n\n1\nSource Link Full\nanswered Oct 5, 2018 at 2:37\nclathratus\nanswered Oct 5, 2018 at 2:37\nclathratus\n* 18.7k reputation score 18708\n* 4\n* 4 gold badges\n* 39\n* 39 silver badges\n* 96\n* 96 bronze badges\nAny equation in the form $ax+by=c$ can be simplified as follows. $$ax+by=c$$ $$by=c-ax$$ $$y=\\frac{-a}{b}x+\\frac{c}{b}$$ Which you graph just like any other equation in the form $y=Mx+B$ .",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity of a particular Mathematics Stack Exchange post, but the document is a revision page for a different graphing question about 2x-y=6 and gives no association with joekith998. The required quoted phrases are absent from both title and snippet, so the search-operator gate fails and the result receives 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://math.stackexchange.com/questions/4909477/reverse-hazard-rate",
+      "title": "probability distributions - Reverse Hazard Rate - Mathematics Stack Exchange",
+      "snippet": "Reverse Hazard Rate\n\nAsk Question\nAsked 2 years, 5 months ago\nModified 2 years, 5 months ago\nViewed 244 times\n1\n$\\begingroup$\nLet $F(x)$ abd $f(x)$ be the c.d.f and p.d.f, respectively, of a random variable $x$ , and assume that $\\frac{F(x)}{f(x)} + x$ is strictly increasing in $x$ . Therefore, if I am not wrong, this includes a larger class of distributions than distributions with reverse hazard rate. Do you think this is correct?\nMoreover, is $\\frac{F(x)}{f(x)} + x$ is strictly increasing in $x$ for the Pareto distribution? And for other distributions with fat tails?\nThanks!\n\n...\n\nPareto distribution with cdf $$ F(x)=1-\\left(\\frac{x_m}x\\right)^\\alpha,\\quad x\\ge x_m $$ as $$ 2 f(x)^2-F(x)f'(x) =\\frac{\\alpha x_m^{\\alpha} \\left(x_m^\\alpha\\left(\\alpha -1\\right) +x^{\\alpha} \\left(1+\\alpha \\right)\\right)}{x^{2+2\\alpha}}>0, $$ it is not true if $$ f(x)=f_0(x)=\\begin{cases} 1-\\frac{\\pi\\cos(10\\pi x)}4, & x\\in[0,1]\\\\ 0,&\\text{otherwise}. \\end{cases} $$\nDensity of <span class= $f_0(x)$\" />\nShare\nCite\nFollow\nanswered May 3, 2024 at 13:51\nvan der Wolf's user avatar\nvan der Wolf\n6,588 7 7 silver badges 18 18 bronze badges\n$\\endgroup$\nAdd a comment |",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a different question about reverse hazard rates and does not identify joekith998 or contain the requested equation or x-values. The exact-phrase operator fails because “y=2-4x” and “x=-2,-1,0,1,2” appear in neither the title nor snippet; the document is otherwise accessible and has no staleness or academic-domain penalty."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com/posts/3096090/revisions",
+      "title": "Revisions to maximum and minimum of $x^2+y^4$ for real $x,y$ - Mathematics Stack Exchange",
+      "snippet": "Post Timeline\n\n1\nSource Link Full\nanswered Feb 1, 2019 at 11:07\nfarruhota\nanswered Feb 1, 2019 at 11:07\nfarruhota\n* 32.5k reputation score 32508\n* 2\n* 2 gold badges\n* 21\n* 21 silver badges\n* 55\n* 55 bronze badges\nUse substitution method: $$(x-4)^2+(y^2-3)^2=1 \\Rightarrow y^2=\\pm\\sqrt{1-(x-4)^2}+3\\\\ f(x,y)=x^2+y^4 \\Rightarrow \\\\ f(x)=x^2+1-(x-4)^2\\pm6\\sqrt{1-(x-4)^2}+9\\\\ f'(x)=8+\\frac{\\mp6(x-4)}{\\sqrt{1-(x-4)^2}}=0 \\Rightarrow \\\\ 4\\sqrt{1-(x-4)^2}=\\pm3(x-4) \\Rightarrow \\\\ 16(-x^2+8x-15)=9(x^2-8x+16) \\Rightarrow \\\\ 25x^2-200x+384=0 \\Rightarrow \\\\ x_1=\\frac{16}{5}; x_2=\\frac{24}{5}\\\\ f''\\left(\\frac{16}{5}\\right)>0 \\Rightarrow f\\left(\\frac{16}{5}\\right)=16 \\ \\text{(min)}\\\\ f''\\left(\\frac{24}{5}\\right)<0 \\Rightarrow f\\left(\\frac{24}{5}\\right)=36 \\ \\text{(max)}\\\\$$",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document is a different post about extrema of x²+y⁴ and does not match the requested equation, x-values, or “hazard”; it also lacks all three required quoted phrases in its title and snippet, so relevance, coverage, and the search-operator gate fail."
+    },
+    {
+      "rank": 4,
+      "url": "https://math.stackexchange.com/questions/2119981/find-all-distinct-values-of-x-and-y",
+      "title": "algebra precalculus - Find All Distinct values of x and y - Mathematics Stack Exchange",
+      "snippet": "Sorted by: Reset to default\nHighest score (default) Date modified (newest first) Date created (oldest first)\n1\n$\\begingroup$\nWe have that $$x^2 + y^2 = x^3$$ $$\\Rightarrow y^2 = x^3- x^2 = x^2 (x-1) $$ $$\\Rightarrow y = x\\sqrt {x-1} $$\nIt is obvious that for $y$ to belong in $\\mathbb Z^{+} $, we should have that $x-1 = k^2$ for $k\\in \\mathbb N $. Also, we have the condition that $x+y <537$. The permissible values of $k$ for which this is satisfied belongs to $[1,7] \\in \\mathbb N $. This can be easily checked.\nNow summing up the corresponding $y$ terms gives us the value as $\\boxed {812} $ confirming your thought. Hope it helps.\nShare\nCite\nFollow\nanswered Jan 30, 2017 at 11:17\nuser371838\n$\\endgroup$\nAdd a comment |",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is titled “Find All Distinct values of x and y” and discusses x² + y² = x³, not the post identified by the query. The quoted phrases are absent from both title and snippet, so relevance, coverage, and the search-operator gate fail; the page itself is substantive and accessible."
+    },
+    {
+      "rank": 5,
+      "url": "https://math.stackexchange.com/posts/3095804/revisions",
+      "title": "Revisions to maximum and minimum of $x^2+y^4$ for real $x,y$ - Mathematics Stack Exchange",
+      "snippet": "Post Timeline\n\n1\nSource Link Full\nanswered Feb 1, 2019 at 4:00\nStayAheadOfLife\nanswered Feb 1, 2019 at 4:00\nStayAheadOfLife\n* 61 reputation score 61\n* 4\n* 4 bronze badges\nYou could compare equation (1) with a standard ellipse $$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$$ where $(x, y)$ has parametric co-ordinates $(acos\\theta, bsin\\theta)$ .\nSo in your case $(x, y^2)$ could be represented by $(4+cos\\theta, 3+sin\\theta)$ .\nThen $x^2 + y^4 = 25 + 1 + 8cos\\theta+6sin\\theta$ which has a maximum of $26+10$ and a minimum of $26-10$ .",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is about extrema of x²+y⁴ and does not establish a connection to joekith998 or the requested post. It also lacks all three required quoted phrases in the title and snippet, so the search-operator gate fails; the page itself has substantive content."
+    }
+  ],
+  "parallel-turbo": [
+    {
+      "rank": 1,
+      "url": "https://math.stackexchange.com/questions/4364769/second-derivative-test-for-a-point-at-which-first-derivative-is-zero",
+      "title": "calculus - Second derivative test for a point at which first derivative is zero - Mathematics Stack Exchange",
+      "snippet": " \n\nStack Exchange Network\n\nStack Exchange network consists of 184 Q&A communities including Stack Overflow , the largest, most trusted online community for developers to learn, share their knowledge, and build their careers.\nVisit Stack Exchange\nLoading…\nMathematics\n1. \n1. Home\n2. Questions\n3. Unanswered\n4. AI Assist\n5. Tags\n7. Chat\n8. Users 9.\n2. Stack Internal\nStack Overflow for Teams is now called Stack Internal . Bring the best of human thought and AI automation together at your work.\nTry for free Learn more\n3. Stack Internal\n4. Bring the best of human thought and AI automation together at your work. Learn more\nStack Internal\nKnowledge at work\nBring the best of human thought and AI automation together at your work.\nExplore Stack Internal\n\nSecond derivative test for a point at which first derivative is zero\n\nAsk Question\nAsked 4 years, 5 months ago\nModified 4 years, 5 months ago\nViewed 2k times\n3\n$\\begingroup$\nA very long time ago at high school (specifically A level) I was taught to find maxima and minima in functions $y(x)$ by looking for values of $x$ at which $\\frac{dy}{dx}=0$ . I could determine whether such a point was a maximum, minimum or point of inflection by seeing whether $\\frac{d^2y}{dx^2}$ was negative, positive or zero at the point.\nI'm wondering what the caveats are on using this rule. I ask because I was considering the function $y(x) = x^4$ at $x=0$ . It seems obvious that there is a minimum at $x=0$ , yet $\\frac{d^2y}{dx^2}$ is zero, rather than a positive number, at $x=0$ .\n* calculus\nShare\nCite\nFollow\nasked Jan 24, 2022 at 11:56\nPhilip Wood's user avatar\nPhilip Wood\n295 2 2 silver badges 9 9 bronze badges\n$\\endgroup$\n3\n* $\\begingroup$ I’d suggest looking at the wiki page . You’ll note that your example is an example of an inconclusive 2nd derivative test. Fortunately, in this specific case, your 2nd derivative is strictly positive arbitrarily close on both sides, so it is indeed a minimum. $\\endgroup$\nadfriedman\n– adfriedman\n2022-01-24 12:26:",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document is a substantive post about the second-derivative test, but it does not match the requested post or include the quoted equation, x-values, or term in its title or snippet; relevance, coverage, and the exact-phrase operator gate therefore fail."
+    },
+    {
+      "rank": 2,
+      "url": "https://math.stackexchange.com/questions/3771195/relation-between-the-hazard-rate-and-the-expected-value-of-an-exponential-random",
+      "title": "probability - Relation between the hazard rate and the expected value of an exponential random variable - Mathematics Stack Exchange",
+      "snippet": "Relation between the hazard rate and the expected value of an exponential random variable\n\nAsk Question\nAsked 6 years ago\nModified 6 years ago\nViewed 2k times\n2\n$\\begingroup$\nIn a certain question about expectation, I am given that a certain RV, \"follows an exponential distribution with a hazard rate = 1\". I am told nothing else about this distribution. I am also given later that the expected value for this distribution = 1. Why is this?\n* probability\nShare\nCite\nFollow\nedited Jul 27, 2020 at 17:25\nsergio.azevedo's user avatar\nsergio.azevedo\n1,024 10 10 silver badges 23 23 bronze badges\nasked Jul 27, 2020 at 16:16\nPortMadeleineCrumpet's user avatar\nPortMadeleineCrumpet\n183 1 1 silver badge 8 8 bronze badges\n$\\endgroup$\n2\n* 2\n$\\begingroup$ Each exponential distribution has the form $e^{-x/\\mu}\\left(\\frac{dx}\\mu\\right)$ for $x>0,$ or equivalently $e^{-\\lambda x} (\\lambda\\,dx)$ for $x>0$ (so $\\lambda = 1/\\mu$). A single number, $\\lambda$ or $\\mu,$ completely determines which in this family of distributions is the one. $\\endgroup$\nMichael Hardy\n– Michael Hardy\n2020-07-27 17:11:16 +00:00\nCommented Jul 27, 2020 at 17:11\n* $\\begingroup$ Do you accept (nice) answers? $\\endgroup$\ncallculus42\n– callculus42\n2020-08-01 15:29:54 +00:00\nCommented Aug 1, 2020 at 15:29\nAdd a comment | \n\n2 Answers 2\n\nSorted by: Reset to default\nHighest score (default) Date modified (newest first) Date created (oldest first)\n3\n$\\begingroup$\nIn survival analysis, let there be a random variable $X$ , we define it's hazard function as\n\\begin{align} \\lambda_{t} = -\\frac{S'(x)}{S(x)} \\end{align} where $S'(x)$ denote the first derivative of $S(x)$ and $S(x)$ is the survival function given by \\begin{align} S(x)=1-F(x) \\end{align} where $F(x)$ is the cumulative distribution function of $X$ . If $X$ is an exponential random variable with parameter $\\mu$ then it's survival function takes the following form: \\begin{align} F(x) &= 1-e^{-\\mu x}\\\\ S(x) &= e^{-\\mu x} \\end{align} where $\\mu>0$ . Let's calculate the h",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking an identifiable Mathematics Stack Exchange post, but the document is a different question about exponential distributions and does not mention joekith998 or the quoted equation and x-values. It also fails the exact-phrase operator gate because “y=2-4x” and “x=-2,-1,0,1,2” appear in neither the title nor snippet; the document is otherwise accessible and evergreen."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com/questions/2259767/x-and-y-intercept-basic-issue",
+      "title": "algebra precalculus - X and Y intercept basic issue - Mathematics Stack Exchange",
+      "snippet": "X and Y intercept basic issue\n\nAsk Question\nAsked 9 years, 3 months ago\nModified 9 years, 3 months ago\nViewed 87 times\n2\n$\\begingroup$\nFinding the Intercepts of the Graph of an Equation Given an equation involving x and y, we ﬁnd the intercepts of the graph as follows\n* x-intercepts have the form (x,0); set y = 0 in the equation and solve for x.\n* y-intercepts have the form (0,y); set x = 0 in the equation and solve for y\n\\begin{align} y & = 2\\sqrt{{x + 4}} -2 \\end{align}\nFind the X and Y intercepts by setting each variable to 0. I believe I have X right but not Y, please explain where I am messing this up, should be a basic algebra folly.\nX intercept: (I believe I have this right, though I should have just subtracted out the -2 early on)\n\\begin{align} y & = 2\\sqrt{{x + 4}} -2 \\end{align}\n\\begin{align} 0 & = 2\\sqrt{{x + 4}} -2 \\end{align} \\begin{align} 0^2 & = 2^2{{(x + 4)}} -2^2 \\end{align} \\begin{align} 0 & = 4{{x + 16}} -4 \\end{align} \\begin{align} 0 & = 4{{x + 12}} \\end{align} \\begin{align} -12 & = 4{{x}} \\end{align} \\begin{align} -3 & = {{x}} \\end{align}\nThus the X intercept is (-3, 0)\nY intercept: I know this is wrong, textbook lists the answer as 2 \\begin{align} y & = 2\\sqrt{{x + 4}} -2 \\end{align} \\begin{align} y & = 2\\sqrt{{0 + 4}} -2 \\end{align} \\begin{align} y & = 2\\sqrt{{4}} -2 \\end{align}\n(Square both sides to remove the radix?) \\begin{align} y^2 & = 4*4 -4 \\end{align} \\begin{align} y^2 & = 12 \\end{align} \\begin{align} y & = \\sqrt12 \\end{align}\nActual answer is 0, 2 for y intercept. So what's my mistake?\n* algebra-precalculus\nShare\nCite\nFollow\nedited May 1, 2017 at 1:45\nxxxxxxxxx's user avatar\nxxxxxxxxx\n13.8k 3 3 gold badges 32 32 silver badges 62 62 bronze badges\nasked May 1, 2017 at 1:33\nMoJo2015's user avatar\nMoJo2015\n45 4 4 bronze badges\n$\\endgroup$\nAdd a comment | \n\n2 Answers 2\n\nSorted by: Reset to default\nHighest score (default) Date modified (newest first) Date created (oldest first)\n2\n$\\begingroup$\nFor the $x$-intercept : You need to isolate the",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of one Mathematics Stack Exchange post. The document is about intercepts for a different equation and does not show joekith998 or the queried x-values or term; the required quoted phrases are also absent from the title and snippet, so relevance, coverage, and the search-operator gate fail."
+    },
+    {
+      "rank": 4,
+      "url": "https://math.stackexchange.com/questions/2538598/how-would-i-solve-x2-4x-y2-4y-without-knowing-the-answer-beforehand",
+      "title": "algebra precalculus - How would I solve $x^2-4x=y^2-4y$ without knowing the answer beforehand? - Mathematics Stack Exchange",
+      "snippet": "How would I solve $x^2-4x=y^2-4y$ without knowing the answer beforehand?\n\nAsk Question\nAsked 8 years, 11 months ago\nModified 6 years, 9 months ago\nViewed 3k times\n7\n$\\begingroup$\nThe equation is $x^2-4x=y^2-4y$ in the case where $x\\ne y$. The answer is $x+y=4$.\nI can start from $x+y=4$ and create the equation very easily, and I can substitute $x+4=y$ into the equation and show both sides are equal easily. I just don't get how I would find the answer if I didn't know it before hand, and all I had was the equation? Any advice?\n* algebra-precalculus\nShare\nCite\nFollow\nedited Nov 27, 2017 at 5:54\nuser53259\nasked Nov 26, 2017 at 21:13\nHockeyfan19's user avatar\nHockeyfan19\n663 1 1 gold badge 6 6 silver badges 13 13 bronze badges\n$\\endgroup$\n2\n* $\\begingroup$ I just realized, assuming that x and y aren't equal, then x must equal +/- (y-4) and y must equal +/- (x-4), otherwise there's no way x(x-4)=y (y-4). $\\endgroup$\nHockeyfan19\n– Hockeyfan19\n2017-11-27 02:11:55 +00:00\nCommented Nov 27, 2017 at 2:11\n* $\\begingroup$ Be weary of the line of reasoning; it’s fallacious. Just because $ab = cd$ and $a \\neq b$, doesn’t mean $a = c$. That trick only works when we have something like $ab = 0$, whence we can conclude $a$ or $b$ is zero. See the most recent answer to this question for the right application of this idea. It’s subtle. $\\endgroup$\nBob Krueger\n– Bob Krueger\n2017-11-28 01:49:57 +00:00\nCommented Nov 28, 2017 at 1:49\nAdd a comment | \n\n5 Answers 5\n\nSorted by: Reset to default\nHighest score (default) Date modified (newest first) Date created (oldest first)\n26\n$\\begingroup$\n\\begin{align} x^2 - 4x &= y^2 - 4y \\\\ x^2 - y^2 &= 4x - 4y \\\\ (x-y)(x+y) &= 4(x-y) \\\\ x+y &= 4\\end{align} where dividing by $x-y$ is allowed since $x \\neq y$.\nShare\nCite\nFollow\nedited May 25, 2018 at 13:13\nanswered Nov 26, 2017 at 21:14\nB. Mehta's user avatar\nB. Mehta\n13.2k 2 2 gold badges 31 31 silver badges 54 54 bronze badges\n$\\endgroup$\n1\n* 2\n$\\begingroup$ It seems so obvious now, thanks for showing the",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity of a particular Mathematics Stack Exchange post. The document is a different algebra question about x²−4x=y²−4y and does not identify joekith998 or include the requested x-values or “hazard”; moreover, none of the quoted phrases appears verbatim in the title or snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://math.stackexchange.com/questions/2438697/find-the-minimum-value-of-multivariable-function-fx-y-x2-4x-y2-5",
+      "title": "algebra precalculus - Find the minimum value of multivariable function $f(x, y) = x^2 + 4x + y^2 + 5$ - Mathematics Stack Exchange",
+      "snippet": "Find the minimum value of multivariable function $f(x, y) = x^2 + 4x + y^2 + 5$\n\nAsk Question\nAsked 8 years, 9 months ago\nModified 8 years, 9 months ago\nViewed 264 times\n3\n$\\begingroup$\nQuestion:\nLet $f$ be defined as $f(x,y)=x^2+4x+y^2+5$. What is the smallest possible value of $f(x,y)$\nMy workings and understanding:\nMy first approach was to complete the square in $x$ to simplify the equation.\n$$x^2+4x+y^2+5=(x+2)^2+y^2+1$$\nI then see that I have a sum of squares, so my thought was that if;\n$$x^2+y^2=0$$ only for $$x=y=0$$ as all squared number will be positive and I am looking for the minimum value in my equation, then I could apply the same logic. Thus:\n$$(x+2)^2+y^2$$ will only equal $0$ when $x=-2$ and $y=0$, so the minimum value for $f(x,y)$ is $1$.\nIs my thought process correct or have I made a wrong turn in my logic?\n* algebra-precalculus\nShare\nCite\nFollow\nedited Sep 21, 2017 at 10:23\nN. F. Taussig's user avatar\nN. F. Taussig\n79.6k 14 14 gold badges 62 62 silver badges 77 77 bronze badges\nasked Sep 21, 2017 at 10:01\nJason Taylor's user avatar\nJason Taylor\n317 1 1 silver badge 9 9 bronze badges\n$\\endgroup$\n1\n* 1\n$\\begingroup$ Looks perfect for me. $\\endgroup$\nMichael Hoppe\n– Michael Hoppe\n2017-09-21 10:03:52 +00:00\nCommented Sep 21, 2017 at 10:03\nAdd a comment | \n\n2 Answers 2\n\nSorted by: Reset to default\nHighest score (default) Date modified (newest first) Date created (oldest first)\n3\n$\\begingroup$\nYour solution is correct and your logic is sound.\nShare\nCite\nFollow\nanswered Sep 21, 2017 at 10:31\ncommunity wiki\nN. F. Taussig\n$\\endgroup$\n2\n* $\\begingroup$ This does not provide an answer to the question. To critique or request clarification from an author, leave a comment below their post. - From Review $\\endgroup$\nkjetil b halvorsen\n– kjetil b halvorsen\n2017-09-21 10:59:37 +00:00\nCommented Sep 21, 2017 at 10:59\n* $\\begingroup$ @kjetilbhalvorsen The question was \"Is my thought process correct or have I made a wrong turn in my logic?\" $\\endgroup$\nN. F. Taussig\n–",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a different post about minimizing a multivariable function and does not identify joekith998 or the queried content. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document is otherwise substantive and evergreen."
+    }
+  ],
+  "perplexity": [
+    {
+      "rank": 1,
+      "url": "https://www-new.naset.org/schoolwork/what-is-the-equation-of-the-line-written-in-general-formbr-br-br-3-x-y-vlktmbtc",
+      "title": "What Is The Equation Of The Line Written In General Form?-3 X - Y + 2 = 03 X + Y - 2 = 03 X - Y - 2 =",
+      "snippet": "-20x^2-4x\n...\nif $x$ is an element of the set $\\{ -1, 1, 2 \\}$ and $y$ is an element of $\\{ -2, -1, 0, 1, 2 \\}$, how many distinct values of $x^y$ are positive?\nIf \\($x$\\) is an\n**element **of the set \\($\\{ -1, 1, 2 \\}$\\) and \\($y$\\) is an element of \\($\\{ -2, -1, 0, 1, 2 \\}$\\), the number of distinct values of \\($x^y$\\) that are ** positive** is 5.\n...\nThese particles can be a health hazard to workers, as they can be inhaled and lead to respiratory problems.4.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is specific, seeking the identity or content of a particular Mathematics Stack Exchange post, but this document is an unrelated page with no evidence of the post or author joekith998. The quoted phrases “y=2-4x” and “x=-2,-1,0,1,2” are absent from the title and snippet, so the exact-phrase operator gate fails; the snippet’s unrelated math and health text does not satisfy coverage."
+    },
+    {
+      "rank": 2,
+      "url": "https://yoshiwarabooks.org/mfg/Solving-Quadratic-Equations.html",
+      "title": "MFG Solving Quadratic Equations",
+      "snippet": "#### Solution .\n1. First, write the equation with the constant term on the right side.\n\\begin{equation*}\nx^2 - 4x + ~ \\fillinmath{XXXXXX} {}=3\n\\end{equation*}\n2. Now complete the square on the left side.\nThe coefficient of \\(x\\) is \\(-4\\text{,}\\) so\n\\begin{equation*}\np = \\frac{1}{2}(-4) = -2 ~~~\\text{ and } ~~~ p^2 = (-2)^2 = 4\n...\n#### Checkpoint 6.32 . Practice 2.\n1. Follow the steps to solve by completing the square: \\(x^2 - 1 = 3x\\text{.}\\)\n...\n1. \\(\\displaystyle x=\\dfrac{3}{2}\\pm\\sqrt{\\frac{13}{4}} \\)\n...\n#### Solution .\n...\n2. Graph \\(y = -4x^2 - 36x - 65\\) in the window\n...\nThe solutions of the equation \\(ax^2 + bx + c = 0\\text{, }~~~ a \\ne 0\\text{,}\\) are\n\\begin{equation*}\n\\blert{x=\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}}\n\\end{equation*}\n...\nWe can also verify that the \\(x\\)-intercepts of the graph of \\(y = 2x^2 - 4x + 1\\) are approximately \\(1.707\\) and \\(0.293\\text{,}\\) as shown below.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a Mathematics Stack Exchange post, but the document is a textbook chapter on solving quadratic equations and does not identify the post or joekith998. None of the required quoted phrases appear in the title or snippet, so the search-operator gate fails and the document does not answer the specific query."
+    },
+    {
+      "rank": 3,
+      "url": "https://arxiv.org/list/cs/new",
+      "title": "Computer Science",
+      "snippet": "# Computer Science\n### Showing new listings for Friday, 4 December 2026\nHere, we collected over 135,000 Google Maps review histories of 731 garages and bodyshops in three major insurers' networks and a comparison group.\n...\nA Teams nudge raises the first-human-action hazard 45-fold in its delivery hour (95% CI [39.90, 50.82]; 60,507-PR source frame).",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is an arXiv Computer Science listings page and does not identify the post or its author. The required quoted phrases “y=2-4x” and “x=-2,-1,0,1,2” are absent from both title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.symbolab.com/solver",
+      "title": "Step-by-Step Calculator",
+      "snippet": "Step-by-Step Calculator\n...\n# Step-by-Step Calculator\n|- \\twostack{▭}{▭}|\\lt|7|8|9|\\div|AC|\n|--|--|--|--|--|--|--|\n|+ \\twostack{▭}{▭}|\\gt|4|5|6|\\times|\\square\\frac{\\square}{\\square}|\n|\\times \\twostack{▭}{▭}|\\left(|1|2|3|-|x|\n|▭\\:\\longdivision{▭}|\\right)|.|0|=|+|y|",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is only a Symbolab step-by-step calculator and provides no post details. It also lacks all three required exact phrases in its title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://jeopardylabs.com/play/2023-2024-algebra-review-42",
+      "title": "2023 / 2024 Algebra Review",
+      "snippet": "2023 / 2024 Algebra Review Jeopardy Template\nFunctions\nSlope Intercept/Linear Equations\nSystems of Equations\nExponents\n...\nAlgebra: Is this a function: {(1, 2), (-2, 3), (2, 4)}\nYes, the domain does not repeat.\n...\n# 2023 / 2024 Algebra Review",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is an unrelated Algebra Review Jeopardy template and does not identify the post or author. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the rating is 0."
+    }
+  ],
+  "perplexity-fast": [
+    {
+      "rank": 1,
+      "url": "https://www-new.naset.org/schoolwork/what-is-the-equation-of-the-line-written-in-general-formbr-br-br-3-x-y-vlktmbtc",
+      "title": "What Is The Equation Of The Line Written In General Form?-3 X - Y + 2 = 03 X + Y - 2 = 03 X - Y - 2 =",
+      "snippet": "-20x^2-4x\n...\nif $x$ is an element of the set $\\{ -1, 1, 2 \\}$ and $y$ is an element of $\\{ -2, -1, 0, 1, 2 \\}$, how many distinct values of $x^y$ are positive?\nIf \\($x$\\) is an\n**element **of the set \\($\\{ -1, 1, 2 \\}$\\) and \\($y$\\) is an element of \\($\\{ -2, -1, 0, 1, 2 \\}$\\), the number of distinct values of \\($x^y$\\) that are ** positive** is 5.\n...\nThese particles can be a health hazard to workers, as they can be inhaled and lead to respiratory problems.4.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is specific, seeking the identity or content of a particular Mathematics Stack Exchange post, but this document is an unrelated page with no evidence of the post or author joekith998. The quoted phrases “y=2-4x” and “x=-2,-1,0,1,2” are absent from the title and snippet, so the exact-phrase operator gate fails; the snippet’s unrelated math and health text does not satisfy coverage."
+    },
+    {
+      "rank": 2,
+      "url": "https://yoshiwarabooks.org/mfg/Solving-Quadratic-Equations.html",
+      "title": "MFG Solving Quadratic Equations",
+      "snippet": "#### Solution .\n1. First, write the equation with the constant term on the right side.\n\\begin{equation*}\nx^2 - 4x + ~ \\fillinmath{XXXXXX} {}=3\n\\end{equation*}\n2. Now complete the square on the left side.\nThe coefficient of \\(x\\) is \\(-4\\text{,}\\) so\n\\begin{equation*}\np = \\frac{1}{2}(-4) = -2 ~~~\\text{ and } ~~~ p^2 = (-2)^2 = 4\n...\n#### Checkpoint 6.32 . Practice 2.\n1. Follow the steps to solve by completing the square: \\(x^2 - 1 = 3x\\text{.}\\)\n...\n1. \\(\\displaystyle x=\\dfrac{3}{2}\\pm\\sqrt{\\frac{13}{4}} \\)\n...\n#### Solution .\n...\n2. Graph \\(y = -4x^2 - 36x - 65\\) in the window\n...\nThe solutions of the equation \\(ax^2 + bx + c = 0\\text{, }~~~ a \\ne 0\\text{,}\\) are\n\\begin{equation*}\n\\blert{x=\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}}\n\\end{equation*}\n...\nWe can also verify that the \\(x\\)-intercepts of the graph of \\(y = 2x^2 - 4x + 1\\) are approximately \\(1.707\\) and \\(0.293\\text{,}\\) as shown below.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a Mathematics Stack Exchange post, but the document is a textbook chapter on solving quadratic equations and does not identify the post or joekith998. None of the required quoted phrases appear in the title or snippet, so the search-operator gate fails and the document does not answer the specific query."
+    },
+    {
+      "rank": 3,
+      "url": "https://arxiv.org/list/cs/new",
+      "title": "Computer Science",
+      "snippet": "# Computer Science\n### Showing new listings for Friday, 4 December 2026\nHere, we collected over 135,000 Google Maps review histories of 731 garages and bodyshops in three major insurers' networks and a comparison group.\n...\nA Teams nudge raises the first-human-action hazard 45-fold in its delivery hour (95% CI [39.90, 50.82]; 60,507-PR source frame).",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is an arXiv Computer Science listings page and does not identify the post or its author. The required quoted phrases “y=2-4x” and “x=-2,-1,0,1,2” are absent from both title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.symbolab.com/solver",
+      "title": "Step-by-Step Calculator",
+      "snippet": "Step-by-Step Calculator\n...\n# Step-by-Step Calculator\n|- \\twostack{▭}{▭}|\\lt|7|8|9|\\div|AC|\n|--|--|--|--|--|--|--|\n|+ \\twostack{▭}{▭}|\\gt|4|5|6|\\times|\\square\\frac{\\square}{\\square}|\n|\\times \\twostack{▭}{▭}|\\left(|1|2|3|-|x|\n|▭\\:\\longdivision{▭}|\\right)|.|0|=|+|y|",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is only a Symbolab step-by-step calculator and provides no post details. It also lacks all three required exact phrases in its title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://jeopardylabs.com/play/2023-2024-algebra-review-42",
+      "title": "2023 / 2024 Algebra Review",
+      "snippet": "2023 / 2024 Algebra Review Jeopardy Template\nFunctions\nSlope Intercept/Linear Equations\nSystems of Equations\nExponents\n...\nAlgebra: Is this a function: {(1, 2), (-2, 3), (2, 4)}\nYes, the domain does not repeat.\n...\n# 2023 / 2024 Algebra Review",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is an unrelated Algebra Review Jeopardy template and does not identify the post or author. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the rating is 0."
+    }
+  ],
+  "seltz": [
+    {
+      "rank": 1,
+      "url": "https://stochiki.com/w/index.php?title=guide:9f7eef4471&mrevlink=101",
+      "title": "Tail Characteristics - Stochiki",
+      "snippet": "## Expected Loss and Mean Excess Loss\n\nIn probability theory, the **expected value** of a random variable, intuitively, is the long-run average value of repetitions of the experiment it represents. For example, within an insurance context, the expected loss can be thought of as the average loss incurred by an insurer on a very large portfolio of policies sharing a common loss distribution (similar risk profile). Less roughly, the law of large numbers states that the arithmetic mean of the values almost surely converges to the expected value as the number of repetitions approaches infinity.\n\nThe expected value does not exist for random variables having some distributions with large \"tails\", such as the Cauchy distribution.[1] For random variables such as these, the long-tails of the distribution prevent the sum/integral from converging. That being said, most loss models encountered in insurance implicitly assume finite expected losses.\n\nThe expected value is also known as the **expectation**, **mathematical expectation**, **EV**, **average**, **mean value**, **mean**, or **first moment**.\n\n### Expected Values\n\nWe give a brief mathematical review of expected values and provide some special formulas that apply for loss variables.\n\n#### Univariate discrete random variable\n\nLet [math]X[/math] be a discrete random variable taking values [math]x_1,x_2,\\ldots[/math] with probabilities [math]p_1,p_2,\\ldots[/math] respectively. Then the expected value of this random variable is the infinite sum\n\n[[math]] \\operatorname{E}[X] = \\sum_{i=1}^\\infty x_i\\, p_i,[[/math]]\n\nprovided that this series converges absolutely (that is, the sum must remain finite if we were to replace all [math]x_i[/math]s with their absolute values). If this series does not converge absolutely, we say that the expected value of [math]X[/math] does not exist.\n\n#### Univariate continuous random variable\n\nIf the probability distribution of",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a Stochiki article about expected losses and does not identify the post or joekith998. It also lacks all three required quoted phrases in the title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 2,
+      "url": "http://read.gponline.com/blog/analyzing-the-relationship-between-x",
+      "title": "Analyzing The Relationship Between X And Y A Mathematical Exploration",
+      "snippet": "In the realm of mathematics, understanding the relationships between variables is crucial for making predictions, solving problems, and gaining deeper insights into the world around us. This article delves into the relationship between two variables, **x and y**, presented in a tabular format. By analyzing the data points, we aim to identify patterns, determine the type of relationship, and potentially derive a mathematical equation that describes their connection. This exploration will involve various mathematical concepts, including linear and non-linear functions, quadratic equations, and graphical representations. Understanding these concepts is critical for anyone venturing into fields like data science, engineering, or even finance, where analyzing relationships between different parameters is a daily task. We will meticulously dissect the provided data, ensuring a comprehensive understanding for readers of all mathematical backgrounds. Our goal is not just to find a solution, but to illuminate the path towards mathematical reasoning and problem-solving, empowering you to tackle similar challenges in the future.\n\nOur journey begins with a meticulous examination of the provided data points. The table presents a set of **x** values and their corresponding **y** values. To discern the relationship between these variables, we must carefully observe how **y** changes as **x** changes. At first glance, the relationship doesn't appear to be strictly linear. A linear relationship would exhibit a constant rate of change, meaning that for every unit increase in **x**, **y** would increase (or decrease) by a fixed amount. However, the differences in **y** values for equal increments in **x** are not constant in our data. When x increases from 0 to 1, y decreases from 0 to -2. But when x increases from 1 to 2, y increases from -2 to 0. Then, x increasing from 2 to 3 leads to a larger jump, as y goes",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a general discussion of relationships between x and y and does not identify the post or joekith998. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the document cannot satisfy the query."
+    },
+    {
+      "rank": 3,
+      "url": "https://disgracefulandsexy.com/y-4x-on-a-graph",
+      "title": "Y 4x On A Graph",
+      "snippet": "## Understanding and Graphing y = 4x: A full breakdown\n\nThis article provides a comprehensive exploration of the linear equation y = 4x, covering its graphical representation, its implications in various fields, and how to interpret its slope and intercept. We'll get into the underlying mathematical concepts, explore real-world applications, and answer frequently asked questions. Even so, this guide is designed for students, educators, and anyone seeking a deeper understanding of this fundamental equation in algebra. By the end, you'll not only be able to graph y = 4x accurately but also understand its significance in different contexts It's one of those things that adds up..\n\nAnd yeah — that's actually more nuanced than it sounds.\n\n### Introduction: Deconstructing y = 4x\n\nThe equation y = 4x is a simple yet powerful example of a linear equation. In its most basic form, it represents a direct proportional relationship between two variables, x and y. In practice, the constant of proportionality, in this case, is 4, indicating that for every one-unit increase in x, y increases by four units. Practically speaking, this means that as x increases, y increases proportionally, and as x decreases, y decreases proportionally. Understanding this fundamental relationship is key to interpreting its graphical representation and its applications in various fields, including physics, economics, and engineering.\n\n### Graphing y = 4x: A Step-by-Step Guide\n\nGraphing linear equations is a fundamental skill in algebra. Let's break down the process of graphing y = 4x:\n\n**1. Creating a Table of Values:**\n\nThe easiest way to graph a linear equation is by creating a table of x and y values that satisfy the equation. Choose a range of x values, and calculate the corresponding y values using the equation y = 4x. For example:\n\nQuick note before moving on.\n\n| x | y = 4x |\n| - | ------ |\n| -2 | -8 |\n| -1 | -4 |\n| 0 | 0 |\n| 1 | 4 |\n| 2 | 8 |\n\n**2. Plotting the Points:**",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a general article about graphing y = 4x, so it fails relevance and coverage. None of the required quoted phrases appears verbatim in the title or snippet, triggering the search-operator gate and a rating of 0; the page is substantive, and no staleness penalty applies."
+    },
+    {
+      "rank": 4,
+      "url": "https://masonmashon.com/how-do-i-graph-y-4x",
+      "title": "How Do I Graph Y 4x",
+      "snippet": "## The Line That Trips Up So Many Students\n\nHere's the thing — graphing y = 4x seems straightforward until you actually try to do it, and then suddenly you're second-guessing whether you're plotting points correctly, what the slope really means, or if that line is supposed to go up or down. I've seen smart students freeze at this exact problem because it looks* simple but hides a couple of conceptual landmines.\n\nLet's cut through the confusion. Still, graphing y = 4x isn't just about drawing a line — it's about understanding what that equation is actually telling you about the relationship between two variables. Once you get that, the rest falls into place.\n\n## What y = 4x Actually Represents\n\nAt its core, y = 4x is a linear equation. That means when you graph it, you get a straight line. But here's what makes it click: this equation is saying that whatever x-value you pick, the y-value is always four times bigger.\n\nThink of it this way — if x is 1, then y is 4. The relationship is perfectly proportional, and that \"4\" in front of the x? Plus, if x is 2, then y is 8. If x is -3, then y is -12. That's your slope, which tells you how steep the line is and which direction it goes.\n\n### Breaking Down the Components\n\nEvery linear equation follows the form y = mx + b, where m is the slope and b is the y-intercept. In y = 4x, the slope (m) is 4, and the y-intercept (b) is 0. That y-intercept of zero is important — it means the line passes right through the origin, the point (0, 0).\n\nThis is different from something like y = 4x + 3, where the line would cross the y-axis at 3 instead. The \"+0\" is invisible but always there.\n\n## Why This Matters Beyond the Classroom\n\nGraphing linear equations isn't just busywork — it's the foundation for understanding relationships between quantities. When you see y = 4x, you're looking at a direct proportion. Double x, and y doubles too. This shows up everywhere: speed and distance, cost and quantity, time and pay.\n\nIf",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a generic article about graphing y = 4x and does not identify that post. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails; relevance and coverage also fail."
+    },
+    {
+      "rank": 5,
+      "url": "https://monithon.org/how-do-i-graph-y-4x",
+      "title": "The Secret Method To Graph Y=4x That No One Else Will Tell You – Unlock Instant Graphing Skills!",
+      "snippet": "## What Is y = 4x You’ve probably seen an equation like this in a textbook or on a screen and wondered what the fuss is about. In plain English, y = 4x is just a rule that tells you how a y‑value changes whenever you pick an x‑value. The number in front of x—here the 4—is called the slope. It says “for every step you move to the right, go up four steps.” Because there’s no constant added at the end, the line will always pass through the origin, the point (0, 0). That’s the whole picture in a nutshell: a straight line that starts at the middle of the graph and climbs steeply upward as x grows.\n\n## Why Graphing Matters\n\nGraphing isn’t just a school‑yard exercise; it’s a way to turn abstract numbers into something you can see. When you graph y = 4x, you instantly get a visual sense of how two quantities relate. In science, engineering, economics, or even everyday budgeting, being able to sketch a quick graph helps you spot trends, make predictions, and catch errors before they snowball. If you’re tracking something like “money earned per hour worked,” the slope tells you the hourly rate, and the line shows you the total pay at any hour. Most people skip the visual step and rely on calculators, but a simple sketch can often reveal more than a spreadsheet ever will And that's really what it comes down to..\n\nThis changes depending on context. Keep that in mind.\n\n## How to Graph y = 4x\n\n### Identify the slope\n\nThe slope is the heart of the equation. On top of that, in y = 4x the slope is 4, which means “rise over run” equals 4/1. Think of it as a hill that’s four times as tall as it is wide. Still, if you move two units to the right, you’ll need to go up eight units, and so on. That’s a steep climb, but it’s easy to handle. If you move one unit to the right (run = 1), you must move four units up (rise = 4). The slope tells you the direction and steepness of the line.\n\n###",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a general graphing article about y=4x and does not identify or discuss that post. Coverage and relevance fail, and none of the required exact phrases (“y=2-4x”, “x=-2,-1,0,1,2”, or “hazard”) appears in the title or snippet, so the search-operator gate fails."
+    }
+  ],
+  "tavily": [
+    {
+      "rank": 1,
+      "url": "https://alekseioskolkov.com/files/generalized_hazard_analytics_online_appendix.pdf",
+      "title": "The Macroeconomics of Sticky Prices with Generalized Hazard ...",
+      "snippet": "This corollary states that a quadratic hazard function implies a density of ψ that is positive and ﬁnite around ψ = 0. If the leading term in Λ(x) is higher than quadratic (ν > 2) then the density must be zero, meaning that G is ﬂat close to ψ = 0. A hazard function with a leading term ν < 2 implies a distribution of ψ with density that is diverging around ψ = 0. [...] As remarked before, Lemma 4 gives an algorithm to recursively compute an expansion of S based on the derivatives of Λ, or an expansion of Λ based on the derivatives of S. An implication of Lemma 4 and Proposition 15 is that the hazard rate and its ﬁrst three derivatives at zero duration (t = 0) are given by particularly simple expressions involving the level and ﬁrst two even derivatives of the generalized hazard function evaluated at zero price gap, i.e. x = 0: h(0) = Λ(0) ≥0 , ∂h(t) ∂t |t=0 = [...] Together with f ′ 1(a) ≥f ′ 2(a) this contradicts f ′ 1(0) = f ′ 2(0). Hence, λ1 > λ2. The pair Λ1 and Λ2 thus qualify for the Proposition 8, and Λ1 generates a higher kurtosis of price changes. Hence, within the space of constant hazard functions with barriers higher X generate higher Kurtoses. By Proposition 3, the kurtosis for X = ∞is the limit of any sequence generated by constant hazard functions with Xk →∞. Without loss of generality, the sequence can be constructed as monotone, so the",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a macroeconomics appendix and does not identify the post or associate it with joekith998. The quoted phrases “y=2-4x” and “x=-2,-1,0,1,2” are absent from both title and snippet, so the relevance, coverage, and search-operator conditions fail."
+    },
+    {
+      "rank": 2,
+      "url": "https://news.ycombinator.com/item?id=33383566",
+      "title": "Math Stack Exchange is a waste of time? (2017) [pdf] | Hacker News",
+      "snippet": "On the Math Exchange I've had nothing but positive experience. The thing to do is first to struggle a bit with the problem and formulate a good question. Asking good question is an incredibly valuable skill. The questions which get treated bad are usually either poorly written and/or the person asking it clearly didn't even spend the bare minimum trying to solve it.\n\nHere are some tips to get your questions answered and upvoted:\n\n1\\) Spend some time on the problem [...] Because I was not able to properly explain my code using math notation, he gave me an \"F\" in my semester progress just to motivate me.\n\nOverall, reaching out for help using \"Stack exchange\" was the only place I felt safe even though I get scared sometimes to ask questions.\n\nI'd suggest to be explicit that you are not familiar with terminology, but willing to learn. It's rather arrogant to assume people with more knowledge adapt to your notation. [...] As long as you do a solid amount of research to make sure the answer isn't already out there, state the problem clearly, put some effort into solving it yourself (e.g. a couple of lines about what you've tried, or where you're stuck in the proof), I've seen good results.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a general Hacker News discussion and does not identify that post or connect it to joekith998. Neither quoted phrase appears verbatim in the title or snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com",
+      "title": "Mathematics Stack Exchange",
+      "snippet": "3 answers 3 answers\n\n1338 views 1k views\n\n### Show that \\int_0^1 \\left(\\left\\lfloor\\frac{\\alpha}{x}\\right\\rfloor-\\alpha\\left\\lfloor\\frac{1}{x}\\right\\rfloor\\right)\\mathrm dx=\\alpha \\ln\\alpha\n\n   real-analysis\n   integration\n   improper-integrals\n   riemann-integration\n\nImage 60: homo_morph's user avatar\n\nhomo_morph\n\n   1,485 reputation score 1485 [...] # Mathematics Stack Exchange\n\n# Image 1: site logoJoin Mathematics\n\nBy clicking “Sign up”, you agree to our terms of service and acknowledge you have read our privacy policy.\n\n Sign up with Google\n\n# OR\n\nEmail \n\nPassword \n\nSign up\n\nAlready have an account? Log in\n\nSkip to main content\n\n\\geq g’(x) and f(0)=g(0)\n\n   real-analysis\n\nImage 5: Rócherz's user avatar\n\nRócherz\n\n   4,299 reputation score 4299\n\nKnown: f and g are differentiable and f’(x)\\geq g’(x) and f(0)=g(0) modified 6 mins ago [...] logic\n   recreational-mathematics\n   puzzle\n   combinatorial-game-theory\n\nImage 35: Alessandro's user avatar\n\nAlessandro\n\n   191 reputation score 191\n\nMastermind 6 moves solving strategy implementation modified 6 hours ago\n\nScore of 0 0 votes\n\n1 answer 1 answer\n\n697 views 697 views\n\n### Vertex is an extreme point\n\n   convex-analysis\n   linear-programming\n   polyhedra\n   discrete-geometry\n   convex-hulls\n\nImage 36: Community's user avatar\n\nCommunityBot\n\n   1 reputation score 1",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document shows unrelated homepage questions and provides no evidence identifying the post or connecting it to joekith998. The required exact phrases “y=2-4x”, “x=-2,-1,0,1,2”, and “hazard” are absent from both the title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 4,
+      "url": "https://assets.publishing.service.gov.uk/media/682dc339a599d03a16bff385/2025_KS2_mathematics_Paper3_reasoning.pdf",
+      "title": "2025 key stage 2 mathematics Paper 3: reasoning",
+      "snippet": "1 mark\n\n##### Look at this expression.\n\n#### y + 4\n\nTick the value for y that gives a prime number value for y + 4\n\n#### y = 8 y = 9 y = 10\n\n1 mark\n\nTick the value for y that gives a square number value for y + 4\n\n#### y = 5 y = 6 y = 7\n\n1 mark\n\nN00080A01524 [...] 2 Tick all the numbers that are less than one million and fifty thousand.\n\n1,400,000\n\n1,049,900\n\n1,060,000\n\n1,030,900 1 mark\n\nN00080A0424\n\nThere were 15,961 people at a football game. Round this number to the nearest hundred.\n\n1 mark\n\n4 Jack buys 2 kilograms of pears. He spends £3.28 What is the cost of one kilogram of pears?\n\n£ 1 mark\n\nN00080A0524\n\nPoint P is located at (5, 8) on the grid.\n\ny 10 9 P 8 7 6 5 4 3 2 1\n\nx 0 1 2 3 4 5 6 7 8 9 10 [...] Show your method\n\nFor these questions, you may get a mark for showing your method. If you cannot do a question, go on to the next one. You can come back to it later, if you have time. If you finish before the end, go back and check your work.\n\n##### Marks\n\nThe number under each line at the side of the page tells you the number of marks available for each question.\n\nN00080A0324\n\nCircle the numbers that have 8 in the thousands place.\n\n#### 84,623 28,436 683,052\n\n#### 8,325 608,231 1 mark",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post; the document is a 2025 KS2 mathematics exam and provides no evidence about joekith998 or the sought post. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails; relevance and coverage fail as well."
+    },
+    {
+      "rank": 5,
+      "url": "https://assets.publishing.service.gov.uk/media/664dc7b6f34f9b5a56adcc33/STA248818e_2024_ks2_mathematics_Paper2_reasoning.pdf",
+      "title": "[PDF] 2024 key stage 2 mathematics Paper 2: reasoning - GOV.UK",
+      "snippet": "Complete the table to make it correct. The first row has been done for you. Age in years Number of children Number of adults Number of children per adult 1 and under 12 4 3 2 or 3 20 4 4 or 5 3 8 1 mark M00070A01024 Page 11 of 24 12 Shapes W, X, Y and Z cover different fractions of this 10 by 10 square.\nW X Z Y Match each shape to the correct fraction. [...] from (0, 2) to (4, 2) from (6, 8) to (2, 8) from (–3, 5) to (–7, 5) 1 mark 26 M00070A02124 Page 22 of 24 27 Olivia has two jars of beads.\nThe number of beads in Jar A is double the number of beads in Jar B.\nBeads Jar A Jar B Beads Olivia says, 25% of the number of beads in Jar A is the same as 50% of the number of beads in Jar B.\nExplain why Olivia is correct.\n1 mark M00070A02224 Page 23 of 24 [END OF TEST] Please do not write on this page. [...] Show your method 2 marks M00070A01924 Page 20 of 24 Here are four numbers. 40 60 64 100 Use each number once to complete these statements. is a square number. is a cube number. is a common multiple of 4 and 5 is a common factor of 80 and 120 2 marks 24 M00070A02024 Page 21 of 24 25 Write the missing numbers so that 3 × b – a = 2 a b 2 13 2 marks Here are 3 translations on a coordinate grid. Tick the translations that are four units to the left.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the document is a GOV.UK KS2 mathematics exam PDF and provides no evidence about that post, so relevance and coverage fail. None of the required quoted phrases (“y=2-4x”, “x=-2,-1,0,1,2”, or “hazard”) appears in the title or snippet, triggering the search-operator failure."
+    }
+  ],
+  "tinyfish": [
+    {
+      "rank": 1,
+      "url": "https://chegg.com/xml/qandamaster383.xml",
+      "title": "chegg.com/xml/qandamaster383.xml",
+      "snippet": "<loc>https://www.chegg.com/homework-help/questions-and-answers/exercise-2-consider-following-sample-three-random-variables-x1-x2-y-obs-x1-x2-y-1-1-2-0-2--q39575664</loc>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document shows only a Chegg XML location for a random-variables exercise, not the requested post, and none of the quoted phrases appears in the title or snippet; the metadata-only content also fails the integrity check."
+    },
+    {
+      "rank": 2,
+      "url": "https://cypym.com/article/applied-mathematics-assignment-help-online",
+      "title": "Applied Mathematics assignment help online ➕ ➖ ➗? (2023)",
+      "snippet": "- for a continuous random variable denoting lifetime of a unit with hazard rate function h(.) : h(t) = c1+c2t, t&gt;0; c1&gt;0: c2&gt;0. Find (i) Reliability function (ii) Failure Density Function…",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post; the document instead concerns applied-mathematics assignment help and only mentions a hazard rate. It fails relevance and coverage, and the required exact phrases “y=2-4x” and “x=-2,-1,0,1,2” are absent from the title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://chegg.com/xml/qandamaster376.xml",
+      "title": "chegg.com/xml/qandamaster376.xml",
+      "snippet": "<loc>https://www.chegg.com/homework-help/questions-and-answers/solve-following-linear-programming-problem-restrict-x-2-0-y-2-0-maximize-f-5x-4y-subject-f-q39137585</loc>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document only shows a Chegg XML locator for a linear-programming question, does not identify the requested post, and none of the quoted phrases appear in the title or snippet; the available content is metadata-only."
+    },
+    {
+      "rank": 4,
+      "url": "https://sarthaks.com/sitemaps/questions-21.xml",
+      "title": "sarthaks.com/sitemaps/questions-21.xml",
+      "snippet": "<loc>https://www.sarthaks.com/2026514/x-2-x-4-x-8</loc>\n<priority>0.17962282965299</priority>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post. The document is only a sitemap entry for a Sarthaks question and provides none of the requested post details; it also omits all three required quoted phrases, so the operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://scribd.com/doc/137047698/Calculus",
+      "title": "Calculus",
+      "snippet": "Solution We have f ( x ) = x − 4 x + 9 = ( x − 2) − 4 + 9 = 2 2 This term is ≥ 0 ( x − 2) 2 +5 Thus. f ( x ) ≥ 5 for all x and the minimum value of f ( x ) is f (2) = 5 (Figure 10). where D = b2 − 4ac",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post, but the Scribd document is titled “Calculus” and its snippet shows an unrelated quadratic-function solution. None of the required quoted phrases appears in the title or snippet, so the search-operator gate fails; the specific post is not identified or covered."
+    }
+  ],
+  "ultimate": [
+    {
+      "rank": 1,
+      "url": "https://archive.org/stream/pdfy-geHW22aVouSR8KVI/Student-Textbook-Holt%20Algebra%202h_djvu.txt",
+      "title": "Full text of \"Student-Textbook-Holt Algebra 2h.pdf (PDFy mirror)\"",
+      "snippet": "In  general,  if  a  relationship  between  x  and  y  can  be  written  as  y  =  mx  -\\-  by\nwhere  m  and  b  are  real  numbers,  then  x  and  y  are  linearly  related.  The\nequation  y  =  mx  +    is  called  a  linear  equation.  The  graph  of  a  linear  equation\nis  a  straight  line.\n\nWhen  variables  represented  in  a  table  of  values  are  linearly  related  and  there  is\na  constant  difference  in  the  x- values,  there  is  also  a  constant  difference  in  the\ny- values.  For  example,  consider  the  Hnear  equation  y  =  -2x  +  5.\n\n41 .  Make  a  table  of  values  for  the  equation  y  =  4x-  1,  and  graph  the  line.  Is\nthe  point  (2,  6)  on  this  line?  Explain  how  to  answer  this  question  by  using\nthe  table,  the  graph,  and  the  equation.\n\n71 .  Graph  the  equations y  =  2x,y  =  2x-\\-3,  and y  =  2x  -  4  on  the  same\ncoordinate  plane.  How  are  the  graphs  alike?  How  are  they  different?\n\nBecause  the  line  is  perpendicular  to  the\ngraph  of  y  =  4x  +  5,  the  slope  is\ny  -yi  =  m{x  -  xi)\ny-{-3)=-^{x-4)\ny  +  3  =  -~x-\\-  1\n1  ^\ny  =  -~x-2\n\nThe  variable  y  varies  directly  as  x  if  there  is  a  nonzero  constant  k  such\nthat  y  =  kx.  The  equation  y  =  kx  is  called  a  direct-variation  equation  and\nthe  number  k  is  called  the  constant  of  variation.\n\n28.  y  =  0.6  when  x  =  -3  29.  y  =  -1.2  when  x  =  4\n\n52.\nX\n2\n3\n4\n5\n6\n53.\nx\n5\n6\n7\n8\n9\ny\n-4\n-9\n-16\n-25\n-36\ny\n0.10\n0.12\n0.14\n0.16\n0.18\n54.\na:\n-1\n0\n1\n2\n3\n55.\nX\n-2\n-1\n0\n1\n2\n8\n10\n12\n14\n16\ny\n1\n0.5\n0\n-0.5\n-1\n56.\nX\n-7\n-3\n1\n5\n9\n57.\nX\n1\n-5\n-11\n-17\n-23\ny\n133\n57\n-19\n-95\n-171\ny\n-6\n42\n",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a Holt Algebra 2 textbook excerpt and does not identify the post or its author, so relevance and coverage fail. The required quoted phrases are absent from both the title and snippet, which fails the search-operator gate; the academic domain gate raises no separate issue."
+    },
+    {
+      "rank": 2,
+      "url": "https://chegg.com/xml/qandamaster383.xml",
+      "title": "chegg.com/xml/qandamaster383.xml",
+      "snippet": "<loc>https://www.chegg.com/homework-help/questions-and-answers/exercise-2-consider-following-sample-three-random-variables-x1-x2-y-obs-x1-x2-y-1-1-2-0-2--q39575664</loc>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a particular Mathematics Stack Exchange post. The document shows only a Chegg XML location for a random-variables exercise, not the requested post, and none of the quoted phrases appears in the title or snippet; the metadata-only content also fails the integrity check."
+    },
+    {
+      "rank": 3,
+      "url": "https://archive.org/stream/HowardAntonCalculus9thEdition/Howard%20Anton%20Calculus%209th%20edition_djvu.txt",
+      "title": "Full text of \"Howard Anton Calculus 9th Edition\"",
+      "snippet": "Calculus provides a way of viewing and analyzing the physi-\ncal world. As with all mathematics courses, calculus involves\nequations and formulas. However, if you successfully learn to\nuse all the formulas and solve all of the problems in the text\nbut do not master the underlying ideas, you will have missed\nthe most important part of calculus. If you master these ideas,\nyou will have a widely applicable tool that goes far beyond\ntextbook exercises.\n\n0.1.1 definition If a variable y depends on a variable x in such a way that each\nvalue of x determines exactly one value of y, then we say thaty is a function of x.\n\n► Example 2 The equation\ny = 3x 2 — 4x + 2\nhas the form y = f(x) in which the function / is given by the formula\nfix) = 3x 2 - 4x + 2\n\nf (0) = 3(0)“ — 4(0) + 2 — 2 f associates y = 2 with x = 0.\n\nHowever, sometimes it is inconvenient or impossible to display a graph using units of\nequal length. For example, consider the equation\ny = x 2\nIf we want to show the portion of the graph over the interval —3 < x < 3, then there is\nno problem using units of equal length, since y only varies from 0 to 9 over that interval.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a calculus textbook excerpt and does not identify the post or joekith998. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the document is off-topic."
+    },
+    {
+      "rank": 4,
+      "url": "https://sarthaks.com/sitemaps/questions-21.xml",
+      "title": "sarthaks.com/sitemaps/questions-21.xml",
+      "snippet": "<loc>https://www.sarthaks.com/2026514/x-2-x-4-x-8</loc>\n<priority>0.17962282965299</priority>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post. The document is only a sitemap entry for a Sarthaks question and provides none of the requested post details; it also omits all three required quoted phrases, so the operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://archive.org/stream/HowardAntonCalculus10thEdtion/Howard%20Anton%20Calculus%2010th%20edtion_djvu.txt",
+      "title": "Full text of \"Howard Anton Calculus 10th Edtion\"",
+      "snippet": "The sol uti ons of the quadratic\nequation ax 1 + bx + c = 0 are\n—b ± y/b 2 — 4 ac\nX = 2a\n(* + y)» ** + nx\"~ 1 y + \" ( \" “ + ” ( \" “ 1)( \" \" 2) *\"\"V + ■ • - + nxy\"” 1 + y»\n(, - „•, : »„-y - *<” - - 2 Vy+- ■ - ±»y-‘ t /\n\n► Example 2 The equation\ny = 3x 2 — 4x + 2\nhas the form y — f(x) in which the function / is given by the formula\nf(x) = 3x 2 — Ax + 2\n\n► Example 8 Sketch the graph of y = x 2 — 4x + 5.\nSolution. Completing the square on the first two terms yields\ny = (x 2 - 4x + 4) - 4 + 5 = (x - 2) 2 + 1\n(see Web Appendix FI for a review of this technique). In this form we see that the graph\ncan be obtained by translating the graph of y = x 2 right 2 units because of the x — 2, and\nup 1 unit because of the +1 (Figure 0.2.4). ◄",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the document is a calculus textbook excerpt and does not identify the post or associate it with joekith998. The quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document is otherwise substantive, with no staleness penalty."
+    }
+  ],
+  "webiq": [
+    {
+      "rank": 1,
+      "url": "https://math.stackexchange.com/questions/2226951/solving-algebraic-problems-with-graphs",
+      "title": "algebra precalculus - Solving Algebraic Problems with Graphs - Mathematics Stack Exchange",
+      "snippet": "The function of the graph is y = x^2 - 4 and so the two values on the x-axis are -2 and 2. ... $-2<x<2$ since the graph intersects with the x x\n$x$ -axis at x = 2 x = 2\n$x=2$ and x = −2 x = 2\n$x=-2$ and between these two points it runs below the line y = 0 y = 0\n$y=0$, i. e. the x x\n$x$ -axis.  ... The roots of x2 − 4 x 2 4\n${x}^{2}-4$ are -2 and 2, because they are the solutions to the equation x2 − 4 = 0 x 2 4 = 0\n ... Hint: for y<0, simply try putting x as a value between 2 and -2? U should automatically figure out what's hapenning. Or simply plot the graph of x2 − 4 x 2 4\n${x}^{2}-4$ to see the -2 to +2 region in 4 th quadrant.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity of a particular Mathematics Stack Exchange post, but the document discusses a different post about the graph of y = x² − 4 and its roots, not the queried equation, x-values, or term. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the document is otherwise accessible, with no staleness penalty."
+    },
+    {
+      "rank": 2,
+      "url": "https://math.stackexchange.com/questions/686981/problem-with-a-simple-exercise",
+      "title": "algebra precalculus - Problem with a simple exercise - Mathematics Stack Exchange",
+      "snippet": "y2 = 4 means y2−−√ = 4–√ => y = 2 y 2 = 4 means y 2 = 4 => y = 2\n\n${y}^{2}=4\\text{ means }\\sqrt{{y}^{2}}=\\sqrt{4}=>y=2$ ... $\\sqrt{{y}^{2}}=|y|=2=>y=2-or-y=-2$ ... $(y-2)(y+2)=0$ ... y2−−√ = 4–√ ⟺ |y| = 2 ⟺ y = 2 or y = −2 y 2 = 4 ⟺ | y | = 2 ⟺ y = 2 o r y = 2 ... What are the x-intercepts?\" But I can think, \"Let y2 y 2\n${y}^{2}$ be x2 x 2\n${x}^{2}$. How can x2 = 4 x 2 = 4\n${x}^{2}=4$ be turned into a function? I can just move 4 4\n$4$ to the left by subtracting 4 4\n$4$ on both sides, and replacing the 0 0\n$0$ with f(x) f (x)\n$f(x)$.\"\nSo, what are the x-intercepts of f(x) =x2 − 4 f (x) = x 2 4\n$f(x)={x}^{2}-4$? Hopefully you can immediately identify the x-intercepts as ± 2 ± 2\n$\\pm \\text{ }2$. So that means x = ± 2 x = ± 2\n$x=\\pm \\text{ }2$ if x2 = 4 x 2 = 4\n${x}^{2}=4$. Just replace x2 x 2\n${x}^{2}$ with y2 y 2\n${y}^{2}$. If y2 = 4 y 2 = 4\n${y}^{2}=4$, then y = ± 2 y = ± 2\n$y=\\pm \\text{ }2$.\n ... The solution to the system will be the intersections of the function f(x) =x2 − 4 f (x) = x 2\n−\n4\n$f(x)={x}^{2}-4$ and the line f(x) = 0 f (x) = 0",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity/content of a particular Mathematics Stack Exchange post, but the document discusses a different exercise about y²=4 and x²−4, with no evidence of joekith998 or the requested post. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails; the specific coverage and relevance conditions also fail."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com/questions/256266/graphing-24-x-very-basic-question",
+      "title": "algebra precalculus - Graphing $2^{4-x}$ (very basic question!) - Mathematics Stack Exchange",
+      "snippet": "I approached graphing 24−x 2 4 x\n${2}^{4-x}$ by simplifying the function to 2−x 2 x\n${2}^{-x}$ (i.e. the reflection in the y-axis of 2x 2 x\n${2}^{x}$), and then applying what I've learned that adding a constant to x x\n$x$ translates the graph to the left by x x\n$x$ units. My answer was wrong. The correct answer is 2−x 2 x\n${2}^{-x}$ shifted to the right by 4 units. ... To get 24−x 2 4 x\n${2}^{4-x}$ from 2−x 2 x\n${2}^{-\\textcolor[rgb]{.5,0,0}{x}}$ you subtract 4 4\n$4$: 2−(x−4) = 2−x+4 =24−x 2 x 4 = 2 x 4 = 2 4 x",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is specific, and the document is a Mathematics Stack Exchange post about graphing 2^(4−x), not the sought post associated with joekith998 and the stated equation, x-values, and term. The relevance and coverage conditions fail, and none of the three quoted phrases appears verbatim in the title or snippet, so the search-operator gate fails; the page itself appears informative and no staleness penalty applies."
+    },
+    {
+      "rank": 4,
+      "url": "https://math.stackexchange.com/questions/921580/problem-on-function-definition",
+      "title": "Problem on function definition - Mathematics Stack Exchange",
+      "snippet": "${x}^{2}-4=0$, obtaining obviously x = −2 ∨ x = 2 x = 2 ∨ x = 2\n$x=-2\\vee x=2$. I make this step in order to make the epression x2 − 4 = 0 x 2 4 = 0\n${x}^{2}-4=0$ true. This step is a sort of domain calulation. ... Well we can say that the co-domain of this function is {0} {0}\n$y=0$,we can say that domain is {−2, 2} {2, 2}\n$\\{-2,2\\}$,since {−2, 2} {2, 2}\n$\\{-2,2\\}$ is not an subset of R R\n$\\mathbb{R}$ that contains an open set,thus x2 − 4 = 0 x 2 4 = 0\n${x}^{2}-4=0$ is not a real function of real variable.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking an identified Mathematics Stack Exchange post, but the document discusses x²−4=0 and does not establish a match to joekith998 or the queried equation, x-values, and term. The required exact phrases are absent from both title and snippet, so the search-operator gate fails and the document does not answer the specific query."
+    },
+    {
+      "rank": 5,
+      "url": "https://math.stackexchange.com/",
+      "title": "Mathematics Stack Exchange",
+      "snippet": "Can we prove that ∫[0,1]n ∏cyc{xi/xi+1}dx1dx2 ⋯ dxn ∈ Q[ζ(2), ζ(3), ⋯, ζ(n)] ∫ [0, 1] n ∏ c y c {x i / x i + 1} d x 1 d x 2 d x n ∈ Q [ζ (2), ζ (3),, ζ (n)] ${\\int }_{[0,1{]}^{n}}\\prod _{\\mathrm{c}\\mathrm{y}\\mathrm{c}}\\{{x}_{i}/{x}_{i+1}\\}d{x}_{1}d{x}_{2}\\cdots d{x}_{n}\\in \\mathbb{Q}[\\zeta (2),\\zeta (3),\\cdots ,\\zeta (n)]$?\n ... Prove ∫1 0 lna(1−x) ln(1+x) x dx = (−1)aa! ∑∞ n=1 H(a+1)n n2n ∫ 0 1 ln a (1 x) ln (1 + x) x d x = (1) a a! ∑ n = 1 ∞ H n (a + 1) n 2 n ${\\int }_{0}^{1}\\frac{{\\mathrm{ln}}^{a}(1-x)\\mathrm{ln}(1+x)}{x}dx=(-1{)}^{a}a!\\sum _{n=1}^{\\mathrm{\\infty }}\\frac{{H}_{n}^{(a+1)}}{n{2}^{n}}$\n",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking a particular Mathematics Stack Exchange post, but the snippet shows unrelated integral questions and provides no evidence identifying the requested post or its author. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails and the result receives 0."
+    }
+  ],
+  "you": [
+    {
+      "rank": 1,
+      "url": "https://math.stackexchange.com/questions/3555375/checking-the-solution-to-2yy-xy24x-y1-2",
+      "title": "calculus - Checking the solution to $2yy'=x(y')^2+4x,\\ y(1)=-2$ ...",
+      "snippet": "Visit Stack Exchange ... Bring the best of human thought and AI automation together at your work. Explore Stack Internal ... I have to find a particular solution to the following differential equation: $$ 2yy'=x(y')^2+4x,\\ y(1)=-2 $$ I decided to substitute the values $x=1$ and $y=-2$ into the given equations. So, I got: $$ \\begin{aligned} &-4y'=(y')^2+4\\iff(y'+2)^2=0\\iff y'=-2\\iff y=-2x+C\\Rightarrow\\\\ &\\Rightarrow [\\text{Substitute $y$ into the initial diff.\n0 Does this particular solution to a linear ode with varying coefficient vanish for all t and is it transferable to matrices?\n0 Given the inhomogeneous linear differential equation, $dx/dt + x = 2t$, use the given ansatz to find a solution.\n0 Does this system of differential equations have a solution?",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity of a particular Mathematics Stack Exchange post, and the document instead shows a calculus differential-equation question with a different equation and initial condition. The required quoted phrases are absent from both title and snippet, so the search-operator gate fails; the document also fails relevance and coverage."
+    },
+    {
+      "rank": 2,
+      "url": "https://math.stackexchange.com/",
+      "title": "Mathematics Stack Exchange",
+      "snippet": "2,140 reputation score 2140 A car's speedometer reads $0$ except at certain times $E$. For which sets $E$ must the car have stayed still?\nUpgrade from civicrm 6.20.1 to 6.21.0 wordpress throws errors (Invalid date value: 'NOW()')\n679 reputation score 679 Tough definite integral: $\\int_0^\\frac{\\pi}{2}x\\ln^2(\\sin x)~dx$ answered 8 hours ago\n6,660 reputation score 6660 Can we prove that $\\int_{[0,1]^n}\\prod_{\\mathrm{cyc}}\\{x_i/x_{i+1}\\}dx_1dx_2\\cdots dx_n\\in\\mathbb Q[\\zeta(2),\\zeta(3),\\cdots,\\zeta(n)]$? modified 15 hours ago",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking an identifiable Mathematics Stack Exchange post, but the document is only the site homepage and its snippet shows unrelated posts; it does not establish the requested post or its association with joekith998. The required quoted phrases are absent from both the title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://math.stackexchange.com/questions/1443441/if-fracx2y2xy-4-then-what-are-the-possible-values-of-x-y",
+      "title": "algebra precalculus - If $\\frac{x^2+y^2}{x+y}=4$, then what are ...",
+      "snippet": "If $\\frac{x^2+y^2}{x+y}=4$,then all possible values of $(x-y)$ are given by $(A)\\left[-2\\sqrt2,2\\sqrt2\\right]\\hspace{1cm}(B)\\left\\{-4,4\\right\\}\\hspace{1cm}(C)\\left[-4,4\\right]\\hspace{1cm}(D)\\left[-...\nThe condition $\\frac{x^2+y^2}{x+y}=4$ is equivalent to $(x+y)^2+(x-y)^2=8(x+y)$. Let $x+y=s$ and $x-y=d$. Note that this induces a bijection from $\\Bbb R^2$ to itself, meaning that for every pair $(s,d)$ there exist corresponding $x,y$. We have $0\\leq d^2=8s-s^2$. The nonnegative values that $8s-s^2$ can take are $[0,16]$, so $d$ takes values in $[-4,4]$. ... ${x^2+y^2\\over x+y}=4 \\implies x^2+y^2=4x+4y \\implies x^2+y^2-4x-4y=0 \\implies (x-2)^2+(y-2)^2=(2\\sqrt{2})^2$ which is a circle with center $(2,2)$ and radius $2\\sqrt{2}$\nMathematics is part of Stack Overflow’s open communities: specialist spaces where curiosity is welcome, knowledge is shared freely, and the best answers rise to the top.\n$x-y=\\sqrt{(\\frac{2xy}{x+y}+4)^2-4xy}$, but I am not able to proceed. I am stuck here. Is my method wrong? ... $\\frac{x^2+y^2}{x+y}=4$ is equivalent to $(x-2)^2+(y-2)^2 = 8$, hence $(x,y)$ lies on a circle centered at $(2,2)$ with radius $2\\sqrt{2}$. The tangents at the points $(0,4)$ and $(4,0)$ are parallel to the $y=x$ line, so the right answer is $(C)$.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is specific, but the document is a different Mathematics Stack Exchange question about possible values of x-y, not the post associated with joekith998. None of the required quoted phrases appears in the title or snippet, so the search-operator gate fails; the requested post’s identity and details are missing."
+    },
+    {
+      "rank": 4,
+      "url": "https://math.stackexchange.com/questions/4050352/solve-for-x-y-x4y42-4xy",
+      "title": "algebra precalculus - Solve for $x,y$ : $x^4+y^4+2 = 4xy$ - ...",
+      "snippet": "Mathematics is part of Stack Overflow’s open communities: specialist spaces where curiosity is welcome, knowledge is shared freely, and the best answers rise to the top.\nExploring our site scope: Refining Mathematics.SE guidelines to support the...\nHow can one contact the authors of OpenAI's October 2026 mathematics release regarding corrections or missing references?",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity of a particular Mathematics Stack Exchange post, but the document title identifies a different algebra question and does not establish the sought post, so relevance and coverage fail. None of the required quoted phrases (“y=2-4x”, “x=-2,-1,0,1,2”, or “hazard”) appears verbatim in the title or snippet, triggering the search-operator failure and a rating of 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.mathpapa.com/algebra-calculator.html",
+      "title": "Algebra Calculator - MathPapa",
+      "snippet": "Examples: 1+2, 1/3+1/4, 2^3 * 2^2 (x+1)(x+2) (Simplify Example), 2x^2+2y @ x=5, y=3 (Evaluate Example) y=x^2+1 (Graph Example), 4x+2=2(x+6) (Solve Example)",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the identity or content of a Mathematics Stack Exchange post, but the document is a MathPapa algebra calculator and does not identify that post, so relevance and coverage fail. None of the required quoted phrases appears in the title or snippet, triggering the search-operator gate and a rating of 0."
+    }
+  ],
+  "corpus": [],
+  "corpus-agent": []
+}

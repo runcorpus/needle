@@ -1,0 +1,174 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [],
+  "context": [],
+  "deepseek": [],
+  "epochal": [],
+  "exa": [],
+  "exa-lite": [],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [],
+  "keenable-realtime": [],
+  "linkup": [],
+  "octen": [],
+  "parallel": [],
+  "parallel-fast": [],
+  "parallel-turbo": [],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [],
+  "tavily": [],
+  "tinyfish": [],
+  "ultimate": [],
+  "webiq": [],
+  "you": [],
+  "corpus": [
+    {
+      "rank": 1,
+      "url": "https://en.wikipedia.org/wiki/48th_Highlanders_of_Canada",
+      "title": "48th Highlanders of Canada",
+      "snippet": "The 48th Highlanders of Canada is a Canadian Forces Primary Reserve infantry regiment based in Toronto, Ontario, parading out of Moss Park Armoury. The regiment is part of 4th Canadian Division's 32 Canadian Brigade Group.",
+      "snippetSource": {
+        "type": "web_fetch",
+        "startLine": 284,
+        "endLine": 284
+      },
+      "score": 36.3069,
+      "meta": {
+        "title": "48th Highlanders of Canada",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "The query is specific, and the snippet identifies the regiment as based in Toronto and parading from Moss Park Armoury, which provides a location relevant to its headquarters. However, the URL is on wikipedia.org rather than 48highlanders.ca, so it fails the required site: operator gate and receives 0.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://en.wikipedia.org/wiki/48th_Highlanders_of_Canada_Pipes_%26_Drums",
+      "title": "48th Highlanders of Canada Pipes & Drums",
+      "snippet": "",
+      "score": 35.8462,
+      "meta": {
+        "title": "48th Highlanders of Canada Pipes & Drums",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the headquarters location, but the document title only identifies the 48th Highlanders of Canada Pipes & Drums and provides no location answer, so the coverage condition fails. The required site:48highlanders.ca operator also fails because the URL is on wikipedia.org; that constraint makes the result a 0 despite its connection to the same organization.",
+      "rating": 0
+    },
+    {
+      "rank": 3,
+      "url": "https://en.wikipedia.org/wiki/List_of_units_of_the_Canadian_Army",
+      "title": "List of units of the Canadian Army",
+      "snippet": "",
+      "score": 31.1804,
+      "meta": {
+        "title": "List of units of the Canadian Army",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the headquarters location, but the document title does not provide that location, so the coverage condition fails. The URL is on wikipedia.org rather than 48highlanders.ca, violating the required site: operator; the page title is only generally related to Canadian Army units and does not establish the requested specific information.",
+      "rating": 0
+    }
+  ],
+  "corpus-agent": [
+    {
+      "rank": 1,
+      "url": "https://en.wikipedia.org/wiki/48th_Highlanders_of_Canada",
+      "title": "48th Highlanders of Canada",
+      "snippet": "The 48th Highlanders of Canada is a Canadian Forces Primary Reserve infantry regiment based in Toronto, Ontario, parading out of Moss Park Armoury. The regiment is part of 4th Canadian Division's 32 Canadian Brigade Group.",
+      "snippetSource": {
+        "type": "web_fetch",
+        "startLine": 284,
+        "endLine": 284
+      },
+      "score": 36.3069,
+      "meta": {
+        "title": "48th Highlanders of Canada",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query asking where the 48th Highlanders of Canada's headquarters is; the snippet identifies Toronto and Moss Park Armoury, so the requested location is covered. The document is about the correct regiment, but its Wikipedia host does not satisfy the required site:48highlanders.ca operator, which makes the result fail the search-operator gate and receive 0.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://en.wikipedia.org/wiki/48th_Highlanders_of_Canada_Pipes_%26_Drums",
+      "title": "48th Highlanders of Canada Pipes & Drums",
+      "snippet": "",
+      "score": 35.8462,
+      "meta": {
+        "title": "48th Highlanders of Canada Pipes & Drums",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the headquarters location, but the provided title names the 48th Highlanders of Canada Pipes & Drums and provides no location information, so the coverage condition fails. The entity is related, but the required site:48highlanders.ca operator fails because the URL is on wikipedia.org; only a title and URL are provided, limiting integrity assessment.",
+      "rating": 0
+    },
+    {
+      "rank": 3,
+      "url": "https://en.wikipedia.org/wiki/List_of_units_of_the_Canadian_Army",
+      "title": "List of units of the Canadian Army",
+      "snippet": "",
+      "score": 31.1804,
+      "meta": {
+        "title": "List of units of the Canadian Army",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the headquarters location, but the document information provided only identifies a general list of Canadian Army units and gives no location, so relevance and coverage fail. The URL is on wikipedia.org rather than 48highlanders.ca, violating the site: operator; no staleness penalty applies.",
+      "rating": 0
+    },
+    {
+      "rank": 4,
+      "url": "https://en.wikipedia.org/wiki/134th_Battalion_%2848th_Highlanders%29%2C_CEF",
+      "title": "134th Battalion (48th Highlanders), CEF",
+      "snippet": "",
+      "score": 31.5109,
+      "meta": {
+        "title": "134th Battalion (48th Highlanders), CEF",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query seeking the 48th Highlanders of Canada's headquarters location, but the document title concerns the 134th Battalion and provides no headquarters location in the supplied details. The relevance and coverage conditions fail, and the URL host is wikipedia.org rather than the required 48highlanders.ca, so the search-operator gate fails.",
+      "rating": 0
+    },
+    {
+      "rank": 5,
+      "url": "https://en.wikipedia.org/wiki/92nd_Battalion_%2848th_Highlanders%29%2C_CEF",
+      "title": "92nd Battalion (48th Highlanders), CEF",
+      "snippet": "",
+      "score": 30.851,
+      "meta": {
+        "title": "92nd Battalion (48th Highlanders), CEF",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific query asking for the headquarters location, but the document title identifies a historical battalion and provides no location information. The URL host is wikipedia.org rather than 48highlanders.ca, so the required site: operator fails and the result receives 0.",
+      "rating": 0
+    }
+  ]
+}
