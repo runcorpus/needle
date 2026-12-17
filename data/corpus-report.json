@@ -1,5 +1,5 @@
 {
-  "windowEnd": "2026-12-17T17:44:08.643Z",
+  "windowEnd": "2026-12-17T17:53:41.460Z",
   "suites": {
     "news": {
       "runs": 12,
@@ -36,6 +36,19 @@
         "filingdoc": 0
       }
     },
+    "agentic_rare": {
+      "runs": 1,
+      "questions": 84,
+      "latestRunId": "2026-12-17T0627Z-agentic_rare",
+      "ultimate": 1,
+      "score": {
+        "mean": 0.0393468232230336,
+        "interval": null
+      },
+      "byBucket": {
+        "agentic_rare": 0.0393468232230336
+      }
+    },
     "legal": {
       "runs": 2,
       "questions": 192,
@@ -55,17 +68,17 @@
     }
   },
   "overall": {
-    "mean": 0.207015618540332,
+    "mean": 0.2148849831849387,
     "interval": null
   },
   "latency": {
     "search": [
-      5025.614365999994,
-      95180.7586191998
+      5151.74142700003,
+      96480.81739449971
     ],
     "agent": [
-      40663.31682100007,
-      207079.32387899997
+      41777.13467599999,
+      207114.96149299998
     ]
   },
   "agent": {
@@ -105,6 +118,19 @@
           "filingdoc": 0
         }
       },
+      "agentic_rare": {
+        "runs": 1,
+        "questions": 86,
+        "latestRunId": "2026-12-17T0627Z-agentic_rare",
+        "ultimate": 1,
+        "score": {
+          "mean": 0.05193919155866021,
+          "interval": null
+        },
+        "byBucket": {
+          "agentic_rare": 0.05193919155866021
+        }
+      },
       "legal": {
         "runs": 2,
         "questions": 192,
@@ -124,17 +150,17 @@
       }
     },
     "overall": {
-      "mean": 0.24154603358377127,
+      "mean": 0.2519338718955033,
       "interval": null
     },
     "latency": {
       "search": [
-        32.08947900001658,
-        46568.07390780018
+        39.07631949998904,
+        49786.6096097499
       ],
       "agent": [
-        29636.592873,
-        168843.8936684001
+        30467.870856499998,
+        171385.77998924983
       ]
     }
   }

@@ -1,0 +1,117 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [],
+  "context": [],
+  "deepseek": [],
+  "epochal": [],
+  "exa": [],
+  "exa-lite": [],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [],
+  "keenable-realtime": [],
+  "linkup": [],
+  "octen": [],
+  "parallel": [],
+  "parallel-fast": [],
+  "parallel-turbo": [],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [],
+  "tavily": [],
+  "tinyfish": [],
+  "ultimate": [],
+  "webiq": [],
+  "yep": [],
+  "you": [],
+  "corpus": [
+    {
+      "rank": 1,
+      "url": "https://www.marketwatch.com/story/balnibarbi-1q-net-y36-00m-vs-net-y109-00m-88b22270",
+      "title": "Balnibarbi 1Q Net Y36.00M Vs Net Y109.00M",
+      "snippet": "",
+      "score": 18.328,
+      "meta": {
+        "title": "Balnibarbi 1Q Net Y36.00M Vs Net Y109.00M",
+        "description": "",
+        "category": "business",
+        "date": "2026-12-14T06:00:00.000Z",
+        "first_seen_at": "2026-12-14T17:52:51.488Z",
+        "source": "MarketWatch"
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific financial query, but the title only reports Balnibarbi’s 1Q net income comparison; it does not give the requested core net income attributable to shareholders or the January 31, 2025 date. The document also fails the site: host constraint and neither quoted phrase appears in the title, and the apparent entity mismatch fails the financial-domain check.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://www.marketwatch.com/story/earth-infinity-1q-parent-loss-y258-00m-vs-net-y170-00m-bb4bfe01",
+      "title": "Earth Infinity 1Q Parent Loss Y258.00M Vs Net Y170.00M",
+      "snippet": "",
+      "score": 20.4637,
+      "meta": {
+        "title": "Earth Infinity 1Q Parent Loss Y258.00M Vs Net Y170.00M",
+        "description": "",
+        "category": "business",
+        "date": "2026-12-11T06:31:00.000Z",
+        "first_seen_at": "2026-12-12T22:37:13.793Z",
+        "source": "MarketWatch"
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific financial query, but the document title reports Earth Infinity's 1Q parent loss and net figure, not the requested core net income attributable to shareholders or the January 31, 2025 date. The document also fails the search-operator gate: its MarketWatch host does not match site:FNCSalesFY2024, and neither quoted phrase appears in the title or a provided snippet.",
+      "rating": 0
+    }
+  ],
+  "corpus-agent": [
+    {
+      "rank": 1,
+      "url": "https://www.marketwatch.com/story/earth-infinity-1q-parent-loss-y258-00m-vs-net-y170-00m-bb4bfe01",
+      "title": "Earth Infinity 1Q Parent Loss Y258.00M Vs Net Y170.00M",
+      "snippet": "",
+      "score": 20.4637,
+      "meta": {
+        "title": "Earth Infinity 1Q Parent Loss Y258.00M Vs Net Y170.00M",
+        "description": "",
+        "category": "business",
+        "date": "2026-12-11T06:31:00.000Z",
+        "first_seen_at": "2026-12-12T22:37:13.793Z",
+        "source": "MarketWatch"
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific financial query, but the headline is about Earth Infinity's parent loss and does not report the requested core net income amount or January 31, 2025 date. The financial entity is mismatched, and the URL host does not satisfy the site: operator; neither required quoted phrase appears in the title or supplied snippet.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://www.marketwatch.com/story/balnibarbi-1q-net-y36-00m-vs-net-y109-00m-88b22270",
+      "title": "Balnibarbi 1Q Net Y36.00M Vs Net Y109.00M",
+      "snippet": "",
+      "score": 18.328,
+      "meta": {
+        "title": "Balnibarbi 1Q Net Y36.00M Vs Net Y109.00M",
+        "description": "",
+        "category": "business",
+        "date": "2026-12-14T06:00:00.000Z",
+        "first_seen_at": "2026-12-14T17:52:51.488Z",
+        "source": "MarketWatch"
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a specific financial query seeking a reported 1Q amount, but the Balnibarbi headline does not identify the requested core net income figure or the January 31, 2025 date. The URL host does not match the required site: operator, and the document does not confirm the queried financial entity; the exact quoted phrases are also absent from the title and no snippet is provided.",
+      "rating": 0
+    }
+  ]
+}
