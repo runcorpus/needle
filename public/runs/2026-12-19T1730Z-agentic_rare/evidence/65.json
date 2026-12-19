@@ -1,0 +1,163 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [],
+  "context": [],
+  "deepseek": [],
+  "epochal": [],
+  "exa": [],
+  "exa-lite": [],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [],
+  "keenable-realtime": [],
+  "linkup": [],
+  "octen": [],
+  "parallel": [],
+  "parallel-fast": [],
+  "parallel-turbo": [],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [],
+  "sofya": [],
+  "tavily": [],
+  "tinyfish": [],
+  "ultimate": [],
+  "webiq": [],
+  "yep": [],
+  "you": [],
+  "corpus": [
+    {
+      "rank": 1,
+      "url": "https://en.wikipedia.org/wiki/Edifier",
+      "title": "Edifier",
+      "snippet": "",
+      "score": 52.4842,
+      "meta": {
+        "title": "Edifier",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a list query asking for information about two specific products. The title identifies a general Edifier page, but the provided document gives no evidence about the S1000MKII or the Cambridge Audio CXA81, so coverage and completeness fail; the commerce requirement for exact product matches is also unmet. Both quoted phrases are absent from the title, and the URL is not on audico-online.co.za, so the search-operator gate fails.",
+      "rating": 0
+    }
+  ],
+  "corpus-agent": [
+    {
+      "rank": 1,
+      "url": "https://api.peopledatalabs.com/v5/company/enrich?pdl_id=Hqme3I6Hyp8F0RDvPNHSkQD6hQR3",
+      "title": "audico sa",
+      "snippet": "",
+      "score": 30.2261,
+      "meta": {
+        "title": "audico sa",
+        "description": "",
+        "country": "south africa",
+        "founded": "2003",
+        "industry": "consumer electronics",
+        "linkedin_url": "linkedin.com/company/audico-sa",
+        "locality": "umhlali",
+        "pdl_id": "Hqme3I6Hyp8F0RDvPNHSkQD6hQR3",
+        "region": "kwazulu-natal",
+        "size": "11-50",
+        "website": "audicoonline.co.za"
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a list query seeking information about two specified products, but the document provides no substantive listing or information about either. It also fails the site:audico-online.co.za constraint because its host is api.peopledatalabs.com, and neither required quoted phrase appears in the title; no pricing or availability is given.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://api.peopledatalabs.com/v5/company/enrich?pdl_id=SBEuz2OpS1MBo47HUHoWkwOwECd7",
+      "title": "edifier south africa",
+      "snippet": "",
+      "score": 32.7853,
+      "meta": {
+        "title": "edifier south africa",
+        "description": "",
+        "country": "south africa",
+        "industry": "entertainment",
+        "linkedin_url": "linkedin.com/company/edifier-south-africa",
+        "locality": "johannesburg",
+        "pdl_id": "SBEuz2OpS1MBo47HUHoWkwOwECd7",
+        "region": "gauteng",
+        "size": "201-500",
+        "website": "edifier.co.za"
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a list query, but the document provides only an Edifier South Africa title and a company-enrichment API URL, with no substantive information about either requested product. The exact quoted phrases are absent from the title and snippet, and the URL host does not match the required site; both operator constraints fail.",
+      "rating": 0
+    },
+    {
+      "rank": 3,
+      "url": "https://en.wikipedia.org/wiki/Edifier",
+      "title": "Edifier",
+      "snippet": "Product lines such as the R1280 series, R1700 series, S series, M series, and QR series",
+      "snippetSource": {
+        "type": "web_fetch",
+        "startLine": 251,
+        "endLine": 251
+      },
+      "score": 52.4842,
+      "meta": {
+        "title": "Edifier",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a list query requiring information about both specified products, but the document only mentions Edifier product series and provides no information about the Cambridge Audio CXA81. The page also fails the required site:audico-online.co.za host constraint and neither quoted phrase appears in the title or snippet, so the search-operator gate fails.",
+      "rating": 0
+    },
+    {
+      "rank": 4,
+      "url": "https://www.gearpatrol.com/audio/best-new-hi-fi-speakers-2026-december-update",
+      "title": "The Coolest New Hi-Fi Speakers Released This Year (Updated)",
+      "snippet": "",
+      "score": 19.2738,
+      "meta": {
+        "title": "The Coolest New Hi-Fi Speakers Released This Year (Updated)",
+        "description": "",
+        "authors": [
+          "Tucker Bowe"
+        ],
+        "category": "lifestyle",
+        "date": "2026-12-18T15:07:53.000Z",
+        "first_seen_at": "2026-12-18T16:27:10.270Z",
+        "source": "Gear Patrol"
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a list query requiring information about both specified products, but the title is a general article about new hi-fi speakers and provides no evidence about either product; coverage and completeness therefore fail. The URL host does not satisfy site:audico-online.co.za, and neither required quoted phrase appears in the title, so the search-operator gate fails; the commerce exact-product requirement also fails.",
+      "rating": 0
+    },
+    {
+      "rank": 5,
+      "url": "https://en.wikipedia.org/wiki/Powered_speakers",
+      "title": "Powered speakers",
+      "snippet": "",
+      "score": 33.3315,
+      "meta": {
+        "title": "Powered speakers",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a list query seeking information about two specific products, but the document is a general Wikipedia article about powered speakers and provides no information about either named product. Both required quoted phrases are absent from the title (and no snippet is provided), and the URL host is wikipedia.org rather than audico-online.co.za, so the search-operator and commerce exact-product requirements fail.",
+      "rating": 0
+    }
+  ]
+}

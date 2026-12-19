@@ -1,0 +1,1100 @@
+{
+  "bing": [
+    {
+      "rank": 1,
+      "url": "https://www.calgarytransit.com/home.html",
+      "title": "Calgary Transit - Home Page",
+      "snippet": "Calgary Transit connects you with people and places you care about by providing safe, accessible, reliable …",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the Calgary Transit homepage is on the right general topic, so the relevance condition passes. It gives only a general description of Calgary Transit and no information about service, routes, stops, or schedules for International Avenue; additionally, the required quoted phrase \"site:transit.cityofcalgary\" is absent from both the title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.yyc.com/en-us/transportation/public-transit",
+      "title": "Public Transit at YYC Calgary International Airport",
+      "snippet": "Learn more about using Calgary Transit buses to arrive at or leave YYC Calgary International Airport. Plan a trip using the available …",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query seeking Calgary Transit service for International Avenue, but the document discusses public transit at YYC Calgary International Airport and provides no International Avenue information, so relevance and coverage fail. The search-operator gate also fails: “International Avenue” is absent from the title and snippet, and the URL host yyc.com does not match site:transit.cityofcalgary."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.calgary.ca/airporttransitstudy",
+      "title": "Calgary Airport Rail Connection Study",
+      "snippet": "RouteAhead, Calgary Transit's 30-year plan, identifies a transit connection to the airport (via the Blue Line and Green Line LRT) as a …",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, but the document discusses an airport transit connection and does not cover Calgary Transit service on International Avenue, so relevance and coverage fail. It also fails the search-operator requirements: “International Avenue” is absent from the title and snippet, and the URL host does not match site:transit.cityofcalgary."
+    },
+    {
+      "rank": 4,
+      "url": "https://en.wikipedia.org/wiki/CTrain",
+      "title": "CTrain - Wikipedia",
+      "snippet": "CTrain (previously branded C-Train) is a light rail system in Calgary, Alberta, Canada. The system is operated by Calgary Transit as …",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, but the document only describes Calgary’s CTrain system and does not cover Calgary Transit service or routes serving International Avenue, so coverage fails. The search operators also fail: “International Avenue” is absent from the title and snippet, and the URL is not on transit.cityofcalgary; the document is otherwise on the general Calgary Transit topic."
+    },
+    {
+      "rank": 5,
+      "url": "https://ca.news.yahoo.com/overnight-snow-causes-collisions-transit-135954204.html",
+      "title": "Heavy, wet snow causes collisions, transit delays in Calgary",
+      "snippet": "Multiple vehicle collisions, public transit delays and low visibility on highways were reported across southern Alberta, …",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query seeks Calgary Transit service serving International Avenue, but the document only reports snow-related collisions and transit delays in Calgary; it does not identify service, routes, stops, or schedules for International Avenue. The required quoted phrases “Calgary Transit” and “site:transit.cityofcalgary” appear in neither the title nor the snippet, so the search-operators gate fails."
+    }
+  ],
+  "brave": [],
+  "brave-llmcontext": [
+    {
+      "rank": 1,
+      "url": "https://www.cityofcalgary.com/transit/",
+      "title": "Calgary Live Transit - CityOfCalgary.com",
+      "snippet": "Calgary Transit\nLive bus positions, service alerts, and route status — sourced from Calgary Transit's official GTFS Realtime feed.\nEvery bus and train, refreshed every minute\nLook up a Calgary Transit route or stop\n358 vehicles in service · Updated Just now · Every route, every minute\nTransit\nThis page pulls directly from Calgary Transit's **GTFS Realtime** feed — the same feed that powers Google Maps, Transit App, and the City's own Trip Planner. Every minute we refresh the position of every bus in service, across every route, along with any active service alerts. Where most transit apps hand you a next-departure list for one stop, this dashboard shows the whole city at once — useful when you're trying to see whether the delays you heard about are isolated or system-wide.\n**Live vehicle positions are temporarily unavailable.** Calgary Transit's real-time vehicle-positions feed is currently offline. Route schedules and service alerts below remain up-to-date. The map will refresh automatically once positions resume.\nVehicles in Service\n358\nActive Alerts\n14\nOn-Time (Today)\n89.6%\nLive· Updated every minute\n**Bus positions only.** Calgary Transit publishes live positions for the bus fleet but not for the Red or Blue Line CTrains. CTrain trip updates and service alerts still flow through the schedule feed — they'll appear in the alerts section below when active. Positions refresh every minute, matching Calgary Transit's own feed cadence.\nFrom Friday, December 18 to the very early hours of Saturday, December 19, all downtown stations along 7 Avenue will be closed. Shuttle buses will replace CTrain service between affected stations. Full CTrain service will be back up and running again before start of service on Saturday, December 19!\nThe closure area is between **City Hall/Bow Valley College** and **7 Street/8 Street stations** on the Red Line, and **City Hall/Bow Valley College** and **Downtown/West Kerby stations** on the Blue Line.\nFor more information, visit calgarytr",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is broad, but the document only describes Calgary Transit’s live citywide dashboard and alerts; it does not identify service, routes, stops, or schedules for International Avenue, so coverage fails. The required site:transit.cityofcalgary operator also fails because the document URL host is cityofcalgary.com, not transit.cityofcalgary or a subdomain of it; this hard constraint makes the result 0 despite otherwise relevant Calgary Transit content."
+    },
+    {
+      "rank": 2,
+      "url": "https://en.m.wikipedia.org/wiki/Calgary_Transit",
+      "title": "Calgary Transit - Wikipedia",
+      "snippet": "**Calgary Transit** is the public transit agency which is owned and operated by the city of Calgary, Alberta, Canada. In 2019, an estimated 106.5 million passengers boarded approximately 1,155 Calgary Transit vehicles. It operates light metro (LRT), urban tramway (in the downtown free-fare zone), bus rapid transit (BRT), para-transit, and regular bus services.\nIn 2024, the system had a ridership of 144,385,200, or about 465,500 per weekday as of the fourth quarter of 2024.\n**Calgary Transit**\n- **Parent**: City of Calgary Transportation Dept.\n- **Founded**: 1909 in its current form, 1884 to 1894 for the original Calgary Transit system.\n- **Service area**: Calgary, Alberta\n- **Service type**: Bus and light rail\n- **Routes**: 265 (147 regular, 116 school express, 2 LRT)\n- **Stops**: 6,151\n- **Stations**: 45 LRT stations\n- **Fleet**: 1,101 buses 258 light rail vehicles\n- **Daily ridership**: 465,500 (weekdays, Q4 2024)\n- **Annual ridership**: 144,385,200 (2024)\n- **Fuel type**: Bus: Diesel, Gasoline, CNG LRT: Electric (600 V DC)\n- **Director**: Sharon Fleming\n- **Website**: calgarytransit.com\nThe new lines were incorporated under the MAX branding: MAX Orange (Route 303), connecting Brentwood Station with Saddletowne Station, passing through 16th Avenue N; MAX Teal (Route 306), connecting Westbrook Station with the Douglas Glen Transit Hub, passing through MRU, Rockyview Hospital, Heritage Station, and Deerfoot Meadows; and MAX Purple (Route 307), connecting the Downtown Core with East Hills, along a dedicated transitway along International Avenue (Deerfoot Trail to 52 Street SE).\nThe former route 306 was reincorporated under MAX, and busses are now labelled as \"MAX Teal.\" In order to make the new service unique from existing \"BRT\" routes, new stops now have heated shelters, real-time information, elevated sidewalks, and security cameras (for MAX Purple). MAX Purple is the first service in Calgary to run on a dedicated transitway. In November 2019, the Southwest MAX lin",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document meaningfully covers Calgary Transit service on International Avenue by describing MAX Purple's dedicated transitway. It passes relevance and coverage, but fails the exact-phrase operator: neither the title nor snippet contains the required phrase “site:transit.cityofcalgary,” so the operator gate makes the result 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://calgary.ca/TRANSPORTATION/TRANSIT/Pages/Calgary-Transit.aspx",
+      "title": "Calgary Transit - Home Page",
+      "snippet": "## Plan your trip\nOrigin (required)\nStart typing in a stop number, address, or a location to see more.\nDestination (required)\nStart typing in a stop number, address, or a location to see more.\nDepart at Arrive by\nDate (required)\nTime (required)\nSearch schedule by\nRoute (with map) Stop / Address / Location\nDate (required)\nEnter stop/address/location (required)\nSelect a nearby stop (required)\nRoute number (required)\n### Schedules & Maps\n#### Maps\nSearch schedule by\nRoute Stop / Address / Location\nEnter stop/address/location (required)\nRoute number (required)\nSelect a nearby stop (required)\nThrough our Calgary Transit Access division, we provide specialized transit service for people with disabilities, who can’t use our regular transit service.\nLearn more about Calgary Transit Access\nWe've recently added an online trip booking tool. You can make trip booking requests anytime from the convenience of your own device.\nSelect a route for service information. If route is not displayed, there are no current updates.\n**Note:** Download Transit App to plan your trip and track your ride, or follow us on X for unplanned service updates.\nHave any questions or concerns? Please contact us.\n- Fares & Passes\n- CityStore\n- Where to Buy?\n- Traveling in Winter\n- Station, Terminal & System Maps\n7 Avenue will be closed to CTrain service from Friday, December 18 at 10 p.m. until Saturday, December 19 at 5 a.m.\n### Calgary Transit fares changing for 2027\nStarting January 1, 2027, Calgary Transit fares will increase.\nThis year’s winter service changes begin December 21.\nCPKC’s Holiday Train is returning to the rails for another festive season on Friday, December 11th.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is a functional Calgary Transit homepage with trip-planning and schedules tools, but it does not specifically identify service serving International Avenue, so coverage fails. The title satisfies the quoted phrase, but the URL host is calgary.ca rather than transit.cityofcalgary, violating the site: operator and requiring a rating of 0."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.calgary.ca/content/transit/en/home.html",
+      "title": "www.calgarytransit.com - Calgary Transit (Site Root)",
+      "snippet": "# www.calgarytransit.com - Calgary Transit (Site Root)",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is about Calgary Transit, so the relevance condition passes; however, its title-only snippet gives no information about service on International Avenue, so coverage fails. The required exact phrase \"site:transit.cityofcalgary\" is absent from both title and snippet, triggering the search-operator gate; only a title is visible, limiting integrity."
+    },
+    {
+      "rank": 5,
+      "url": "https://newsroom.calgary.ca/international-avenue-businesses-thanked-with-free-transit-tickets/",
+      "title": "International Avenue businesses thanked with free Transit tickets",
+      "snippet": "Calgary,\n14\nFebruary\n2019\n|\n15:00\nAmerica/Denver\nCALGARY — Business owners on 17 Ave. S.E. were treated to a unique Valentine’s Day surprise today courtesy of Calgary Transit and Roads.\nAs a special thank-you to the community for their patience during construction of the MAX Purple rapid transit line, The City provided 1,470 books of 10 transit tickets for local businesses to share with customers as an incentive to shop along International Avenue.\n“We’re very happy to offer these tickets as a small token of our appreciation to the community,” said Doug Morgan, director of Calgary Transit. “This project was about providing great transit service for Calgarians and creating a revitalized urban space for residents and businesses along International Avenue.”\nOne of three MAX lines rolled out on Nov. 19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. S.E. and three transit-only bridges over Deerfoot Tr., the Western Headworks Canal, and the Bow River.\nEarly results show that MAX has improved travel time, made better connections, and raised the quality of transit service for a majority of customers. The service has attracted a 3.5% increase in ridership in 2018, with a majority of the new customers now using Calgary Transit because of the new MAX service, heated shelters, real-time displays, and improved lighting and the bus stop amenities that customers use that they value the most.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This broad query is about Calgary Transit service on International Avenue; the document describes MAX Purple serving International Avenue and gives route details, so the topic and coverage conditions pass. The search-operator gate fails: the required quoted phrase \"site:transit.cityofcalgary\" is absent from the title and snippet, and the URL host is newsroom.calgary.ca; no staleness penalty applies."
+    }
+  ],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [
+    {
+      "rank": 1,
+      "url": "https://newsroom.calgary.ca/international-avenue-businesses-thanked-with-free-transit-tickets/",
+      "title": "International Avenue businesses thanked with free Transit tickets",
+      "snippet": "19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. CALGARY — Business owners on 17 Ave. were treated to a unique Valentine’s Day surprise today courtesy of Calgary Transit and Roads. As a special thank-you to the community for their patience during construction of the MAX Purple rapid transit line, The City provided 1,470 books of 10 transit tickets for local businesses to share with customers as an incentive to shop along International Avenue. “We’re very happy to offer these tickets as a small token of our appreciation to the community,” said Doug Morgan, director of Calgary Transit. “This project was about providing great transit service for Calgarians and creating a revitalized urban space for residents and businesses along International Avenue.” 19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. and three transit-only bridges over Deerfoot Tr., the Western Headworks Canal, and the Bow River. The service has attracted a 3.5% increase in ridership in 2018, with a majority of the new customers now using Calgary Transit because of the new MAX service, heated shelters, real-time displays, and improved lighting and the bus stop amenities that customers use that they value the most. International Avenue businesses thanked with free Transit tickets",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is functional and relevant: it says Calgary Transit’s MAX Purple serves International Avenue, with dedicated transit-only lanes along 17 Ave. Coverage is adequate for the MAIN aspect, but the required quoted phrase \"site:transit.cityofcalgary\" is absent from both title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 2,
+      "url": "https://en.m.wikipedia.org/wiki/Calgary_Transit",
+      "title": "Calgary Transit",
+      "snippet": "…passing through MRU, Rockyview Hospital, Heritage Station, and Deerfoot Meadows; and MAX Purple (Route 307), connecting the Downtown Core with East Hills, along a dedicated transitway along International Avenue (Deerfoot Trail to 52 Street SE). # Calgary Transit Calgary Transit is the public transit agency which is owned and operated by the city of Calgary, Alberta, Canada. In 2019, an estimated 106.5 million passengers boarded approximately 1,155 Calgary Transit vehicles. It operates light metro (LRT), urban tramway (in the downtown free-fare zone), bus rapid transit (BRT), para-transit, and regular bus services. Calgary Transit - Founded: 1909 in its current form, 1884 to 1894 for the original Calgary Transit system. - Service area: Calgary, Alberta ## Bus rapid transit and future On August 30, 2004, Calgary Transit opened a bus rapid transit line to operate future CTrain routes (the D-Line and an as-yet unplanned northbound line), using conventional buses until articulated buses entered service on June 25, 2007. The new lines were incorporated under the MAX branding: MAX Orange (Route 303), connecting Brentwood Station with Saddletowne Station, passing through 16th Avenue N; MAX Teal (Route 306), connecting Westbrook Station with the Douglas Glen Transit Hub, passing through MRU, Rockyview Hospital, Heritage Station, and Deerfoot Meadows; and MAX Purple (Route 307), connecting the Downtown Core with East Hills, along a dedicated transitway along International Avenue (Deerfoot Trail to 52 Street SE). Calgary Transit briefly experimented with a commuter train in 1996.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document covers Calgary Transit service on International Avenue by describing MAX Purple (Route 307) and its dedicated transitway, so relevance and coverage pass. However, the required site: operator fails because the URL is on en.m.wikipedia.org, not transit.cityofcalgary; this makes the result fail the operator gate."
+    },
+    {
+      "rank": 3,
+      "url": "https://en.wikipedia.org/wiki/List_of_Calgary_Transit_bus_routes",
+      "title": "List of Calgary Transit bus routes",
+      "snippet": "Calgary Transit bus routes. | 2 | Mount Pleasant / Killarney-17 Avenue | Beddington (Bermuda Drive) — Glenside Drive Terminal via 78 Avenue Terminal (4 Street NW) and City Centre | A D40LF sitting at the 78th Avenue Terminal | | 4 5 | Huntington North Haven | Circular route: 78 Avenue Terminal — City Centre (5 Avenue S/6 Avenue S) | Route 4 runs clockwise, route 5 runs counterclockwise. | 6 | Killarney-26 Avenue | Westhills Towne Centre (Stewart Green) — City Centre (6 Avenue S) |  | | 7 | Marda Loop | 54 Avenue Terminal — City Centre (7 Avenue S) |  | | 17 | Renfrew / Ramsay | Ramsay (MacDonald Avenue) — Child Avenue Terminal via City Centre. | 19 | 16 Avenue North | Dalhousie C-Train Station, University of Calgary, Market Mall, North Hill Centre/North Hill Shopping Centre — Sunridge Mall via Lions Park CTrain station, Child Avenue Terminal, Vista Terminal, Peter Lougheed Centre, Rundle CTrain station. | 20 | Heritage / Northmount Dr N | 78 Avenue Terminal — Heritage C-Train Station via University of Calgary, Mount Royal University, Rockyview General Hospital. | 24 | Ogden | City Centre (5 Avenue S) — Quarry Park |  | | 32 | Huntington / Sunridge | 78 Avenue Terminal — Rundle C-Train Station. | 57 | Monterey Park / McCall Way | Calgary International Airport (McCall Way) — Monterey Park (Laguna Way) via Whitehorn C-Train Station. | 100 | Airport | North Pointe Terminal — Calgary International Airport — Saddletowne Station | A CNG Novabus arriving at the YYC International Terminal stop operati",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query seeks Calgary Transit service serving International Avenue, but the route-list snippet does not mention International Avenue, so the coverage condition fails despite listing Calgary Transit routes. The quoted phrase \"site:transit.cityofcalgary\" is absent from both the title and snippet, failing the search-operator gate; the page otherwise appears substantive, with no staleness penalty."
+    },
+    {
+      "rank": 4,
+      "url": "https://en.wikipedia.org/wiki/International_Avenue,_Calgary",
+      "title": "International Avenue, Calgary",
+      "snippet": "- A sign along International Avenue (17 Avenue SE). - Interactive map of International Avenue - Country: Canada - Province: Alberta - City: Calgary - Quadrant: SE - Founded: 1993 - Website: International Avenue BRZ International Avenue is a Business Revitalization Zone (BRZ) in Calgary, Alberta. The district is centered on 17 Avenue SE in the neighbourhood of Forest Lawn in the east of the city. The district was created in 1993. [2] The area has since become a popular location for ethnic restaurants and shopping. The BRZ was also established to help revitalize the former town of Forest Lawn, which was annexed by the city in 1961. In recent years, however, the area has been recognized for its multi-culturalism and has been slowly developing into a major destination for both Calgary residents and tourists. Since 2003, International Avenue has played host to Calgary's large multi-cultural event, GlobalFest combines both a celebration of diversity known as OneWorld Festival and an International Fireworks Festival at Elliston Park. International Avenue Business Revitalization Zone. International Avenue | SE17.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is about the correct International Avenue in Calgary, so the relevance condition passes. It gives no information about Calgary Transit service, routes, stops, or schedules, and it fails both search operators: “Calgary Transit” is absent from the title and snippet, and the URL is not on transit.cityofcalgary; these failures require a rating of 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://en.wikipedia.org/wiki/MAX_Purple",
+      "title": "MAX Purple",
+      "snippet": "- Operator: Calgary Transit MAX Purple, also known as Route 307 or the 17 Avenue SE BRT, Part of Calgary Transit's MAX network, it largely travels east along 17 Avenue SE (International Avenue) from downtown Calgary. MAX Purple, along with Route 1, provide service for East Calgary's primary transit corridor, and has become an important transit connector for Greater Forest Lawn residents. Since the introduction of the MAX Purple line in 2018, it has been credited as a key driver of International Avenue's urban redevelopment. [13] In 2010, Calgary Transit submitted its transportation plan study, which determined the alignment and design of the future 17 Avenue SE transitway from 8 Street SE to 84 Street SE. Phase 1 focused on the dedicated bus-only transitway on 17 Avenue SE between 28 Street SE and Hubalta Road SE, which included the construction of BRT station platforms and a complete transformation of International Avenue infrastructure. It travels along 9 Avenue SE to 17 Avenue SE Avenue (International Avenue) along its own dedicated 17 Avenue Transitway, which it then travels east to its terminus at East Hills. The transitway also features the province's first U-turn signals as a means to address reduced vehicle access to the International Avenue's businesses. Calgary Transit. Calgary Herald.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query’s main need is covered: the snippet describes Calgary Transit’s MAX Purple service along 17 Avenue SE/International Avenue and mentions Route 1, stations, and its East Hills terminus. The quoted phrase “Calgary Transit” appears, but the URL host is wikipedia.org rather than transit.cityofcalgary, so the required site: operator fails and the result receives 0."
+    }
+  ],
+  "context": [],
+  "deepseek": [
+    {
+      "rank": 1,
+      "url": "https://engage.calgary.ca/maxpurple?cid=social-twtr-cpi-maxpurpleeastextn-2025-x-cpimaxpurpleeastextn-jf#jl_magic_tabs_reveal_phase_gix1#1",
+      "title": "MAX Purple",
+      "snippet": "# MAX Purple East Functional Planning Study\nA functional planning study to extend the dedicated transit lanes and the transit service further east to city limits\nEngagement for MAX Purple is now closed. Thank you for participating!\n## Reveal Phase\nFall 2025\nThe MAX Purple East Extension BRT study focuses on extending the existing MAX Purple transitway along 17 Avenue east of 54 Street. S.E. to 116 Street S.E., enhancing transit connectivity between downtown and Inglewood to International Avenue.\nWe are sharing the proposed recommendations of the study, with information on station locations, station designs, walking and wheeling connections, integration with future developments and associated Bus Rapid Transit (BRT) infrastructure.\nWhat does this mean for transit users?\n- Better connections: Get to key destinations and connect to other major transit routes, including existing and future LRT and BRT lines.\nThe functional planning study report will be completed by the end of 2025, after addressing feedback from the public. Detailed design for 54 Street S.E. to 84 Street S.E. is anticipated to start in 2026 following a competitive procurement process.\n### Recommended plan\nSegment 2 consists of and future service extension to the East.\nStation locations\nBuilding on previously approved planning documents and studies, we chose station locations based on their connection to key roads, existing and future bus routes, and walking and wheeling paths. We also made sure stops are spaced out to balance convenience for riders and efficient bus service by placing stations near busy destinations and high-density residential areas.\nBy separating MAX Purple service from general purpose traffic, passengers will experience improved reliability.\nThe MAX Purple East project is a Functional Planning Study. It was identified as a priority project in Calgary Transit’s 30-year strategic plan, Route Ahead, which was council-approved on July 4, 2023. As per the plan, the existing transitway alo",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document meaningfully covers Calgary Transit’s MAX Purple East extension toward International Avenue, including the planned transitway and service extension. Relevance and coverage pass, but the required site:transit.cityofcalgary operator fails because the URL host is engage.calgary.ca, so the rating is 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.transsee.ca/predict?s=calgary.157.2293&s=calgary.154.4017&ua=Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2010%5F15%5F7)%20AppleWebKit%2F537.36%20(KHTML,%20like%20Gecko)%20Chrome%2F145.0.0.0%20Safari%2F537.36&pw=58.87.73.142_20260818_15866#1",
+      "title": "Barlow TR NE on WB Country Hills BV - 157-West Stoney Industrial - Calgary Transit Arrival Predictions",
+      "snippet": "Starting Monday, August 17 from 7 a.m. through Friday, August 21 at 7 p.m., 110 Avenue N.W. between 11 Street N.E. and 14 Street N.E. will be closed for new service tie-in. Route 157 will be detoured.\nWestbound route 157 will travel:\n- From South on 14 Street N.E.\n- Onto the traffic circle\n- North on 14 Street N.E.\n- West on Country Hills BV N.E., to regular route\nEastbound route 157 will travel:\n- From East on Country Hills BV N.E.\nThe following stops will be temporarily closed:\n- NB 11 ST @ Country Hills BV N.E. (#1960)\n- WB Country Hills BV @ 14 St N.E. (#2275) - detour stop\n- SB 11 ST @ Country Hills BV N.E. (#1957)\n- EB 110 AV @ 11 ST N.E. (#1975)\nPlease use the following stops in lieu of the closed stops:\n- SB 14 ST @ 110 AV N.E. (#1959)\n- SB 14 ST @ 110 AV N.E. (#1959) - detour stop\n- NB 14 ST @ 110 AV N.E. (#1958)",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document provides Calgary Transit information about Route 157 and its stops, but it does not identify service serving International Avenue, so coverage fails. The quoted phrase appears in the title, but the URL host transsee.ca does not satisfy site:transit.cityofcalgary; its August 17–21 detour notice is also expired, and the operator failure requires a rating of 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.calgary.ca/green-line/about/calgary-transit-network.html#1",
+      "title": "Calgary Transit Network",
+      "snippet": "# Calgary Transit Network\n## The Green Line LRT will connect Calgarians from southeast Calgary to downtown\nIllustrated map showing the existing and future rapid transit network\n## Expanding the Rapid Transit Network\nThe Green Line LRT is the largest infrastructure investment in Calgary's history. It will connect communities from the southeast to downtown and into the broader transit network including the Red and Blue LRT lines and multiple Bus Rapid Transit (BRT) lines.\nThe map shows the Green Line and planned future expansions of Calgary’s Rapid Transit Network, including Light Rail Transit (LRT), Bus Rapid Transit (BRT) and MAX BRT lines.\n- Planned extensions to the LRT system are shown with red, blue and green dashed lines.\nFor more information about Calgary Transit's strategic plan for the next 30 years see RouteAhead.\n## Frequency, speed and convenience\n### Frequency\nThe Green Line will run trains every 10 minutes or less, 15 hours a day, 7 days a week.\n### Speed\nWait and travel times will be reduced 20-25 minutes compared to existing bus service in the southeast.\n### Convenience\nVehicle congestion and travel times on major roadways, like Deerfoot Trail, will be reduced by up to 10%.\n## Transit hubs\nTransit hubs, or major transit stations, enable people to transfer between many transit routes, including:\n- Red Line and Blue Line LRTs\n- Rapid bus routes (MAX and BRTs)\n- Local bus routes\n- Regional transit connections to nearby communities such as Airdrie and Okotoks.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is about Calgary Transit’s rapid-transit network, but it does not identify service, routes, stops, or schedules for International Avenue, so the MAIN coverage condition fails. The quoted phrase appears in the title, but the site: operator fails because the URL host is calgary.ca rather than transit.cityofcalgary; this constraint makes the result a 0 despite the otherwise relevant topic."
+    },
+    {
+      "rank": 4,
+      "url": "https://canquery.com/resources/socrata-calgary-open-data-resource-hpnd-riq4#3",
+      "title": "Calgary Transit Routes — City of Calgary (English, CSV table and map) - CanQuery - ROUTE_CATEGORYTEXT | ROUTE_SHORT_NAMEINTEGER | ROUTE_LONG_NAMETEXT | CREATE_DT_UTCTEXT | MOD_DT_UTCTEXT | GLOBALIDTEXT | MULTILI...",
+      "snippet": "ROUTE_CATEGORYTEXT | ROUTE_SHORT_NAMEINTEGER | ROUTE_LONG_NAMETEXT | CREATE_DT_UTCTEXT | MOD_DT_UTCTEXT | GLOBALIDTEXT | MULTILINESTRINGTEXT \nREGULAR | 65 | Market Mall/Downtown West | 2026/09/29 | 2026/09/29 |... MULTILINESTRING ((-114.1579653 51.0939177, -114.1578563 51.0939107, -114.1577243 51.0938927, -114.1575193 51.0938547),",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document provides Calgary Transit route data, including route 65, but does not show service for International Avenue, so the coverage condition fails. The quoted phrase \"site:transit.cityofcalgary\" is absent from both the title and snippet; the document is also hosted on canquery.com rather than the requested Calgary Transit domain, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.transsee.ca/routelist?s=calgary.98.9357&link=4&a=calgary&ua=Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2010%5F15%5F7)%20AppleWebKit%2F537.36%20(KHTML,%20like%20Gecko)%20Chrome%2F150.0.0.0%20Safari%2F537.36&pw=150.109.118.19_20260830_71140#1",
+      "title": "Calgary Transit",
+      "snippet": "Jump to: Route 100\n### Routes in schedule on Aug 30, 2026\n# Calgary Transit\n* Routes with premium features available free.\n• 19-...\n##### Route 100\n• 101-Inglewood\n• 111-Old Banff Coach Road\n• 698-17th Ave/Western Canada/St. Mary's",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query. The document lists Calgary Transit routes, including Route 100, but does not show that any serve International Avenue, so the MAIN coverage condition fails; additionally, it fails the search-operator gate because “International Avenue” is absent from the title/snippet and the URL host is not transit.cityofcalgary or a subdomain."
+    }
+  ],
+  "epochal": [
+    {
+      "rank": 1,
+      "url": "https://www.airdriecityview.com/rocky-view-news/calgary-transit-service-extends-into-chestermere-4299112",
+      "title": "Calgary Transit service extends into Chestermere",
+      "snippet": "# Calgary Transit service extends into Chestermere\nA years-long initiative to link Calgary and Chestermere via a public transit route has come to fruition.\nRepresentatives from the municipal governments of the two cities were at the Chestermere Regional Recreation Centre on Aug. 30 to cut the ribbon on the extension of Calgary Transit’s MAX Purple bus rapid transit (BRT) line into the lakeside community.\n...\nUntil Aug. 30, Calgary Transit’s MAX Purple had travelled east from the city’s downtown along 17 Avenue SE, also known as International Avenue.\nIts final stop was at the East Hills Shopping Centre, just a few kilometres west of Chestermere city limits.\nSince last year, the two cities’ municipal staff and council members have been discussing the possibility of extending the MAX Purple line into Chestermere.\n...\n“Whether you call it Chestermere Boulevard or 17 Avenue, our common roadway sees thousands of vehicles travelling each and every day. Now, you’ll see the MAX Purple buses travelling between our two cities.”\nThe service will run two trips daily during peak times of 6 a.m. and 7 a.m. and 5 p.m. and 6 p.m. on weekdays.\nTickets to ride the bus will be consistent with Calgary Transit’s current fare prices.\nFares are available for purchase at CalgaryTransit.com/shop, through the My Fare app, or at Chestermere’s Safeway or Petro-Canada locations.\n...\nHe said the expansion of the MAX Purple BRT line marks the first time Calgary’s public transit service has extended into a neighbouring municipality.\n...\n“People who live in Greater Forest Lawn have not had the opportunity to come to Chestermere Lake if they didn’t have a car. People who live in Chestermere have not had the opportunity, without a car, to visit the great shops and services along International Avenue.”\nThe transit link in Chestermere includes 12 stops on a loop around the west side of the city, including main roads like Chestermere Boulevard, Merganser Drive and Chestermere Drive.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query is topically addressed: the article says MAX Purple traveled along 17 Avenue SE, also known as International Avenue, and discusses Calgary Transit service. But the quoted exact phrase \"site:transit.cityofcalgary\" is absent from the title and snippet, so the search-operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://globalnews.ca/news/4674061/max-bus-routes-calgary-launch/",
+      "title": "First-in-Alberta U-turn signals part of MAX bus routes launch in Calgary - Calgary | Globalnews.ca",
+      "snippet": "The city is launching three new Bus Rapid Transit lanes, which means many revised and retired bus routes.\n...\nCalgary Transit is ready to launch three new Bus Rapid Transit (BRT) lines on Nov. 19.\nTo kick off the new service, business owners, transit users and elected officials attended a celebration at 17 Avenue S.E. and 32 Street S.E. on Saturday.\n...\n“The city and the province have truly made a beautiful future for International Avenue and for all who live in east Calgary and work here,” said Alison Karim-McSwiney, executive director of the International Avenue Business Revitalization Zone.\n...\nThe three new BRT lines are known as MAX Purple, Orange and Teal.\n...\nMAX Purple, which runs along 17 Avenue S.E. and into the core, includes bridges over Deerfoot Trail and the province’s first signaled U-turn lanes for transit ways.\n...\nBut it also means reducing places for drivers to cross 17 Avenue S.E.\n...\n“When we built the transit in the median, we decreased some of the permeability or the crossing of 17th Ave. So in order to allow vehicles to get to businesses on the opposite side of the road, we installed a new system for U-turn signals so there is some additional signage as well as new signal heads,” said Anne Cataford, transit project manager with the City of Calgary.\n...\nMAX Orange is the city’s new north crosstown route that will link the Foothills Hospital, the University of Calgary, SAIT, the Peter Lougheed Centre and the Genesis Centre.\n...\nCalgary Transit said the changes are all based on public feedback and an effort to get people to major destinations.\n...\n“Some of these routes have been revised in order to provide better connection to places that Calgarians have told us they want to travel to,” said Nikhil Lobo, Calgary Transit planning manager.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query seeks Calgary Transit service serving International Avenue; the article reports MAX Purple running along 17 Avenue S.E. and describes its launch near International Avenue, so it is relevant, though it provides no current route or schedule details. The 2018 launch report is stale for current service information, and the required quoted phrase \"site:transit.cityofcalgary\" is absent from both the title and snippet, so the search-operators gate fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://en.wikipedia.org/wiki/17_Avenue_SE_(Calgary)",
+      "title": "17 Avenue SE (Calgary) - Wikipedia",
+      "snippet": "|  |  |\n| --- | --- |\n| Aerial view of 17 Avenue SE looking east |  |\n| Part of | Highway 1A (former) |\n| Length | 15.5 km (9.6 mi)[1] |\n| **17 Avenue SE** |  |\n| International Avenue |  |\n| Length | 11.2 km (7.0 mi)[1] |\n| Location | Calgary, Alberta |\n| West end | 9 Avenue SE |\n| Major junctions | - Blackfoot Trail - Deerfoot Trail (Highway 2) - 36 Street SE - 52 Street SE - Stoney Trail (Highway 201) |\n| East end | 116 Street SE (Calgary-Chestermere city limits) |\n| **Chestermere Boulevard** |  |\n| Length | 3.8 km (2.4 mi)[1] |\n| Location | Chestermere, Alberta |\n...\n**17 Avenue SE** is a major arterial road in east Calgary, Alberta.\n17 Avenue SE is the focal point of the International Avenue Business Revitalization Zone (BRZ) and the main roadway through the former town of Forest Lawn.\n...\n## History\n...\nIn 1993, the International Avenue BRZ was established resulting in 17 Avenue SE being nicknamed as *International Avenue.\n...\n## 17 Avenue Transitway\n...\nThe City of Calgary opened a 5-kilometre (3 mi) long dedicated bus-only transitway on November 19, 2018 as part of the city's MAX BRT network.[7]\nThe transitway, which carries MAX Purple, begins to the south of 17 Avenue SE at the intersection 9 Avenue SE and 16 Street SE, and travels parallel to Blackfoot Trail and 17 Avenue SE, crossing the Bow River and Deerfoot Trail on its own dedicated bridges.\nAt 28 Street SE, the transitway shifts to the centre of 17 Avenue SE and travels east before ending just west of Hubalta Road.\nLong-term plans call for the mixed-use corridor and transitway to extend east into Chestermere.[8][9]\nConstruction began in 2017 and was divided into two phases – both of which were constructed simultaneously.\nPhase 1 focused on the dedicated bus-only transitway on 17 Avenue SE between 28 Street SE and Hubalta Road SE, which included the construction of BRT station platforms and a complete transformation of International Avenue infrastructure.[10][11]\nPhase 2 focused on the construction of ",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document substantively describes the 17 Avenue SE transitway carrying MAX Purple, associated with the International Avenue corridor, so the topical relevance and coverage conditions pass. However, it fails both explicit search operators: “Calgary Transit” is absent from the title and snippet, and the URL is not on transit.cityofcalgary; these constraints make the result fail."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.canadianconsultingengineer.com/features/stantec-designed-bus-rapid-transit-corridor-opens-in-calgary/",
+      "title": "Stantec-designed Bus Rapid Transit corridor opens in Calgary",
+      "snippet": "The MAX Purple corridor, one of three new MAX BRT lines in the city, has transformed over 3 km of 17 Avenue SE.\n...\nWith hundreds of businesses located along the 17 Avenue corridor, a median running transitway was selected to optimize the transit operations and minimize bus/vehicle conflicts (looking eastbound at 44 Street SE).\n...\nIn November the City of Calgary began running service on its three new MAX bus rapid transit (BRT) lines (Max Purple, MAX Teal and MAX Orange) with a fourth line expected to come online in 2019.\nThe MAX Purple corridor with dedicated lanes in the middle of the roadway, the design led by Stantec, has transformed over 3 km of 17 Avenue SE, and provides Calgarians with an improvement in the speed and reliability of transit operations in the corridor, as well as a safer pedestrian experience.\n...\nIn Phase I of the route, the BRT travels along a median transitway through the International Avenue business district—home to more than 400 businesses.\n...\nPhase 2 of MAX Purple is a dedicated facility that runs parallel to 17 Avenue and includes 2 km of pathway that pass over the WID Canal, Deerfoot Trail, and the Bow River, providing several direct connections to the City’s extensive pathway system.\n...\n(source: Calgary Transit)",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This broad query seeks Calgary Transit service on International Avenue; the document describes MAX Purple BRT traveling through the International Avenue business district, with useful route context. However, the required quoted phrase `site:transit.cityofcalgary` is absent from both the title and snippet, so the search-operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://calgaryherald.com/news/city-invites-public-feedback-as-it-pushes-ahead-with-forest-lawn-transit-project/",
+      "title": "City invites public feedback as it pushes ahead with Forest Lawn transit project",
+      "snippet": "A $98-million transit project along 17th Avenue S.E. will rejuvenate and improve the aging district, business owners and city planners say.\nInternational Avenue will undergo a significant facelift beginning next year as the city works to construct bus-only lanes from 26th Street S.E. to Hubalta Road.\n...\nThe 17th Avenue S.E. Transitway is designed to be the first step in revitalizing the area, and city officials are inviting the public to give their feedback on plans for the project.\n“At this point, we’re refining the design and we wanted to make sure that we’re listening to the business owners, property owners and residents, and what the issues and concerns are, so we can build that into our designs,” said Howard Kai, a senior transportation engineer with the city.\nAccording to Calgary Transit, the transitway will include improved road infrastructure and increased street lighting as well as enhanced pedestrian and cyclist facilities.\n...\nThe current concept for the transitway retains two vehicle lanes in each direction, with bus-only lanes running down the middle of the boulevard.\nThe design phase of the project will run until July 2016, when construction is due to begin.\nCompletion is expected by late 2018.\n“The dedicated lanes are really going to improve the travel times and reliability for bus rapid transit in this area,” Kai said.\n...\nAlison Karim-McSwiney, the executive director of the International Avenue BRZ, said business owners appear primarily excited about the project but many have expressed concern about whether the transitway would limit access and parking.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the article discusses a planned transitway on International Avenue with bus-only lanes and improved bus rapid transit, but it does not identify current routes, stops, or schedules, so coverage is incomplete. The URL is on calgaryherald.com rather than transit.cityofcalgary, failing the required site: operator; its 2015 project timeline is also stale for current service information."
+    }
+  ],
+  "exa": [
+    {
+      "rank": 1,
+      "url": "https://newsroom.calgary.ca/international-avenue-businesses-thanked-with-free-transit-tickets/",
+      "title": "International Avenue businesses thanked with free Transit tickets",
+      "snippet": "Calgary,\n\n14\n\nFebruary\n\n2019\n\n | 15:00 America/Edmonton\n\n# International Avenue businesses thanked with free Transit tickets\n\nCALGARY ­— Business owners on 17 Ave. S.E. were treated to a unique Valentine’s Day surprise today courtesy of Calgary Transit and Roads.\n\nAs a special thank-you to the community for their patience during construction of the MAX Purple rapid transit line, The City provided 1,470 books of 10 transit tickets for local businesses to share with customers as an incentive to shop along International Avenue.\n\n“We’re very happy to offer these tickets as a small token of our appreciation to the community,” said Doug Morgan, director of Calgary Transit. “This project was about providing great transit service for Calgarians and creating a revitalized urban space for residents and businesses along International Avenue.”\n\nOne of three MAX lines rolled out on Nov. 19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. S.E. and three transit-only bridges over Deerfoot Tr., the Western Headworks Canal, and the Bow River.\n\nIn addition to the Southeast Purple Line, MAX Orange and Teal serve communities in Northwest and South Calgary, with construction on the Southwest BRT – the fourth and final BRT project underway – expected to wrap up in 2019.\n\nEarly results show that MAX has improved travel time, made better connections, and raised the quality of transit service for a majority of customers. The service has attracted a 3.5% increase in ridership in 2018, with a majority of the new customers now using Calgary Transit because of the new MAX service, heated shelters, real-time displays, and improved lighting and the bus stop amenities that customers use that they value the most.\n\nFor more information on the bus rapid transit network, visit calgary.ca/BRT.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the article substantively says Calgary Transit’s MAX Purple serves International Avenue, with route details, so the relevance and coverage conditions pass. The quoted phrases appear in the title or snippet, but the URL host is newsroom.calgary.ca, not transit.cityofcalgary or a subdomain, so the site: operator fails and the result is rated 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://newsroom.calgary.ca/download/736796/international-avenue-area-redevelopment-plan-564174.pdf",
+      "title": "International Avenue",
+      "snippet": "## International Avenue Area Redevelopment Plan\n\nPublishing information\n\nTitle \nInternational Avenue Area Redevelopment Plan \nAuthor \nThe City of Calgary \nStatus \nAdopted - 90P2018, 2018 December 10\n\n...\n\n### 1 International Avenue’s past and present\n\nThe International Avenue Area Redevelopment Plan (ARP) is created to guide development in 17 Avenue S.E. focused around the Southeast Bus Rapid Transit (BRT) stations (Transit Hubs). The policies found within this document provide the framework to establish a Transit Oriented Development (TOD) Main Street that will actualize the core ideas and vision of this ARP.\n\n...\n\nInternational Avenue is approximately 5 kilometres from downtown Calgary (Map 1: Plan context and Map 2: Plan location) and is one of the major corridors that provides for east/west commuting in and out of the city. The plan area is bounded by Barlow Trail/26 Street S.E. on the west and the Canadian National Railway line on the east, and generally includes one full city block on each side of 17 Avenue S.E.\n\nInternational Avenue serves Forest Lawn and the surrounding communities including Southview, Albert Park/Radisson Heights, Penbrooke Meadows, Forest Lawn Industrial, Red Carpet/Mountain View and Applewood Park. This region is known as the Greater Forest Lawn area.\n\n...\n\nDevelopment in the plan area will include a variety of land uses, building types and vertical and horizontal mixed uses focused around 17 Avenue S.E. This plan envisions International Avenue as a multi-modal urban boulevard with three distinctive character zones: a gateway (Western Gateway) to welcome visitors and mark the entrance, a vibrant central shopping street and activity hub (Central Boulevard), and a landscaped corridor (Eastern Parkway) extending to Stoney Trail at the eastern city limit. Different streetscapes, land uses, building heights and design criteria are applied to help achieve the specific objectives of each character zone. Furthermore, the plan identifies the 36 St",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query; the document discusses International Avenue and the Southeast BRT stations, but does not substantively identify Calgary Transit service, routes, stops, or schedules, so the coverage condition fails. The document is an informative City of Calgary redevelopment plan, but it fails both exact-phrase requirements because “Calgary Transit” is absent from the title and snippet, and it fails the site: constraint because newsroom.calgary.ca is not transit.cityofcalgary or a subdomain; the operator gate requires rating 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.cbc.ca/news/canada/calgary/brt-southeast-calgary-transit-relief-1.4908826",
+      "title": "Southeast BRT completion spells relief for International Avenue businesses | CBC News",
+      "snippet": "Dan McGarvey · CBC News · Posted: Nov 16, 2018 7:34 PM EST | Last Updated: November 19, 2018\n\n...\n\nA new transitway of dedicated bus lanes was constructed along the middle of 17th Avenue S.E., beginning in May 2017, leaving businesses struggling with customers finding it difficult to navigate the construction or staying away altogether.\n\nAs well as creating one of three new bus rapid transit routes in the city, the work also includes a broader makeover for International Avenue with wider sidewalks, new landscaping, lighting and public art at all of the local BRT stops. \n\nWhile some work continues to tie up loose ends along 17th Avenue, local businesses are glad to see the end of construction signs, confusion and traffic snarls. \n\nThe new Max Purple bus route serves downtown, East Village, Inglewood, Forest Lawn, Applewood and East Hills. (City of Calgary)\n\n...\n\n\"A number of businesses knew it was coming but the reality is when it does hit it's still a bit of a shock and no question it did impact them,\" said Karim-McSwiney, who says traffic dropped considerably from the usual 42,000 vehicles per day along the strip.\n\nWhile seven business closed their doors during the construction phase, Karim-McSwiney says 16 new businesses opened.\n\n...\n\nThe street was originally designed for cars but the upgraded version is now walkable, accommodating bicycles and making it easier for people to explore via transit.\n\nAnother new feature is drivers can now make legal U-turns along the busy strip, improving access to businesses.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the article provides relevant coverage of the Southeast BRT along 17th Avenue S.E., its connection to International Avenue, and the Max Purple route. However, the required exact phrase “Calgary Transit” is absent from the title and snippet, and the URL is on cbc.ca rather than transit.cityofcalgary, so the search-operator gate fails."
+    },
+    {
+      "rank": 4,
+      "url": "https://globalnews.ca/news/5949618/calgary-max-purple-development-international-avenue/",
+      "title": "Calgary’s MAX Purple line driving development along International Avenue - Calgary | Globalnews.ca",
+      "snippet": "By dougvaessen Global News \n\n Posted September 26, 2019 7:38 am Toggle last modified date of the article Updated September 26, 2019 5:31 pm 3 min read\n\n...\n\nThe MAX Purple line is not only boosting transit ridership, it may also be driving development along International Avenue Southeast.\n\nAs of the end of July, the latest numbers from Calgary Transit show, there were an average of 2,510 boardings per weekday.\n\nRidership for the entire 17 Avenue Southeast corridor is also up 2,270 boardings per day.\n\nKarl, a student at SAIT, says the new BRT has cut down his commute by up to 30 minutes each way. And with the bigger, heated bus stops, better lighting and CCTV security cameras, it’s a welcome addition.\n\n“Oh yeah,” Karl said. “I think it will bring a lot of value to the city.”\n\nDavid Tsegai invested along International Avenue five years ago. He says the $188-million project is encouraging others to follow suit.\n\n“It’s feeling much safer than what it was and it’s attracting more new Canadians to the area,” Tsegai said.\n\n...\n\nAlison Karim-McSwiney, executive director of International Avenue BRZ, said the next five years could see major development along the corridor.\n\n...\n\nCouncil approved a new area redevelopment plan last December. Karim-McSwiney said the BRZ is already working with developers to realize new changes that will follow future projects.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query's main need is Calgary Transit service on International Avenue; the article discusses the MAX Purple BRT line, ridership, and transit improvements along the corridor, so relevance and coverage pass. The required quoted phrase \"site:transit.cityofcalgary\" is absent from both the title and snippet, so the search-operators gate fails and the rating is 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.airdriecityview.com/rocky-view-news/calgary-transit-service-extends-into-chestermere-4299112",
+      "title": "Calgary Transit service extends into Chestermere  - Airdrie News",
+      "snippet": "Scott Strasser Sep 3, 2021 4:00 PM\n\n...\n\nRepresentatives from the municipal governments of the two cities were at the Chestermere Regional Recreation Centre on Aug. 30 to cut the ribbon on the extension of Calgary Transit’s MAX Purple bus rapid transit (BRT) line into the lakeside community.\n\n...\n\nUntil Aug. 30, Calgary Transit’s MAX Purple had travelled east from the city’s downtown along 17 Avenue SE, also known as International Avenue. Its final stop was at the East Hills Shopping Centre, just a few kilometres west of Chestermere city limits.\n\n...\n\nThe service will run two trips daily during peak times of 6 a.m. and 7 a.m. and 5 p.m. and 6 p.m. on weekdays. Tickets to ride the bus will be consistent with Calgary Transit’s current fare prices.\n\nFares are available for purchase at CalgaryTransit.com/shop, through the My Fare app, or at Chestermere’s Safeway or Petro-Canada locations.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant: it says MAX Purple traveled along 17 Avenue SE, also known as International Avenue, and identifies its East Hills stop and service extension. However, the required site: operator fails because the URL is on airdriecityview.com, not transit.cityofcalgary or a subdomain; this hard constraint makes the result fail."
+    }
+  ],
+  "exa-lite": [
+    {
+      "rank": 1,
+      "url": "https://www.calgary.ca/council/ward-9/h-17-av-se-bus-rapid-transit.html",
+      "title": "17 Ave. S.E. Bus Rapid Transit",
+      "snippet": "# 17 Ave. S.E. Bus Rapid Transit\n\nAnother flagship transportation infrastructure project we’re bringing to East Calgary is the 17 AVE SE Bus Rapid Transit. \n\n17 AVE SE bus rapid transit (BRT) and dedicated transit bridge is a long-awaiting and much needed development. The route will connect East Calgary to the downtown and, more importantly, the downtown to East Calgary. This project is currently underway and will be complete in 2018.\n\n \n\n## Phase 1: 28 Street SE to Hubalta Road SE\n\nPhase 1: 28 Street SE to Hubalta Road SE\n\n17 Ave S.E. is culturally diverse and unique, and The City is working to maintain that. We are:\n\n- Constructing dedicated bus lanes on 17 Avenue S.E. between 28 Street S.E. and Hubalta Road S.E.\n- Building new BRT stations, which will include: canopies for shelter, enhanced lighting, real time travel information, heated waiting areas, and furnishings.\n- Rebuilding and revitalizing infrastructure on 17 Avenue S.E. including wider sidewalks, boulevards, and landscaping.\n\n Dedicated bus lanes added to the median of International Avenue. \n\n## Phase 2: 28 Street SE to 9 Avenue SE\n\nPhase 2: 28 Street SE to 9 Avenue SE\n\nThe City is moving forward with construction of the 17 Avenue S.E. BRT between 9 Avenue SE and 28 Street SE. We are:\n\n- Building dedicated bus lanes between 9 Avenue S.E. to 28 Street S.E.\n- Constructing bridge structures across the Bow River, Western Headworks Canal and Deerfoot Trail.\n- Building new BRT stations with canopies, heated areas and real-time travel information.\n- At-grade road crossings at 19 Street S.E. and 26 Street S.E. on the south side of 17 Avenue S.E., and a modified intersection at 28 Street S.E. to move busses from the median lane to the south side of 17 Avenue and onto the separated roadway that will be constructed as part of phase 2.\n- Creating pedestrian and cyclist connections, with a multi-use pathway running parallel to the BRT lanes, including connections to pathways at the Western Headwaters Canal and the B",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document discusses the 17 Avenue S.E. BRT, including dedicated bus lanes on International Avenue, but it does not identify a current Calgary Transit service or route serving the avenue. The search-operator gate fails: the title and snippet omit the exact phrase \"Calgary Transit,\" and the URL host calgary.ca does not match the required site:transit.cityofcalgary host."
+    },
+    {
+      "rank": 2,
+      "url": "https://newsroom.calgary.ca/international-avenue-businesses-thanked-with-free-transit-tickets/",
+      "title": "International Avenue businesses thanked with free Transit tickets",
+      "snippet": "Calgary,\n\n14\n\nFebruary\n\n2019\n\n | 15:00 America/Edmonton\n\n# International Avenue businesses thanked with free Transit tickets\n\nCALGARY ­— Business owners on 17 Ave. S.E. were treated to a unique Valentine’s Day surprise today courtesy of Calgary Transit and Roads.\n\nAs a special thank-you to the community for their patience during construction of the MAX Purple rapid transit line, The City provided 1,470 books of 10 transit tickets for local businesses to share with customers as an incentive to shop along International Avenue.\n\n“We’re very happy to offer these tickets as a small token of our appreciation to the community,” said Doug Morgan, director of Calgary Transit. “This project was about providing great transit service for Calgarians and creating a revitalized urban space for residents and businesses along International Avenue.”\n\nOne of three MAX lines rolled out on Nov. 19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. S.E. and three transit-only bridges over Deerfoot Tr., the Western Headworks Canal, and the Bow River.\n\nIn addition to the Southeast Purple Line, MAX Orange and Teal serve communities in Northwest and South Calgary, with construction on the Southwest BRT – the fourth and final BRT project underway – expected to wrap up in 2019.\n\nEarly results show that MAX has improved travel time, made better connections, and raised the quality of transit service for a majority of customers. The service has attracted a 3.5% increase in ridership in 2018, with a majority of the new customers now using Calgary Transit because of the new MAX service, heated shelters, real-time displays, and improved lighting and the bus stop amenities that customers use that they value the most.\n\nFor more information on the bus rapid transit network, visit calgary.ca/BRT.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the article substantively says Calgary Transit’s MAX Purple serves International Avenue, with route details, so the relevance and coverage conditions pass. The quoted phrases appear in the title or snippet, but the URL host is newsroom.calgary.ca, not transit.cityofcalgary or a subdomain, so the site: operator fails and the result is rated 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://en.wikipedia.org/wiki/MAX_Purple",
+      "title": "MAX Purple",
+      "snippet": "| System | MAX |\n| Operator | Calgary Transit |\n| Began service | November 19, 2018 |\n\n...\n\nMAX Purple, also known as Route 307 or the 17 Avenue SE BRT,<sup>[1]</sup> is a bus rapid transit line in Calgary, Alberta. Part of Calgary Transit's MAX network, it largely travels east along 17 Avenue SE (International Avenue) from downtown Calgary.<sup>[2]</sup>\n\nMAX Purple, along with Route 1, provide service for East Calgary's primary transit corridor, and has become an important transit connector for Greater Forest Lawn residents.<sup>[3]</sup> During its planning stages, Mayor Naheed Nenshi insisted the new line be made his favourite colour purple, citing his family's personal connection to International Avenue.<sup>[4]</sup> The line itself operates on the former eastward service of Route 305 and replaces the retired bus route 126 Applewood Express. Future plans for the line include the permanent eastward extension into neighbouring Chestermere via 17 Avenue SE/Chestermere Boulevard,<sup>[5]</sup> as well as a potential long-term conversion into an LRT line.<sup>[6]</sup>\n\n...\n\n## Stations and route\n\nMAX Purple begins in Downtown Calgary, where it meets the Red Line, Blue Line, MAX Yellow, and MAX Green. It travels along 9 Avenue SE to 17 Avenue SE Avenue (International Avenue) along its own dedicated 17 Avenue Transitway, which it then travels east to its terminus at East Hills.<sup>[22]</sup> During peak hours is terminus is changed to Chestermere. Between City Centre and 52 Street SE (which includes the 17 Avenue Transitway), Route 1 and MAX Purple provide the same service for East Calgary residents heading towards downtown Calgary. The transitway also features the province's first U-turn signals as a means to address reduced vehicle access to the International Avenue's businesses.<sup>[23]</sup>",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query's main need is covered: the document says MAX Purple is Calgary Transit service running along 17 Avenue SE (International Avenue), and gives route and corridor details. Both quoted phrases appear in the snippet, but the required site:transit.cityofcalgary constraint fails because the document is hosted on wikipedia.org, so the search-operator gate makes the rating 0."
+    },
+    {
+      "rank": 4,
+      "url": "https://globalnews.ca/news/5949618/calgary-max-purple-development-international-avenue/",
+      "title": "Calgary’s MAX Purple line driving development along International Avenue - Calgary | Globalnews.ca",
+      "snippet": "By dougvaessen Global News \n\n Posted September 26, 2019 7:38 am Toggle last modified date of the article Updated September 26, 2019 5:31 pm 3 min read\n\n...\n\nThe MAX Purple line is not only boosting transit ridership, it may also be driving development along International Avenue Southeast.\n\nAs of the end of July, the latest numbers from Calgary Transit show, there were an average of 2,510 boardings per weekday.\n\nRidership for the entire 17 Avenue Southeast corridor is also up 2,270 boardings per day.\n\nKarl, a student at SAIT, says the new BRT has cut down his commute by up to 30 minutes each way. And with the bigger, heated bus stops, better lighting and CCTV security cameras, it’s a welcome addition.\n\n“Oh yeah,” Karl said. “I think it will bring a lot of value to the city.”\n\nDavid Tsegai invested along International Avenue five years ago. He says the $188-million project is encouraging others to follow suit.\n\n“It’s feeling much safer than what it was and it’s attracting more new Canadians to the area,” Tsegai said.\n\n“It was already a diverse area before, but now, with a new image, it is attracting new people.”\n\n...\n\nAlison Karim-McSwiney, executive director of International Avenue BRZ, said the next five years could see major development along the corridor.\n\n...\n\nCouncil approved a new area redevelopment plan last December. Karim-McSwiney said the BRZ is already working with developers to realize new changes that will follow future projects.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the article identifies MAX Purple as a Calgary Transit BRT serving International Avenue, with ridership and corridor-development details; relevance and coverage pass. The snippet contains the exact phrase “Calgary Transit” but not the other quoted phrase “site:transit.cityofcalgary,” so the search-operator gate fails and the result receives 0 despite its topical match."
+    },
+    {
+      "rank": 5,
+      "url": "https://newsroom.calgary.ca/download/736796/international-avenue-area-redevelopment-plan-564174.pdf",
+      "title": "International Avenue",
+      "snippet": "## International Avenue Area Redevelopment Plan\n\nPublishing information\n\nTitle \nInternational Avenue Area Redevelopment Plan \nAuthor \nThe City of Calgary \nStatus \nAdopted - 90P2018, 2018 December 10\n\n...\n\n### 1 International Avenue’s past and present\n\nThe International Avenue Area Redevelopment Plan (ARP) is created to guide development in 17 Avenue S.E. focused around the Southeast Bus Rapid Transit (BRT) stations (Transit Hubs). The policies found within this document provide the framework to establish a Transit Oriented Development (TOD) Main Street that will actualize the core ideas and vision of this ARP.\n\n...\n\nThe privately-owned Forest Lawn Bus Service commenced operation in 1961, and the Calgary Transit System was extended to Forest Lawn following annexation.\n\n...\n\nThis plan ... Different streetscapes, land uses, building heights and design criteria are applied to help achieve the specific objectives of each character zone. Furthermore, the plan identifies the 36 Street S.E. and 52 Street S.E. intersections as the communities’ major transit hubs. These multi-functional hubs provide opportunities for higher density developments and connectivity beyond the boundary of the plan area. They also act as the transitions between the three character zones. Due to the far distance between the two identified major transit hubs, secondary transit hubs are also identified, (28 Street, 33 Street, and 44 Street S.E.). In addition to serving as transit hubs, they provide concentrated services at a neighbourhood level.\n\n...\n\n6.2.1 Transit hub Section 7.3 indicates provisions for two transit-only lanes as well as BRT Stations in the median of 17 Avenue S.E. The transit hubs are the intersection areas where major stations are being provided. This includes the intersections at 28 Street S.E., 33 Street S.E., 36 Street S.E., 44 Street S.E. and 52 Street S.E. Of these station areas, the 36 Street S.E. and 52 Street S.E. intersections are the major hubs due to their function withi",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is broad, and the document is about International Avenue with substantial discussion of transit hubs and BRT stations, but it does not provide actionable information about current Calgary Transit service or routes serving the avenue, so coverage fails. The exact phrase “Calgary Transit” appears, but the URL host is newsroom.calgary.ca rather than transit.cityofcalgary, failing the required site: operator and making the result ineligible."
+    }
+  ],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [
+    {
+      "rank": 1,
+      "url": "https://huggingface.co/datasets/keenable-ai/needle-results/commit/8ca372f1fed11ee6d7e3ee34da33fc081b3860fa",
+      "title": "bench: 2026-08-11T07:30Z · keenable-ai/needle-results at 8ca372f",
+      "snippet": "| 48 | + {\"query_id\": \"a32833aae83695d9_2026-08-11T06\", \"query_hash\": \"a32833aae83695d9\", \"query_text\": \"International Avenue \\\"Calgary Transit\\\" \\\"site:transit.cityofcalgary\\\"\", \"query_source\": \"agentic_rare\", \"query_origin\": \"{\\\"bucket\\\": \\\"agentic_rare\\\", \\\"provenance\\\": {\\\"hard_words\\\": [{\\\"subwords\\\": [\\\"city\\\", \\\"##of\\\", \\\"##cal\\\", \\\"##gar\\\", \\\"##y\\\"], \\\"word\\\": \\\"cityofcalgary\\\"}], \\\"metadata\\\": {\\\"qid\\\": 5608, \\\"search_source\\\": \\\"news\\\", \\\"seed\\\": \\\"seed_51\\\", \\\"topn\\\": 10}, \\\"producer\\\": \\\"agentic_rare\\\", \\\"source\\\": \\\"OpenResearcher\\\"}, \\\"subcategory\\\": \\\"rare_long\\\"}\", \"hour_ts\": \"2026-08-11T06:00:00+00:00\", \"query_produced_at\": \"2026-08-11T06:00:00+00:00\"} |",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The result is this benchmark's own results archive."
+    },
+    {
+      "rank": 2,
+      "url": "https://pub-calgary.escribemeetings.com/FileStream.ashx?DocumentId=204232",
+      "title": "Combined Meeting of Council Agenda Package",
+      "snippet": "COMBINED MEETING OF COUNCIL\nApril 12, 2022, 9:30 AM\n\nMayor Gondek provided opening remarks and acknowledged 2022 March 31 as\nInternational Transgender Day of Visibility.\n\nTopic: Daily Cleaning at C-train stations and on the LRT lines.\n\nTransportation\n\ntransit use; and\n3. Present the planned strategies no later than the end of July 2022 in\nconjunction with the report back to Council on the Calgary Transit\nFare and Revenue Strategy report to the Infrastructure and Planning\nCommittee.\nBy General Consent, pursuant to Section 100(3) of the",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query seeks Calgary Transit service serving International Avenue, but this 2022 Council agenda only mentions transit fare strategy and C-train cleaning, with no International Avenue routes, stops, or schedules. The document fails relevance and coverage, and its URL host does not satisfy the required site:transit.cityofcalgary operator, so the operator gate makes the rating 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://calgary.ca/content/dam/www/engage/documents/18-00228199-international-avenue-arp-v-drive-oct-25.pdf",
+      "title": "calgary.ca/content/dam/www/engage/documents/18-00228199-international-avenue-arp-v-drive-oct-25.pdf",
+      "snippet": "The International Avenue Area Redevelopment Plan (ARP) is created to guide development in 17 Avenue S.E. focused around\nthe Southeast Bus Rapid Transit (BRT) stations (Transit Hubs). The policies found within this document provide the framework\nto establish a Transit Oriented Development (TOD) Main Street that will actualize the core ideas and vision of this ARP.\n\nThe privately-owned Forest Lawn Bus\nService commenced operation in 1961, and the Calgary Transit\nSystem was extended to Forest Lawn following annexation.\n\nFurthermore, the plan identifies the 36 Street S.E. and 52\nStreet S.E. intersections as the communities’ major transit\nhubs. These multi-functional hubs provide opportunities for\nhigher density developments and connectivity beyond the\nboundary of the plan area. They also act as the transitions\nbetween the three character zones. Due to the far distance\nbetween the two identified major transit hubs, secondary\ntransit hubs are also identified, (28\n\nSection 7.3 indicates provisions for two transit-only lanes\nas well as BRT Stations in the median of 17 Avenue S.E. The\ntransit hubs are the intersection areas where major stations\nare being provided. This includes the intersections at 28 Street\nS.E., 33 Street S.E., 36 Street S.E., 44 Street S.E. and 52 Street S.E.\nOf these station areas, the 36 Street S.E. and 52 Street S.E.\nintersections are the major hubs due to their function\nwithin the hierarchy of the regional transportation\nnetwork.\n\n7.3  Transit network\nThe intent of the transit network is to provide safe,\naccessible and convenient connections to its user’s\ndestinations. It should be a logical choice for people\nwanting to move through, to and out the community.\n7.3.1 Location and features\na. Transit routes will be located as shown\non Map 7: Transit network.\nb. BRT station and Transit only lanes are planned\nto be integrated in the 17 Avenue S.E. corridor,\ninternal to the right-of-way (in the median) with\naccompanying curb side local transit provisions.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document passes relevance and coverage: it discusses Calgary Transit and transit hubs, BRT stations, and local transit provisions along 17 Avenue S.E. However, the quoted exact phrase “site:transit.cityofcalgary” is absent from both the title and snippet, so the search-operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 4,
+      "url": "https://newsroom.calgary.ca/international-avenue-businesses-thanked-with-free-transit-tickets",
+      "title": "International Avenue businesses thanked with free Transit tickets",
+      "snippet": "CALGARY — Business owners on 17 Ave. S.E. were treated to a unique Valentine’s Day surprise today courtesy of Calgary Transit and Roads.\nAs a special thank-you to the community for their patience during construction of the MAX Purple rapid transit line, The City provided 1,470 books of 10 transit tickets for local businesses to share with customers as an incentive to shop along International Avenue.\n“We’re very happy to offer these tickets as a small token of our appreciation to the community,” said Doug Morgan, director of Calgary Transit. “This project was about providing great transit service for Calgarians and creating a revitalized urban space for residents and businesses along International Avenue.”\nOne of three MAX lines rolled out on Nov. 19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. S.E. and three transit-only bridges over Deerfoot Tr., the Western Headworks Canal, and the Bow River.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document covers Calgary Transit service on International Avenue: it says MAX Purple serves the area and describes transit-only lanes and bridges. However, the required site:transit.cityofcalgary operator fails because the URL host is newsroom.calgary.ca, not that domain or a subdomain; the exact phrase “Calgary Transit” is present."
+    },
+    {
+      "rank": 5,
+      "url": "https://calgary.ca/planning/local-area/completed-plans/east-calgary-international-ave-communities/vision.html",
+      "title": "Chapter 1: Visualizing Growth",
+      "snippet": "- ### Mobility choices\nProvide people with safe, efficient, well-maintained, connected and accessible year-round mobility choices through a network of transit, pathways, walking and wheeling infrastructure and roadways in the community, especially as they move to and through places, including International Avenue, Barlow/Max Bell Light Rail Transit station area, Franklin Light Rail Transit station area, MAX Purple Bus Rapid Transit station areas, Primary Transit Network corridors along 36 Street SE and 52 Street SE and surrounding commercial and residential areas.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant to International Avenue, but its snippet gives only a general mobility vision and does not substantively identify Calgary Transit service or specific routes, stops, or schedules. The quoted phrases “Calgary Transit” and “site:transit.cityofcalgary” are absent from both title and snippet, so the search-operator gate fails and the rating is 0."
+    }
+  ],
+  "keenable-realtime": [
+    {
+      "rank": 1,
+      "url": "https://huggingface.co/datasets/keenable-ai/needle-results/commit/8ca372f1fed11ee6d7e3ee34da33fc081b3860fa",
+      "title": "bench: 2026-08-11T07:30Z · keenable-ai/needle-results at 8ca372f",
+      "snippet": "| 48 | + {\"query_id\": \"a32833aae83695d9_2026-08-11T06\", \"query_hash\": \"a32833aae83695d9\", \"query_text\": \"International Avenue \\\"Calgary Transit\\\" \\\"site:transit.cityofcalgary\\\"\", \"query_source\": \"agentic_rare\", \"query_origin\": \"{\\\"bucket\\\": \\\"agentic_rare\\\", \\\"provenance\\\": {\\\"hard_words\\\": [{\\\"subwords\\\": [\\\"city\\\", \\\"##of\\\", \\\"##cal\\\", \\\"##gar\\\", \\\"##y\\\"], \\\"word\\\": \\\"cityofcalgary\\\"}], \\\"metadata\\\": {\\\"qid\\\": 5608, \\\"search_source\\\": \\\"news\\\", \\\"seed\\\": \\\"seed_51\\\", \\\"topn\\\": 10}, \\\"producer\\\": \\\"agentic_rare\\\", \\\"source\\\": \\\"OpenResearcher\\\"}, \\\"subcategory\\\": \\\"rare_long\\\"}\", \"hour_ts\": \"2026-08-11T06:00:00+00:00\", \"query_produced_at\": \"2026-08-11T06:00:00+00:00\"} |",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The result is this benchmark's own results archive."
+    },
+    {
+      "rank": 2,
+      "url": "https://pub-calgary.escribemeetings.com/FileStream.ashx?DocumentId=204232",
+      "title": "Combined Meeting of Council Agenda Package",
+      "snippet": "COMBINED MEETING OF COUNCIL\nApril 12, 2022, 9:30 AM\n\nMayor Gondek provided opening remarks and acknowledged 2022 March 31 as\nInternational Transgender Day of Visibility.\n\nTopic: Daily Cleaning at C-train stations and on the LRT lines.\n\nTransportation\n\ntransit use; and\n3. Present the planned strategies no later than the end of July 2022 in\nconjunction with the report back to Council on the Calgary Transit\nFare and Revenue Strategy report to the Infrastructure and Planning\nCommittee.\nBy General Consent, pursuant to Section 100(3) of the",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query seeks Calgary Transit service serving International Avenue, but this 2022 Council agenda only mentions transit fare strategy and C-train cleaning, with no International Avenue routes, stops, or schedules. The document fails relevance and coverage, and its URL host does not satisfy the required site:transit.cityofcalgary operator, so the operator gate makes the rating 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://newsroom.calgary.ca/international-avenue-businesses-thanked-with-free-transit-tickets",
+      "title": "International Avenue businesses thanked with free Transit tickets",
+      "snippet": "CALGARY — Business owners on 17 Ave. S.E. were treated to a unique Valentine’s Day surprise today courtesy of Calgary Transit and Roads.\nAs a special thank-you to the community for their patience during construction of the MAX Purple rapid transit line, The City provided 1,470 books of 10 transit tickets for local businesses to share with customers as an incentive to shop along International Avenue.\n“We’re very happy to offer these tickets as a small token of our appreciation to the community,” said Doug Morgan, director of Calgary Transit. “This project was about providing great transit service for Calgarians and creating a revitalized urban space for residents and businesses along International Avenue.”\nOne of three MAX lines rolled out on Nov. 19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. S.E. and three transit-only bridges over Deerfoot Tr., the Western Headworks Canal, and the Bow River.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document covers Calgary Transit service on International Avenue: it says MAX Purple serves the area and describes transit-only lanes and bridges. However, the required site:transit.cityofcalgary operator fails because the URL host is newsroom.calgary.ca, not that domain or a subdomain; the exact phrase “Calgary Transit” is present."
+    },
+    {
+      "rank": 4,
+      "url": "https://calgary.ca/planning/local-area/completed-plans/east-calgary-international-ave-communities/vision.html",
+      "title": "Chapter 1: Visualizing Growth",
+      "snippet": "- ### Mobility choices\nProvide people with safe, efficient, well-maintained, connected and accessible year-round mobility choices through a network of transit, pathways, walking and wheeling infrastructure and roadways in the community, especially as they move to and through places, including International Avenue, Barlow/Max Bell Light Rail Transit station area, Franklin Light Rail Transit station area, MAX Purple Bus Rapid Transit station areas, Primary Transit Network corridors along 36 Street SE and 52 Street SE and surrounding commercial and residential areas.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant to International Avenue, but its snippet gives only a general mobility vision and does not substantively identify Calgary Transit service or specific routes, stops, or schedules. The quoted phrases “Calgary Transit” and “site:transit.cityofcalgary” are absent from both title and snippet, so the search-operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://newsroom.calgary.ca/calgarians-invited-to-17-avenue-se-transitway-information-sessions-this-week",
+      "title": "Calgarians invited to 17 Avenue S.E. Transitway information sessions this week",
+      "snippet": "Residents and businesses along Calgary’s International Avenue will soon benefit from faster, more reliable and frequent transit service. The 17 Avenue Southeast Transitway project, which will include bus-only lanes from 26 street S.E. to Hubalta Road, is one of many infrastructure projects launching in Calgary in 2016.\nCurrently, the project team is consulting and working closely with local businesses, property owners and residents in an effort to minimize construction and project impacts. Calgarians are invited to drop in at ArtBOX located at 1807 42 Avenue S.E. this week to learn more about the 17 Avenue S.E. Transitway project. Project staff will be on hand to answer any questions citizens may have about the project. The drop-in sessions are open daily from 8 a.m. to 8 p.m. this week through Friday, December 11.\nHoward Kai, a senior transportation engineer with The City of Calgary, says the project is an important part of The City’s goal to improve transit service. “It’s really about providing Calgarians with improved travel options,” says Kai. “People are more likely to choose public transit over their cars if\n\nThe 17 Avenue S.E. Transitway will revitalize the area with improved road infrastructure, increased street lighting, enhanced pedestrian and cyclist facilities and an overall improved commuter experience. It will include bus only lanes from 26 Street S.E. to Hubalta Road, and will breathe new life into the 17 Avenue S.E. corridor, one of the most historic and culturally diverse areas in Calgary. Approved plans include the Transitway running through the center of 17 Avenue S.E. and BRT stations with heated waiting facilities.\nConstruction is expected to start in summer 2016 with completion by late 2018. Future phases of this project, which are currently unfunded, will include extending the Transitway east past Stoney Trail and west to downtown. For more information about the 17 Avenue S.E. Transitway project, visit Calgary.ca/17aveSET or contact 311.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is topically relevant: it describes a planned 17 Avenue S.E. Transitway serving International Avenue, but does not provide current Calgary Transit routes, stops, or schedules, so the coverage condition fails. The 2015 planning details are stale for a current service need, and the search-operator gate fails because neither the title nor snippet contains the exact phrase “Calgary Transit” and the URL host is not transit.cityofcalgary or a subdomain."
+    }
+  ],
+  "linkup": [],
+  "octen": [],
+  "parallel": [
+    {
+      "rank": 1,
+      "url": "https://www.calgarytransit.com/content/dam/transit/rider-information/2025%20System%20Map.pdf",
+      "title": "2025 System Map.pdf",
+      "snippet": "TRANS CANADA HWY\n\nMADIGAN DR\n\nNE MARBANK DR NE\n\nMARLBOROU\n\nGH\n\nDR NE\n\n14 AV\n\n28 ST NE\n\n33 ST NE\n\n28 ST SE\n\nINTERNATIONAL AV 17 AV SE\n\n14 AV SE\n\nMEMORIAL DR E\n\n52 ST SE\n\n4 AV NE\n\n68 ST NE\n\n84 ST SE\n\n14 AV SE\n\n28 ST SE\n\n44 ST SE 44 ST SE\n\n41 ST SE\n\n36 ST SE\n\n19 ST NE\n\n36 ST SE\n\n39 ST SE\n\n26 AV SE\n\nDOVER RIDGE\n\nD\n\nR\n\nSE\n\n26 AV SE\n\nOGDEN RD SE\n\n30 AV SE\n\n...\n\n## **Service Information**\n\n**Route name Eve AM Peak PM Peak SUNDAY All Day SATURDAY Day Eve Mid Day Route No**\n\n**BUS ROUTES**\n\n**CHART LEGEND** • No service provided\n\ni Irregular service – bus operates for only a few trips each day and does not have a set frequency.\n\nCW Clockwise routes\n\nCCW Counter-clockwise routes\n\n**WEEKDAYS** AM Peak 0630 – 0830 Mid-day 0830 – 1600 PM Peak 1600 – 1800 Evening 1800 – end of service **SATURDAY** Day 0600 – 1800 Evening 1800 – end of service **SUNDAY** All day",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This broad query seeks Calgary Transit service on International Avenue; the PDF map labels International Avenue and gives general service-chart information, but the snippet does not identify a route or stop serving it, so coverage fails. The required quoted phrases are absent from the title and snippet, and the URL host does not match transit.cityofcalgary; the search-operators gate therefore fails."
+    },
+    {
+      "rank": 2,
+      "url": "https://www-prd.calgary.ca/content/dam/transit/rider-information/2025%20System%20Map.pdf",
+      "title": "2025 System Map — City of Calgary Transit",
+      "snippet": "NE\n\nR\n\nUNDLEHORN DR N\n\nE\n\n29 ST NE\n\n19 ST NE\n\n21 ST NE\n\n32\n\nST NE\n\n23 ST NE\n\n26 AV NE\n\n22 AV NE\n\n37 AV NE\n\n43 AV NE\n\nTRANS CANADA HWY\n\nMADIGAN DR\n\nNE MARBANK DR NE\n\nMARLBOROU\n\nGH\n\nDR NE\n\n14 AV\n\n28 ST NE\n\n33 ST NE\n\n28 ST SE\n\nINTERNATIONAL AV 17 AV SE\n\n14 AV SE\n\nMEMORIAL DR E\n\n52 ST SE\n\n4 AV NE\n\n68 ST NE\n\n84 ST SE\n\n14 AV SE\n\n28 ST SE\n\n44 ST SE 44 ST SE\n\n41 ST SE\n\n36 ST SE\n\n19 ST NE\n\n36 ST SE\n\n39 ST SE\n\n26 AV SE\n\nDOVER RIDGE\n\nD\n\nR\n\nSE\n\n26 AV SE\n\nOGDEN RD SE\n\n30 AV SE\n\n26 ST SE\n\n25 ST SE\n\n...\n\n## **Service Information**\n\n**Route name Eve AM Peak PM Peak SUNDAY All Day SATURDAY Day Eve Mid Day Route No**\n\n**BUS ROUTES**\n\n**CHART LEGEND** • No service provided\n\n...\n\nAll rights reserved. No part of this map may be reproduced in any form or by any means without the written consent of the City of Calgary and appropriate licence agreement. The City of Calgary provides this information in good faith, but provides no warranty nor accepts any liability arising from incorrect, incomplete or misleading information or its improper use. Information is maintained on a regular basis.\n\nFor data licence information contact: Corporate Data Access and Marketing, The City of Calgary, at 311.\n\n**Online** CalgaryTransit.com **Phone** 403-262-1000\n\n@calgarytransit\n\n### **Stay connected**\n\n# **System map** 2025",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the 2025 Calgary Transit system map is on-topic and includes International Avenue plus bus-route service information, but the provided text does not identify a route serving the avenue, so coverage is insufficient. The quoted phrase appears in the title, but the URL host is calgary.ca rather than transit.cityofcalgary, failing the required site: operator and yielding 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://vietnamesecalgary.ca/en/food/international-avenue-17-avenue-se",
+      "title": "International Avenue (17 Avenue SE): a food corridor of many cultures · Vietnamese Calgary",
+      "snippet": "# International Avenue (17 Avenue SE): a food corridor of many cultures\n\n## In short\n\nInternational Avenue is the business district on 17 Avenue SE between 26 Street and 61 Street, promoted and maintained by the International Avenue BRZ. The BRZ says more than 425 businesses operate there, including restaurants and grocery stores from around the world. Calgary Transit's MAX Purple bus rapid transit line links it to downtown. This guide sticks to official facts, explains how to arrive by transit and how to explore a few blocks at a time. We name no restaurants; southeast listings are in the directory.\n\n## Key facts\n\n* International Avenue is the business district on 17 Avenue SE from 26 Street to 61 Street (International Avenue BRZ).\n* The BRZ says over 425 businesses operate within the zone, with restaurants and grocery stores from around the world.\n* The City of Calgary writes that businesses along 17 Avenue SE represent the various backgrounds in the community.\n* Calgary Transit's MAX Purple serves East Hills, Forest Lawn, International Avenue, Inglewood and Downtown at regular fares.\n\n...\n\n## Getting there on MAX Purple\n\n[Calgary Transit](https://calgarytransit.com/content/transit/en/home/rider-information/max.html) describes MAX as the city’s bus rapid transit network. MAX Purple runs between East Hills and the City Centre and, in Calgary Transit’s words, “serves key destinations such as East Hills, Forest Lawn, International Avenue, Inglewood and Downtown”. MAX stations have heated shelters, larger platforms and real-time arrival displays, and fares are the same as regular bus and CTrain fares.\n\nThe City’s Engage page adds that MAX Purple’s dedicated transit lanes and stations were built from Inglewood to 54 Street SE, and that the City is studying an extension farther east; funding for detailed design and construction of that extension has not been secured.\n\nA simple way to go:\n\n1. From downtown, board MAX Purple toward East Hills. If you arrive by CTrain, tra",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document provides meaningful coverage: it says Calgary Transit’s MAX Purple serves International Avenue and gives route context. The topic and coverage conditions pass, but the search-operator condition fails because the URL host is vietnamesecalgary.ca, not transit.cityofcalgary; the required phrase “Calgary Transit” is present, but the site constraint makes the result fail."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.calgary.ca/content/dam/www/pda/pd/documents/ecia-local-area-plan-bylaw_web.pdf",
+      "title": "East Calgary International Avenue Communities",
+      "snippet": "The East Calgary International Avenue Communities Local Area Plan (Plan) is a statutory policy document that provides a framework for long-term vision and guides local growth and change in the communities. The Plan takes a multi-community approach and includes a mixture of residential and industrial communities with Memorial Drive E to the north, Peigan Trail SE to the south, Stoney Trail S to the east and Bow River to the west (Figure 2: Plan Context), known as the Plan Area. The Plan recognizes and builds upon the history and uniqueness of each community through shared assets, amenities, public parks and open spaces, **transit station areas** and 17 Avenue SE Urban **Main Street** , also known as International Avenue, which naturally brings people and communities together.\n\nThe Plan Area consists of Albert Park/Radisson Heights, Applewood Park, Dover, Erin Woods, Forest Heights, Forest Lawn, Forest Lawn Industrial, Penbrooke Meadows, Red Carpet, Southview, 09Q and a portion of Golden Triangle (Map 1: Community Context).\n\n...\n\n## Housing Options\n\nSupport quality housing development that is diverse and accessible for people from all income levels, ages and cultural backgrounds throughout the Plan Area, particularly near **transit station areas** , International Avenue, commercial areas, major roadways and community amenity areas, to meet the evolving needs of people in all stages of life.\n\n## Mobility Choices\n\nProvide people with safe, efficient, well- maintained, connected and accessible year-round mobility choices through a network of transit, pathways, walking and wheeling **infrastructure** and roadways in the community, especially as they move to and through places, including International Avenue, Barlow/Max Bell Light Rail **Transit station area** , Franklin Light Rail **Transit station area** , MAX Purple Bus Rapid **Transit station areas** , Primary Transit Network corridors along 36 Street SE and 52 Street SE and surrounding commercial and residential areas",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant to International Avenue and transit infrastructure, but it does not identify Calgary Transit service, routes, stops, or schedules serving the avenue, so the MAIN coverage condition fails. The quoted phrases “Calgary Transit” and “site:transit.cityofcalgary” do not appear verbatim in the title or snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://newsroom.calgary.ca/construction-starts-on-17-avenue-se-bus-rapid-transit",
+      "title": "Construction starts on 17 Avenue S.E. Bus Rapid Transit",
+      "snippet": "Calgary, AB,\n\n12\n\nMay\n\n2017\n\n|\n\n09:35\n\nAmerica/Edmonton\n\n# Construction starts on 17 Avenue S.E. Bus Rapid Transit\n\nThe City has started work on the 17 Avenue S.E. Bus Rapid Transit (BRT) that will provide reliable, efficient transit from the southeast of the city to downtown.\n\n“The Government of Canada recognizes how important affordable and efficient transit infrastructure is to helping Canadians get to work on time and back home quickly at the end of a long day,” says Kent Hehr, Minister of Veterans Affairs and Associate Minister of National Defence, on behalf of the Honourable Amarjeet Sohi, Minister of Infrastructure and Communities. “We are pleased to be supporting the second phase of this project, which will provide Calgary residents with more transportation options, reduce air pollution, and help families spend more time together.”\n\n...\n\n“Our government is pleased to support the 17 Avenue S.E. BRT project as an important step forward in the development of Calgary’s Bus Rapid Transit system,” says Joe Ceci, Alberta Minister of Finance. “This transit investment will make life better for Calgarians by helping them get where they need to go, safely and efficiently.”\n\nPhase one of the 17 Avenue S.E. BRT includes building dedicated transit lanes from Hubalta Road to 28 Street S.E., as well as a complete corridor refresh along International Avenue including a new road surface, wider sidewalks, boulevards, landscaping and enhanced crosswalks.\n\n“The 17 Avenue S.E. BRT will give Calgarians high quality transit options and revitalize International Avenue at the same time,” says Mayor Naheed Nenshi. “It is one of four major cross-town BRT projects that will dramatically improve public transit for citizens. We’ve been working with the community to make sure the design complements this vibrant part of our city, and creates great spaces for Calgarians to explore everything that International Avenue has to offer.”\n\nThe second phase of the project includes building three bri",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query's search-operator gate fails: the title and snippet do not contain the exact phrase \"Calgary Transit,\" and the URL host newsroom.calgary.ca does not match site:transit.cityofcalgary. The document discusses a 17 Avenue S.E. BRT construction project and planned improvements on International Avenue, but does not identify an operating Calgary Transit service or routes serving it, so coverage fails."
+    }
+  ],
+  "parallel-fast": [
+    {
+      "rank": 1,
+      "url": "https://www.calgarytransit.com/content/dam/transit/rider-information/2025%20System%20Map.pdf",
+      "title": "2025 System Map.pdf",
+      "snippet": "TRANS CANADA HWY\n\nMADIGAN DR\n\nNE MARBANK DR NE\n\nMARLBOROU\n\nGH\n\nDR NE\n\n14 AV\n\n28 ST NE\n\n33 ST NE\n\n28 ST SE\n\nINTERNATIONAL AV 17 AV SE\n\n14 AV SE\n\nMEMORIAL DR E\n\n52 ST SE\n\n4 AV NE\n\n68 ST NE\n\n84 ST SE\n\n14 AV SE\n\n28 ST SE\n\n44 ST SE 44 ST SE\n\n41 ST SE\n\n36 ST SE\n\n19 ST NE\n\n36 ST SE\n\n39 ST SE\n\n26 AV SE\n\nDOVER RIDGE\n\nD\n\nR\n\nSE\n\n26 AV SE\n\nOGDEN RD SE\n\n30 AV SE\n\n...\n\n## **Service Information**\n\n**Route name Eve AM Peak PM Peak SUNDAY All Day SATURDAY Day Eve Mid Day Route No**\n\n**BUS ROUTES**\n\n**CHART LEGEND** • No service provided\n\ni Irregular service – bus operates for only a few trips each day and does not have a set frequency.\n\nCW Clockwise routes\n\nCCW Counter-clockwise routes\n\n**WEEKDAYS** AM Peak 0630 – 0830 Mid-day 0830 – 1600 PM Peak 1600 – 1800 Evening 1800 – end of service **SATURDAY** Day 0600 – 1800 Evening 1800 – end of service **SUNDAY** All day\n\n...\n\nAll rights reserved. No part of this map may be reproduced in any form or by any means without the written consent of the City of Calgary and appropriate licence agreement. The City of Calgary provides this information in good faith, but provides no warranty nor accepts any liability arising from incorrect, incomplete or misleading information or its improper use. Information is maintained on a regular basis.\n\nFor data licence information contact: Corporate Data Access and Marketing, The City of Calgary, at 311.\n\n**Online** CalgaryTransit.com **Phone** 403-262-1000\n\n@calgarytransit",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the official map is relevant to Calgary Transit, but the snippet only labels “INTERNATIONAL AV” and does not substantively identify service on it, so the coverage condition fails. The search-operator gate also fails: neither quoted phrase appears verbatim in the title or snippet, and the URL host is calgarytransit.com rather than transit.cityofcalgary; the 2025 map has no confirmed staleness penalty."
+    },
+    {
+      "rank": 2,
+      "url": "https://www-prd.calgary.ca/content/dam/transit/rider-information/2025%20System%20Map.pdf",
+      "title": "2025 System Map — City of Calgary Transit",
+      "snippet": "NE\n\nR\n\nUNDLEHORN DR N\n\nE\n\n29 ST NE\n\n19 ST NE\n\n21 ST NE\n\n32\n\nST NE\n\n23 ST NE\n\n26 AV NE\n\n22 AV NE\n\n37 AV NE\n\n43 AV NE\n\nTRANS CANADA HWY\n\nMADIGAN DR\n\nNE MARBANK DR NE\n\nMARLBOROU\n\nGH\n\nDR NE\n\n14 AV\n\n28 ST NE\n\n33 ST NE\n\n28 ST SE\n\nINTERNATIONAL AV 17 AV SE\n\n14 AV SE\n\nMEMORIAL DR E\n\n52 ST SE\n\n4 AV NE\n\n68 ST NE\n\n84 ST SE\n\n14 AV SE\n\n28 ST SE\n\n44 ST SE 44 ST SE\n\n41 ST SE\n\n36 ST SE\n\n19 ST NE\n\n36 ST SE\n\n39 ST SE\n\n26 AV SE\n\nDOVER RIDGE\n\nD\n\nR\n\nSE\n\n26 AV SE\n\nOGDEN RD SE\n\n30 AV SE\n\n26 ST SE\n\n25 ST SE\n\n...\n\n## **Service Information**\n\n**Route name Eve AM Peak PM Peak SUNDAY All Day SATURDAY Day Eve Mid Day Route No**\n\n**BUS ROUTES**\n\n**CHART LEGEND** • No service provided\n\n...\n\nAll rights reserved. No part of this map may be reproduced in any form or by any means without the written consent of the City of Calgary and appropriate licence agreement. The City of Calgary provides this information in good faith, but provides no warranty nor accepts any liability arising from incorrect, incomplete or misleading information or its improper use. Information is maintained on a regular basis.\n\nFor data licence information contact: Corporate Data Access and Marketing, The City of Calgary, at 311.\n\n**Online** CalgaryTransit.com **Phone** 403-262-1000\n\n@calgarytransit\n\n### **Stay connected**\n\n# **System map** 2025",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the 2025 Calgary Transit system map is on-topic and includes International Avenue plus bus-route service information, but the provided text does not identify a route serving the avenue, so coverage is insufficient. The quoted phrase appears in the title, but the URL host is calgary.ca rather than transit.cityofcalgary, failing the required site: operator and yielding 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.calgarytransit.com/content/dam/transit/rider-information/22-0019639%20ADV-13223%20Calgary-Transit_2022%20System%20Map.pdf",
+      "title": "22-0019639 ADV-13223 Calgary Transit_2022 System Map.FP.REV.indd",
+      "snippet": "## **Service Information**\n\n**Route Name Eve AM Peak PM Peak SUNDAY All Day SATURDAY Day Eve Mid Day Route No**\n\n**BUS ROUTES**\n\n**Route Name Eve AM Peak PM Peak SUN All Day SATURDAY Day Eve Mid Day Route No**\n\n1 Bowness/Forest Lawn 20 20 20 26 25 25 25 2 Mt. Pleasant/Killarney 17 Ave.\n\n...\n\n# **2022**",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is a Calgary Transit system map with route-service information, but the snippet does not show service serving International Avenue, so coverage fails. The title contains the required phrase “Calgary Transit,” but the URL host is calgarytransit.com rather than transit.cityofcalgary or a subdomain; the 2022 map may also be outdated for current service."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.calgary.ca/content/dam/www/pda/pd/documents/gfl-final-draft-lap-4.pdf",
+      "title": "East Calgary International Avenue Communities",
+      "snippet": "# **East Calgary International Avenue Communities** Local Area Plan\n\nISC: Unrestricted Page 2 of 143 **East Calgary International Avenue Communities Local Area Plan**\n\n### **Publishing Information**\n\n**Title** East Calgary International Avenue Communities Local Area Plan\n\n**Author** The City of Calgary\n\n**Status** Proposed – July 2024\n\n**Additional Copies** The City of Calgary Records & Information Management (RIM) Calgary Building Services P.O. Box 2100, Station M, Mail Code: 8115 Calgary, AB T2P 2M5\n\n...\n\nThe Plan recognizes and builds upon the history and uniqueness of each community through shared assets, amenities, public parks and open spaces, **transit station areas** and 17 Avenue SE Urban **Main Street** , also known as International Avenue, which naturally brings people and communities together.\n\nThe Plan Area consists of Albert Park/Radisson Heights, Applewood Park, Dover, Erin Woods, Forest Heights, Forest Lawn, Forest Lawn Industrial, Penbrooke Meadows, Red Carpet, Southview, 09Q and a portion of Golden Triangle (Map 1: Community Context).\n\n...\n\n## Housing Options\n\nSupport quality housing development that is diverse and accessible for people from all income levels, ages and cultural backgrounds throughout the Plan Area, particularly near **transit station areas** , International Avenue, commercial areas, major roadways and community amenity areas, to meet the evolving needs of people in all stages of life.\n\n## Mobility Choices\n\nProvide people with safe, efficient, well- maintained, connected and accessible year-round mobility choices through a network of transit, pathways, walking and wheeling **infrastructure** and roadways in the community, especially as they move to and through places, including International Avenue, Barlow/Max Bell Light Rail **Transit station area** , Franklin Light Rail Transit station area, Max Purple Bus Rapid **Transit station areas** , Primary Transit Network corridors along 36 Street SE and 52 Street SE and surrounding commer",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is about International Avenue communities with general references to transit, but it does not meaningfully identify Calgary Transit service, routes, stops, or schedules there, so coverage fails. The quoted phrases “Calgary Transit” and “site:transit.cityofcalgary” are absent from the title and snippet, failing the search-operator gate and requiring a rating of 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://vietnamesecalgary.ca/en/food/international-avenue-17-avenue-se",
+      "title": "International Avenue (17 Avenue SE): a food corridor of many cultures · Vietnamese Calgary",
+      "snippet": "# International Avenue (17 Avenue SE): a food corridor of many cultures\n\n## In short\n\nInternational Avenue is the business district on 17 Avenue SE between 26 Street and 61 Street, promoted and maintained by the International Avenue BRZ. The BRZ says more than 425 businesses operate there, including restaurants and grocery stores from around the world. Calgary Transit's MAX Purple bus rapid transit line links it to downtown. This guide sticks to official facts, explains how to arrive by transit and how to explore a few blocks at a time. We name no restaurants; southeast listings are in the directory.\n\n## Key facts\n\n* International Avenue is the business district on 17 Avenue SE from 26 Street to 61 Street (International Avenue BRZ).\n* The BRZ says over 425 businesses operate within the zone, with restaurants and grocery stores from around the world.\n* The City of Calgary writes that businesses along 17 Avenue SE represent the various backgrounds in the community.\n* Calgary Transit's MAX Purple serves East Hills, Forest Lawn, International Avenue, Inglewood and Downtown at regular fares.\n\n...\n\n## Getting there on MAX Purple\n\n[Calgary Transit](https://calgarytransit.com/content/transit/en/home/rider-information/max.html) describes MAX as the city’s bus rapid transit network. MAX Purple runs between East Hills and the City Centre and, in Calgary Transit’s words, “serves key destinations such as East Hills, Forest Lawn, International Avenue, Inglewood and Downtown”. MAX stations have heated shelters, larger platforms and real-time arrival displays, and fares are the same as regular bus and CTrain fares.\n\nThe City’s Engage page adds that MAX Purple’s dedicated transit lanes and stations were built from Inglewood to 54 Street SE, and that the City is studying an extension farther east; funding for detailed design and construction of that extension has not been secured.\n\nA simple way to go:\n\n1. From downtown, board MAX Purple toward East Hills. If you arrive by CTrain, tra",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document provides meaningful coverage: it says Calgary Transit’s MAX Purple serves International Avenue and gives route context. The topic and coverage conditions pass, but the search-operator condition fails because the URL host is vietnamesecalgary.ca, not transit.cityofcalgary; the required phrase “Calgary Transit” is present, but the site constraint makes the result fail."
+    }
+  ],
+  "parallel-turbo": [
+    {
+      "rank": 1,
+      "url": "https://www.calgarytransit.com/rider-information/max.html",
+      "title": "MAX",
+      "snippet": "- [Schedules & Maps Find out the schedules for your routes and route stops.](https://calgarytransit.com/home.html#section-ce7e1062-fb77-4de2-a913-038fa380fc98-1)\n        - [Next Ride Find out you next ride schedule for your route or stop.](https://calgarytransit.com/home.html#section-ce7e1062-fb77-4de2-a913-038fa380fc98-2)\n        - [Maps View and download our CTrain and bus routes and schedules.](https://calgarytransit.com/rider-information/lrt-and-bus-station-maps.html)\n    + Where to buy My Fare\n\n...\n\nSearch Close Search Calgary Transit Submit search\n\nSearch\n\n## Search\n\nClose\n\nSearch Calgary Transit Submit search\n\n1. [Calgary Transit Home](https://calgarytransit.com/home.html)\n2. [Rider Information](https://calgarytransit.com/rider-information.html)\n\n1. [Transportation](https://calgarytransit.com/categories/category-transportation.html)\n2. [Calgary Transit](https://calgarytransit.com/)\n3. [Calgary Transit](https://calgarytransit.com/)\n\n# MAX\n\n# MAX\n\nMAX is Calgary Transit’s bus rapid transit network, providing an enhanced customer experience and service to major destinations across Calgary with optimized connections and fewer transfers.\n\n...\n\n[Route map](https://calgarytransit.com/content/dam/transit/files/route/MP_MAX_Purple_Dec_2025.pdf)\n* ### MAX Teal\n  \n  Westbrook – Douglas Glen\n  \n  [Route map](https://calgarytransit.com/content/dam/transit/rider-information/max/306_MAX%20Teal_Sep_2024.pdf)\n* ### MAX Orange\n  \n  Brentwood – Saddletowne\n  \n  [Route map](https://calgarytransit.com/content/dam/transit/files/pocketschedule/MO_MAX_Orange_June22_2026.pdf)\n* ### MAX Yellow\n  \n  City Centre – Woodpark\n  \n  [Route map](https://calgarytransit.com/content/dam/transit/rider-information/max/304_MAX%20Yellow_Jan_2024.pdf)\n* ### MAX Green\n  \n  North Pointe – City Centre\n  \n  [Route map](https://calgarytransit.com/content/dam/transit/files/pocketschedule/MG_MAX_Green_Aug31_2026.pdf)\n\n...\n\n### How much does it cost to take MAX?\n\n[MAX fares](https://calgarytransit.com/conten",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page describes Calgary Transit’s MAX bus rapid transit network and lists several routes, but it does not establish which service serves International Avenue. The required exact phrase “International Avenue” is absent from both title and snippet, and the URL host does not match the required site: domain; either operator failure yields 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://vietnamesecalgary.ca/en/food/international-avenue-17-avenue-se",
+      "title": "International Avenue (17 Avenue SE): a food corridor of many cultures · Vietnamese Calgary",
+      "snippet": "3. International Avenue (17 Avenue SE): a food corridor of many cultures\n\nFood\n\n# International Avenue (17 Avenue SE): a food corridor of many cultures\n\n## In short\n\nInternational Avenue is the business district on 17 Avenue SE between 26 Street and 61 Street, promoted and maintained by the International Avenue BRZ. The BRZ says more than 425 businesses operate there, including restaurants and grocery stores from around the world. Calgary Transit's MAX Purple bus rapid transit line links it to downtown. This guide sticks to official facts, explains how to arrive by transit and how to explore a few blocks at a time. We name no restaurants; southeast listings are in the directory.\n\n## Key facts\n\n* International Avenue is the business district on 17 Avenue SE from 26 Street to 61 Street (International Avenue BRZ).\n* The BRZ says over 425 businesses operate within the zone, with restaurants and grocery stores from around the world.\n* The City of Calgary writes that businesses along 17 Avenue SE represent the various backgrounds in the community.\n* Calgary Transit's MAX Purple serves East Hills, Forest Lawn, International Avenue, Inglewood and Downtown at regular fares.\n* The BRZ's food tour was first created in 1997; when we checked on November 19, 2026, the tour page showed no new dates.\n\n## What International Avenue is\n\nLive in Calgary long enough and someone will suggest going “down to 17th Ave SE” to eat. In business circles that street has a formal name: International Avenue.\n\nAccording to the [International Avenue BRZ](https://intlave17se.ca/about) , the organization for the business district, International Avenue is “a vibrant business district with a diverse ethnic composition located on 17th Avenue S.E., from 26 to 61st streets”, now known as “Calgary’s Culinary and Cultural Capital”. The BRZ writes that its businesses are representative of the cosmopolitan neighbourhoods around the avenue, that visitors will find restaurants and grocery stores from around the ",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant: it says Calgary Transit's MAX Purple line serves International Avenue, with additional context about the avenue and transit access. However, the required quoted phrase \"site:transit.cityofcalgary\" is absent from both the title and snippet, so the search-operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.calgarytransit.com/content/dam/transit/rider-information/2025%20System%20Map.pdf",
+      "title": "2025 System Map.pdf",
+      "snippet": "GLENMORE ATHLETIC PARK\n\nST. PATRICK'S ISLAND\n\nST. GEORGE'S ISLAND\n\nFISH CREEK PROVINCIAL PARK\n\nFISH CREEK PROVINCIAL PARK\n\nCARBURN PARK\n\nWEASELHEAD FLATS\n\nNORTH GLENMORE PARK\n\nSANDY BEACH\n\nRIVER PARK\n\nPEARCE\n\nESTATE\n\nPRAIRIE WINDS PARK\n\nSHOULDICE ATHLETIC PARK\n\nCONFEDERATION PARK\n\nCONFEDERATION PARK\n\nOPTIMIST ATHLETIC PARK\n\nBAKER PARK\n\nOLD REFINERY SITE\n\n...\n\nGRIFFITH WOODS NATURAL AREA\n\nBATTALION PARK\n\nTWELVE-MILE COULEE NATURAL PARK\n\nDEERFOOT CITY\n\nDEER VALLEY MALL\n\nEAU CLAIRE MARKET\n\nBRENTWOOD VILLAGE MALL\n\nBEACON HILL\n\nVILLAGE SHOPPES\n\nCROWFOOT VILLAGE\n\nMARKET MALL\n\nNORTH HILL SHOPPING CENTRE\n\nBEDDINGTON TOWNE CENTRE\n\nMACLEOD PLAZA\n\nMACLEOD MALL\n\nMIDNAPORE MALL\n\nGLENMORE LANDING\n\nRICHMOND SQUARE\n\nCITY HALL\n\nCALGARY TOWER\n\n...\n\nDOUGLAS SQUARE SHOPPING CENTRE\n\nCROWFOOT CENTRE\n\nBRENTWOOD CENTRE\n\nCOUNTRY HILLS VILLAGE\n\nWILLOW PARK VILLAGE\n\nBRICK PLAZA\n\nCHINOOK STATION\n\nBEDDINGTON HEIGHTS CENTRE\n\nHUNTERHORN PLAZA\n\nSHEPARD REGIONAL CENTRE\n\nMcKENZIE TOWNE CENTRE\n\nMACLEOD VILLAGE\n\nMOUNT ROYAL VILLAGE\n\nSPECTRUM SHOPPING CENTRE\n\nNORTH POINTE AT COUNTRY HILLS\n\nFORT CALGARY CALGARY ZOO\n\n...\n\n_GREAT PLAINS INDUSTRIAL_\n\n_FAIRVIEW INDUSTRIAL_\n\n_ALYTH/ BONNYBROOK_\n\n_FOREST LAWN INDUSTRIAL_\n\n_SADDLE RIDGE INDUSTRIAL_\n\n_DEERFOOT BUSINESS CENTRE_\n\n_AURORA BUSINESS PARK_\n\n_COUGAR RIDGE_\n\n_WEST SPRINGS_\n\n_EVERGREEN_\n\n_WEST DOVER_\n\n_LAKEVIEW_\n\n_MEDICINE HILL_\n\n_NEW BRIGHTON_\n\n_COPPERFIELD_\n\n_KINCORA_\n\n_EVANSTON_\n\n_SHERWOOD_\n\n_CALGARY INTERNATIONAL AIRPORT_\n\n...\n\n**39 Avenue**\n\n**Brentwood**\n\n**Dalhousie**\n\n**University**\n\n**Lions Park**\n\n**SAIT/AUArts/ Jubilee**\n\n**Sunnyside**\n\n**Banff Trail**\n\n**Zoo Franklin**\n\n**Marlborough**\n\n**Whitehorn**\n\n**Rundle**\n\n**Chinook**\n\n**Heritage**\n\n**Southland**\n\n**Anderson**\n\n**Fish Creek- Lacombe**\n\n**Shawnessy**\n\n**Somerset- Bridlewood**\n\n**Barlow/ Max Bell Bridgeland/ Memorial**\n\n**Canyon Meadows**\n\n**North Pointe**\n\n**78 Avenue**\n\n**Mount Royal University West**\n\n**Crowfoot**\n\n**Douglas Glen**\n\n**Tuscany**\n\n**Martindale**\n\n**Saddletowne**\n\n**P**",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the system map is relevant to Calgary transit, but the visible text does not identify International Avenue or show service serving it, so the MAIN coverage condition fails. The search-operator gate also fails: “Calgary Transit” is absent from the title and snippet, and the URL host does not match site:transit.cityofcalgary."
+    },
+    {
+      "rank": 4,
+      "url": "https://engage.calgary.ca/MaxPurple",
+      "title": "MAX Purple - Engage (calgary.ca)",
+      "snippet": "[# Engage Calgary logo](https://engage.calgary.ca/)\n\n[Menu](#navlinks)\n\n* [Home](https://engage.calgary.ca/)\n* [About](https://engage.calgary.ca/about)\n* [English]()\n  \n  Select your language\n  \n  Translation not available for this page\n  \n  [Translation Disclaimer](https://engage.calgary.ca/translation-disclaimer)\n\n## Search this site...\n\nSearch\n\nSearch\n\nClose\n\n# MAX Purple East Functional Planning Study\n\nA functional planning study to extend the dedicated transit lanes and the transit service further east to city limits\n\nYou are here:\n\n1. [Home](https://engage.calgary.ca/)\n2. MAX Purple\n\nEngagement for MAX Purple is now closed. Thank you for participating!\n\n## Reveal Phase\n\nFall 2025\n\n### Reveal Phase\n\nThe **MAX Purple East Extension BRT** study focuses on extending the existing MAX Purple transitway along 17 Avenue east of 54 Street. S.E. to 116 Street S.E., enhancing transit connectivity between downtown and Inglewood to International Avenue.\n\nWe are sharing the proposed recommendations of the study, with information on station locations, station designs, walking and wheeling connections, integration with future developments and associated Bus Rapid Transit (BRT) infrastructure.\n\n**What does this mean for transit users?**\n\n* **Faster, more reliable service:** The recommended station locations and transit priority measures are planned to reduce travel times and improve reliability.\n* **Better connections:** Get to key destinations and connect to other major transit routes, including existing and future LRT and BRT lines.\n\n...\n\n* The design elements for the Max Purple Extension are developed for articulated buses, assuring the ability for Calgary Transit to respond effectively to the service demand along the corridor. Ultimate servicing will be determined by Calgary Transit.\n\nService to Chestermere from Calgary\n\n* The growing demand for transit service to and from Chestermere was considered in the study, as well as other transportation modes that may feed into the",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page gives meaningful information about the MAX Purple East Extension BRT study, including its planned route toward International Avenue; however, it describes a proposed extension rather than detailing routes, stops, or schedules. The required site:transit.cityofcalgary operator fails because the document host is engage.calgary.ca, so the result is rated 0 despite its topical relevance."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.calgary.ca/content/dam/www/pda/pd/documents/ecia-local-area-plan-bylaw_web.pdf",
+      "title": "East Calgary International Avenue Communities",
+      "snippet": "## Public Transit Infrastructure\n\nThe East Calgary International Avenue Communities are served by a range of transit services, including local bus services, Light Rail Transit (LRT) and Bus Rapid Transit (BRT). The Blue Line LRT runs in part along Memorial Drive E and provides services to the city’s west and northeast communities.\n\nThe MAX Purple BRT line has several bus stations in its dedicated bus lanes along 17 Avenue SE that provide services to downtown and the City of Chestermere. Local bus routes are available and provide connections between communities within the Plan.\n\n## Pedestrian and Cycling Infrastructure\n\nThe Plan Area includes several pathways and bikeways, such as the regional pathways along Stoney Trail SE, 52 Street SE and the Bow River. Local pathways provide additional connectivity between communities. Shared on-street bikeways are located along collector and residential streets such as 8 Avenue SE, 12 Avenue SE, 19 Avenue SE, 26 Avenue SE and Dover Ridge Drive SE.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This broad query’s topical need is partly met: the document describes transit serving the East Calgary International Avenue communities, including MAX Purple BRT and local bus routes. However, the required phrase “Calgary Transit” is absent from both the title and snippet, and the URL host is calgary.ca rather than transit.cityofcalgary or a subdomain, so the search-operator gate fails."
+    }
+  ],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [
+    {
+      "rank": 1,
+      "url": "https://www.calgarytransit.com/content/transit/en/home/about-calgary-transit/corporate-information/history.html",
+      "title": "History",
+      "snippet": "We’ve been moving Calgarians since 1909 when streetcar service was first introduced. The first 12 streetcars travelled along 25.7 km of track, serving a community of 30,000 people. In 1932 gas fuelled buses were introduced to connect people to communities that were not serviced by streetcar.\n\nIn the 1940’s the transit system was modernized as streetcars were phased out and replaced with a more responsive and flexible system of motor buses and electric trolley buses. The last streetcar ran in 1950 and then it was restored and moved to Heritage Park where it sits as a reminder of our past.\n\nBetween 1950 and 1975 Calgary’s population grew to almost half a million people, so bus and trolley systems were expanded to meet the demand. During the late 1960’s and early 1970’s trolley buses were phased out and replaced with diesel buses that were more economical and flexible in their routing.\n\nIn 1972, we joined The City of Calgary in the Transportation Department and were named Calgary Transit. That same year a Blue Arrow limited stop express bus service was introduced to serve passengers in the downtown core during rush hours.\n\nConstruction of the CTrain system began in 1978, with the first 10.9 km from Anderson Road to 7 Avenue S.W. officially opening on May 25, 1981.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is an informative history of Calgary Transit, but it does not discuss service serving International Avenue or related routes, stops, or schedules; relevance passes for the Calgary Transit topic, while coverage fails. The search-operator gate fails because “International Avenue” is absent from the title and snippet, and the URL host does not match site:transit.cityofcalgary."
+    },
+    {
+      "rank": 2,
+      "url": "https://transit-prd.calgary.ca/about-calgary-transit/corporate-information/history.html",
+      "title": "History",
+      "snippet": "We’ve been moving Calgarians since 1909 when streetcar service was first introduced. The first 12 streetcars travelled along 25.7 km of track, serving a community of 30,000 people. In 1932 gas fuelled buses were introduced to connect people to communities that were not serviced by streetcar.\n\nIn the 1940’s the transit system was modernized as streetcars were phased out and replaced with a more responsive and flexible system of motor buses and electric trolley buses. The last streetcar ran in 1950 and then it was restored and moved to Heritage Park where it sits as a reminder of our past.\n\nBetween 1950 and 1975 Calgary’s population grew to almost half a million people, so bus and trolley systems were expanded to meet the demand. During the late 1960’s and early 1970’s trolley buses were phased out and replaced with diesel buses that were more economical and flexible in their routing.\n\nIn 1972, we joined The City of Calgary in the Transportation Department and were named Calgary Transit. That same year a Blue Arrow limited stop express bus service was introduced to serve passengers in the downtown core during rush hours.\n\nConstruction of the CTrain system began in 1978, with the first 10.9 km from Anderson Road to 7 Avenue S.W. officially opening on May 25, 1981.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page gives historical background about Calgary Transit but does not identify service serving International Avenue or related routes, stops, or schedules, so coverage fails. The exact phrase “Calgary Transit” appears in the snippet, but the URL host transit-prd.calgary.ca does not match or fall under transit.cityofcalgary, so the search-operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.calgarytransit.com/about-calgary-transit/corporate-information/history.html",
+      "title": "History",
+      "snippet": "We’ve been moving Calgarians since 1909 when streetcar service was first introduced. The first 12 streetcars travelled along 25.7 km of track, serving a community of 30,000 people. In 1932 gas fuelled buses were introduced to connect people to communities that were not serviced by streetcar.\n\nIn the 1940’s the transit system was modernized as streetcars were phased out and replaced with a more responsive and flexible system of motor buses and electric trolley buses. The last streetcar ran in 1950 and then it was restored and moved to Heritage Park where it sits as a reminder of our past.\n\nBetween 1950 and 1975 Calgary’s population grew to almost half a million people, so bus and trolley systems were expanded to meet the demand. During the late 1960’s and early 1970’s trolley buses were phased out and replaced with diesel buses that were more economical and flexible in their routing.\n\nIn 1972, we joined The City of Calgary in the Transportation Department and were named Calgary Transit. That same year a Blue Arrow limited stop express bus service was introduced to serve passengers in the downtown core during rush hours.\n\nConstruction of the CTrain system began in 1978, with the first 10.9 km from Anderson Road to 7 Avenue S.W. officially opening on May 25, 1981.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is about Calgary Transit history but does not cover service serving International Avenue or related routes, stops, or schedules, so coverage fails. The required quoted phrase “International Avenue” is absent from the title and snippet, and the URL host does not match the requested site: domain; either operator violation requires a 0."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.calgarytransit.com/home.html?ref=l_goeatdo_web_uk",
+      "title": "Calgary Transit - Home Page",
+      "snippet": "This year’s spring service changes begin March 16.\n\nOn Good Friday, April 3 and Easter Sunday, April 5, we will be operating buses, CTrains and On Demand on a Sunday level of service.\n\nWestbrook CTrain Station is now home to a new café for customers and the community to enjoy.\n\nWe’ve made some service adjustments that may affect your route. Please check the latest schedule and the affected routes below before traveling.\n\nYou deserve to feel safe when riding with us. You can report any immediate concerns to us, so that together we can help make public transit safe.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query. The homepage has general Calgary Transit service announcements, but it does not identify service, routes, stops, or schedules for International Avenue; the required quoted phrase \"site:transit.cityofcalgary\" is also absent from the title and snippet, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://dishcrawlyyc.ca/the-great-tree-move/",
+      "title": "The Great Tree Move – International Avenue",
+      "snippet": "In 2016 construction on the MAX transit line down 17th Ave SE began, and the very first step was to remove many of the almost 400 trees that lined the street. Typically trees in the way of infrastructure development are simply removed and destroyed, but International Avenue found a better way!\n\nOur office took the initiative to arrange to have over 150 of those trees replanted at homes throughout the city. We did a call out to residents who wished to adopt, and had an overwhelming response. We then made arrangements to have each tree, a feat of logisitics we didn't quite realize we were getting into, but were exceedingly glad we undertook in the end.\n\nWe hope that this innovative approach to re-utilizing trees in Calgary will be applied to more infrastructure projects in the future! And ultimately, our revamped street will feature more trees that it had originally. Everybody wins!",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query. The document is relevant to International Avenue and mentions construction of the MAX transit line on 17th Ave SE, but it does not identify or describe a Calgary Transit service serving the avenue; the required quoted phrases are also absent from the title and snippet, so the search-operator gate fails."
+    }
+  ],
+  "sofya": [],
+  "tavily": [
+    {
+      "rank": 1,
+      "url": "https://moovitapp.com/index/en/public_transit-International_Avenue_Brz-Calgary_AB-site_345769500-1162",
+      "title": "How to Get to International Avenue Brz in Calgary by Bus or Light Rail?",
+      "snippet": "Image 1: Moovit\n*   Canada\n*   Calgary\n*   International Avenue Brz\nDownload Moovit\n\n# How to Get to International Avenue Brz in Calgary by Bus or Light Rail?\n\nStart \n\nImage 2: Swap\n\nEnd \n\nSearch\n\nGet directions in the app\n\n## Directions to International Avenue Brz (Calgary) with public transportation\n\nThe following transit lines have routes that pass near International Avenue Brz\n*   Image 3: Bus - 7Bus:10,2,24,3,302.\n*   Image 4: Bus - 7Light Rail:201,202. [...] \n## Public Transit to International Avenue Brz in Calgary\nLooking for the nearest stop or station to International Avenue Brz? Check out this list of stops closest to your destination: Sb 1 St SW @ 8 Av SW; Nb 1 St SW @ 6 Av SW; Nb 1 St SW @ 7 Av SW; Eb 5 Av SW @ 1 St SW; 1st Street SW; Wb 6 Av SW @ E. Of 1 St SW; Wb 6 Av SW @ 1 St SW; Nb 1 St SW @ 8 Av SW; Eb Centre Street Station (Free Fare Zone).\n\nBus:10,2,24,3,302,6,90,13,101,142,MY,7.Light Rail:201,202. [...] We make riding to International Avenue Brz easy, which is why over 1.7 billion users, including users in Calgary, trust Moovit as the best app for public transit. You don’t need to download an individual bus app or train app, Moovit is your all-in-one transit app that helps you find the best bus time or train time available.\n\nFor information on prices of bus and light rail, costs and ride fares to International Avenue Brz, please check the Moovit app.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This broad query seeks Calgary Transit service serving International Avenue, and the document lists bus and light-rail routes and nearby stops for International Avenue Brz in Calgary. However, the required exact phrase “Calgary Transit” is absent from the title and snippet, and the URL host is not transit.cityofcalgary, so the search-operator gate fails."
+    },
+    {
+      "rank": 2,
+      "url": "https://newsroom.calgary.ca/construction-starts-on-17-avenue-se-bus-rapid-transit",
+      "title": "Construction starts on 17 Avenue S.E. Bus Rapid Transit",
+      "snippet": "# Construction starts on 17 Avenue S.E. Bus Rapid Transit\n“The 17 Avenue S.E. BRT will give Calgarians high quality transit options and revitalize International Avenue at the same time,” says Mayor Naheed Nenshi. “It is one of four major cross-town BRT projects that will dramatically improve public transit for citizens. We’ve been working with the community to make sure the design complements this vibrant part of our city, and creates great spaces for Calgarians to explore everything that International Avenue has to offer.”",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document discusses the 17 Avenue S.E. BRT and its connection to International Avenue, so the relevance and coverage conditions pass. However, the required exact phrase “Calgary Transit” is absent from the title and snippet, and the URL host newsroom.calgary.ca does not match or fall under the required site:transit.cityofcalgary constraint; the operator gate therefore fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.airdriecityview.com/rocky-view-news/calgary-transit-service-extends-into-chestermere-4299112",
+      "title": "Calgary Transit service extends into Chestermere - Airdrie News",
+      "snippet": "# Calgary Transit service extends into Chestermere\nUntil Aug. 30, Calgary Transit’s MAX Purple had travelled east from the city’s downtown along 17 Avenue SE, also known as International Avenue. Its final stop was at the East Hills Shopping Centre, just a few kilometres west of Chestermere city limits.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document directly identifies Calgary Transit’s MAX Purple as serving International Avenue via 17 Avenue SE, with East Hills Shopping Centre as its final stop; the topic and main coverage conditions pass. However, the URL host is airdriecityview.com, not transit.cityofcalgary or a subdomain, so the required site: operator fails and determines the rating."
+    },
+    {
+      "rank": 4,
+      "url": "https://www.youtube.com/watch?v=LMRjSfn4d7k",
+      "title": "[RAW COVERAGE] International Avenue businesses thanked with free Transit tickets",
+      "snippet": "# [RAW COVERAGE] International Avenue businesses thanked with free Transit tickets\n## City of Calgary\n### Description\n“We’re very happy to offer these tickets as a small token of our appreciation to the community,” said Doug Morgan, director of Calgary Transit. “This project was about providing great transit service for Calgarians and creating a revitalized urban space for residents and businesses along International Avenue.” [...] One of three MAX lines rolled out on Nov. 19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. S.E. and a transit-only bridge over Deerfoot Trail.\n\nIn addition to the Southeast Purple Line, MAX Orange and Teal serve communities in Northwest and South Calgary, with construction on the Southwest BRT – the fourth and final BRT project underway – expected to wrap up in 2019. [...] Early results show that MAX has improved travel time, made better connections, and raised the quality of transit service for a majority of customers. The service has attracted a 3.5% increase in ridership in 2018, with a majority of the new customers now using Calgary Transit because of the new MAX service, heated shelters, real-time displays, and improved lighting and the bus stop amenities that customers use that they value the most.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query’s main need is covered: the description says MAX Purple serves International Avenue and gives route context. However, the required site:transit.cityofcalgary operator fails because the document URL is on youtube.com, so the result receives 0 despite its topical relevance."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.cbc.ca/news/canada/calgary/southeast-calgary-international-avenue-brt-1.4113109",
+      "title": "City breaks ground on International Avenue transitway | CBC News",
+      "snippet": "# City breaks ground on International Avenue transitway\n## Line will run along 17th Avenue S.E. into downtown via 3 new bridges\nPosted 9+ years ago. Story may not be up to date.\n\nConstruction is officially underway on a new Bus Rapid Transit line in southeast Calgary.\n\nCrews will be ripping up 17th Avenue S.E. between 28th Street and Hubalta Road as part of phase one of the project. The line will eventually extend into downtown across three new bridges. [...] \n- Expropriation an option as Calgary pushes forward on 17th Avenue transitway\n- ​Bus rapid transit in Calgary gets $85M boost in federal-provincial infrastructure deal [...] \n## Connecting people to jobs\nThree new transit-only bridges will be built across the Bow River, Western Headworks Canal and Deerfoot Trail as part of Phase Two.\n\nThe initial phase of the project is being funded through $64 million from the provincial government's Green Transit Incentives Program and $30 million from the City of Calgary. The second phase received $21.25 million from the province and $42.5 million from the federal government.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This broad query seeks Calgary Transit service on International Avenue, but the article only describes construction of a BRT transitway and gives no current service, route, stop, or schedule details, so coverage fails. It also fails the search-operator gate: the title/snippet omit the exact phrase “Calgary Transit” and the CBC URL does not match the required site; its 9+-year-old construction status is stale for current service information."
+    }
+  ],
+  "tinyfish": [
+    {
+      "rank": 1,
+      "url": "https://newsroom.calgary.ca/calgarys-international-avenue-wins-national-award",
+      "title": "Calgary’s International Avenue wins national award",
+      "snippet": "and City Administration. It is an excellent example of the integration of transportation planning with land use planning to achieve mixed-use, pedestrian, and transit-oriented development.”",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is topically relevant to International Avenue and transit-oriented development, but it does not identify Calgary Transit service, routes, stops, or schedules, so the coverage condition fails. Neither required quoted phrase appears verbatim in the title or snippet, so the search-operators gate fails and the rating is 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://newsroom.calgary.ca/calgarians-invited-to-17-avenue-se-transitway-information-sessions-this-week",
+      "title": "Calgarians invited to 17 Avenue S.E. Transitway information sessions this week",
+      "snippet": "International Avenue will soon benefit from faster, more reliable and frequent transit service. The 17 Avenue Southeast Transitway project, which will include bus-only lanes from 26 street S.E. to",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is on-topic: its snippet says International Avenue will benefit from faster, more reliable transit service through the 17 Avenue Southeast Transitway. It lacks meaningful details about Calgary Transit service or routes, and the 2015 notice is stale; the search-operator gate also fails because “Calgary Transit” is absent from the title and snippet and the URL host does not match site:transit.cityofcalgary."
+    },
+    {
+      "rank": 3,
+      "url": "https://huggingface.co/datasets/keenable-ai/needle-results/commit/8ca372f1fed11ee6d7e3ee34da33fc081b3860fa",
+      "title": "bench: 2026-08-11T07:30Z · keenable-ai/needle-results at 8ca372f",
+      "snippet": "\"query_hash\": \"a32833aae83695d9\", \"query_text\": \"International Avenue \\\"Calgary Transit\\\" \\\"site:transit.cityofcalgary\\\"\", \"query_source\": \"agentic_rare\", \"query_origin\":",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The result is this benchmark's own results archive."
+    },
+    {
+      "rank": 4,
+      "url": "https://calgary.ca/planning/local-area/completed-plans/east-calgary-international-ave-communities/vision.html",
+      "title": "Chapter 1: Visualizing Growth",
+      "snippet": "the community, especially as they move to and through places, including International Avenue, Barlow/Max Bell Light Rail Transit station area, Franklin Light Rail Transit station area, MAX Purple Bus",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is generally about International Avenue and nearby transit areas, but it does not identify Calgary Transit service or provide routes, stops, or schedules, so coverage fails. The required phrase \"Calgary Transit\" is absent from the title and snippet, and the URL host calgary.ca does not match site:transit.cityofcalgary, so the search-operator gate fails."
+    },
+    {
+      "rank": 5,
+      "url": "https://calgary.ca/engage/Documents/InternationalAvePublicArt/InternationalAvePublicArtPhase2_WhatWeHeard-WhatWeDid.pdf",
+      "title": "calgary.ca/engage/Documents/InternationalAvePublicArt/InternationalAvePublicArtPhase2_WhatWeHeard-WhatWeDid.pdf",
+      "snippet": "transit project, The City committed to an investment in public\nart along International Avenue (17 Ave S.E.).\nPhase One of the public art (2018) involved displaying 24 artworks by artists with a",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant to International Avenue and mentions a transit project, so the relevance condition passes. Coverage fails because the snippet discusses public art and provides no Calgary Transit service, routes, stops, or schedules; the search-operator gate also fails because “Calgary Transit” is absent from the title and snippet and the URL host is not transit.cityofcalgary."
+    }
+  ],
+  "ultimate": [
+    {
+      "rank": 1,
+      "url": "https://huggingface.co/datasets/keenable-ai/needle-results/commit/8ca372f1fed11ee6d7e3ee34da33fc081b3860fa",
+      "title": "bench: 2026-08-11T07:30Z · keenable-ai/needle-results at 8ca372f",
+      "snippet": "| 48 | + {\"query_id\": \"a32833aae83695d9_2026-08-11T06\", \"query_hash\": \"a32833aae83695d9\", \"query_text\": \"International Avenue \\\"Calgary Transit\\\" \\\"site:transit.cityofcalgary\\\"\", \"query_source\": \"agentic_rare\", \"query_origin\": \"{\\\"bucket\\\": \\\"agentic_rare\\\", \\\"provenance\\\": {\\\"hard_words\\\": [{\\\"subwords\\\": [\\\"city\\\", \\\"##of\\\", \\\"##cal\\\", \\\"##gar\\\", \\\"##y\\\"], \\\"word\\\": \\\"cityofcalgary\\\"}], \\\"metadata\\\": {\\\"qid\\\": 5608, \\\"search_source\\\": \\\"news\\\", \\\"seed\\\": \\\"seed_51\\\", \\\"topn\\\": 10}, \\\"producer\\\": \\\"agentic_rare\\\", \\\"source\\\": \\\"OpenResearcher\\\"}, \\\"subcategory\\\": \\\"rare_long\\\"}\", \"hour_ts\": \"2026-08-11T06:00:00+00:00\", \"query_produced_at\": \"2026-08-11T06:00:00+00:00\"} |",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The result is this benchmark's own results archive."
+    },
+    {
+      "rank": 2,
+      "url": "https://pub-calgary.escribemeetings.com/FileStream.ashx?DocumentId=204232",
+      "title": "Combined Meeting of Council Agenda Package",
+      "snippet": "COMBINED MEETING OF COUNCIL\nApril 12, 2022, 9:30 AM\n\nMayor Gondek provided opening remarks and acknowledged 2022 March 31 as\nInternational Transgender Day of Visibility.\n\nTopic: Daily Cleaning at C-train stations and on the LRT lines.\n\nTransportation\n\ntransit use; and\n3. Present the planned strategies no later than the end of July 2022 in\nconjunction with the report back to Council on the Calgary Transit\nFare and Revenue Strategy report to the Infrastructure and Planning\nCommittee.\nBy General Consent, pursuant to Section 100(3) of the",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The broad query seeks Calgary Transit service serving International Avenue, but this 2022 Council agenda only mentions transit fare strategy and C-train cleaning, with no International Avenue routes, stops, or schedules. The document fails relevance and coverage, and its URL host does not satisfy the required site:transit.cityofcalgary operator, so the operator gate makes the rating 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://newsroom.calgary.ca/international-avenue-businesses-thanked-with-free-transit-tickets",
+      "title": "International Avenue businesses thanked with free Transit tickets",
+      "snippet": "CALGARY — Business owners on 17 Ave. S.E. were treated to a unique Valentine’s Day surprise today courtesy of Calgary Transit and Roads.\nAs a special thank-you to the community for their patience during construction of the MAX Purple rapid transit line, The City provided 1,470 books of 10 transit tickets for local businesses to share with customers as an incentive to shop along International Avenue.\n“We’re very happy to offer these tickets as a small token of our appreciation to the community,” said Doug Morgan, director of Calgary Transit. “This project was about providing great transit service for Calgarians and creating a revitalized urban space for residents and businesses along International Avenue.”\nOne of three MAX lines rolled out on Nov. 19, 2018, MAX Purple serves key destinations such as Forest Lawn, International Avenue, Inglewood and Downtown. The route includes dedicated transit-only lanes along 17 Ave. S.E. and three transit-only bridges over Deerfoot Tr., the Western Headworks Canal, and the Bow River.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document covers Calgary Transit service on International Avenue: it says MAX Purple serves the area and describes transit-only lanes and bridges. However, the required site:transit.cityofcalgary operator fails because the URL host is newsroom.calgary.ca, not that domain or a subdomain; the exact phrase “Calgary Transit” is present."
+    },
+    {
+      "rank": 4,
+      "url": "https://calgary.ca/planning/local-area/completed-plans/east-calgary-international-ave-communities/vision.html",
+      "title": "Chapter 1: Visualizing Growth",
+      "snippet": "- ### Mobility choices\nProvide people with safe, efficient, well-maintained, connected and accessible year-round mobility choices through a network of transit, pathways, walking and wheeling infrastructure and roadways in the community, especially as they move to and through places, including International Avenue, Barlow/Max Bell Light Rail Transit station area, Franklin Light Rail Transit station area, MAX Purple Bus Rapid Transit station areas, Primary Transit Network corridors along 36 Street SE and 52 Street SE and surrounding commercial and residential areas.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant to International Avenue, but its snippet gives only a general mobility vision and does not substantively identify Calgary Transit service or specific routes, stops, or schedules. The quoted phrases “Calgary Transit” and “site:transit.cityofcalgary” are absent from both title and snippet, so the search-operator gate fails and the rating is 0."
+    },
+    {
+      "rank": 5,
+      "url": "https://newsroom.calgary.ca/calgarians-invited-to-17-avenue-se-transitway-information-sessions-this-week",
+      "title": "Calgarians invited to 17 Avenue S.E. Transitway information sessions this week",
+      "snippet": "Residents and businesses along Calgary’s International Avenue will soon benefit from faster, more reliable and frequent transit service. The 17 Avenue Southeast Transitway project, which will include bus-only lanes from 26 street S.E. to Hubalta Road, is one of many infrastructure projects launching in Calgary in 2016.\nCurrently, the project team is consulting and working closely with local businesses, property owners and residents in an effort to minimize construction and project impacts. Calgarians are invited to drop in at ArtBOX located at 1807 42 Avenue S.E. this week to learn more about the 17 Avenue S.E. Transitway project. Project staff will be on hand to answer any questions citizens may have about the project. The drop-in sessions are open daily from 8 a.m. to 8 p.m. this week through Friday, December 11.\nHoward Kai, a senior transportation engineer with The City of Calgary, says the project is an important part of The City’s goal to improve transit service. “It’s really about providing Calgarians with improved travel options,” says Kai. “People are more likely to choose public transit over their cars if\n\nThe 17 Avenue S.E. Transitway will revitalize the area with improved road infrastructure, increased street lighting, enhanced pedestrian and cyclist facilities and an overall improved commuter experience. It will include bus only lanes from 26 Street S.E. to Hubalta Road, and will breathe new life into the 17 Avenue S.E. corridor, one of the most historic and culturally diverse areas in Calgary. Approved plans include the Transitway running through the center of 17 Avenue S.E. and BRT stations with heated waiting facilities.\nConstruction is expected to start in summer 2016 with completion by late 2018. Future phases of this project, which are currently unfunded, will include extending the Transitway east past Stoney Trail and west to downtown. For more information about the 17 Avenue S.E. Transitway project, visit Calgary.ca/17aveSET or contact 311.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is topically relevant: it describes a planned 17 Avenue S.E. Transitway serving International Avenue, but does not provide current Calgary Transit routes, stops, or schedules, so the coverage condition fails. The 2015 planning details are stale for a current service need, and the search-operator gate fails because neither the title nor snippet contains the exact phrase “Calgary Transit” and the URL host is not transit.cityofcalgary or a subdomain."
+    }
+  ],
+  "webiq": [
+    {
+      "rank": 1,
+      "url": "https://en.wikipedia.org/wiki/MAX_Purple",
+      "title": "MAX Purple - Wikipedia",
+      "snippet": "MAX Purple, also known as Route 307 or the 17 Avenue SE BRT, [1] is a bus rapid transit line in Calgary, Alberta. Part of Calgary Transit 's MAX network, it largely travels east along 17 Avenue SE (International Avenue) from downtown Calgary.  ... Phase 1 focused on the dedicated bus-only transitway on 17 Avenue SE between 28 Street SE and Hubalta Road SE, which included the construction of BRT station platforms and a complete transformation of International Avenue infrastructure.  ... It travels along 9 Avenue SE to 17 Avenue SE Avenue (International Avenue) along its own dedicated 17 Avenue Transitway, which it then travels east to its terminus at East Hills. ",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document covers the MAIN aspect by identifying MAX Purple/Route 307 as Calgary Transit service along International Avenue, with route details. Relevance and coverage pass, but the required site:transit.cityofcalgary operator fails because the URL is on en.wikipedia.org, so the rating is 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.calgary.ca/content/dam/www/engage/documents/18-00228199-international-avenue-arp-v-drive-oct-25.pdf",
+      "title": "International Avenue",
+      "snippet": "The International Avenue Area Redevelopment Plan (ARP) is created to guide development in 17 Avenue S.E. focused around the Southeast Bus Rapid Transit (BRT) stations (Transit Hubs). The policies found within this document provide the framework to establish a Transit Oriented Development (TOD) Main Street that will actualize the core ideas and vision of this ARP. ... International Avenue is approximately 5 kilometres from downtown Calgary (Map 1: Plan context and Map 2: Plan location) and is one of the major corridors that provides for east/west commuting in and out of the city. The plan area is bounded by Barlow Trail/26 Street S.E. on the west and the Canadian National Railway line on the east, and generally includes one full city block on each side of 17 Avenue S.E. ... This plan envisions International Avenue as a multi-modal urban boulevard with three distinctive character zones: a gateway (Western Gateway) to welcome visitors and mark the entrance, a vibrant central shopping street and activity hub (Central Boulevard), and a landscaped corridor (Eastern Parkway) extending to Stoney Trail at the eastern city limit.  ... | Type 1\n | Up to 45 m\n | Up to 26 m\n | Frontage parking\n |\n| Type 2\n | 45 m\n | 30 m\n | Back lane access\n |\n| Type 3\n | 90 m\n | 45 m\n | Half street-block frontage with back lane access\n |\n| Type 4\n | 180 m\n | 45 m\n | Full street-block frontage with partial street- block depth\n |\n| Type 5\n | 180 m\n | 300 m\n | Full street-block frontage with full street block depth\n",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document discusses International Avenue and Southeast BRT stations, but it does not describe Calgary Transit service, routes, stops, or schedules, so coverage fails. The title contains the exact phrase “International Avenue,” but “Calgary Transit” is absent from the title and snippet, and the URL host does not match the required site: domain; the search-operator gate therefore fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://calgary-transit.fandom.com/wiki/MAX_Purple",
+      "title": "MAX Purple | Calgary Transit Wiki | Fandom",
+      "snippet": "Since its launch in November 2018, it has transformed the 17th Avenue SE corridor, often referred to as International Avenue, into a modernized transitway that facilitates rapid movement for thousands of commuters daily.  ... The creation of MAX Purple was a response to long-term transit needs in the Greater Forest Lawn area. The project spurred the \"International Avenue BRZ\" redevelopment, which focused on making 17th Avenue SE more pedestrian-friendly and attractive for local businesses through wider sidewalks, landscaping, and a complete corridor refresh. \n\nThe revitalization spurred by the MAX Purple project led to numerous new businesses opening along International Avenue. The reliable transportation has made high-density and mixed-use developments along the corridor more viable, leading to sustained economic growth in East Calgary. ",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is topically relevant: it links MAX Purple with 17th Avenue SE, also called International Avenue, and describes the transitway. However, the snippet gives little detail about the service, and the required site:transit.cityofcalgary operator fails because the document is hosted on calgary-transit.fandom.com; that operator violation requires a rating of 0."
+    },
+    {
+      "rank": 4,
+      "url": "https://grokipedia.com/page/max_purple",
+      "title": "MAX Purple — Grokipedia",
+      "snippet": "[2] [1] The line features upgraded stations with heated shelters, real-time passenger information displays, improved lighting, CCTV security, and full wheelchair accessibility, serving key neighborhoods including Inglewood, Forest Lawn, Southview, and International Avenue while integrating with CTrain lines and other bus routes for seamless transfers.  ... The MAX Purple line operates as a bus rapid transit corridor primarily along 17 Avenue S.E., extending from the City Centre in downtown Calgary eastward through the Inglewood district and the International Avenue commercial area to Chestermere, serving East Hills en route.  ... - 52nd Street SE Station (EB, stop 9810; WB, stop 9815), a high-amenity hub near International Avenue. <sup>\\[2\\]</sup> ... Calgary Transit's system-wide operating cost per passenger trip reached $4.89 in both fiscal years 2023 and 2024, undershooting the budgeted target of $6.06 and indicating higher-than-expected productivity across high-capacity BRT corridors including MAX Purple.  ... The MAX Purple line represents Calgary's first bus rapid transit (BRT) corridor, establishing a dedicated transitway along International Avenue Southeast that connects downtown to eastern neighborhoods, thereby enhancing regional mobility and reducing reliance on personal vehicles for east-side commuters. ",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document describes MAX Purple service along International Avenue, including a 52nd Street SE station, so the topic and main coverage are relevant. However, the required site: operator fails because the URL is on grokipedia.com rather than transit.cityofcalgary (the quoted phrase “Calgary Transit” does appear); this hard constraint makes the result fail."
+    },
+    {
+      "rank": 5,
+      "url": "https://calgary-transit.fandom.com/wiki/28th_Street_SE",
+      "title": "28th Street SE | Calgary Transit Wiki | Fandom",
+      "snippet": "28 Street SE & International Avenue\nRoutes\n1, 307 (MAX Purple) ... 28 Street SE & International Avenue is a significant transit stop located in east-central Calgary along 17 Avenue SE. Situated on the border between the communities of Southview and Albert Park/Radisson Heights, the stop serves as a major gateway for the International Avenue Business Revitalization Zone, an area known for its multicultural culinary and retail diversity. ... 28 Street SE & International Avenue is a significant transit stop located in east-central Calgary along 17 Avenue SE. Situated on the border between the communities of Southview and Albert Park/Radisson Heights, the stop serves as a major gateway for the International Avenue Business...",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is relevant: it identifies a stop at 28 Street SE and International Avenue and lists routes 1 and 307, addressing the main service aspect. However, the required site:transit.cityofcalgary operator fails because the document is hosted on calgary-transit.fandom.com, so the search-operator gate makes the result 0 despite its topical coverage."
+    }
+  ],
+  "yep": [
+    {
+      "rank": 1,
+      "url": "https://en.wikipedia.org/wiki/Calgary_Transit",
+      "title": "Calgary Transit",
+      "snippet": "Earlier bus rapid transit lines had been launched from 2004 to 2009 on several corridors that had been identified for future CTrain service.[21] A formal bus rapid transit system with nine routes was proposed in a 2011 plan that was approved by the city council.[22] A route serving Calgary International Airport was launched in 2011.[23] Bus routes Calgary Transit has 265 bus routes.[citation needed] Current service and fleet\nOn June 28, 2004, two new stations for the south line opened: Shawnessy station (south of a brand new interchange at Macleod Trail and Shawnessy Boulevard) and Somerset–Bridlewood station (south of 162nd Avenue and just north of Shawville Gate). On December 17, 2007, an extension was made to the Route 202 northeast line (first extension ever on the history of the line) from Whitehorn to the new McKnight–Westwinds station. On June 15, 2009, Crowfoot station was added on the northwest line located directly west of Crowfoot Town Centre in the median of Crowchild Trail. On August 27, 2012, Martindale and Saddletowne stations were added to the northeast line, bringing the total number of stations on this line to 10.[13] On December 10, 2012, the West LRT opened, with six new stations and Downtown West–Kerby station in downtown.[14][15] Since it is Calgary's newest LRT line in 25 years, it is an extension of Route 202 (Blue Line).\nCalgary Transit CTrain and buses at Chinook station Parent City of Calgary Transportation Dept. Founded July 5, 1909 Service area Calgary, Alberta Service type Bus and light rail Routes 265 (147 regular, 116 school express, 2 LRT) Stops 6,151 Stations 45 LRT stations Fleet 1,101 buses 258 light rail vehicles[1][needs update] Daily ridership 396,300 (weekdays, Q2 2026)[2] Annual ridership 144,385,200 (2025)[3] Fuel type Bus: diesel, gasoline, compressed natural gas LRT: electric (600 V DC) Director Sharon Fleming Website calgarytransit.com Calgary Transit is a public transit agency owned and operated by the city of Calgary, A",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is a substantive page about Calgary Transit, so integrity and entity relevance pass. It does not identify service for International Avenue, failing coverage; moreover, the URL is on wikipedia.org rather than transit.cityofcalgary, so the required site: operator fails and the rating is 0."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.cityofcalgary.com/transit/",
+      "title": "Calgary Live Transit - CityOfCalgary.com",
+      "snippet": "@ 10 Avenue, routes 6, 7, 13, 15, 24 and 90 will have stop closures. NB 1 ST S.W. @ 10 AV S.W. (#7315) - nearside - Routes 6, 24 & 90 SB 1 ST S.W. @ 10 AV S.W. (#7840) - Routes 7, 13, 15 & 90 Please use the following stop in lieu of the closed stops: SB 1 ST @ 11 AV S.W. - nearside - Routes 7, 13, 15 & 90 Route 6Route 7Route 13Route 15Route 24Route 90 1 min ago\n@ Home RD N.W. (#6795) - Routes 40 and 108 Please use the following stop in lieu of the closed stop: SB 16 AV N.W. @ Home RD N.W. - temporary stop, 37m south of the closed stop Route 40Route 108 1 min ago\nStarting Sunday, June 1 through Thursday, December 31, 2026, the right lane of northbound Edmonton Trail N.E. @ 1 Street N.E. will be closed for construction. Route 5 will have stop closures. Daily closures will occur between 9 a.m. and 3 p.m.. The following stops will be temporarily closed: NB Edmonton TR @ 1 AV NE (#5941) Please use the following stops in lieu of the closed stops: NB Edmonton TR @ 1 AV NE (#5941) - 71m north of closed stop Route 5 1 min ago",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document provides Calgary transit alerts and route details but does not identify service serving International Avenue, so the coverage condition fails. Both search operators fail: “Calgary Transit” is absent verbatim from the title and snippet, and the URL host does not match transit.cityofcalgary; the hard operator gate sets the rating to 0."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.myebus.ca/destinations/calgary/",
+      "title": "Calgary - Ebus",
+      "snippet": "Calgary Transit has bus routes that stop at Cross Iron Mills. Please visit www.calgarytransit.com for schedule information. Calgary International Airport Address 13 Airport Rd NE, Calgary, AB T2E 3B9 Hours of Operation No office at this location. Coaches pick-up and drop-off with advanced reservations. The Coach pick-up is between doors 2&3. For passengers disembarking @ YYC, the drop-off will be done on the departure level. Long term and short term parking is available at the Calgary airport. Transit Information Calgary Transit Bus Route #300 goes directly to the Calgary International Airport. Deerfoot Inn & Casino 11500 35 St SE, #1000 Hours of Operation This stop is located outside of the casino entrance at the horse statue. Pick-up/Drop-off Only *By Advance Reservation Only. Reservations must be made at least one (1) hour prior to the originating departure time. There is no parking at this location.\nTransition: There are nearby Calgary Transit bus stops on the corner of 114 Ave SE and 35 St SE, just outside of the casino parking lot, #4916 & #4917. Calgary\nThe city of Calgary is affectionately known as “CowTown”. This cosmopolitan metropolis in southern Alberta has everything a traveller could want in a destination spot. Here you can find all sorts of culture and art as you experience the history of downtown. The city’s rapid growth is due to its status at the Centre of Canada’s Oil industry. One of the most well-known attractions is its yearly event, the Stampede. Every year it features unique food, shopping, fair-style rides and of course, The Rodeo! Calgary is also home to die-hard hockey fans and the NHL team, the Calgary Flames. Calgary is also a stone’s throw from the Rocky Mountains, one of Canada’s greatest wonders. You can get in touch with nature or drink in the rich history of the national park of Banff. Calgary is truly the best combination of inner-city and nature. Experiencing extreme highs in summer, and extreme lows in winter, be sure to check on",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document mentions Calgary Transit routes to Cross Iron Mills and Calgary International Airport, but gives no information about service to International Avenue, so the coverage condition fails. The search-operator condition also fails: “International Avenue” is absent from the title and snippet, and the URL host is not transit.cityofcalgary; the page otherwise appears functional and no staleness penalty applies."
+    },
+    {
+      "rank": 4,
+      "url": "https://transit-prd.calgary.ca/home.html",
+      "title": "Calgary Transit - Home Page",
+      "snippet": "Calgary Transit Plan your trip Service updates CTrain & MAX Legend Number of service updates Detour Stop Closure Station Accessibility Snow Detour Select a route for service information. If route is not displayed, there are no current updates. CTrain MAX No updates, things are rolling smoothly. Fewer stuck buses We're using all-weather tires to help keep riders moving this winter. Stuff a Bus for Calgary Food Bank Donate to the food drive this Saturday, Nov. 21. Fall Service Changes This year’s fall service changes begin August 31. Transit Service Reviews After an extensive review of bus service and customer feedback about our proposed routes, we have finalized the route changes in several areas of the city. Safety on Transit – reporting concerns You deserve to feel safe when riding with us. You can report any immediate concerns to us, so that together we can help make public transit safe.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, but the homepage only gives general Calgary Transit information and does not identify service, routes, stops, or schedules for International Avenue, so coverage fails. The quoted phrase “International Avenue” is absent from the title and snippet, and the URL host transit-prd.calgary.ca does not match the required transit.cityofcalgary host; either operator violation triggers a zero rating."
+    },
+    {
+      "rank": 5,
+      "url": "https://iflyworld.ca/locations/ifly-calgary/",
+      "title": "iFLY Calgary",
+      "snippet": "Driving north (from city center), you will see Cabela's on your right hand side. Take exit 263 for 64 Avenue N and stay right at the fork in the road. You will see Deerfoot City and iFLY Calgary on your right. At the next set of lights, use the right turn lane to enter Deerfoot City. At the 4-way stop, turn right. Follow this road all the way down and around the left corner turn. At this point, you will see iFLY on your right hand side. Park anywhere in the parking lot for free and come on in! By public transport Route 300 is a BRT (Bus Rapid Transit) operated by Calgary Transit. This service runs between Calgary's downtown core up to the Calgary International Airport. From this bus, you can transfer to Route 32. This transfer takes place at Centre St N and 64 Ave NE, from here, it is a quick ride to the 9 St NE stop. It is a quick 5 minute walk to iFLY from here.\nThis transfer takes place at Centre St N and 64 Ave NE, from here, it is a quick ride to the 9 St NE stop. It is a quick 5 minute walk to iFLY from here. For more information on bus routes and to plan your ride, visit calgarytransit.com or call Calgary Transit directly at 403-262-1000.\nFor more information on bus routes and to plan your ride, visit calgarytransit.com or call Calgary Transit directly at 403-262-1000. By air The Calgary International Airport is located 10 minutes from iFLY Calgary. If you are driving, follow Airport Road NE to 96 Avenue NE (Airport Trail) travelling west until you are able to turn left onto Deerfoot Trail / Highway 2 South. Continue on Hwy 2 south and take exit 263 on your right. At the traffic lights, turn left onto 64 Avenue N. You will see Deerfoot City and iFLY Calgary on your right. At the next set of lights, use the right turn lane to enter Deerfoot City. At the 4-way stop, turn right. Follow this road all the way down and around the left corner turn. At this point, you will see iFLY on your right hand side. Park anywhere in the parking lot for free and come on in! If ",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, but the page gives transit directions to iFLY Calgary using Routes 300 and 32 and does not address Calgary Transit service for International Avenue, so relevance and coverage fail. It also fails the quoted-phrase operator because “site:transit.cityofcalgary” appears neither in the title nor snippet; the page is otherwise accessible, with no separate staleness penalty."
+    }
+  ],
+  "you": [
+    {
+      "rank": 1,
+      "url": "https://www.cityofcalgary.com/transit/",
+      "title": "Calgary Live Transit - CityOfCalgary.com",
+      "snippet": "From Friday, December 18 to the very early hours of Saturday, December 19, all downtown stations along 7 Avenue will be closed. Shuttle buses will replace CTrain service between affected stations. Full CTrain service will be back up and running again before start of service on Saturday, December 19! The closure area is between City Hall/Bow Valley College and 7 Street/8 Street stations on the Red Line, and City Hall/Bow Valley College and Downtown/West Kerby stations on the Blue Line. For more information, visit calgarytransit.com/ctrain-service\nThis page pulls directly from Calgary Transit's GTFS Realtime feed — the same feed that powers Google Maps, Transit App, and the City's own Trip Planner. Every minute we refresh the position of every bus in service, across every route, along with any active service alerts.\nBus positions only. Calgary Transit publishes live positions for the bus fleet but not for the Red or Blue Line CTrains. CTrain trip updates and service alerts still flow through the schedule feed — they'll appear in the alerts section below when active.\nHow the data works. Every minute we pull the full snapshot of Calgary Transit's GTFS Realtime vehicle positions and trip updates — every bus in service at that moment, reporting its location, direction, and current stop.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is a functioning Calgary Transit live-feed page with information about bus positions and service alerts, but it does not identify service serving International Avenue, so coverage fails. The exact phrase “International Avenue” is absent from the title and snippet, and the URL host www.cityofcalgary.com does not match the required transit.cityofcalgary domain; the search-operator gate therefore fails."
+    },
+    {
+      "rank": 2,
+      "url": "https://www.calgary.ca/content/transit/en/home.html",
+      "title": "www.calgarytransit.com - Calgary Transit (Site Root)",
+      "snippet": "Where to buy My Fare · Purchase and use tickets instantly on your smartphone. Your tickets/passes are stored directly on your phone and can be activated whenever you're ready to begin your trip",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the page is about Calgary Transit, so the relevance condition passes; however, its snippet only describes buying and using My Fare tickets and does not cover service, routes, stops, or schedules for International Avenue, so coverage fails. The required quoted phrase `site:transit.cityofcalgary` is absent from the title and snippet, and the URL host is `calgary.ca`, not the specified site, so the search-operators gate fails."
+    },
+    {
+      "rank": 3,
+      "url": "https://www.calgarytransit.com/home.html",
+      "title": "Calgary Transit - Home Page",
+      "snippet": "Note: Download Transit App to plan your trip and track your ride, or follow us on X for unplanned service updates. Have any questions or concerns? Please contact us. 7 Avenue will be closed to CTrain service from Friday, December 18 at 10 p.m. until Saturday, December 19 at 5 a.m. ... Over the holidays we adjust our service hours. ... Starting January 1, 2027, Calgary Transit fares will increase.\nThrough our Calgary Transit Access division, we provide specialized transit service for people with disabilities, who can’t use our regular transit service.\nYou deserve to feel safe when riding with us. You can report any immediate concerns to us, so that together we can help make public transit safe.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "The query is broad, and the document is a functional Calgary Transit homepage, so the entity is relevant; however, it does not provide information about service, routes, or stops serving International Avenue, failing the MAIN coverage requirement. The search-operator gate also fails: “International Avenue” is absent from the title and snippet, and the URL host calgarytransit.com does not match site:transit.cityofcalgary."
+    },
+    {
+      "rank": 4,
+      "url": "https://en.wikipedia.org/wiki/Calgary_Transit",
+      "title": "Calgary Transit - Wikipedia",
+      "snippet": "Calgary Transit briefly experimented with a commuter train in 1996. The service consisted of a single line, running from a platform at 162 Avenue SW (present-day Somerset–Bridlewood station) to Anderson station (then the terminus of the South Line), where commuters could transfer to the CTrain network.\nOn May 25, 1981, Calgary Transit became one of the first transit systems in North America (behind Edmonton LRT which opened in 1978) to operate a light rail system — the CTrain, on which construction had begun in 1978. The original line (referred to internally as the Red Line, and externally as Route 201) ran from Anderson station (just north of Anderson Road in the south end of the city) to 8th St SW in Downtown Calgary.\nEarlier bus rapid transit lines had been launched from 2004 to 2009 on several corridors that had been identified for future CTrain service. A formal bus rapid transit system with nine routes was proposed in a 2011 plan that was approved by the city council. A route serving Calgary International Airport was launched in 2011.\nOn April 27, 1985, a northeastern-bound line (Blue Line/Route 202) was opened, running from 8th St SW to Whitehorn station (just south of the intersection of McKnight Boulevard and 36th Street in the northeastern quadrant of the city), and on September 4, 1987, a northwestern-bound line (C-Line / part of Route 201) was opened in time for the 1988 Winter Olympics, running from downtown to University station (directly east of the University of Calgary campus, between 24th and 32nd Avenue on Crowchild Trail).\nOccasionally sponsors allow for free travel across the network for one day, such as New Year's Eve 2023 which was funded by Toronto-Dominion Bank. Travel between all CTrain stations along 7th avenue downtown is free. In order to transfer from one transit vehicle to another, proof of fare from the CTrain, or a transfer from a bus is required.",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query. The page provides general Calgary Transit history, but it does not mention International Avenue or service, routes, stops, or schedules there, so coverage fails; it also lacks the exact phrase \"International Avenue\" and its Wikipedia host does not meet the site:transit.cityofcalgary constraint."
+    },
+    {
+      "rank": 5,
+      "url": "https://www.calgarytransit.com/content/dam/transit/rider-information/2025%20System%20Map.pdf",
+      "title": "IA IA — — —",
+      "snippet": "Call for information on routes, schedules, fares and other services or let us know if you have a commendation, suggestion, or concern about any of Calgary Transit’s services. ... For customers who are hearing impaired. ... Obtain passes, tickets, information, route maps, schedules, or pick up lost property. ... Hours: Monday to Friday | 10 a.m. – 5:30 p.m. ... Bow Parkade 234-7th Ave. S.W. ... Service is provided by Route 300 from the Calgary International Airport to downtown.\nAvailable for approved and registered customers of the Calgary Transit Seniors Transit Pass Program. Eligibility guidelines available online or by calling 403-262-1000. Regular Seniors annual passes can be purchased from Calgary Transit Customer Service Centres, City Hall Cashiers, and Calgary Transit’s eStore at calgarytransit.com/Shop.\nPasses can be purchased from Calgary Transit Customer Service Centres, City Hall Cashiers, Village Square Leisure Centre (Calgary Transit Kiosk), and Southland Leisure Centre, and Calgary Transit’s eStore at calgarytransit.com/Shop.\nLow income seniors passes may also be purchased at Village Square Leisure Centre (Calgary Transit Kiosk).",
+      "detMatch": false,
+      "judgeMatch": null,
+      "rating": 0,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query, and the document is a Calgary Transit system map, but its snippet gives no routes or stops serving International Avenue, so the coverage condition fails. The exact phrase \"International Avenue\" is absent from both title and snippet, and the URL host calgarytransit.com does not match the required site:transit.cityofcalgary operator; the operator gate therefore fails."
+    }
+  ],
+  "corpus": [],
+  "corpus-agent": []
+}

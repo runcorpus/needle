@@ -1,0 +1,85 @@
+{
+  "bing": [],
+  "brave": [],
+  "brave-llmcontext": [],
+  "ceramic": [],
+  "chatgpt-search": [],
+  "claude-search": [],
+  "context": [],
+  "deepseek": [],
+  "epochal": [],
+  "exa": [],
+  "exa-lite": [],
+  "firecrawl": [],
+  "google": [],
+  "jina": [],
+  "kagi": [],
+  "keenable": [],
+  "keenable-realtime": [],
+  "linkup": [],
+  "octen": [],
+  "parallel": [],
+  "parallel-fast": [],
+  "parallel-turbo": [],
+  "perplexity": [],
+  "perplexity-fast": [],
+  "seltz": [],
+  "sofya": [],
+  "tavily": [],
+  "tinyfish": [],
+  "ultimate": [],
+  "webiq": [],
+  "yep": [],
+  "you": [],
+  "corpus": [],
+  "corpus-agent": [
+    {
+      "rank": 1,
+      "url": "https://en.wikipedia.org/wiki/BPMC",
+      "title": "BPMC",
+      "snippet": "",
+      "score": 24.5528,
+      "meta": {
+        "title": "BPMC",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query seeking information identifying and describing BPMC college. The document is titled only “BPMC” and provides no evidence that it describes the requested college; its Wikipedia host also fails the required site:bmccmission.ac.mu operator.",
+      "rating": 0
+    },
+    {
+      "rank": 2,
+      "url": "https://en.wikipedia.org/wiki/Barbuda_People%27s_Movement_for_Change",
+      "title": "Barbuda People's Movement for Change",
+      "snippet": "",
+      "score": 25.2993,
+      "meta": {
+        "title": "Barbuda People's Movement for Change",
+        "description": ""
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "The broad query seeks information identifying and describing BPMC college, but this document is about the Barbuda People's Movement for Change, so relevance and coverage fail. Its URL is on wikipedia.org rather than bmccmission.ac.mu, violating the required site: operator.",
+      "rating": 0
+    },
+    {
+      "rank": 3,
+      "url": "https://openstax.org/",
+      "title": "OpenStax | Free online textbooks, affordable learning technology, and open educational resources",
+      "snippet": "OpenStax is the world’s largest publisher of open education resources (OER) and a provider of integrated learning technologies and education research for high school and college.",
+      "score": 5.2793,
+      "meta": {
+        "title": "OpenStax | Free online textbooks, affordable learning technology, and open educational resources",
+        "description": "OpenStax is the world’s largest publisher of open education resources (OER) and a provider of integrated learning technologies and education research for high school and college."
+      },
+      "detMatch": false,
+      "judgeMatch": null,
+      "matchedIn": "none",
+      "matchReason": "This is a broad query seeking information identifying and describing BPMC college, but the document describes OpenStax and does not cover BPMC. The required site:bmccmission.ac.mu operator also fails because the document host is openstax.org, so the relevance, coverage, and search-operator conditions fail.",
+      "rating": 0
+    }
+  ]
+}
