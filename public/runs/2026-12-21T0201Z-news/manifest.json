@@ -1,0 +1,181 @@
+{
+  "id": "2026-12-21T0201Z-news",
+  "upstreamRunId": "2026-12-21T0201Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-21T0201Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2026-12-21T02:01:00Z",
+  "corpusRunDate": "2026-12-21T02:35:31.178Z",
+  "vertical": "news",
+  "slice": null,
+  "queryCount": 20,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 0.10.1",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "https://library.runcorpus.com/_/index:latest",
+      "id": "69a885e4f8861bfe110e065ba69f31bb4afbf04fcbceeb0d3c3317e6543c8191",
+      "uri": "https://library.runcorpus.com/_/index/sha256/69a885e4f8861bfe110e065ba69f31bb4afbf04fcbceeb0d3c3317e6543c8191",
+      "documents": 21,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index"
+      }
+    },
+    "resolvedCorpora": {
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "https://library.runcorpus.com/_/news:latest",
+        "id": "23a5448b84669d5fc2a3fbbc527878f9f4aa007f995c20fed51835c75d2cab2b",
+        "uri": "https://library.runcorpus.com/_/news/sha256/23a5448b84669d5fc2a3fbbc527878f9f4aa007f995c20fed51835c75d2cab2b",
+        "documents": 61389,
+        "labels": {
+          "description": "Search recent news articles across major outlets by headline, summary, author, topic, and publisher.",
+          "language": "en",
+          "name": "News",
+          "window": "7d"
+        }
+      },
+      "wikimedia/current-events:latest": {
+        "ref": "wikimedia/current-events:latest",
+        "tag": "https://library.runcorpus.com/wikimedia/current-events:latest",
+        "id": "32d026bbd57a3f74479ebcbb46a219c33c3255324f474ec3b5829522f1a24104",
+        "uri": "https://library.runcorpus.com/wikimedia/current-events/sha256/32d026bbd57a3f74479ebcbb46a219c33c3255324f474ec3b5829522f1a24104",
+        "documents": 7460,
+        "labels": {
+          "description": "Search curated daily world event summaries and cited news sources from English Wikipedia's Portal:Current events.",
+          "language": "en",
+          "name": "Wikimedia Current Events",
+          "window": "365d"
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "https://library.runcorpus.com/wikimedia/enwiki:latest",
+        "id": "f46cbbf960ba882f59cf66d42d640ab777145bb663b406f2e932b46344eae55c",
+        "uri": "https://library.runcorpus.com/wikimedia/enwiki/sha256/f46cbbf960ba882f59cf66d42d640ab777145bb663b406f2e932b46344eae55c",
+        "documents": 7243311,
+        "labels": {
+          "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.language": "en",
+          "source.scope": "full",
+          "source.snapshot": "20261001",
+          "source.url": "https://dumps.wikimedia.org/enwiki/20261001/",
+          "website": "https://en.wikipedia.org/"
+        }
+      },
+      "peopledatalabs/companies:20261020": {
+        "ref": "peopledatalabs/companies:20261020",
+        "tag": "https://library.runcorpus.com/peopledatalabs/companies:20261020",
+        "id": "4779b3286335039a56a37ca95931e46a614ecd27a3d4f03e2b3d4ef609f73d81",
+        "uri": "https://library.runcorpus.com/peopledatalabs/companies/sha256/4779b3286335039a56a37ca95931e46a614ecd27a3d4f03e2b3d4ef609f73d81",
+        "documents": 37209774,
+        "labels": {
+          "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+          "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
+          "name": "PDL Companies",
+          "source": "People Data Labs Free Company Dataset. Snapshot: 20261020. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: 0e0181d735c7d46676ab22ea1a8b6221e3d30ffd795b02cff8dc6d47374ed69f."
+        }
+      },
+      "gleif/lei:20261020": {
+        "ref": "gleif/lei:20261020",
+        "tag": "https://library.runcorpus.com/gleif/lei:20261020",
+        "id": "255e03a308b38ad5e9e3d6a7742c967c04bd9cb1918176c2d183c95e89492b95",
+        "uri": "https://library.runcorpus.com/gleif/lei/sha256/255e03a308b38ad5e9e3d6a7742c967c04bd9cb1918176c2d183c95e89492b95",
+        "documents": 3466717,
+        "labels": {
+          "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
+          "name": "GLEIF LEI"
+        }
+      },
+      "usagov/pubmed:latest": {
+        "ref": "usagov/pubmed:latest",
+        "tag": "https://library.runcorpus.com/usagov/pubmed:latest",
+        "id": "36a5fab368084f611a67c67ac770be5890ba5bb15d6903e32ab92e740ec3f627",
+        "uri": "https://library.runcorpus.com/usagov/pubmed/sha256/36a5fab368084f611a67c67ac770be5890ba5bb15d6903e32ab92e740ec3f627",
+        "documents": 41478733,
+        "labels": {
+          "attribution": "U.S. National Library of Medicine, PubMed",
+          "description": "Find biomedical literature by title or abstract and open the source citation.",
+          "name": "PubMed",
+          "source.complete": "true",
+          "source.events": "48353694",
+          "source.last_file": "pubmed-books-20261124T172337Z-0201.xml.gz",
+          "source.profile": "pubmed-article-and-book",
+          "source.sha256": "c76d3f6f718876746317f963c952993370b5752bb865a25c32ad462b2d81a1d9",
+          "website": "https://pubmed.ncbi.nlm.nih.gov/"
+        }
+      },
+      "wikimedia/dewiki:latest": {
+        "ref": "wikimedia/dewiki:latest",
+        "tag": "https://library.runcorpus.com/wikimedia/dewiki:latest",
+        "id": "084687c5a51770468c6564c25ceb0ed460b32e284a60f1d4cd0b6f2ae913135e",
+        "uri": "https://library.runcorpus.com/wikimedia/dewiki/sha256/084687c5a51770468c6564c25ceb0ed460b32e284a60f1d4cd0b6f2ae913135e",
+        "documents": 3157052,
+        "labels": {
+          "description": "Search German Wikipedia articles for background research, factual references, and source discovery.",
+          "name": "German Wikipedia",
+          "source.language": "de",
+          "source.last_page_id": "14020884",
+          "source.parser": "wikimedia-current-articles/1",
+          "source.scope": "full",
+          "source.sha1": "d6d229800f33bd8c96a2d3dee1038e8920632e3a",
+          "source.snapshot": "20261101",
+          "source.url": "https://dumps.wikimedia.org/dewiki/20261101/",
+          "website": "https://de.wikipedia.org/"
+        }
+      },
+      "govsg/acra:20261014": {
+        "ref": "govsg/acra:20261014",
+        "tag": "https://library.runcorpus.com/govsg/acra:20261014",
+        "id": "869c1701f19d8ed16853c79f219d733ed29eea7efecafc8a3e5a7418dbde342f",
+        "uri": "https://library.runcorpus.com/govsg/acra/sha256/869c1701f19d8ed16853c79f219d733ed29eea7efecafc8a3e5a7418dbde342f",
+        "documents": 2124508,
+        "labels": {
+          "description": "Singapore registered businesses and companies, searchable by UEN, name, registered address, status, and business activity. Includes former names, registration dates, and selected filing information.\n\nContains information from ACRA Information on Corporate Entities accessed on 2026-11-01 from https://data.gov.sg/collections/2/view, made available under the Singapore Open Data Licence version 1.0 (https://data.gov.sg/open-data-licence).",
+          "license": "https://data.gov.sg/open-data-licence",
+          "name": "ACRA Corporate Entities",
+          "source.license": "https://data.gov.sg/open-data-licence",
+          "source.snapshot": "20261014",
+          "source.updated_at": "2026-10-14T17:21:16+08:00",
+          "source.url": "https://data.gov.sg/collections/2/view",
+          "website": "https://data.gov.sg/collections/2/view"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "needle-compatible": {
+      "status": "completed",
+      "executedAt": "2026-12-21T02:35:31.179Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1017",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-21T0201Z-news/needle-compatible.json",
+      "retrieval": "/runs/2026-12-21T0201Z-news/needle-compatible.retrieval.jsonl"
+    },
+    "agent": {
+      "status": "completed",
+      "executedAt": "2026-12-21T02:43:00.896Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1017",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-21T0201Z-news/agent.json",
+      "retrieval": "/runs/2026-12-21T0201Z-news/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2026-12-21T0201Z-news/manifest.json",
+    "inputs": "/runs/2026-12-21T0201Z-news/inputs.json",
+    "needleCompatible": "/runs/2026-12-21T0201Z-news/needle-compatible.json",
+    "agent": "/runs/2026-12-21T0201Z-news/agent.json",
+    "scoresCsv": "/runs/2026-12-21T0201Z-news/scores.csv"
+  }
+}
