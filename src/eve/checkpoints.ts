@@ -97,7 +97,7 @@ export function isCheckpointSnapshot(value: unknown): value is CorpusSnapshotRef
   return typeof snapshot.ref === "string" && typeof snapshot.id === "string"
     && (snapshot.uri === null || typeof snapshot.uri === "string")
     && (snapshot.tag === null || typeof snapshot.tag === "string")
-    && typeof snapshot.documents === "number" && !!snapshot.labels && typeof snapshot.labels === "object";
+    && (snapshot.documents === null || typeof snapshot.documents === "number") && !!snapshot.labels && typeof snapshot.labels === "object";
 }
 
 export async function retrievalFingerprint() {

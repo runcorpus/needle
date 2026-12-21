@@ -37,8 +37,20 @@ controller runs these steps:
 5. **Finish.** The controller returns up to *K* distinct, validated URLs. The artifact
    records the first ranking and, when recovery ran, its query, reason and elapsed time.
 
-Install the Corpus CLI before running locally. The benchmark starts the daemon when
-needed and records the local CLI version and resolved snapshots.
+Use [Corpus 1.0.0-beta.2](https://github.com/runcorpus/corpus/releases/tag/v1.0.0-beta.2)
+to match CI. NEEDLE uses the V1 daemon API and checks that the daemon and CLI versions
+match. To keep another installation separate, set `CORPUS_BIN` to the absolute path
+of the beta binary and `CORPUS_HOME` to a dedicated directory.
+
+```sh
+export CORPUS_HOME="$PWD/.evals/corpus-v1"
+bun run bench:run --sample 1 --harness both
+```
+
+The benchmark starts the daemon when needed. Previews stay in `.evals/local-runs/`.
+On first attachment, NEEDLE resolves a published V1 tag and records its manifest
+digest. Subsequent searches, retries and paired runs use that digest. Historical
+results remain readable. Use `--harness both` when rerunning a pre-V1 batch.
 
 Eve's default `agent` delegation is available. Delegated tasks share their question's
 virtual attachments, evidence, and JustBash sandbox; other questions and modes keep

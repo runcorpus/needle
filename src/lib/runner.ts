@@ -64,8 +64,7 @@ export async function executeRun(params: {
   await mkdir(outDir, { recursive: true });
 
   const corpus = new CorpusClient(config.corpusRegistry);
-  await corpus.ensureDaemonStarted();
-  const cliVersion = await corpus.version();
+  const cliVersion = await corpus.ensureDaemonStarted();
 
   // Preserve any peer harness artifact already written for this run
   let needleArtifact = await readJsonOptional<NeedleCompatibleArtifact>(
@@ -75,6 +74,9 @@ export async function executeRun(params: {
   const otherMode = harnesses.length === 1
     ? harnesses[0] === "agent" ? needleArtifact : agentArtifact
     : null;
+  if (otherMode && !otherMode.corpusCliVersion?.startsWith("corpus 1.")) {
+    throw new Error("This batch has pre-V1 results. Run --harness both to replace the pair together.");
+  }
   const pairedMode = otherMode?.grading === "needle" && otherMode.discoveryMode === "eve" ? otherMode : null;
   const checkpointNamespace = process.env.BENCH_CHECKPOINT_NAMESPACE ?? await retrievalFingerprint();
   const caseCheckpoints = !skipLlm && hasAgentProvider()

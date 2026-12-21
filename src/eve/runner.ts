@@ -304,7 +304,7 @@ async function collectCase(params: NeedleEveRunParams, report: CaseReport, sessi
   const indexHits = new Map<string, DiscoveryIndexHit>();
   for (const { hits } of catalog) {
     for (const hit of hits) {
-      const ref = typeof hit.meta.corpus === "string" ? hit.meta.corpus : hit.url.replace(/^https?:\/\/[^/]+\//, "").replace(/\/+$/, "");
+      const ref = typeof hit.meta.corpus === "string" ? hit.meta.corpus : hit.url.replace(/^https?:\/\/[^/]+\/v1\//, "").replace(/\/+$/, "");
       const entry = { corpus: ref, title: hit.meta.title, description: hit.meta.description, score: hit.score };
       const previous = indexHits.get(ref);
       if (!previous || previous.score < entry.score) indexHits.set(ref, entry);

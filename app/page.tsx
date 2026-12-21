@@ -29,8 +29,8 @@ export default async function HomePage() {
             This benchmark compares Corpus against live web search APIs on queries from Keenable’s{" "}
             <a href="https://keenableai.github.io/needle/">NEEDLE</a>. For each question, a small{" "}
             <a href="https://eve.dev/">Eve</a> agent running DeepSeek V4.1 Flash checks the Library index{" "}
-            (<code>_/index</code>) to pick a relevant corpus and queries it through the Corpus CLI
-            {cliVersion ? ` (${cliVersion})` : ""}—a fast-model baseline.
+            (<code>_/index</code>) to pick relevant collections and searches them through the local Corpus daemon.
+            {cliVersion && ` The latest full batch used Corpus CLI ${cliVersion}.`}
           </p>
           <p>
             <strong>Corpus (NEEDLE)</strong> runs the original query verbatim at the published depth, then ranks the URLs
@@ -58,9 +58,9 @@ export default async function HomePage() {
             <h3>How Corpus searches</h3>
             <p>
               Both variants give Eve the original NEEDLE question and start with the Library catalog (<code>_/index</code>)
-              attached. Eve uses <code>corpus_list</code> to inspect its attachments, <code>corpus_search</code> to search
-              the catalog, and <code>corpus_add</code> to attach a collection before searching its documents. Each question
-              has its own attachments and can keep searching within its token budget.
+              attached. Eve searches the catalog with <code>corpus_search</code> and selects collections with
+              {" "}<code>select_collections</code>. The benchmark attaches each selection and searches its exact
+              snapshot through the V1 API. Each question has its own attachments and one recovery attempt.
             </p>
             <p>
               <strong>Corpus (NEEDLE)</strong> receives the original question and sends it verbatim to document collections. {" "}

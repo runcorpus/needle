@@ -60,7 +60,7 @@ export interface CorpusSnapshotRef {
   tag: string | null;
   id: string;
   uri: string | null;
-  documents: number;
+  documents: number | null;
   labels: Record<string, string>;
 }
 
@@ -71,7 +71,6 @@ export interface SnippetSource {
 }
 
 export interface CorpusSearchHit {
-  urn: string;
   url: string;
   score: number;
   passage?: { snippet: string; source: SnippetSource };

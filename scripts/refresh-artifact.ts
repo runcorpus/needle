@@ -107,6 +107,11 @@ async function merge(source: string) {
       let currentManifest: RunManifest | null = null;
       try { currentManifest = await readJson<RunManifest>(join(target, "manifest.json")); }
       catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
+      // A paired V1 rerun replaces both old snapshot sets. Never merge across API versions.
+      if (currentManifest && !currentManifest.corpus.cliVersion.startsWith("corpus 1.") && manifest.corpus.cliVersion.startsWith("corpus 1.")) {
+        if (modes.length !== 2) throw new Error(`Rerun both modes to migrate ${entry.id} to V1.`);
+        currentManifest = null;
+      }
       if (currentManifest && currentManifest.corpus.indexSnapshot.id !== manifest.corpus.indexSnapshot.id) {
         throw new Error(`Cannot merge different Library snapshots for ${entry.id}.`);
       }

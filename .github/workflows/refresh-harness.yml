@@ -51,16 +51,15 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Install Corpus CLI
-        shell: bash
-        run: |
-          curl -fsSL https://runcorpus.com/install.sh | sh
-          echo "$HOME/.corpus/bin" >> "$GITHUB_PATH"
+      - name: Install Corpus and start the daemon
+        uses: runcorpus/setup-corpus@56f06e855000c6927fa6c05314bb938788762d34
+        with:
+          corpus-version: '1.0.0-beta.2'
 
-      - name: Start Corpus daemon
+      - name: Check Corpus versions
         run: |
           corpus --version
-          corpus daemon start
+          corpus status
 
       - name: Run due NEEDLE harnesses
         uses: actions/github-script@v8

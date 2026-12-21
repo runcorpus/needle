@@ -316,24 +316,18 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   const selectedRun = runs.find((run) => run.id === manifest.id)?.id ?? "";
 
   const harness = agent ? (needleCompatible ? "both" : "agent") : "needle-compatible";
-  const runCommand = `bun run bench:run --run ${manifest.upstreamRunId} --vertical ${manifest.vertical} --harness ${harness}${manifest.slice ? ` --slice ${manifest.slice}` : ""}${manifest.sampleSize ? ` --sample ${manifest.sampleSize}` : ""}`;
+  const runCommand = `bun run bench:run --run ${manifest.upstreamRunId} --vertical ${manifest.vertical} --harness ${harness} --sample ${manifest.queryCount}`;
   const recordedVersion = manifest.corpus.cliVersion.trim().replace(/^corpus\s+/i, "");
-  const releaseVersion = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?(?:\+[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(recordedVersion)
+  const releaseVersion = /^v?1\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(recordedVersion)
     ? recordedVersion
-    : null;
+    : "1.0.0-beta.2";
   const reproCommands = [
-    releaseVersion ? `# 1. Install Corpus CLI ${releaseVersion}` : "# 1. Install Corpus CLI",
-    `curl -fsSL https://runcorpus.com/install.sh | sh${releaseVersion ? ` -s -- ${releaseVersion}` : ""}`,
+    `# Install Corpus CLI ${releaseVersion}`,
+    `curl -fsSL https://runcorpus.com/install.sh | sh -s -- ${releaseVersion}`,
+    'export CORPUS_HOME="$PWD/.evals/corpus-v1"',
     `corpus daemon start`,
     ``,
-    `# 2. Attach pinned Corpus Index & resolved snapshot(s)`,
-    `corpus add ${manifest.corpus.indexRef}   # sha256: ${manifest.corpus.indexSnapshot.id.slice(0, 16)}`,
-    ...resolvedCorporaList.map(
-      ([, snap]) => `corpus add ${snap.ref}   # sha256: ${snap.id.slice(0, 16)}`,
-    ),
-    ``,
-    `# 3. Run this benchmark`,
-    `export AI_GATEWAY_API_KEY=<your-vercel-ai-gateway-key>`,
+    `# Run these questions against the current V1 Library`,
     runCommand,
   ].join("\n");
 
@@ -782,7 +776,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                   <div key={slug} className="contents">
                     <dt className="text-(--ui-muted-foreground)">{slug}</dt>
                     <dd className="mono break-all">
-                      {snap.ref} ({snap.id}) · {snap.documents.toLocaleString()} docs
+                      {snap.ref} ({snap.id}){snap.documents != null && ` · ${snap.documents.toLocaleString()} docs`}
                     </dd>
                   </div>
                 ))}
@@ -792,10 +786,11 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
             </div>
 
             <div className="panel-box p-4">
-              <h3 className="text-sm font-semibold">Reproduce locally</h3>
+              <h3 className="text-sm font-semibold">Rerun locally</h3>
               <p className="mt-1 text-xs text-(--ui-muted-foreground)">
                 Reading from the Corpus Library at <code>{manifest.corpus.registry}</code> is public and
-                requires no login. Set <code>AI_GATEWAY_API_KEY</code> (Vercel AI Gateway) to run both modes.
+                requires no login. Set <code>AI_GATEWAY_API_KEY</code> in <code>.env.local</code> to run both modes.
+                A fresh run resolves published tags, so its snapshots can differ from the ones above.
               </p>
               <pre className="code-block mt-3">{reproCommands}</pre>
             </div>

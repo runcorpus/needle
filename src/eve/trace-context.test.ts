@@ -74,7 +74,7 @@ test("corpus search forwards the active tool span and cancellation to SocketClie
       } as never),
     );
     expect(request.mock.calls[0]).toEqual([
-      "QUERY", "/v0/corpus/index", { q: "regulations", k: 5 },
+      "POST", "/v1/corpus/search", { ref: "index", q: "regulations", k: 5, meta: true },
       { signal, traceContext: { traceparent: `00-${traceId}-${spanId}-01` } },
     ]);
   } finally {
