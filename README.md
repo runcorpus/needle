@@ -37,7 +37,7 @@ controller runs these steps:
 5. **Finish.** The controller returns up to *K* distinct, validated URLs. The artifact
    records the first ranking and, when recovery ran, its query, reason and elapsed time.
 
-Use [Corpus 1.0.0-beta.2](https://github.com/runcorpus/corpus/releases/tag/v1.0.0-beta.2)
+Use [Corpus 1.0.0-beta.4](https://github.com/runcorpus/corpus/releases/tag/v1.0.0-beta.4)
 to match CI. NEEDLE uses the V1 daemon API and checks that the daemon and CLI versions
 match. To keep another installation separate, set `CORPUS_BIN` to the absolute path
 of the beta binary and `CORPUS_HOME` to a dedicated directory.

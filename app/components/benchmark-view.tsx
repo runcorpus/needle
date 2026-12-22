@@ -320,7 +320,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   const recordedVersion = manifest.corpus.cliVersion.trim().replace(/^corpus\s+/i, "");
   const releaseVersion = /^v?1\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(recordedVersion)
     ? recordedVersion
-    : "1.0.0-beta.2";
+    : "1.0.0-beta.4";
   const reproCommands = [
     `# Install Corpus CLI ${releaseVersion}`,
     `curl -fsSL https://runcorpus.com/install.sh | sh -s -- ${releaseVersion}`,

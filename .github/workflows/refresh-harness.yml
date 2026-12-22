@@ -54,7 +54,7 @@ jobs:
       - name: Install Corpus and start the daemon
         uses: runcorpus/setup-corpus@56f06e855000c6927fa6c05314bb938788762d34
         with:
-          corpus-version: '1.0.0-beta.2'
+          corpus-version: '1.0.0-beta.4'
 
       - name: Check Corpus versions
         run: |
