@@ -1,8 +1,8 @@
 import type { DiscoveryOutcome, RunBundle } from "@/lib/types";
 import { corpusAgent, corpusNeedle } from "@/lib/report-results";
 
-const pricedModel = "deepseek/deepseek-v4.1-flash-1017";
-const priceSource = "https://vercel.com/ai-gateway/models/" + pricedModel;
+const pricedModels = new Set(["deepseek/deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash-1017"]);
+const priceSource = "https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1017";
 const number = new Intl.NumberFormat("en-US");
 const dollars = new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", minimumFractionDigits: 4, maximumFractionDigits: 4,
@@ -34,7 +34,7 @@ function summarize(outcomes: (Pick<DiscoveryOutcome, "model" | "usage"> | null |
       reportedCost += usage.costUsd;
       costMetered++;
     }
-    if (outcome?.model !== pricedModel) priced = false;
+    if (!outcome?.model || !pricedModels.has(outcome.model)) priced = false;
   }
   const usd = priced && metered
     ? ((input - cacheReads) * deepSeekPerMillion.input + cacheReads * deepSeekPerMillion.cacheRead + output * deepSeekPerMillion.output) / 1_000_000

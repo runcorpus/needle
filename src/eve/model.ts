@@ -2,7 +2,7 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { gateway, wrapLanguageModel, type CallWarning, type LanguageModelMiddleware } from "ai";
 import { RESEARCH_OUTPUT_TOKENS } from "./budget";
 
-export const DEFAULT_AGENT_MODEL = "deepseek/deepseek-v4.1-flash-1017";
+export const DEFAULT_AGENT_MODEL = "deepseek/deepseek-v4.1-flash";
 
 // TODO: Remove this filter and its regression test when AI Gateway stops
 // returning the token-pass deprecation for requests that omit the option.
