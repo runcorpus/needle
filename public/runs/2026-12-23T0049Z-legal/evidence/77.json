@@ -1561,12 +1561,18 @@
       "matchReason": "Published item identity match."
     }
   ],
-  "corpus": [
+  "corpus": [],
+  "corpus-agent": [
     {
       "rank": 1,
       "url": "https://www.ecfr.gov/current/title-49/section-178.33-4",
       "title": "Duties of inspector.",
-      "snippet": "(a) To inspect material and completed containers and witness tests, and to reject defective materials or containers. (b) [Reserved]",
+      "snippet": "§ 178.33-4 Duties of inspector.\n\n(a) To inspect material and completed containers and witness tests, and to reject defective materials or containers.\n\n(b) [Reserved]",
+      "snippetSource": {
+        "type": "web_fetch",
+        "startLine": 301,
+        "endLine": 305
+      },
       "score": 47.1173,
       "meta": {
         "cfr_title": 49,
@@ -1584,7 +1590,12 @@
       "rank": 2,
       "url": "https://www.ecfr.gov/current/title-49/section-178.33b-4",
       "title": "Duties of inspector.",
-      "snippet": "(a) To inspect material and completed containers and witness tests, and to reject defective materials or containers. (b) [Reserved] [74 FR 2268, Jan. 14, 2009]",
+      "snippet": "§ 178.33b-4 Duties of inspector.\n\n(a) To inspect material and completed containers and witness tests, and to reject defective materials or containers.\n\n(b) [Reserved]\n\n[74 FR 2268, Jan. 14, 2009]",
+      "snippetSource": {
+        "type": "web_fetch",
+        "startLine": 301,
+        "endLine": 307
+      },
       "score": 46.6063,
       "meta": {
         "cfr_title": 49,
@@ -1602,7 +1613,12 @@
       "rank": 3,
       "url": "https://www.ecfr.gov/current/title-49/section-178.33a-4",
       "title": "Duties of inspector.",
-      "snippet": "(a) To inspect material and completed containers and witness tests, and to reject defective materials or containers. (b) [Reserved] [Order 71, 31 FR 9074, July 1, 1966. Redesignated at 32 FR 5606, Apr. 5, 1967]",
+      "snippet": "§ 178.33a-4 Duties of inspector.\n\n(a) To inspect material and completed containers and witness tests, and to reject defective materials or containers.\n\n(b) [Reserved]\n\n[Order 71, 31 FR 9074, July 1, 1966. Redesignated at 32 FR 5606, Apr. 5, 1967]",
+      "snippetSource": {
+        "type": "web_fetch",
+        "startLine": 301,
+        "endLine": 307
+      },
       "score": 45.8043,
       "meta": {
         "cfr_title": 49,
@@ -1615,43 +1631,6 @@
       "judgeMatch": null,
       "matchedIn": "none",
       "matchReason": "NEEDLE found no match."
-    },
-    {
-      "rank": 4,
-      "url": "https://www.ecfr.gov/current/title-46/section-160.132-15",
-      "title": "Production inspections, tests, quality control, and conformance of davits.",
-      "snippet": "(a) Unless the Commandant directs otherwise, an independent laboratory must perform or witness, as appropriate, inspections, tests, and oversight required by this section. Production inspections and tests of davits must be carried out in accordance with",
-      "score": 26.2435,
-      "meta": {
-        "cfr_title": 46,
-        "citation": "46 CFR 160.132-15",
-        "description": "(a) Unless the Commandant directs otherwise, an independent laboratory must perform or witness, as appropriate, inspections, tests, and oversight required by this section. Production inspections and tests of davits must be carried out in accordance with",
-        "section": "160.132-15",
-        "title": "Production inspections, tests, quality control, and conformance of davits."
-      },
-      "detMatch": false,
-      "judgeMatch": null,
-      "matchedIn": "none",
-      "matchReason": "NEEDLE found no match."
-    },
-    {
-      "rank": 5,
-      "url": "https://www.ecfr.gov/current/title-46/section-160.133-15",
-      "title": "Production inspections, tests, quality control, and conformance of release mechanisms.",
-      "snippet": "(a) Unless the Commandant directs otherwise, an independent laboratory must perform or witness, as appropriate, inspections, tests, and oversight required by this section. Production inspections and tests of release mechanisms must be carried out in",
-      "score": 26.1146,
-      "meta": {
-        "cfr_title": 46,
-        "citation": "46 CFR 160.133-15",
-        "description": "(a) Unless the Commandant directs otherwise, an independent laboratory must perform or witness, as appropriate, inspections, tests, and oversight required by this section. Production inspections and tests of release mechanisms must be carried out in",
-        "section": "160.133-15",
-        "title": "Production inspections, tests, quality control, and conformance of release mechanisms."
-      },
-      "detMatch": false,
-      "judgeMatch": null,
-      "matchedIn": "none",
-      "matchReason": "NEEDLE found no match."
     }
-  ],
-  "corpus-agent": []
+  ]
 }
