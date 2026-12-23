@@ -55,12 +55,14 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Install Corpus and start the daemon
-        uses: runcorpus/setup-corpus@56f06e855000c6927fa6c05314bb938788762d34
+      - name: Install Corpus, restore the suite store and start the daemon
+        uses: runcorpus/setup-corpus@68ee51c402b330cd75529628b250aa6c1dd86ad3
         env:
           CORPUS_CREDENTIAL: ${{ secrets.CORPUS_CREDENTIAL }}
         with:
-          corpus-version: '1.0.0-beta.4'
+          corpus-version: '1.0.0-beta.6'
+          cache: true
+          cache-key: needle-${{ inputs.vertical }}
 
       - name: Check Corpus versions
         run: |

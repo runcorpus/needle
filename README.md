@@ -39,7 +39,7 @@ catalog queries, document queries and snapshots.
 Both modes limit each document search and final ranking to the published depth.
 Historical Agent results from the earlier single-recovery workflow remain available.
 
-Use [Corpus 1.0.0-beta.4](https://github.com/runcorpus/corpus/releases/tag/v1.0.0-beta.4)
+Use [Corpus 1.0.0-beta.6](https://github.com/runcorpus/corpus/releases/tag/v1.0.0-beta.6)
 to match CI. NEEDLE uses the V1 daemon API and checks that the daemon and CLI versions
 match. To keep another installation separate, set `CORPUS_BIN` to the absolute path
 of the beta binary and `CORPUS_HOME` to a dedicated directory.
@@ -53,6 +53,12 @@ The benchmark starts the daemon when needed. Previews stay in `.evals/local-runs
 On first attachment, NEEDLE resolves a published V1 tag and records its manifest
 digest. Subsequent searches, retries and paired runs use that digest. Historical
 results remain readable. Use `--harness both` when rerunning a pre-V1 batch.
+
+In GitHub Actions, `runcorpus/setup-corpus` restores the public V1 store before
+starting the daemon. Query and Agent share a cache per suite, such as
+`needle-legal`. The action trims resident chunks to a 1 GiB target before
+saving a new daily entry after a successful job. The benchmark still resolves
+published tags on first attachment. Question checkpoints use a separate cache.
 
 Eve's default `agent` delegation is available. Delegated tasks share their question's
 virtual attachments, evidence, and JustBash sandbox; other questions and modes keep
