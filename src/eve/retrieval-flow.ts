@@ -71,7 +71,7 @@ export function decisionTools(root: string, index: CorpusSnapshotRef, k: number,
       results: z.array(z.strictObject({ id: z.string(), snippet: z.string() })).max(k),
       recovery: recoverySchema.optional(),
     }),
-    async execute({ results, recovery }, ctx) {
+    async execute({ results, recovery: requested }, ctx) {
       const dir = questionDirectory(root, ctx.session);
       const stage = await phase(dir);
       if (ctx.session.parent || (stage !== "rank" && stage !== "rerank")) {
@@ -79,6 +79,11 @@ export function decisionTools(root: string, index: CorpusSnapshotRef, k: number,
       }
       const searches = await readSessionSearches(dir);
       const documents = searches.filter(s => s.snapshot.id !== index.id);
+      // The catalog can omit :latest. Use the qualified ref for validation,
+      // duplicate detection and the retry against the already attached snapshot.
+      const recovery = requested?.kind === "documents" && !requested.ref.includes(":")
+        ? { ...requested, ref: requested.ref + ":latest" }
+        : requested;
       if (recovery && !isFinalizing()) {
         if (stage !== "rank") return { error: "Recovery was already used." };
         if (recovery.kind === "documents" && (!rewrite || !documents.some(s => s.snapshot.ref === recovery.ref))) {

@@ -189,6 +189,15 @@ test.each([false, true])("search uses virtual question attachments with rewritin
       expect(await harness.recordRanking.execute({ results: [{ ...item, id: "unknown" }] }, ctx)).toHaveProperty("error");
       expect(await harness.recordRanking.execute({ results: [item, item] }, ctx)).toHaveProperty("error");
       expect(await harness.recordRanking.execute({ results: [item], recovery }, ctx)).toHaveProperty(allowQueryRewrite ? "recorded" : "error");
+      for (const ref of ["org/other", "org/corpus:archive", "_/index"]) {
+        expect(await harness.recordRanking.execute({ results: [], recovery: { ...recovery, ref } }, ctx)).toHaveProperty("error");
+      }
+      const bare = { ...recovery, ref: "org/corpus" };
+      expect(await harness.recordRanking.execute({ results: [], recovery: bare }, ctx)).toHaveProperty(allowQueryRewrite ? "recorded" : "error");
+      if (allowQueryRewrite) {
+        expect(await harness.recordRanking.execute({ results: [], recovery: { ...bare, query: originalQuestion } }, ctx))
+          .toMatchObject({ error: "This search was already tried. Choose a different lead or finish." });
+      }
       expect(await harness.recordRanking.execute({ results: [] }, ctx)).toHaveProperty("recorded");
       await writeRecord(dir, "phase", "rerank");
       expect(await harness.recordRanking.execute({ results: [], recovery: { kind: "catalog", query: "new lead", reason: "missing" } }, ctx)).toHaveProperty("error");
@@ -200,7 +209,8 @@ test.each([false, true])("search uses virtual question attachments with rewritin
   }
 });
 
-test.each(["catalog", "documents"] as const)("controller performs one %s recovery and pools both passes", async kind => {
+test.each(["catalog", "documents", "empty"] as const)("controller performs one recovery after %s search", async scenario => {
+  const kind = scenario === "empty" ? "documents" : scenario;
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-controller-"));
   const directory = join(sessionDir, "parent");
   const question = "original question";
@@ -211,7 +221,8 @@ test.each(["catalog", "documents"] as const)("controller performs one %s recover
   const data = (text: string, ref?: string) => ({ urn: text, url: "https://example.com/" + text, score: 1,
     meta: { title: text, description: text, ...(ref ? { corpus: ref } : {}) } });
   const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) =>
-    id === "index" ? [data(q, q === "first lookup" ? "org/one" : "org/two")] : [data(id + q)]);
+    id === "index" ? [data(q, q === "first lookup" ? "org/one" : "org/two")]
+      : scenario === "empty" && q === question ? [] : [data(id + q)]);
   const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockImplementation(async ref => ({
     ...index, ref: ref.includes(":") ? ref : ref + ":latest", id: ref.split(":")[0]!,
   }));
@@ -230,7 +241,7 @@ test.each(["catalog", "documents"] as const)("controller performs one %s recover
       const pool = candidatePool(await readSessionSearches(directory), index.id);
       const results = [...pool].map(([id, { hit }]) => ({ id, snippet: hit.meta.description })).reverse();
       const recovery = kind === "catalog" ? { kind, query: "second lookup", reason: "missing source" }
-        : { kind, ref: "org/one:latest", query: "rewrite", reason: "missing identifier" };
+        : { kind, ref: scenario === "empty" ? "org/one" : "org/one:latest", query: "rewrite", reason: "missing identifier" };
       await agent.recordRanking.execute({ results, recovery: stage === "rank" ? recovery : undefined }, ctx);
     }
     return { expectOk() {} };
@@ -241,8 +252,10 @@ test.each(["catalog", "documents"] as const)("controller performs one %s recover
       await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
     });
     expect(stages).toEqual(kind === "catalog" ? ["discover", "rank", "select-recovery", "rerank"] : ["discover", "rank", "rerank"]);
-    expect((await readAcceptedResults(directory))?.length).toBe(2);
-    expect(JSON.parse(await readFile(join(directory, "rank-decision.json"), "utf8")).ranked).toHaveLength(1);
+    expect((await readAcceptedResults(directory))?.length).toBe(scenario === "empty" ? 1 : 2);
+    const first = JSON.parse(await readFile(join(directory, "rank-decision.json"), "utf8"));
+    expect(first.ranked).toHaveLength(scenario === "empty" ? 0 : 1);
+    if (kind === "documents") expect(first.recovery.ref).toBe("org/one:latest");
     const documentCalls = search.mock.calls.filter(([id]) => id !== "index");
     expect(documentCalls.map(([id, q]) => [id, q])).toEqual([["org/one", question], kind === "catalog" ? ["org/two", question] : ["org/one", "rewrite"]]);
   } finally {
