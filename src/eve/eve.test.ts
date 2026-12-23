@@ -149,7 +149,7 @@ test.each([
   expect(needle.instructions.content).toBe(unscoped.instructions.content);
 });
 
-test("Original Query uses virtual question attachments and only catalog recovery", async () => {
+test("Query uses virtual question attachments and only catalog recovery", async () => {
   const directory = await mkdtemp(join(tmpdir(), "needle-search-"));
   const ref = "org/corpus:latest";
   const snapshot = { ref, tag: "latest", id: "snapshot", uri: null, documents: 1, labels: {} };
@@ -165,7 +165,7 @@ test("Original Query uses virtual question attachments and only catalog recovery
     : [source]);
   const harness = createNeedleRetrievalAgent({ indexSnapshot, registry: "https://example.com", agentModel: "test/model",
     zeroDataRetention: true, k: 5, snippetChars: 2000, sessionDir: directory, pinnedCorpora: { [ref]: snapshot } }).tools;
-  if (!("selectCollections" in harness)) throw new Error("Expected Original Query tools");
+  if (!("selectCollections" in harness)) throw new Error("Expected Query tools");
   const root = { session: { id: "session" }, callId: "catalog", abortSignal: new AbortController().signal };
   const child = { session: { id: "child", parent: { rootSessionId: "session" } }, callId: "child", abortSignal: new AbortController().signal };
   try {
@@ -202,7 +202,7 @@ test("Original Query uses virtual question attachments and only catalog recovery
   }
 });
 
-test("Original Query performs one catalog recovery and pools both passes", async () => {
+test("Query performs one catalog recovery and pools both passes", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-controller-"));
   const directory = join(sessionDir, "parent");
   const question = "original question";
@@ -210,7 +210,7 @@ test("Original Query performs one catalog recovery and pools both passes", async
   const options = { sessionDir, registry: "https://example.com", agentModel: "test/model", indexSnapshot: index,
     zeroDataRetention: true, k: 3, snippetChars: 100, agentMode: false };
   const agent = createNeedleRetrievalAgent(options).tools;
-  if (!("selectCollections" in agent)) throw new Error("Expected Original Query tools");
+  if (!("selectCollections" in agent)) throw new Error("Expected Query tools");
   const data = (text: string, ref?: string) => ({ urn: text, url: "https://example.com/" + text, score: 1,
     meta: { title: text, description: text, ...(ref ? { corpus: ref } : {}) } });
   const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) =>

@@ -375,7 +375,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
           </p>
           <p>
             For each question in this batch, the agent checks <code>_/index</code> to pick a relevant corpus.{" "}
-            <strong>Corpus (Original Query)</strong> keeps the question verbatim. <strong>Corpus (Agent)</strong> can
+            <strong>Corpus (Query)</strong> keeps the question verbatim. <strong>Corpus (Agent)</strong> can
             rewrite queries. Both return ranked URLs for NEEDLE scoring. Provider scores come from the same published batch.
           </p>
           {manifest.sampleSize && (

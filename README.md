@@ -7,13 +7,13 @@ This benchmark compares Corpus against live web search APIs on queries from Keen
 agent running DeepSeek V4.1 Flash checks the Library index (`_/index`) to pick a relevant
 corpus and searches it through the local Corpus daemon. This gives us a fast-model baseline.
 
-**Corpus (Original Query)** searches with the original query verbatim at the published depth, then
+**Corpus (Query)** searches with the original query verbatim at the published depth, then
 ranks the URLs it finds. We use NEEDLE’s metrics to compare the ranking with the published
 provider scores.
 
 **Corpus (Agent)** receives the suite's broad research scope, such as legal research, and can
 choose its own queries from the first document search onward. It returns the same ranked URL format and uses the same
-retrieval depth and NEEDLE scoring as Corpus (Original Query).
+retrieval depth and NEEDLE scoring as Corpus (Query).
 
 NEEDLE is Keenable’s public benchmark; this mirror exists solely to track Corpus performance and
 guide development priorities.
@@ -24,7 +24,7 @@ guide development priorities.
 
 Each question starts with the Library catalog attached in an isolated Eve session.
 
-**Corpus (Original Query)** keeps the CLI identifier `needle-compatible`. Eve searches the
+**Corpus (Query)** keeps the CLI identifier `needle-compatible`. Eve searches the
 catalog and submits references with `select_collections`. The controller searches those
 snapshots with the original question verbatim. Eve can request one more catalog lookup
 and rank the combined candidates. The artifact records the first ranking and any recovery.
@@ -86,10 +86,10 @@ ID and `both`. Leaving the batch ID empty checks every enabled suite.
 
 Corpus (Agent) also receives suite-level project context for Legal, Finance, Scholar, News,
 or rare and obscure topics. For Legal, the context is "The user is conducting legal research.
-Their question is legal-related." Corpus (Original Query) receives the original question without
+Their question is legal-related." Corpus (Query) receives the original question without
 suite-level context. Agent run outputs record the supplied scope.
 
-Both variants can freely phrase catalog searches. Corpus (Original Query) sends the question verbatim
+Both variants can freely phrase catalog searches. Corpus (Query) sends the question verbatim
 to document collections. Corpus (Agent) can rewrite document queries. Paired runs use the
 same model and Library index snapshot and reuse the same snapshot for every corpus both
 variants search. Either variant can discover and attach additional published collections.

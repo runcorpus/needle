@@ -63,7 +63,7 @@ test("Overall counts unavailable suite shares as zero", () => {
   const legacyReport = { ...partial, overall: { mean: 0.5, interval: null }, windowEnd: "2026-11-24T00:00:00Z", latency: { search: null, agent: null } };
   expect(reportCorpusRows("overall", ["engine", "of ultimate", "95% CI"], [], legacyReport)).toEqual([
     ["Corpus (Agent)", "0%", "—"],
-    ["Corpus (Original Query)", "20%", "—"],
+    ["Corpus (Query)", "20%", "—"],
   ]);
 });
 
@@ -76,7 +76,7 @@ test("leaderboard bucket columns show zero recall and leave unavailable scores b
   }];
   expect(reportCorpusRows("legal", columns, runs, null)).toEqual([
     ["Corpus (Agent)", "—", "—", "—", "—"],
-    ["Corpus (Original Query)", "0.000", "—", "0.000", "—"],
+    ["Corpus (Query)", "0.000", "—", "0.000", "—"],
   ]);
 });
 
@@ -89,10 +89,10 @@ test("Latest Overall counts missing full runs as zero", () => {
   }));
   expect(reportCorpusRows("overall", columns, runs, null)).toEqual([
     ["Corpus (Agent)", "0%", "—"],
-    ["Corpus (Original Query)", "50%", "—"],
+    ["Corpus (Query)", "50%", "—"],
   ]);
   expect(reportCorpusRows("overall", columns, runs.slice(1), null)).toEqual([
     ["Corpus (Agent)", "0%", "—"],
-    ["Corpus (Original Query)", "40%", "—"],
+    ["Corpus (Query)", "40%", "—"],
   ]);
 });

@@ -30,7 +30,7 @@ import type { BenchmarkHarness, HarnessContext } from "./types";
 function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompatibleArtifact> {
   const agentMode = id === "agent";
   const corpusEngine = agentMode ? "corpus-agent" : "corpus";
-  const label = agentMode ? "Corpus (Agent)" : "Corpus (Original Query)";
+  const label = agentMode ? "Corpus (Agent)" : "Corpus (Query)";
   const queryMethod = agentMode ? "agent-selected queries" : "the verbatim NEEDLE query";
   async function run(ctx: HarnessContext): Promise<NeedleCompatibleArtifact> {
     const { config, upstream, corpus, cliVersion, indexSnapshot, skipLlm, pinnedCorpora } = ctx;

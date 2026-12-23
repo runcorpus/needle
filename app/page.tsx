@@ -33,7 +33,7 @@ export default async function HomePage() {
             {cliVersion && ` The latest full batch used Corpus CLI ${cliVersion}.`}
           </p>
           <p>
-            <strong>Corpus (Original Query)</strong> searches each selected collection with the exact wording of the
+            <strong>Corpus (Query)</strong> searches each selected collection with the exact wording of the
             question. Eve ranks the retrieved URLs.
           </p>
           <p>
@@ -61,7 +61,7 @@ export default async function HomePage() {
               Each question has its own attachments and evidence.
             </p>
             <p>
-              In <strong>Corpus (Original Query)</strong>, Eve searches the catalog and calls <code>select_collections</code>.
+              In <strong>Corpus (Query)</strong>, Eve searches the catalog and calls <code>select_collections</code>.
               The benchmark runs the question verbatim against each selection. Eve can request one more catalog
               lookup before ranking the combined results.
             </p>
