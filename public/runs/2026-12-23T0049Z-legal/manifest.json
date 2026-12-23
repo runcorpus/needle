@@ -4,21 +4,21 @@
   "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-23T0049Z",
   "upstreamCodeUrl": "https://github.com/keenableai/needle",
   "upstreamRunDate": "2026-12-23T00:49:00Z",
-  "corpusRunDate": "2026-12-23T15:30:23.600Z",
+  "corpusRunDate": "2026-12-23T19:59:26.112Z",
   "vertical": "legal",
   "slice": null,
   "queryCount": 80,
   "k": 5,
   "snippetChars": 2000,
   "corpus": {
-    "cliVersion": "corpus 1.0.0-beta.4",
+    "cliVersion": "corpus 1.0.0-beta.6",
     "registry": "https://library.runcorpus.com",
     "indexRef": "_/index:latest",
     "indexSnapshot": {
       "ref": "_/index:latest",
       "tag": "latest",
-      "id": "461b7e937f1ce9c70cb2edb4a9a51f1111837cb0749800e616d71243ddea6533",
-      "uri": "https://library.runcorpus.com/v1/_/index/manifests/461b7e937f1ce9c70cb2edb4a9a51f1111837cb0749800e616d71243ddea6533",
+      "id": "a459a8856cc7bd2c0b46e963e45b6bf812ca7cdbf4627a1d0ec3a04cfa54d95a",
+      "uri": "https://library.runcorpus.com/v1/_/index/manifests/a459a8856cc7bd2c0b46e963e45b6bf812ca7cdbf4627a1d0ec3a04cfa54d95a",
       "documents": null,
       "labels": {
         "description": "Find a published corpus by name or topic so you can add it and search it locally.",
@@ -45,21 +45,27 @@
           "website": "https://www.courtlistener.com"
         }
       },
-      "gdelt/news:today": {
-        "ref": "gdelt/news:today",
-        "tag": "today",
-        "id": "0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
-        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "latest",
+        "id": "45b39fa85c6f5ea58b56e686dc820e4022cb952ff2bb1b752b8353190327e706",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/45b39fa85c6f5ea58b56e686dc820e4022cb952ff2bb1b752b8353190327e706",
         "documents": null,
         "labels": {
-          "description": "Search recent global web news articles from GDELT 2.0 GKG by headline, people, organizations, locations, themes, and publisher.",
+          "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Search English Wikipedia by article title and text to find background information and references.",
           "language": "en",
-          "name": "GDELT News",
-          "source.cursor": "20261221171500",
-          "source.pending": "",
-          "source.pending_sha256": "",
-          "source.sha256": "340182e22ec4e56e69469c380035d6116c62dd6f9d788f6e7fdb64b2b487bfcb",
-          "window": "24h"
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.complete": "true",
+          "source.cursor": "20",
+          "source.language": "en",
+          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+          "source.parser": "enwiki/4",
+          "source.snapshot": "2026-12-01",
+          "source.updated_through": "2026-12-01T17:03:00Z",
+          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+          "website": "https://en.wikipedia.org/"
         }
       },
       "_/news:latest": {
@@ -76,6 +82,23 @@
           "source.commit": "4af26bf08ad11004a19698061d63d73b9e669174",
           "source.urls_sha256": "90d7c29105090e2e863e9811fac45529a3093da15b8c57a33e287aaed9721d26",
           "window": "7d"
+        }
+      },
+      "gdelt/news:today": {
+        "ref": "gdelt/news:today",
+        "tag": "today",
+        "id": "0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
+        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
+        "documents": null,
+        "labels": {
+          "description": "Search recent global web news articles from GDELT 2.0 GKG by headline, people, organizations, locations, themes, and publisher.",
+          "language": "en",
+          "name": "GDELT News",
+          "source.cursor": "20261221171500",
+          "source.pending": "",
+          "source.pending_sha256": "",
+          "source.sha256": "340182e22ec4e56e69469c380035d6116c62dd6f9d788f6e7fdb64b2b487bfcb",
+          "window": "24h"
         }
       },
       "usagov/ecfr:latest": {
@@ -101,27 +124,23 @@
           "website": "https://www.ecfr.gov/"
         }
       },
-      "wikimedia/enwiki:latest": {
-        "ref": "wikimedia/enwiki:latest",
+      "europepmc/articles:latest": {
+        "ref": "europepmc/articles:latest",
         "tag": "latest",
-        "id": "ba38de022508ef0c955f0ada9cc26b75b75f779a898c17974273905663e7b4b0",
-        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/ba38de022508ef0c955f0ada9cc26b75b75f779a898c17974273905663e7b4b0",
+        "id": "45db7f4f88ba1ec3d71db06f398e120dc87816758a5cfa9ebcbc989ea203eb7b",
+        "uri": "https://library.runcorpus.com/v1/europepmc/articles/manifests/45db7f4f88ba1ec3d71db06f398e120dc87816758a5cfa9ebcbc989ea203eb7b",
         "documents": null,
         "labels": {
-          "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Search English Wikipedia by article title and text to find background information and references.",
-          "language": "en",
-          "license": "CC BY-SA 4.0",
-          "name": "English Wikipedia",
+          "attribution": "Europe PMC",
+          "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
+          "name": "Europe PMC Articles",
+          "source.archive": "1321",
+          "source.article": "0",
           "source.complete": "true",
-          "source.cursor": "20",
-          "source.language": "en",
-          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
-          "source.parser": "enwiki/4",
-          "source.snapshot": "2026-12-01",
-          "source.updated_through": "2026-12-01T06:03:00Z",
-          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
-          "website": "https://en.wikipedia.org/"
+          "source.offset": "8145862",
+          "source.profile": "europepmc-jats-v4",
+          "source.sha256": "e786369210deff5d3d0f43cdabafe6c17e182e531a38f4093cb78eaf6f1506e3",
+          "website": "https://europepmc.org/"
         }
       },
       "ror/organizations:latest": {
@@ -162,23 +181,22 @@
           "website": "https://pubmed.ncbi.nlm.nih.gov/"
         }
       },
-      "europepmc/articles:latest": {
-        "ref": "europepmc/articles:latest",
+      "gleif/lei:latest": {
+        "ref": "gleif/lei:latest",
         "tag": "latest",
-        "id": "45db7f4f88ba1ec3d71db06f398e120dc87816758a5cfa9ebcbc989ea203eb7b",
-        "uri": "https://library.runcorpus.com/v1/europepmc/articles/manifests/45db7f4f88ba1ec3d71db06f398e120dc87816758a5cfa9ebcbc989ea203eb7b",
+        "id": "c4cc3352c7d91bb49ff1898614e14ae99a992ce94ed2aaa41921b0562fd26334",
+        "uri": "https://library.runcorpus.com/v1/gleif/lei/manifests/c4cc3352c7d91bb49ff1898614e14ae99a992ce94ed2aaa41921b0562fd26334",
         "documents": null,
         "labels": {
-          "attribution": "Europe PMC",
-          "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
-          "name": "Europe PMC Articles",
-          "source.archive": "1321",
-          "source.article": "0",
+          "attribution": "Global Legal Entity Identifier Foundation, Golden Copy",
+          "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
+          "name": "GLEIF Legal Entity Identifiers",
           "source.complete": "true",
-          "source.offset": "8145862",
-          "source.profile": "europepmc-jats-v4",
-          "source.sha256": "e786369210deff5d3d0f43cdabafe6c17e182e531a38f4093cb78eaf6f1506e3",
-          "website": "https://europepmc.org/"
+          "source.cursor": "3536038",
+          "source.profile": "gleif-lei/2",
+          "source.sha256": "ba2c90ac2f63be1ad62484b2033c9bda570ddd49e8f2262e2b591b52bafadc78",
+          "source.snapshot": "2026-12-22",
+          "website": "https://www.gleif.org/"
         }
       }
     }
@@ -186,7 +204,7 @@
   "harnesses": {
     "needle-compatible": {
       "status": "completed",
-      "executedAt": "2026-12-23T15:30:23.601Z",
+      "executedAt": "2026-12-23T19:59:26.114Z",
       "discoveryMode": "eve",
       "discoveryModel": "deepseek/deepseek-v4.1-flash",
       "primaryMetric": "Recall@5",
@@ -196,7 +214,7 @@
     },
     "agent": {
       "status": "completed",
-      "executedAt": "2026-12-23T15:32:26.698Z",
+      "executedAt": "2026-12-23T20:02:45.090Z",
       "discoveryMode": "eve",
       "discoveryModel": "deepseek/deepseek-v4.1-flash",
       "primaryMetric": "Recall@5",
