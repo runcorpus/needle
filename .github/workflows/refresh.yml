@@ -1,10 +1,6 @@
 name: Run Benchmarks
 
 on:
-  schedule:
-    # Poll the published index after the usual hourly News publication (UTC).
-    # Slower suites join the matrix after their own artifacts appear.
-    - cron: "35 * * * *"
   workflow_dispatch:
     inputs:
       run_id:
@@ -59,7 +55,7 @@ jobs:
         env:
           RUN_ID: ${{ inputs.run_id }}
           HARNESS: ${{ inputs.harness || 'both' }}
-          UPGRADE_PENDING: ${{ github.event_name == 'schedule' || inputs.upgrade_pending == true }}
+          UPGRADE_PENDING: ${{ inputs.upgrade_pending }}
         run: bun run scripts/plan-refresh.ts
 
   refresh:
@@ -75,8 +71,8 @@ jobs:
     with:
       vertical: ${{ matrix.vertical }}
       run_id: ${{ matrix.run_id }}
-      force_run: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id != '' }}
+      force_run: ${{ inputs.run_id != '' }}
       harness: ${{ needs.plan.outputs.requested_harness }}
-      upgrade_pending: ${{ github.event_name == 'schedule' || inputs.upgrade_pending == true }}
+      upgrade_pending: ${{ inputs.upgrade_pending }}
     secrets:
       AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}

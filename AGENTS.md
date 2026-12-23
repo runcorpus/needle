@@ -10,8 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Benchmark runs
 
-- GitHub Actions is the publishing path. `.github/workflows/refresh.yml` checks NEEDLE's published run index hourly and schedules the latest due batch for each enabled suite in `data/config.json`. Each mode records the local Corpus CLI version and Library index snapshot, then publishes its artifacts and updates the ledger and seven-day report.
-- Scheduled refreshes run both Corpus modes across Scholar, News, Finance, AgenticRare, and Legal. Both modes run in the suite's job, sharing the Library index and reusing recorded snapshots for collections both choose. Either mode can discover additional published collections. Local commands default to Corpus (NEEDLE). Use `--harness both` to run the two variants on the same batch.
+- GitHub Actions is the publishing path. Start **Run Benchmarks** (`.github/workflows/refresh.yml`) manually. Leave `run_id` blank to select the latest due batch for each enabled suite in `data/config.json`, or provide a published NEEDLE batch ID to rerun it. Each mode records the local Corpus CLI version and Library index snapshot, then publishes its artifacts and updates the ledger and seven-day report.
+- Manual refreshes default to both Corpus modes across Scholar, News, Finance, AgenticRare, and Legal. Both modes run in the suite's job, sharing the Library index and reusing recorded snapshots for collections both choose. Either mode can discover additional published collections. Local commands default to Corpus (NEEDLE). Use `--harness both` to run the two variants on the same batch.
 - Every suite saves each completed question locally and, in GitHub Actions, to the Actions cache. A retry restores completed questions with matching inputs, model settings, runtime, and snapshots, and retries missing or failed questions. The full batch is scored and published after all questions finish.
 - Retrieval virtualizes corpus tools over the local Corpus daemon's Unix socket and forwards the active Eve trace context and cancellation. Install the Corpus CLI and start the daemon in benchmark jobs. Agents discover and choose published collections freely; do not supply a preselected collection list or a snapshot-file override. Resolve published tags on first attachment rather than reusing stale daemon tags. Virtual corpus attachments and evidence are isolated per question and shared with Eve's delegated agents; the daemon shares immutable snapshots and caches. Retain Surf's default delegation and JustBash sandbox tools; disable external web search.
 - `corpus_search` accepts `corpus`, `q`, `k` (1–10), and optional `meta`, returning `{ hits: [{ url, title, description, meta? }] }` without numeric scores. Eve uses this tool for catalog discovery. The controller searches selected collections with the original question and permits one recovery. Only Agent mode may use a rewritten document query during recovery. The final ranking remains capped to the batch's published retrieval depth.
@@ -20,7 +20,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Verification
 
-- `bun run bench:refresh --dry-run --upgrade-pending` checks which batches the scheduled job would run.
+- `bun run bench:refresh --dry-run --upgrade-pending --harness both` checks which batches the default manual run would select.
 - `bun run bench:run --sample 1 --harness both` runs one real question per enabled suite through both variants and writes local artifacts under `.evals/local-runs/`. Seven-day reporting uses measured full batches.
 - Run `bun test src/`, `bun run typecheck`, and `bun run build` for code changes. Use `bun run build --webpack` when the local sandbox blocks Turbopack’s worker port.
 
