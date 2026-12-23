@@ -1,0 +1,213 @@
+{
+  "id": "2026-12-23T0049Z-legal",
+  "upstreamRunId": "2026-12-23T0049Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-23T0049Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2026-12-23T00:49:00Z",
+  "corpusRunDate": "2026-12-23T09:47:42.019Z",
+  "vertical": "legal",
+  "slice": null,
+  "queryCount": 80,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 1.0.0-beta.4",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "latest",
+      "id": "329f961d2ff4fff4a86e0e81ea8365420c9c7260e8ea66aa9ef6cbe560df3441",
+      "uri": "https://library.runcorpus.com/v1/_/index/manifests/329f961d2ff4fff4a86e0e81ea8365420c9c7260e8ea66aa9ef6cbe560df3441",
+      "documents": null,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index",
+        "source.cursor": ""
+      }
+    },
+    "resolvedCorpora": {
+      "freelawproject/courtlistener-opinions:latest": {
+        "ref": "freelawproject/courtlistener-opinions:latest",
+        "tag": "latest",
+        "id": "131a827bd89078298a9b48cc72a58219f2a691623b9a24854fd26578acefbaf0",
+        "uri": "https://library.runcorpus.com/v1/freelawproject/courtlistener-opinions/manifests/131a827bd89078298a9b48cc72a58219f2a691623b9a24854fd26578acefbaf0",
+        "documents": null,
+        "labels": {
+          "attribution": "Free Law Project, CourtListener",
+          "description": "Search CourtListener opinions across courts and years by case name, citation, docket number, court, or language from the decision.",
+          "name": "CourtListener Opinions",
+          "source.complete": "true",
+          "source.offset": "9290440",
+          "source.profile": "courtlistener-bulk-cluster-full-v3",
+          "source.sha256": "0b48508354efefcda89caafed854deda44f2c3cd926ec6825d790a43544cb6b2",
+          "source.snapshot": "2026-09-30",
+          "website": "https://www.courtlistener.com"
+        }
+      },
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "latest",
+        "id": "dfc46c8abfb76238b82f1ce0f698f805d0f6634531d6bd3088a58213b7faec73",
+        "uri": "https://library.runcorpus.com/v1/_/news/manifests/dfc46c8abfb76238b82f1ce0f698f805d0f6634531d6bd3088a58213b7faec73",
+        "documents": null,
+        "labels": {
+          "description": "Search recent news articles across major outlets by headline, summary, author, topic, and publisher.",
+          "language": "en",
+          "name": "News",
+          "source.as_of": "2026-12-23T02:46:09.919Z",
+          "source.commit": "a22a706840f62b38fe2e61d08d4ed624dca4b10e",
+          "source.urls_sha256": "3e8b45c9ed953163b473b0e85d4cec020f378e2d015a7ecb1560f446522e49e3",
+          "window": "7d"
+        }
+      },
+      "gdelt/news:today": {
+        "ref": "gdelt/news:today",
+        "tag": "today",
+        "id": "0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
+        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
+        "documents": null,
+        "labels": {
+          "description": "Search recent global web news articles from GDELT 2.0 GKG by headline, people, organizations, locations, themes, and publisher.",
+          "language": "en",
+          "name": "GDELT News",
+          "source.cursor": "20261221171500",
+          "source.pending": "",
+          "source.pending_sha256": "",
+          "source.sha256": "340182e22ec4e56e69469c380035d6116c62dd6f9d788f6e7fdb64b2b487bfcb",
+          "window": "24h"
+        }
+      },
+      "usagov/ecfr:latest": {
+        "ref": "usagov/ecfr:latest",
+        "tag": "latest",
+        "id": "6630fa6c45c650f2b8d59e4b988180dd0660f099e2869c07290d2d883c2c59c7",
+        "uri": "https://library.runcorpus.com/v1/usagov/ecfr/manifests/6630fa6c45c650f2b8d59e4b988180dd0660f099e2869c07290d2d883c2c59c7",
+        "documents": null,
+        "labels": {
+          "attribution": "Office of the Federal Register and US Government Publishing Office, Electronic Code of Federal Regulations.",
+          "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
+          "language": "en",
+          "name": "Electronic Code of Federal Regulations (eCFR)",
+          "region": "US",
+          "source.complete": "true",
+          "source.cursor": "224308",
+          "source.mode": "govinfo-direct",
+          "source.profile": "govinfo-ecfr-section-v2",
+          "source.scope": "full",
+          "source.sha256": "7a2599a3927362ffb4410da26fe3523f3f7041c6b32d6b288af812242a089ce6",
+          "source.titles": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50",
+          "source.url": "https://www.govinfo.gov/bulkdata/ECFR",
+          "website": "https://www.ecfr.gov/"
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "latest",
+        "id": "b984953a8cf48442736337a9775599ab7077a9b8ab4e1705413e22aa0e115aa8",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/b984953a8cf48442736337a9775599ab7077a9b8ab4e1705413e22aa0e115aa8",
+        "documents": null,
+        "labels": {
+          "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+          "name": "English Wikipedia",
+          "source.complete": "true",
+          "source.cursor": "20",
+          "source.language": "en",
+          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+          "source.parser": "enwiki/4",
+          "source.snapshot": "2026-12-01",
+          "source.updated_through": "2026-12-01T00:00:00Z",
+          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+          "website": "https://en.wikipedia.org/"
+        }
+      },
+      "gleif/lei:latest": {
+        "ref": "gleif/lei:latest",
+        "tag": "latest",
+        "id": "c4cc3352c7d91bb49ff1898614e14ae99a992ce94ed2aaa41921b0562fd26334",
+        "uri": "https://library.runcorpus.com/v1/gleif/lei/manifests/c4cc3352c7d91bb49ff1898614e14ae99a992ce94ed2aaa41921b0562fd26334",
+        "documents": null,
+        "labels": {
+          "attribution": "Global Legal Entity Identifier Foundation, Golden Copy",
+          "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
+          "name": "GLEIF Legal Entity Identifiers",
+          "source.complete": "true",
+          "source.cursor": "3536038",
+          "source.profile": "gleif-lei/2",
+          "source.sha256": "ba2c90ac2f63be1ad62484b2033c9bda570ddd49e8f2262e2b591b52bafadc78",
+          "source.snapshot": "2026-12-22",
+          "website": "https://www.gleif.org/"
+        }
+      },
+      "peopledatalabs/companies:latest": {
+        "ref": "peopledatalabs/companies:latest",
+        "tag": "latest",
+        "id": "64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
+        "uri": "https://library.runcorpus.com/v1/peopledatalabs/companies/manifests/64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
+        "documents": null,
+        "labels": {
+          "attribution": "People Data Labs, Free Company Dataset",
+          "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+          "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
+          "name": "People Data Labs Companies",
+          "source": "People Data Labs Free Company Dataset. Snapshot: 2026-12-15. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04.",
+          "source.complete": "true",
+          "source.cursor": "37078159",
+          "source.profile": "pdl-companies/2",
+          "source.sha256": "f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04",
+          "source.snapshot": "2026-12-15",
+          "source.updated_at": "2026-12-15T23:05:52.000Z",
+          "website": "https://www.peopledatalabs.com/data-lab/dataset/company-dataset"
+        }
+      },
+      "ror/organizations:latest": {
+        "ref": "ror/organizations:latest",
+        "tag": "latest",
+        "id": "0f45f431479fa3d2404aa1785c9bf987b36599b77585d9ada2790dd14c646e3a",
+        "uri": "https://library.runcorpus.com/v1/ror/organizations/manifests/0f45f431479fa3d2404aa1785c9bf987b36599b77585d9ada2790dd14c646e3a",
+        "documents": null,
+        "labels": {
+          "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
+          "name": "ROR Organizations",
+          "source.checksum": "md5:1cbe52036e1c87792a16935adf1daf88",
+          "source.complete": "true",
+          "source.cursor": "153858",
+          "source.mapping": "ccabd5c51dfc5eed93d4068e2a4efa8b9180e4b30749cba1084b27af44dd50ae",
+          "source.sha256": "7811484f69ecc2db94d1ecf2f74a7a6e82d0103722295c36094cda9c996392e8",
+          "source.snapshot": "2026-12-14",
+          "source.version": "v2.17",
+          "source.zenodo": "25205091"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "needle-compatible": {
+      "status": "completed",
+      "executedAt": "2026-12-23T09:47:42.021Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash",
+      "primaryMetric": "Recall@5",
+      "secondaryMetric": "MRR@5",
+      "artifact": "/runs/2026-12-23T0049Z-legal/needle-compatible.json",
+      "retrieval": "/runs/2026-12-23T0049Z-legal/needle-compatible.retrieval.jsonl"
+    },
+    "agent": {
+      "status": "completed",
+      "executedAt": "2026-12-23T09:48:08.504Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash",
+      "primaryMetric": "Recall@5",
+      "secondaryMetric": "MRR@5",
+      "artifact": "/runs/2026-12-23T0049Z-legal/agent.json",
+      "retrieval": "/runs/2026-12-23T0049Z-legal/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2026-12-23T0049Z-legal/manifest.json",
+    "inputs": "/runs/2026-12-23T0049Z-legal/inputs.json",
+    "needleCompatible": "/runs/2026-12-23T0049Z-legal/needle-compatible.json",
+    "agent": "/runs/2026-12-23T0049Z-legal/agent.json",
+    "scoresCsv": "/runs/2026-12-23T0049Z-legal/scores.csv"
+  }
+}
