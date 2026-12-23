@@ -60,6 +60,28 @@ Eve traces remain in `.evals/traces/`. The daemon records detailed search traces
 Actions saves both in a `needle-traces-<suite>-<mode>` artifact for 14 days,
 including failed runs, with signed URL parameters removed.
 
+### Registry authentication in GitHub Actions
+
+In [Account Settings](https://runcorpus.com/settings/account), create a token
+named `needle` with **Public read only** selected. Store it as the repository
+Actions secret `CORPUS_CREDENTIAL`. Keep the refresh credential out of the
+checkout and command arguments. Local previews can still run anonymously.
+
+The benchmark job binds the daemon credential to `https://library.runcorpus.com`
+using `CORPUS_REGISTRY`. The daemon authenticates attachments and lazy reads.
+For direct tag and manifest reads, `scripts/with-registry.ts` checks for zero
+publishing grants and shares short-lived public-read tokens over a private
+Unix socket. It renews them on demand before expiry. Eve receives only the
+socket path. Publication uses GitHub's separate repository permissions.
+
+Rotate before the 90-day expiry. Create a replacement, update the secret,
+verify a manual run and revoke the old token in Account Settings. If a token
+is exposed, revoke it immediately. Issued registry tokens expire within five
+minutes. For a Legal-only run, use **Run Benchmarks** with a Legal-only batch
+ID and `both`. Leaving the batch ID empty checks every enabled suite.
+
+### Research scope
+
 Corpus (Agent) also receives suite-level project context for Legal, Finance, Scholar, News,
 or rare and obscure topics. For Legal, the context is "The user is conducting legal research.
 Their question is legal-related." Corpus (NEEDLE) receives the original question without

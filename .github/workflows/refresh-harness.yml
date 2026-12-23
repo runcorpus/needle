@@ -22,10 +22,14 @@ on:
     secrets:
       AI_GATEWAY_API_KEY:
         required: true
+      CORPUS_CREDENTIAL:
+        required: true
 
 jobs:
   benchmark:
     runs-on: ubuntu-latest
+    env:
+      CORPUS_REGISTRY: https://library.runcorpus.com
     timeout-minutes: 360
     permissions:
       contents: read
@@ -53,6 +57,8 @@ jobs:
 
       - name: Install Corpus and start the daemon
         uses: runcorpus/setup-corpus@56f06e855000c6927fa6c05314bb938788762d34
+        env:
+          CORPUS_CREDENTIAL: ${{ secrets.CORPUS_CREDENTIAL }}
         with:
           corpus-version: '1.0.0-beta.4'
 
@@ -64,6 +70,7 @@ jobs:
       - name: Run due NEEDLE harnesses
         uses: actions/github-script@v8
         env:
+          CORPUS_CREDENTIAL: ${{ secrets.CORPUS_CREDENTIAL }}
           AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
           AI_GATEWAY_SPEND_POLICY: "This key has a $3 daily spend limit. AI Gateway blocks further requests until the daily reset once the limit is reached."
           MAX_RUNS_PER_WAKE: "1"
@@ -72,12 +79,13 @@ jobs:
           FORCE_RUN: ${{ inputs.force_run }}
           HARNESS: ${{ inputs.harness }}
           UPGRADE_PENDING: ${{ inputs.upgrade_pending }}
-          BENCH_CHECKPOINT_NAMESPACE: ${{ hashFiles('src/eve/**', 'src/lib/corpus-cli.ts', 'src/lib/corpus-socket.ts', 'src/lib/public-run-json.ts', 'bun.lock') }}
+          BENCH_CHECKPOINT_NAMESPACE: ${{ hashFiles('src/eve/**', 'src/lib/corpus-cli.ts', 'src/lib/corpus-socket.ts', 'src/lib/public-run-json.ts', 'scripts/with-registry.ts', 'bun.lock') }}
         with:
           # A JavaScript action supplies Actions cache credentials to the benchmark process.
           script: |
             const env = { ...process.env };
             delete env["INPUT_GITHUB-TOKEN"];
+            delete process.env.CORPUS_CREDENTIAL;
             if (!env.AI_GATEWAY_API_KEY?.trim()) {
               throw new Error("Set AI_GATEWAY_API_KEY in this repository's Actions secrets.");
             }
@@ -103,7 +111,7 @@ jobs:
             await sample();
             const monitor = setInterval(sample, 30_000);
             try {
-              await exec.exec("bun", args, { env });
+              await exec.exec("bun", ["scripts/with-registry.ts", ...args], { env });
             } finally {
               clearInterval(monitor);
               await sample();

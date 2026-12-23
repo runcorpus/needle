@@ -83,8 +83,18 @@ export class CorpusClient {
   }
 
   private async readRegistry(url: string, options?: RequestOptions) {
+    const socket = process.env.NEEDLE_REGISTRY_SOCKET;
+    const headers: Record<string, string> = { "User-Agent": "runcorpus-needle/0.1", ...options?.traceContext };
+    if (socket) {
+      if (this.registry !== "https://library.runcorpus.com" || new URL(url).origin !== this.registry) {
+        throw new Error("Refusing to send Library credentials to another registry.");
+      }
+      const { token } = await new SocketClient(socket).request("POST", "/token", {}, options) as { token: string };
+      headers.authorization = `Bearer ${token}`;
+    }
     const res = await fetch(url, {
-      headers: { "User-Agent": "runcorpus-needle/0.1", ...options?.traceContext },
+      headers,
+      redirect: "error",
       signal: options?.signal,
     });
     if (!res.ok) throw new Error(`Failed to read ${url} (${res.status})`);

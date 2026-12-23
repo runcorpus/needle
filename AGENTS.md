@@ -10,6 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Benchmark runs
 
+- GitHub Actions requires a **Public read only** Corpus token in `CORPUS_CREDENTIAL`. Keep the refresh credential confined to daemon setup and the registry wrapper. See [registry authentication](README.md#registry-authentication-in-github-actions) for rotation and revocation.
+
 - GitHub Actions is the publishing path. Start **Run Benchmarks** (`.github/workflows/refresh.yml`) manually. Leave `run_id` blank to select the latest due batch for each enabled suite in `data/config.json`, or provide a published NEEDLE batch ID to rerun it. Each mode records the local Corpus CLI version and Library index snapshot, then publishes its artifacts and updates the ledger and seven-day report.
 - Manual refreshes default to both Corpus modes across Scholar, News, Finance, AgenticRare, and Legal. Both modes run in the suite's job, sharing the Library index and reusing recorded snapshots for collections both choose. Either mode can discover additional published collections. Local commands default to Corpus (NEEDLE). Use `--harness both` to run the two variants on the same batch.
 - Every suite saves each completed question locally and, in GitHub Actions, to the Actions cache. A retry restores completed questions with matching inputs, model settings, runtime, and snapshots, and retries missing or failed questions. The full batch is scored and published after all questions finish.

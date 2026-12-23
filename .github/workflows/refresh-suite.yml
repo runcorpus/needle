@@ -19,6 +19,8 @@ on:
     secrets:
       AI_GATEWAY_API_KEY:
         required: true
+      CORPUS_CREDENTIAL:
+        required: true
 
 jobs:
   check:
@@ -69,3 +71,4 @@ jobs:
       upgrade_pending: ${{ inputs.upgrade_pending }}
     secrets:
       AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+      CORPUS_CREDENTIAL: ${{ secrets.CORPUS_CREDENTIAL }}
