@@ -30,6 +30,15 @@ export async function readSessionSearches(directory: string): Promise<SearchEvid
   )));
 }
 
+export function searchResponse(hits: CorpusSearchHit[], meta?: boolean) {
+  return {
+    hits: hits.map(({ url, meta: fields }) => {
+      const { title, description, ...metadata } = fields;
+      return { url, title, description, ...(meta ? { meta: metadata } : {}) };
+    }),
+  };
+}
+
 export async function searchWithEvidence(
   client: CorpusClient,
   snapshot: CorpusSnapshotRef,

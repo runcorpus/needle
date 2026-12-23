@@ -69,7 +69,7 @@ test("corpus search forwards the active tool span and cancellation to SocketClie
       k: 5, snippetChars: 2000, sessionDir: root,
     });
     await context.with(trace.setSpanContext(context.active(), { traceId, spanId, traceFlags: 1 }), () =>
-      harness.corpusSearch.execute({ corpus: "_/index:latest", q: "regulations", k: 5 }, {
+      harness.tools.corpusSearch.execute({ corpus: "_/index:latest", q: "regulations", k: 5 }, {
         session: { id: "question" }, callId: "search", abortSignal: signal,
       } as never),
     );

@@ -156,14 +156,14 @@ async function runEveProject<T>(
     );
     await writeFile(casesFile, JSON.stringify(cases, null, 2));
 
-    const { indexSnapshot, registry, zeroDataRetention, k, snippetChars, allowQueryRewrite, scope, pinnedCorpora } = params;
+    const { indexSnapshot, registry, zeroDataRetention, k, snippetChars, agentMode, scope, pinnedCorpora } = params;
     const module = JSON.stringify(join(eveModuleBase, "needle-retrieval.ts"));
     await writeFile(
       join(agentDir, "agent.ts"),
       `import { createNeedleRetrievalAgent } from ${module};
 export const harness = createNeedleRetrievalAgent(${JSON.stringify({
-        indexSnapshot, registry, agentModel, zeroDataRetention, k, snippetChars, sessionDir, allowQueryRewrite, pinnedCorpora,
-        scope: allowQueryRewrite ? scope : undefined,
+        indexSnapshot, registry, agentModel, zeroDataRetention, k, snippetChars, sessionDir, agentMode, pinnedCorpora,
+        scope: agentMode ? scope : undefined,
       })});
 export default harness.agent;
 `,
@@ -175,7 +175,13 @@ export default harness.agent;
       write_file: "eve/tools/write_file",
       edit_file: "eve/tools/edit_file",
     };
+    const tools = agentMode
+      ? { corpus_search: "corpusSearch", corpus_add: "corpusAdd", record_ranking: "recordRanking" }
+      : { corpus_search: "corpusSearch", select_collections: "selectCollections", record_ranking: "recordRanking" };
     await Promise.all([
+      ...Object.entries(tools).map(([name, tool]) => writeFile(
+        join(toolsDir, name + ".ts"), `import { harness } from "../agent";\nexport default harness.tools.${tool};\n`,
+      )),
       writeFile(join(agentDir, "instructions.ts"), 'import { harness } from "./agent";\nexport default harness.instructions;\n'),
       writeFile(
         join(agentDir, "sandbox.ts"),
@@ -186,12 +192,9 @@ export const environment = JustBashSandbox.environment({ autoInstall: false });
 export default defineSandbox(() => environment.open());
 `,
       ),
-      writeFile(join(toolsDir, "corpus_search.ts"), 'import { harness } from "../agent";\nexport default harness.corpusSearch;\n'),
       writeFile(join(toolsDir, "web_fetch.ts"), `import { webFetchTool } from ${JSON.stringify(join(eveModuleBase, "web-fetch.ts"))};\nexport default webFetchTool(${JSON.stringify(sessionDir)}, ${JSON.stringify(indexSnapshot.id)});\n`),
       writeFile(join(toolsDir, "read_document.ts"), `import { readDocumentTool } from ${JSON.stringify(join(eveModuleBase, "read-document.ts"))};\nexport default readDocumentTool(${JSON.stringify(sessionDir)});\n`),
       writeFile(join(toolsDir, "web_search.ts"), 'import { disableTool } from "eve/tools";\nexport default disableTool();\n'),
-      writeFile(join(toolsDir, "select_collections.ts"), 'import { harness } from "../agent";\nexport default harness.selectCollections;\n'),
-      writeFile(join(toolsDir, "record_ranking.ts"), 'import { harness } from "../agent";\nexport default harness.recordRanking;\n'),
       ...Object.entries(sandboxTools).map(([name, module]) => writeFile(
         join(toolsDir, `${name}.ts`),
         `export { default } from ${JSON.stringify(module)};\n`,
@@ -201,7 +204,7 @@ export default defineSandbox(() => environment.open());
         `import { readFileSync } from "node:fs";
 import { defineNeedleRetrievalEvals } from ${module};
 const cases = JSON.parse(readFileSync(${JSON.stringify(casesFile)}, "utf8"));
-export default defineNeedleRetrievalEvals(cases, ${JSON.stringify({ sessionDir, indexSnapshot, registry, k, pinnedCorpora })});
+export default defineNeedleRetrievalEvals(cases, ${JSON.stringify({ sessionDir, indexSnapshot, registry, k, pinnedCorpora, agentMode })});
 `,
       ),
       writeFile(
@@ -311,7 +314,7 @@ async function collectCase(params: NeedleEveRunParams, report: CaseReport, sessi
     }
   }
   const ranked = directory ? await readAcceptedResults(directory) : null;
-  const first: Ranking | undefined = ranked && directory
+  const first: Ranking | undefined = ranked && directory && !params.agentMode
     ? JSON.parse(await readFile(join(directory, "rank-decision.json"), "utf8")) : undefined;
   const recovery = first?.recovery && directory ? {
     ...first.recovery,
@@ -326,13 +329,13 @@ async function collectCase(params: NeedleEveRunParams, report: CaseReport, sessi
   const eveError = typeof validation === "string" ? validation : report.error?.trim();
   const reasoning = failed
     ? (eveError ? `Eve retrieval failed: ${eveError}` : "Eve retrieval did not complete successfully.")
-    : ranked?.length ? `Eve submitted ${ranked.length} ranked results after searching ${searchedCorpora.length} corpora.`
+    : ranked?.length ? `Eve submitted ${ranked.length} ranked results after searching ${searchedCorpora.length} ${searchedCorpora.length === 1 ? "corpus" : "corpora"}.`
     : searchedCorpora.length ? "Eve returned no relevant URLs." : "Eve found no applicable corpus to search.";
   return {
     discovery: {
       status: failed ? "error" : selected ? "found" : "not_found",
       mode: "eve", model: params.agentModel,
-      ...(params.allowQueryRewrite && params.scope ? { projectScope: params.scope } : {}),
+      ...(params.agentMode && params.scope ? { projectScope: params.scope } : {}),
       ...(first ? { firstRanking: first.ranked.map(({ hit }) => ({
         url: hit.url, title: hit.meta.title, snippet: hit.passage?.snippet ?? hit.meta.description, published_date: typeof hit.meta.published_date === "string" ? hit.meta.published_date : undefined,
       })) } : {}),
@@ -392,8 +395,8 @@ function isCheckpointResult(value: unknown): value is NeedleEveResult {
 
 export function caseCheckpointKey(params: NeedleEveRunParams, row: NeedleEveCase) {
   return `${params.suite}-${row.index}-${checkpointDigest([
-    "bounded-recovery-v1", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
-    params.allowQueryRewrite, params.allowQueryRewrite ? params.scope : undefined,
+    params.agentMode ? "agent-search-v1" : "bounded-recovery-v1", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
+    params.agentMode, params.agentMode ? params.scope : undefined,
     params.k, params.snippetChars, params.pinnedCorpora,
   ])}`;
 }
@@ -408,7 +411,7 @@ export async function runNeedleEveSuite(params: NeedleEveRunParams, checkpoints?
     keys[row.index] = key;
     const saved = await checkpoints?.read(key);
     if (isCheckpointResult(saved) && saved.discovery.status !== "error"
-      && saved.discovery.projectScope === (params.allowQueryRewrite ? params.scope : undefined)) {
+      && saved.discovery.projectScope === (params.agentMode ? params.scope : undefined)) {
       results.set(row.index, saved);
       for (const snapshot of saved.snapshots) pins[snapshot.ref] = snapshot;
     } else pending.push(row);

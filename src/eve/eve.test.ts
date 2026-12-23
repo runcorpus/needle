@@ -2,6 +2,7 @@ import { describe, expect, spyOn, test } from "bun:test";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { z } from "zod";
 import { gateway, simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { ContextContainer, contextStorage } from "../../node_modules/eve/dist/src/context/container.js";
@@ -140,15 +141,15 @@ test.each([
     sessionDir: "/unused",
     scope,
   };
-  const agent = createNeedleRetrievalAgent({ ...options, allowQueryRewrite: true });
-  const needle = createNeedleRetrievalAgent({ ...options, allowQueryRewrite: false });
-  const unscoped = createNeedleRetrievalAgent({ ...options, allowQueryRewrite: false, scope: undefined });
+  const agent = createNeedleRetrievalAgent({ ...options, agentMode: true });
+  const needle = createNeedleRetrievalAgent({ ...options, agentMode: false });
+  const unscoped = createNeedleRetrievalAgent({ ...options, agentMode: false, scope: undefined });
   expect(agent.instructions.content).toContain(expected);
   expect(needle.instructions.content).not.toContain(expected);
   expect(needle.instructions.content).toBe(unscoped.instructions.content);
 });
 
-test.each([false, true])("search uses virtual question attachments with rewriting %s", async (allowQueryRewrite) => {
+test("Original Query uses virtual question attachments and only catalog recovery", async () => {
   const directory = await mkdtemp(join(tmpdir(), "needle-search-"));
   const ref = "org/corpus:latest";
   const snapshot = { ref, tag: "latest", id: "snapshot", uri: null, documents: 1, labels: {} };
@@ -163,7 +164,8 @@ test.each([false, true])("search uses virtual question attachments with rewritin
     ? [{ url: "https://example.com/org/corpus", urn: "catalog", score: 2, meta: { title: "Corpus", description: "Fixture", corpus: "org/corpus" } }]
     : [source]);
   const harness = createNeedleRetrievalAgent({ indexSnapshot, registry: "https://example.com", agentModel: "test/model",
-    zeroDataRetention: true, k: 5, snippetChars: 2000, sessionDir: directory, allowQueryRewrite, pinnedCorpora: { [ref]: snapshot } });
+    zeroDataRetention: true, k: 5, snippetChars: 2000, sessionDir: directory, pinnedCorpora: { [ref]: snapshot } }).tools;
+  if (!("selectCollections" in harness)) throw new Error("Expected Original Query tools");
   const root = { session: { id: "session" }, callId: "catalog", abortSignal: new AbortController().signal };
   const child = { session: { id: "child", parent: { rootSessionId: "session" } }, callId: "child", abortSignal: new AbortController().signal };
   try {
@@ -188,16 +190,7 @@ test.each([false, true])("search uses virtual question attachments with rewritin
       const recovery = { kind: "documents" as const, ref, query: "new wording", reason: "missing identifier" };
       expect(await harness.recordRanking.execute({ results: [{ ...item, id: "unknown" }] }, ctx)).toHaveProperty("error");
       expect(await harness.recordRanking.execute({ results: [item, item] }, ctx)).toHaveProperty("error");
-      expect(await harness.recordRanking.execute({ results: [item], recovery }, ctx)).toHaveProperty(allowQueryRewrite ? "recorded" : "error");
-      for (const ref of ["org/other", "org/corpus:archive", "_/index"]) {
-        expect(await harness.recordRanking.execute({ results: [], recovery: { ...recovery, ref } }, ctx)).toHaveProperty("error");
-      }
-      const bare = { ...recovery, ref: "org/corpus" };
-      expect(await harness.recordRanking.execute({ results: [], recovery: bare }, ctx)).toHaveProperty(allowQueryRewrite ? "recorded" : "error");
-      if (allowQueryRewrite) {
-        expect(await harness.recordRanking.execute({ results: [], recovery: { ...bare, query: originalQuestion } }, ctx))
-          .toMatchObject({ error: "This search was already tried. Choose a different lead or finish." });
-      }
+      expect((harness.recordRanking.inputSchema as z.ZodType).safeParse({ results: [item], recovery }).success).toBe(false);
       expect(await harness.recordRanking.execute({ results: [] }, ctx)).toHaveProperty("recorded");
       await writeRecord(dir, "phase", "rerank");
       expect(await harness.recordRanking.execute({ results: [], recovery: { kind: "catalog", query: "new lead", reason: "missing" } }, ctx)).toHaveProperty("error");
@@ -209,20 +202,20 @@ test.each([false, true])("search uses virtual question attachments with rewritin
   }
 });
 
-test.each(["catalog", "documents", "empty"] as const)("controller performs one recovery after %s search", async scenario => {
-  const kind = scenario === "empty" ? "documents" : scenario;
+test("Original Query performs one catalog recovery and pools both passes", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-controller-"));
   const directory = join(sessionDir, "parent");
   const question = "original question";
   const index = { ref: "_/index:latest", id: "index", tag: "latest", labels: {}, documents: 2, uri: null };
   const options = { sessionDir, registry: "https://example.com", agentModel: "test/model", indexSnapshot: index,
-    zeroDataRetention: true, k: 3, snippetChars: 100, allowQueryRewrite: kind === "documents" };
-  const agent = createNeedleRetrievalAgent(options);
+    zeroDataRetention: true, k: 3, snippetChars: 100, agentMode: false };
+  const agent = createNeedleRetrievalAgent(options).tools;
+  if (!("selectCollections" in agent)) throw new Error("Expected Original Query tools");
   const data = (text: string, ref?: string) => ({ urn: text, url: "https://example.com/" + text, score: 1,
     meta: { title: text, description: text, ...(ref ? { corpus: ref } : {}) } });
   const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) =>
     id === "index" ? [data(q, q === "first lookup" ? "org/one" : "org/two")]
-      : scenario === "empty" && q === question ? [] : [data(id + q)]);
+      : [data(id + q)]);
   const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockImplementation(async ref => ({
     ...index, ref: ref.includes(":") ? ref : ref + ":latest", id: ref.split(":")[0]!,
   }));
@@ -240,8 +233,7 @@ test.each(["catalog", "documents", "empty"] as const)("controller performs one r
     } else {
       const pool = candidatePool(await readSessionSearches(directory), index.id);
       const results = [...pool].map(([id, { hit }]) => ({ id, snippet: hit.meta.description })).reverse();
-      const recovery = kind === "catalog" ? { kind, query: "second lookup", reason: "missing source" }
-        : { kind, ref: scenario === "empty" ? "org/one" : "org/one:latest", query: "rewrite", reason: "missing identifier" };
+      const recovery = { kind: "catalog" as const, query: "second lookup", reason: "missing source" };
       await agent.recordRanking.execute({ results, recovery: stage === "rank" ? recovery : undefined }, ctx);
     }
     return { expectOk() {} };
@@ -251,13 +243,12 @@ test.each(["catalog", "documents", "empty"] as const)("controller performs one r
       const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 0 }], options);
       await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
     });
-    expect(stages).toEqual(kind === "catalog" ? ["discover", "rank", "select-recovery", "rerank"] : ["discover", "rank", "rerank"]);
-    expect((await readAcceptedResults(directory))?.length).toBe(scenario === "empty" ? 1 : 2);
+    expect(stages).toEqual(["discover", "rank", "select-recovery", "rerank"]);
+    expect((await readAcceptedResults(directory))?.length).toBe(2);
     const first = JSON.parse(await readFile(join(directory, "rank-decision.json"), "utf8"));
-    expect(first.ranked).toHaveLength(scenario === "empty" ? 0 : 1);
-    if (kind === "documents") expect(first.recovery.ref).toBe("org/one:latest");
+    expect(first.ranked).toHaveLength(1);
     const documentCalls = search.mock.calls.filter(([id]) => id !== "index");
-    expect(documentCalls.map(([id, q]) => [id, q])).toEqual([["org/one", question], kind === "catalog" ? ["org/two", question] : ["org/one", "rewrite"]]);
+    expect(documentCalls.map(([id, q]) => [id, q])).toEqual([["org/one", question], ["org/two", question]]);
   } finally {
     search.mockRestore();
     attach.mockRestore();
@@ -284,6 +275,7 @@ test("Eve allows research beyond 100,000 input tokens and reserves the final ran
     expect(inner.doStreamCalls[1]?.maxOutputTokens).toBe(16_384);
     expect(JSON.stringify(inner.doStreamCalls[1]?.prompt.at(-1))).toContain("Follow the required output format");
     expect(budgetApproval({ toolName: "corpus_search" })).toMatchObject({ type: "denied" });
+    expect(budgetApproval({ toolName: "corpus_add" })).toMatchObject({ type: "denied" });
     expect(budgetApproval({ toolName: "write_file" })).toBeUndefined();
     expect(budgetApproval({ toolName: "record_ranking" })).toBeUndefined();
   });

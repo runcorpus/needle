@@ -15,14 +15,13 @@ test("completed questions survive interruption and failed questions remain retry
   const params: NeedleEveRunParams = {
     suite: "legal-agent", cases: [{ index: 0, queryText: "First question" }, { index: 1, queryText: "Second question" }],
     indexSnapshot: { ...snapshot, ref: "_/index:latest", id: "index" }, registry: "https://example.com",
-    agentModel: "test/model", zeroDataRetention: true, k: 5, snippetChars: 2000, allowQueryRewrite: true, scope: "legal",
+    agentModel: "test/model", zeroDataRetention: true, k: 5, snippetChars: 2000, agentMode: true, scope: "legal",
   };
   try {
     const store = new CaseCheckpoints("test-batch", root);
     const keys = Object.fromEntries(params.cases.map((row) => [row.index, caseCheckpointKey(params, row)]));
     await mkdir(session, { recursive: true });
     await writeFile(join(session, "accepted-results.json"), "[]");
-    await writeFile(join(session, "rank-decision.json"), JSON.stringify({ ranked: [] }));
     await writeFile(join(session, "turn-ms.json"), "120");
     const reporter = checkpointReporter(params, sessions, store.directory, keys);
     const result = { id: "legal-agent/0000", verdict: "passed", startedAt: new Date().toISOString(),

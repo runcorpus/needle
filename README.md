@@ -7,13 +7,13 @@ This benchmark compares Corpus against live web search APIs on queries from Keen
 agent running DeepSeek V4.1 Flash checks the Library index (`_/index`) to pick a relevant
 corpus and searches it through the local Corpus daemon. This gives us a fast-model baseline.
 
-**Corpus (NEEDLE)** searches with the original query verbatim at the published depth, then
+**Corpus (Original Query)** searches with the original query verbatim at the published depth, then
 ranks the URLs it finds. We use NEEDLE’s metrics to compare the ranking with the published
 provider scores.
 
 **Corpus (Agent)** receives the suite's broad research scope, such as legal research, and can
-rewrite a document query during recovery. It returns the same ranked URL format and uses the same
-retrieval depth and NEEDLE scoring as Corpus (NEEDLE).
+choose its own queries from the first document search onward. It returns the same ranked URL format and uses the same
+retrieval depth and NEEDLE scoring as Corpus (Original Query).
 
 NEEDLE is Keenable’s public benchmark; this mirror exists solely to track Corpus performance and
 guide development priorities.
@@ -22,20 +22,22 @@ guide development priorities.
 
 ### How Corpus searches
 
-Each question runs in one Eve session over the local Corpus daemon. The TypeScript
-controller runs these steps:
+Each question starts with the Library catalog attached in an isolated Eve session.
 
-1. **Discover.** Eve searches the Library catalog with `corpus_search` and submits
-   relevant references from the returned metadata using `select_collections`.
-2. **Retrieve.** The controller resolves the published tags and searches the selected
-   snapshots with the original question and the batch's published retrieval depth.
-3. **Rank.** Eve orders candidate IDs across collections, supplies source snippets and
-   may request one targeted recovery with a reason.
-4. **Recover.** A new catalog lookup can lead to another collection search. Agent mode
-   can instead rewrite one previously searched collection's document query. Eve ranks
-   the combined pool. Recovery shares the question's time and token budgets.
-5. **Finish.** The controller returns up to *K* distinct, validated URLs. The artifact
-   records the first ranking and, when recovery ran, its query, reason and elapsed time.
+**Corpus (Original Query)** keeps the CLI identifier `needle-compatible`. Eve searches the
+catalog and submits references with `select_collections`. The controller searches those
+snapshots with the original question verbatim. Eve can request one more catalog lookup
+and rank the combined candidates. The artifact records the first ranking and any recovery.
+
+**Corpus (Agent)** uses `corpus_search` on the catalog with `meta: true`, then `corpus_add`
+to attach a discovered collection. Eve can search attached collections directly, change
+wording, follow a new lead or stop early. The eight searches per question include catalog
+lookups, document searches and delegated searches. An empty result counts. The parent
+submits its final URLs and snippets through `record_ranking`. The artifact records the
+catalog queries, document queries and snapshots.
+
+Both modes limit each document search and final ranking to the published depth.
+Historical Agent results from the earlier single-recovery workflow remain available.
 
 Use [Corpus 1.0.0-beta.4](https://github.com/runcorpus/corpus/releases/tag/v1.0.0-beta.4)
 to match CI. NEEDLE uses the V1 daemon API and checks that the daemon and CLI versions
@@ -84,18 +86,17 @@ ID and `both`. Leaving the batch ID empty checks every enabled suite.
 
 Corpus (Agent) also receives suite-level project context for Legal, Finance, Scholar, News,
 or rare and obscure topics. For Legal, the context is "The user is conducting legal research.
-Their question is legal-related." Corpus (NEEDLE) receives the original question without
+Their question is legal-related." Corpus (Original Query) receives the original question without
 suite-level context. Agent run outputs record the supplied scope.
 
-Both variants can freely phrase catalog searches. Corpus (NEEDLE) sends the question verbatim
+Both variants can freely phrase catalog searches. Corpus (Original Query) sends the question verbatim
 to document collections. Corpus (Agent) can rewrite document queries. Paired runs use the
 same model and Library index snapshot and reuse the same snapshot for every corpus both
 variants search. Either variant can discover and attach additional published collections.
 
-The parent submits ordered IDs and snippets through `record_ranking`. The controller
-resolves IDs against the question's retrieved documents, validates copied snippets against
-indexed or fetched evidence, and sends titles, URLs, snippets and available publication
-dates to the upstream evaluator.
+The controller checks the parent’s ranking against the question's retrieved documents,
+validates copied snippets against indexed or fetched evidence, and sends titles, URLs,
+snippets and available publication dates to the upstream evaluator.
 
 Each completed question is checkpointed immediately. Repeating the same local command
 or retrying the Actions job restores matching completed questions and retries missing
@@ -107,8 +108,7 @@ runner timeout. A full batch is published only after the run finishes.
 Eve uses a 64,000-token context window and cumulative limits of 200,000 input and 32,768
 output tokens per question. It allows up to 4,096 output tokens per research call and
 reserves up to 16,384 for the final ranking. When Eve switches to the final ranking, it
-ends new searches and allows evidence inspection and submission. It runs up to four questions concurrently,
-with a five-minute timeout per question.
+ends new searches and allows evidence inspection and submission. Each question has a five-minute timeout.
 
 ### How each suite is scored
 

@@ -3,7 +3,7 @@ import type { PublishedReport, ReportTab } from "./published-report";
 import type { VerticalId } from "./types";
 
 export const corpusAgent = "Corpus (Agent)";
-export const corpusNeedle = "Corpus (NEEDLE)";
+export const corpusNeedle = "Corpus (Original Query)";
 export const reportLabels: Record<ReportTab, string> = {
   overall: "Overall",
   scholar: "Scholar",

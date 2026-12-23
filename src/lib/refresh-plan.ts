@@ -5,7 +5,7 @@ import type { UpstreamRunDescriptor } from "./upstream";
 
 const configPath = join(process.cwd(), "data", "config.json");
 const ledgerPath = join(process.cwd(), "data", "ledger.json");
-export const COMPARISON_VERSION = 2;
+export const COMPARISON_VERSION = { "needle-compatible": 2, agent: 3 } as const;
 
 export async function loadConfig(): Promise<BenchConfig> {
   return JSON.parse(await readFile(configPath, "utf8"));
@@ -54,8 +54,13 @@ export function dueSuiteRuns(
     const recorded = ledger.processed[id]?.harnesses;
     const due = harnesses.filter((harness) => {
       const entry = recorded?.[harness];
-      return !entry || (upgradePending && (entry.status === "pending_gateway_key" || entry.comparisonVersion !== COMPARISON_VERSION));
+      return !entry || (upgradePending && (entry.status === "pending_gateway_key" || entry.comparisonVersion !== COMPARISON_VERSION[harness]));
     });
+    // A pre-V1 pair cannot be replaced one mode at a time.
+    if (upgradePending && due.length === 1 && harnesses.length === 2 && harnesses.some(mode => {
+      const version = recorded?.[mode]?.corpusVersion;
+      return version && !version.startsWith("corpus 1.");
+    })) return [{ suite, run, harnesses }];
     return due.length ? [{ suite, run, harnesses: due }] : [];
   });
 }

@@ -8,7 +8,7 @@ on:
         required: false
         type: string
       harness:
-        description: "Corpus mode ('both' runs Corpus (NEEDLE) and Corpus (Agent); 'configured' uses data/config.json)"
+        description: "Corpus mode ('both' runs Corpus (Original Query) and Corpus (Agent); 'configured' uses data/config.json)"
         required: false
         default: "both"
         type: choice

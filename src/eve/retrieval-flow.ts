@@ -6,7 +6,6 @@ import { z } from "zod";
 import { CorpusClient } from "../lib/corpus-cli";
 import type { CorpusSnapshotRef } from "../lib/types";
 import type { RequestOptions } from "../lib/corpus-socket";
-import { completeLeadingPassage } from "./web-fetch";
 import { isFinalizing } from "./budget";
 import { validateRanking, type RankedResult } from "./results";
 import { readSessionSearches, searchWithEvidence, type SearchEvidence } from "./search-evidence";
@@ -14,12 +13,9 @@ import { questionDirectory, writeRecord } from "./session-files";
 import { activeTraceContext } from "./trace-context";
 
 const query = z.string().trim().min(1).max(1000);
-const recoverySchema = z.discriminatedUnion("kind", [
-  z.strictObject({ kind: z.literal("catalog"), query, reason: query }),
-  z.strictObject({ kind: z.literal("documents"), ref: z.string(), query, reason: query }),
-]);
+const recoverySchema = z.strictObject({ kind: z.literal("catalog"), query, reason: query });
 export type Recovery = z.infer<typeof recoverySchema>;
-export type Phase = "discover" | "retrieve" | "select-recovery" | "rank" | "rerank" | "finish";
+export type Phase = "research" | "discover" | "retrieve" | "select-recovery" | "rank" | "rerank" | "finish";
 export interface Selection {
   refs: string[];
   traceContext?: RequestOptions["traceContext"];
@@ -46,7 +42,7 @@ export function candidatePool(searches: SearchEvidence[], indexId: string) {
   return pool;
 }
 
-export function decisionTools(root: string, index: CorpusSnapshotRef, k: number, snippetChars: number, rewrite: boolean) {
+export function decisionTools(root: string, index: CorpusSnapshotRef, k: number, snippetChars: number) {
   const select = defineTool({
     description: "Submit the exact meta.corpus references of relevant collections from this discovery step. Use [] if none fit.",
     inputSchema: z.strictObject({ refs: z.array(z.string()) }),
@@ -71,7 +67,7 @@ export function decisionTools(root: string, index: CorpusSnapshotRef, k: number,
       results: z.array(z.strictObject({ id: z.string(), snippet: z.string() })).max(k),
       recovery: recoverySchema.optional(),
     }),
-    async execute({ results, recovery: requested }, ctx) {
+    async execute({ results, recovery }, ctx) {
       const dir = questionDirectory(root, ctx.session);
       const stage = await phase(dir);
       if (ctx.session.parent || (stage !== "rank" && stage !== "rerank")) {
@@ -79,19 +75,11 @@ export function decisionTools(root: string, index: CorpusSnapshotRef, k: number,
       }
       const searches = await readSessionSearches(dir);
       const documents = searches.filter(s => s.snapshot.id !== index.id);
-      // The catalog can omit :latest. Use the qualified ref for validation,
-      // duplicate detection and the retry against the already attached snapshot.
-      const recovery = requested?.kind === "documents" && !requested.ref.includes(":")
-        ? { ...requested, ref: requested.ref + ":latest" }
-        : requested;
       if (recovery && !isFinalizing()) {
         if (stage !== "rank") return { error: "Recovery was already used." };
-        if (recovery.kind === "documents" && (!rewrite || !documents.some(s => s.snapshot.ref === recovery.ref))) {
-          return { error: "A rewrite requires Agent mode and a previously searched document collection." };
+        if (searches.some(s => s.snapshot.id === index.id && s.query === recovery.query)) {
+          return { error: "This search was already tried. Choose a different lead or finish." };
         }
-        const repeated = searches.some(s => s.query === recovery.query && (recovery.kind === "catalog"
-          ? s.snapshot.id === index.id : s.snapshot.ref === recovery.ref));
-        if (repeated) return { error: "This search was already tried. Choose a different lead or finish." };
       }
       const pool = candidatePool(searches, index.id);
       const rows = [];
@@ -104,21 +92,18 @@ export function decisionTools(root: string, index: CorpusSnapshotRef, k: number,
       const sandbox = await ctx.getSandbox();
       const result = await validateRanking(rows, evidence, dir, sandbox, ctx.abortSignal, snippetChars);
       if ("error" in result) return { error: result.error };
-      const lead = result.ranked[0]?.hit;
-      if (rewrite && !recovery && !isFinalizing() && lead) {
-        try {
-          const passage = await completeLeadingPassage(root, index.id, lead, snippetChars, ctx);
-          if (passage) lead.passage = passage;
-        } catch {
-          ctx.abortSignal.throwIfAborted();
-          result.warnings.push("Could not complete the leading snippet from its source.");
-        }
-      }
       await writeRecord(dir, stage + "-decision", { ranked: result.ranked, recovery: isFinalizing() ? undefined : recovery, traceContext: activeTraceContext() });
       return { recorded: true, warnings: result.warnings };
     },
   });
   return { select, rank };
+}
+
+export function resolveCollection(
+  client: CorpusClient, ref: string, pins: Record<string, CorpusSnapshotRef>, options: RequestOptions,
+) {
+  const paired = pins[ref] ?? pins[ref + ":latest"] ?? Object.values(pins).find(s => s.ref.split(":")[0] === ref);
+  return paired ? client.attachPinned(paired, options) : client.attachAndInfo(ref, options);
 }
 
 export async function retrieve(
@@ -127,8 +112,7 @@ export async function retrieve(
 ) {
   const searched = new Set((await readSessionSearches(directory)).filter(s => s.query === query).map(s => s.snapshot.id));
   for (const [i, ref] of refs.entries()) {
-    const paired = pins[ref] ?? Object.values(pins).find(s => s.ref.split(":")[0] === ref);
-    const snapshot = paired ? await client.attachPinned(paired, options) : await client.attachAndInfo(ref, options);
+    const snapshot = await resolveCollection(client, ref, pins, options);
     if (searched.has(snapshot.id)) continue;
     searched.add(snapshot.id);
     await writeRecord(join(directory, "attachments"), snapshot.ref, snapshot);

@@ -33,13 +33,12 @@ export default async function HomePage() {
             {cliVersion && ` The latest full batch used Corpus CLI ${cliVersion}.`}
           </p>
           <p>
-            <strong>Corpus (NEEDLE)</strong> runs the original query verbatim at the published depth, then ranks the URLs
-            it finds. We score that list using NEEDLE’s metrics and compare it with the published provider scores.
+            <strong>Corpus (Original Query)</strong> searches each selected collection with the exact wording of the
+            question. Eve ranks the retrieved URLs.
           </p>
           <p>
-            <strong>Corpus (Agent)</strong> receives the suite’s broad research scope and can rewrite the query before
-            searching. It returns the same ranked URL format and uses the same retrieval depth and NEEDLE scoring as
-            Corpus (NEEDLE).
+            <strong>Corpus (Agent)</strong> receives the suite’s research context and chooses which collections to
+            search, how to phrase each query, and when to stop. Both modes use the same result limit and NEEDLE scoring.
           </p>
           <p>
             <small>
@@ -57,27 +56,30 @@ export default async function HomePage() {
           <section>
             <h3>How Corpus searches</h3>
             <p>
-              Both variants give Eve the original NEEDLE question and start with the Library catalog (<code>_/index</code>)
-              attached. Eve searches the catalog with <code>corpus_search</code> and selects collections with
-              {" "}<code>select_collections</code>. The benchmark attaches each selection and searches its exact
-              snapshot through the V1 API. Each question has its own attachments and one recovery attempt.
+              Both modes start with the original question and the Library catalog (<code>_/index</code>).
+              Paired runs share the model, catalog snapshot and snapshots of any collections they both use.
+              Each question has its own attachments and evidence.
             </p>
             <p>
-              <strong>Corpus (NEEDLE)</strong> receives the original question and sends it verbatim to document collections. {" "}
-              <strong>Corpus (Agent)</strong> also receives suite-level research context and can rewrite document queries.
-              Both variants can freely phrase catalog queries. Paired runs use the same
-              model and Library index snapshot, and share the snapshot for any corpus they both search.
+              In <strong>Corpus (Original Query)</strong>, Eve searches the catalog and calls <code>select_collections</code>.
+              The benchmark runs the question verbatim against each selection. Eve can request one more catalog
+              lookup before ranking the combined results.
             </p>
             <p>
-              Both variants return <code>{'{"urls": [...]}'}</code> with up to <var>K</var> distinct retrieved URLs in
+              In <strong>Corpus (Agent)</strong>, Eve uses <code>corpus_search</code> to discover collections,
+              attaches them with <code>corpus_add</code> and searches them directly. Eve can revise queries or
+              switch collections within eight searches per question, including catalog lookups and delegated work.
+            </p>
+            <p>
+              Both modes submit up to <var>K</var> distinct retrieved URLs in
               relevance order. The grader receives the original question and the ranked evidence, including titles,
               snippets, and publication dates when available.
             </p>
             <p>
               Both use Eve’s 64,000-token context window, with cumulative limits of 200,000 input and 32,768 output
               tokens per question. Eve allows up to 4,096 output tokens per research call and reserves up to 16,384 for
-              the final ranking. When Eve switches to the final ranking, it stops tool calls and returns the ranked
-              URLs. It runs up to four questions concurrently, with a five-minute timeout per question.
+              the final ranking. When Eve switches to the final ranking, it can still verify retrieved evidence
+              and submit the ranked URLs. Each question has a five-minute timeout.
             </p>
           </section>
 

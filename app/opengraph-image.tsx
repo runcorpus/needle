@@ -7,7 +7,7 @@ import { corpusAgent, corpusNeedle, reportLabels, reportPercent, reportStandings
 import { loadCorpusWeeklyReport } from "@/lib/runs";
 import publishedReport from "../data/needle-report.json";
 
-export const alt = "Corpus NEEDLE benchmark standings. Corpus (Agent) and Corpus (NEEDLE) are highlighted across five search suites.";
+export const alt = "Corpus NEEDLE benchmark standings. Corpus (Agent) and Corpus (Original Query) are highlighted across five search suites.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -77,7 +77,7 @@ export default async function OpenGraphImage() {
           </div>
           <div style={{ marginTop: 8, color: muted, fontSize: 27 }}>7-day benchmark standings</div>
 
-          <div style={{ display: "flex", alignItems: "center", marginTop: 22, height: 44, fontSize: 25, fontWeight: 600, color: muted }}>
+          <div style={{ display: "flex", alignItems: "center", marginTop: 22, height: 44, fontSize: 18, fontWeight: 600, color: muted }}>
             <span style={{ flex: 1 }}>Suite</span>
             {corpus.map(({ engine }) => (
               <span key={engine} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, width: scoreColumnWidth, color: engine === corpusAgent ? green : needleGreen }}>

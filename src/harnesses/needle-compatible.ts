@@ -28,10 +28,10 @@ import { applyPublishedProviderMetrics, providerDisplayName, relevanceSuite } fr
 import type { BenchmarkHarness, HarnessContext } from "./types";
 
 function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompatibleArtifact> {
-  const allowQueryRewrite = id === "agent";
-  const corpusEngine = allowQueryRewrite ? "corpus-agent" : "corpus";
-  const label = allowQueryRewrite ? "Corpus (Agent)" : "Corpus (NEEDLE)";
-  const queryMethod = allowQueryRewrite ? "an original or rewritten query" : "the verbatim NEEDLE query";
+  const agentMode = id === "agent";
+  const corpusEngine = agentMode ? "corpus-agent" : "corpus";
+  const label = agentMode ? "Corpus (Agent)" : "Corpus (Original Query)";
+  const queryMethod = agentMode ? "agent-selected queries" : "the verbatim NEEDLE query";
   async function run(ctx: HarnessContext): Promise<NeedleCompatibleArtifact> {
     const { config, upstream, corpus, cliVersion, indexSnapshot, skipLlm, pinnedCorpora } = ctx;
     const relevance = relevanceSuite(upstream.vertical);
@@ -47,7 +47,7 @@ function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompat
     );
 
     const eveResults = useEve ? await runNeedleEveSuite({
-      suite: `needle-${upstream.vertical}-${allowQueryRewrite ? "agent" : "retrieval"}`,
+      suite: `needle-${upstream.vertical}-${agentMode ? "agent" : "retrieval"}`,
       cases: upstream.queries.map(({ index, queryText }) => ({ index, queryText })),
       indexSnapshot,
       registry: config.corpusRegistry,
@@ -55,8 +55,8 @@ function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompat
       zeroDataRetention: config.models.zeroDataRetention,
       k: config.searchK,
       snippetChars: config.snippetChars,
-      allowQueryRewrite,
-      scope: allowQueryRewrite ? upstream.vertical : undefined,
+      agentMode,
+      scope: agentMode ? upstream.vertical : undefined,
       pinnedCorpora,
     }, ctx.caseCheckpoints) : null;
 
@@ -237,7 +237,7 @@ function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompat
 
       const summary: NeedleCompatibleProviderSummary = {
         engine,
-        displayName: isCorpus && allowQueryRewrite ? label : providerDisplayName(engine),
+        displayName: isCorpus ? label : providerDisplayName(engine),
         isCorpus,
         isUltimate,
         recallAtK: relevance ? null : overall.recall,

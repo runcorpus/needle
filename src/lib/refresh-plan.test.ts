@@ -16,7 +16,7 @@ test("refresh schedules only outstanding modes on the latest published batch", (
     artifactFile: "needle-compatible.json",
     corpusVersion: "corpus 0.5.0",
     corpusIndexSha256: "",
-    comparisonVersion: COMPARISON_VERSION,
+    comparisonVersion: COMPARISON_VERSION["needle-compatible"],
   };
   const ledger: Ledger = {
     version: 2,
@@ -35,4 +35,15 @@ test("refresh schedules only outstanding modes on the latest published batch", (
     { suite, run: latest, harnesses: ["agent"] },
   ]);
   expect(dueSuiteRuns([suite], [oldest, latest], ledger, ["needle-compatible"], false)).toEqual([]);
+
+  const recorded = ledger.processed[`${latest.runId}-scholar`].harnesses;
+  const pending = () => dueSuiteRuns([suite], [latest], ledger, ["needle-compatible", "agent"], true);
+  completed.corpusVersion = "corpus 1.0.0-beta.4";
+  recorded.agent = { ...completed, artifactFile: "agent.json", comparisonVersion: 2 };
+  expect(pending()).toEqual([{ suite, run: latest, harnesses: ["agent"] }]);
+  recorded.agent.comparisonVersion = COMPARISON_VERSION.agent;
+  expect(pending()).toEqual([]);
+  recorded.agent.comparisonVersion = 2;
+  completed.corpusVersion = recorded.agent.corpusVersion = "corpus 0.10.1";
+  expect(pending()).toEqual([{ suite, run: latest, harnesses: ["needle-compatible", "agent"] }]);
 });

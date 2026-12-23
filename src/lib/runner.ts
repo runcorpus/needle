@@ -292,7 +292,7 @@ export async function executeRun(params: {
       artifactFile: `${artifact.harness}.json`,
       corpusVersion: artifact.corpusCliVersion,
       corpusIndexSha256: artifact.indexSnapshot.id,
-      ...(artifact.grading === "needle" && artifact.discoveryMode === "eve" ? { comparisonVersion: COMPARISON_VERSION } : {}),
+      ...(artifact.grading === "needle" && artifact.discoveryMode === "eve" ? { comparisonVersion: COMPARISON_VERSION[artifact.harness] } : {}),
     };
   }
   ledger.version = 2;
