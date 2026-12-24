@@ -65,7 +65,7 @@ export class CorpusClient {
     const version = await execCorpus(["--version"]);
     const cli = version.stdout.trim();
     if (version.exitCode !== 0 || !/^corpus 1\./.test(cli)) {
-      throw new Error(`NEEDLE requires Corpus V1 (found ${cli || version.stderr.trim()}). Set CORPUS_BIN to the beta CLI.`);
+      throw new Error(`NEEDLE requires Corpus V1 (found ${cli || version.stderr.trim()}). Set CORPUS_BIN to the Corpus V1 executable.`);
     }
     const status = () => this.socket.request("POST", "/v1/daemon/status", {}) as Promise<{ version: string }>;
     const daemon = await status().catch(async (error: NodeJS.ErrnoException) => {

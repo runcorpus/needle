@@ -60,7 +60,7 @@ jobs:
         env:
           CORPUS_CREDENTIAL: ${{ secrets.CORPUS_CREDENTIAL }}
         with:
-          corpus-version: '1.0.0-beta.6'
+          corpus-version: '1.0.0'
           cache: true
           cache-key: needle-${{ inputs.vertical }}
 

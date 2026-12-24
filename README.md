@@ -46,10 +46,10 @@ Both modes limit each document search and final ranking to the published depth.
 Eve can use `web_fetch` only on retrieved document URLs. Earlier runs may include
 suite context, a first ranking or a recovery search in their recorded evidence.
 
-Use [Corpus 1.0.0-beta.6](https://github.com/runcorpus/corpus/releases/tag/v1.0.0-beta.6)
+Use [Corpus 1.0.0](https://github.com/runcorpus/corpus/releases/tag/v1.0.0)
 to match CI. NEEDLE uses the V1 daemon API and checks that the daemon and CLI versions
 match. To keep another installation separate, set `CORPUS_BIN` to the absolute path
-of the beta binary and `CORPUS_HOME` to a dedicated directory.
+of the 1.0.0 binary and `CORPUS_HOME` to a dedicated directory.
 
 ```sh
 export CORPUS_HOME="$PWD/.evals/corpus-v1"

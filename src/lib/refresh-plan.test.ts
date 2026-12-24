@@ -38,7 +38,7 @@ test("refresh schedules only outstanding modes on the latest published batch", (
 
   const recorded = ledger.processed[`${latest.runId}-scholar`].harnesses;
   const pending = () => dueSuiteRuns([suite], [latest], ledger, ["needle-compatible", "agent"], true);
-  completed.corpusVersion = "corpus 1.0.0-beta.4";
+  completed.corpusVersion = "corpus 1.0.0";
   recorded.agent = { ...completed, artifactFile: "agent.json", comparisonVersion: 2 };
   expect(pending()).toEqual([{ suite, run: latest, harnesses: ["agent"] }]);
   recorded.agent.comparisonVersion = COMPARISON_VERSION.agent;
