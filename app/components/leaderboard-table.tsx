@@ -35,16 +35,15 @@ export interface LeaderboardTableProps {
   columns: string[];
   rows: string[][];
   corpusRows: string[][];
-  logos: PublishedReport["logos"];
 }
 
-export function LeaderboardTable({ columns, rows, corpusRows, logos }: LeaderboardTableProps) {
+export function LeaderboardTable({ columns, rows, corpusRows }: LeaderboardTableProps) {
   const ultimateRow = rows.find(([engine]) => engine === "ultimate");
 
   function renderRow([engine, ...values]: string[], corpus = false) {
     return (
       <tr key={engine} className={corpus ? "row--corpus report-corpus-row" : engine === "ultimate" ? "row--ultimate" : undefined}>
-        <th scope="row"><EngineName engine={engine} logos={logos} /></th>
+        <th scope="row">{engine === "ultimate" ? <em>Ultimate</em> : engine}</th>
         {values.map((value, index) => {
           const heading = columns[index + 1];
           return <td key={heading} className={heading === "95% CI" ? "num report-leaderboard-ci" : "num"}>{value || "—"}</td>;

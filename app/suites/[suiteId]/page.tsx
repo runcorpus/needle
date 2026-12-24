@@ -22,7 +22,6 @@ export default async function SuitePage({ params }: { params: Promise<{ suiteId:
     const leaderboard = publishedReport.leaderboards[suite.id];
     const weeklyLeaderboard = {
       ...leaderboard,
-      logos: publishedReport.logos,
       corpusRows: reportCorpusRows(suite.id, leaderboard.columns, [], weekly),
     };
     return <BenchmarkView key={bundle.manifest.id} bundle={bundle} runs={suiteRuns} startDate={startDate} weeklyLeaderboard={weeklyLeaderboard} />;
