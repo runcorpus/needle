@@ -67,8 +67,8 @@ export default async function HomePage() {
               Eve ranks the combined results.
             </p>
             <p>
-              In <strong>Corpus (Agent)</strong>, Eve uses <code>corpus_search</code> to discover collections,
-              attaches them with <code>corpus_add</code> and searches them directly. Eve can revise queries or
+              In <strong>Corpus (Agent)</strong>, Eve uses <code>corpus_search</code> to discover collections
+              and search their documents. The first search attaches the collection automatically. Eve can revise queries or
               switch collections within eight searches per question, including catalog lookups and delegated work.
             </p>
             <p>

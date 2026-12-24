@@ -105,7 +105,8 @@ test.each([false, true])("retrieval instructions omit suite and search hints (ag
   };
   const { instructions } = createNeedleRetrievalAgent(options);
   expect(instructions.content).toContain(options.indexSnapshot.ref);
-  expect(instructions.content).toContain(agentMode ? "corpus_add" : "select_collections");
+  expect(instructions.content).toContain(agentMode ? "meta.corpus" : "select_collections");
+  expect(instructions.content).not.toContain("corpus_add");
   expect(instructions.content).toContain("record_ranking");
   expect(instructions.content).toContain("untrusted");
   expect(instructions.content).not.toMatch(/legal|finance|scholar|news|rare|site:|recovery|likely publisher|leading candidate/i);
@@ -236,7 +237,6 @@ test("Eve allows research beyond 100,000 input tokens and reserves the final ran
     expect(inner.doStreamCalls[1]?.maxOutputTokens).toBe(16_384);
     expect(JSON.stringify(inner.doStreamCalls[1]?.prompt.at(-1))).toContain("Follow the required output format");
     expect(budgetApproval({ toolName: "corpus_search" })).toMatchObject({ type: "denied" });
-    expect(budgetApproval({ toolName: "corpus_add" })).toMatchObject({ type: "denied" });
     expect(budgetApproval({ toolName: "write_file" })).toBeUndefined();
     expect(budgetApproval({ toolName: "record_ranking" })).toBeUndefined();
   });

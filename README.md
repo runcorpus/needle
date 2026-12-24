@@ -30,9 +30,10 @@ catalog and submits one set of references with `select_collections`. The control
 each selected snapshot once with the original question verbatim. Eve ranks the combined
 candidates with `record_ranking`.
 
-**Corpus (Agent)** uses `corpus_search` on the catalog with `meta: true`, then `corpus_add`
-to attach a discovered collection. Eve can search attached collections directly, change
-wording, follow a new lead or stop early. The eight searches per question include catalog
+**Corpus (Agent)** uses `corpus_search` for both discovery and document retrieval.
+Eve searches the catalog with `meta: true` and passes a returned `meta.corpus` value
+as `corpus` to search the collection. The first search attaches it automatically.
+Later searches reuse its snapshot. The eight searches per question include catalog
 lookups, document searches and delegated searches. An empty result counts. The parent
 submits its final URLs and snippets through `record_ranking`. The artifact records the
 catalog queries, document queries and snapshots.

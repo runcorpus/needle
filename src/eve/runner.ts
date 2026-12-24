@@ -174,7 +174,7 @@ export default harness.agent;
       edit_file: "eve/tools/edit_file",
     };
     const tools = agentMode
-      ? { corpus_search: "corpusSearch", corpus_add: "corpusAdd", record_ranking: "recordRanking" }
+      ? { corpus_search: "corpusSearch", record_ranking: "recordRanking" }
       : { corpus_search: "corpusSearch", select_collections: "selectCollections", record_ranking: "recordRanking" };
     await Promise.all([
       ...Object.entries(tools).map(([name, tool]) => writeFile(
@@ -382,7 +382,7 @@ function isCheckpointResult(value: unknown): value is NeedleEveResult {
 
 export function caseCheckpointKey(params: NeedleEveRunParams, row: NeedleEveCase) {
   return `${params.suite}-${row.index}-${checkpointDigest([
-    params.agentMode ? "agent-search-v2" : "query-verbatim-v2", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
+    params.agentMode ? "agent-search-v3" : "query-verbatim-v2", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
     params.k, params.snippetChars, params.pinnedCorpora,
   ])}`;
 }

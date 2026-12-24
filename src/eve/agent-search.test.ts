@@ -31,32 +31,34 @@ const hit = (name: string, corpus?: string) => ({
   meta: { title: name, description: "Evidence.", ...(corpus ? { corpus } : {}) },
 });
 
-test("Agent controls attachment, rewrites and ranking within one question", async () => {
+test("Agent searches discovered collections directly and shares attachments within one question", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-agent-"));
   const dir = join(sessionDir, "question");
   const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
-  const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockResolvedValue({ ...snapshot, ref: "org/other:latest", id: "other" });
+  const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockResolvedValue({ ...snapshot, ref: "org/other:today", tag: "today", id: "other" });
   const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) =>
     id === "index" ? [hit("catalog", "org/law"), hit("catalog2", "org/other")] : q === question ? [] : [hit(id)]);
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
-    if (!("corpusAdd" in tools)) throw new Error("Expected Agent tools");
-    expect(tools).not.toHaveProperty("selectCollections");
+    if ("selectCollections" in tools) throw new Error("Expected Agent tools");
+    expect(Object.keys(tools).sort()).toEqual(["corpusSearch", "recordRanking"]);
     const session = { id: "question", async send(prompt: string) {
       expect(prompt).toBe(question);
       const doc = { corpus: "org/law", q: question, k: 10 };
       expect(await tools.corpusSearch.execute(doc, parent)).toHaveProperty("error");
       await tools.corpusSearch.execute(catalog, child);
       for (const corpus of ["org/unknown", "org/law:archive"]) {
-        expect(await tools.corpusAdd.execute({ corpus }, parent)).toHaveProperty("error");
+        expect(await tools.corpusSearch.execute({ ...doc, corpus }, parent)).toHaveProperty("error");
       }
-      expect(await tools.corpusAdd.execute({ corpus: snapshot.ref }, parent)).toEqual({ corpus: snapshot.ref });
-      expect(pinned).toHaveBeenCalledWith(snapshot, expect.objectContaining({ signal }));
+      expect(pinned).not.toHaveBeenCalled();
+      expect(attach).not.toHaveBeenCalled();
       expect(await tools.corpusSearch.execute(doc, child)).toEqual({ hits: [] });
+      expect(pinned).toHaveBeenCalledWith(snapshot, expect.objectContaining({ signal }));
       const rewritten = await tools.corpusSearch.execute({ ...doc, corpus: snapshot.ref, q: "tank tightness" }, parent);
       expect(rewritten).toEqual({ hits: [{ url: hit("pinned").url, title: "pinned", description: "Evidence." }] });
-      await tools.corpusAdd.execute({ corpus: "org/other" }, child);
       await tools.corpusSearch.execute({ ...doc, corpus: "org/other", q: "testing" }, parent);
+      expect(attach).toHaveBeenCalledWith("org/other", expect.objectContaining({ signal }));
+      await tools.corpusSearch.execute({ ...doc, corpus: "org/other", q: "second search" }, child);
       await writeRecord(join(sessionDir, "unrelated"), "phase", "research");
       expect(await tools.corpusSearch.execute(doc, context("unrelated"))).toHaveProperty("error");
       const item = (name: string) => ({ url: hit(name).url, snippet: "Evidence." });
@@ -74,8 +76,11 @@ test("Agent controls attachment, rewrites and ranking within one question", asyn
     } };
     const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 71 }], { ...options, sessionDir });
     await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
+    expect(pinned).toHaveBeenCalledTimes(1);
+    expect(attach).toHaveBeenCalledTimes(1);
     expect(search.mock.calls.map(([id, q, k]) => [id, q, k])).toEqual([
       ["index", catalog.q, 10], ["pinned", question, 2], ["pinned", "tank tightness", 2], ["other", "testing", 2],
+      ["other", "second search", 2],
     ]);
     expect((await readAcceptedResults(dir))?.map(r => r.snapshot.id)).toEqual(["other", "pinned"]);
   } finally {
@@ -84,9 +89,10 @@ test("Agent controls attachment, rewrites and ranking within one question", asyn
   }
 });
 
-test("parallel parent and child searches share one budget, including zero-hit searches", async () => {
+test("parallel searches share a budget and an exhausted budget prevents first attachment", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-budget-"));
-  const search = spyOn(CorpusClient.prototype, "search").mockResolvedValue([]);
+  const search = spyOn(CorpusClient.prototype, "search").mockResolvedValueOnce([hit("catalog", "org/law")]).mockResolvedValue([]);
+  const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
     const dir = join(sessionDir, "question");
@@ -94,10 +100,13 @@ test("parallel parent and child searches share one budget, including zero-hit se
     const attempts = await Promise.all(Array.from({ length: AGENT_SEARCH_LIMIT + 2 }, (_, i) =>
       tools.corpusSearch.execute({ ...catalog, q: String(i) }, i % 2 ? parent : child)));
     expect(attempts.filter(result => "error" in result)).toHaveLength(2);
+    const blocked = await tools.corpusSearch.execute({ corpus: "org/law", q: "source", k: 2 }, child);
+    expect(blocked).toMatchObject({ error: expect.stringContaining("budget exhausted") });
+    expect(pinned).not.toHaveBeenCalled();
     expect(search).toHaveBeenCalledTimes(AGENT_SEARCH_LIMIT);
     expect(await readSessionSearches(dir)).toHaveLength(AGENT_SEARCH_LIMIT);
   } finally {
-    search.mockRestore();
+    search.mockRestore(); pinned.mockRestore();
     await rm(sessionDir, { recursive: true, force: true });
   }
 });
@@ -113,10 +122,9 @@ test("Agent's submitted snippet stays verbatim even when a longer passage is ava
   const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
-    if (!("corpusAdd" in tools)) throw new Error("Expected Agent tools");
+    if ("selectCollections" in tools) throw new Error("Expected Agent tools");
     await writeRecord(dir, "phase", "research");
     await tools.corpusSearch.execute(catalog, parent);
-    await tools.corpusAdd.execute({ corpus: snapshot.ref }, parent);
     await tools.corpusSearch.execute({ corpus: snapshot.ref, q: "source", k: 2 }, parent);
     await recordFetchedFile(dir, "/workspace/article.md", doc.url, page, 1);
     const ctx = { session: { id: "question" }, abortSignal: signal,

@@ -34,39 +34,30 @@ function sameRef(a: string, b: string) {
 export function agentSearchTools(client: CorpusClient, options: NeedleEveAgentOptions) {
   const { sessionDir, indexSnapshot: index, pinnedCorpora = {}, k, snippetChars } = options;
   const ref = z.string().trim().min(1);
-  const corpusAdd = defineTool({
-    description: "Attach a collection discovered by corpus_search in the Library catalog. Use its meta.corpus reference.",
-    inputSchema: z.strictObject({ corpus: ref }),
-    async execute({ corpus }, ctx) {
-      const dir = questionDirectory(sessionDir, ctx.session);
-      if (await phase(dir) !== "research") return { error: "Research has ended." };
-      const searches = await readSessionSearches(dir);
-      const discovered = searches.some(s => s.snapshot.id === index.id && s.hits.some(h =>
-        typeof h.meta.corpus === "string" && sameRef(h.meta.corpus, corpus)));
-      if (!discovered || sameRef(corpus, index.ref)) return { error: "Choose a document collection from this question's catalog results." };
-      const snapshot = await resolveCollection(client, corpus, pinnedCorpora, {
-        signal: ctx.abortSignal, traceContext: activeTraceContext(),
-      });
-      await writeRecord(join(dir, "attachments"), snapshot.ref, snapshot);
-      return { corpus: snapshot.ref };
-    },
-  });
-
   const corpusSearch = defineTool({
-    description: `Search the Library catalog (${index.ref}, meta:true) or an attached document collection. Each question allows ${AGENT_SEARCH_LIMIT} searches in total. Document searches return at most ${k} hits.`,
+    description: `Search ${index.ref} with meta:true to find collections. To search documents, set corpus to a returned meta.corpus reference. The collection attaches automatically. Document searches return at most ${k} hits.`,
     inputSchema: z.strictObject({ corpus: ref, q: z.string().trim().min(1).max(1000), k: z.int().min(1).max(10), meta: z.boolean().optional() }),
     async execute({ corpus, q, k: depth, meta }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);
       if (await phase(dir) !== "research") return { error: "Research has ended." };
       const catalog = sameRef(index.ref, corpus);
-      const snapshot = catalog ? index : (await readRecords<CorpusSnapshotRef>(join(dir, "attachments")))
-        .find(s => sameRef(s.ref, corpus));
-      if (!snapshot) return { error: "Call corpus_add first and search the returned collection reference." };
+      const attachments = join(dir, "attachments");
+      let snapshot = catalog ? index : (await readRecords<CorpusSnapshotRef>(attachments))
+        .find(s => sameRef(s.ref, corpus) || s.ref.split(":")[0] === corpus);
+      if (!snapshot) {
+        const searches = await readSessionSearches(dir);
+        const discovered = searches.some(s => s.snapshot.id === index.id && s.hits.some(h =>
+          typeof h.meta.corpus === "string" && sameRef(h.meta.corpus, corpus)));
+        if (!discovered) return { error: "Choose a document collection from this question's catalog results." };
+      }
       const slot = await reserveSearch(dir);
       if (!slot) return { error: "Search budget exhausted. Submit record_ranking with existing evidence." };
-      const hits = await searchWithEvidence(client, snapshot, q, catalog ? depth : Math.min(k, depth), dir, String(slot), {
-        signal: ctx.abortSignal, traceContext: activeTraceContext(),
-      });
+      const request = { signal: ctx.abortSignal, traceContext: activeTraceContext() };
+      if (!snapshot) {
+        snapshot = await resolveCollection(client, corpus, pinnedCorpora, request);
+        await writeRecord(attachments, snapshot.ref, snapshot);
+      }
+      const hits = await searchWithEvidence(client, snapshot, q, catalog ? depth : Math.min(k, depth), dir, String(slot), request);
       return searchResponse(hits, meta);
     },
   });
@@ -91,5 +82,5 @@ export function agentSearchTools(client: CorpusClient, options: NeedleEveAgentOp
       return { recorded: true, warnings: result.warnings };
     },
   });
-  return { corpusAdd, corpusSearch, recordRanking };
+  return { corpusSearch, recordRanking };
 }
