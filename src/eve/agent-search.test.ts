@@ -6,6 +6,7 @@ import { z } from "zod";
 import { CorpusClient } from "../lib/corpus-cli";
 import { AGENT_SEARCH_LIMIT } from "./agent-search";
 import { createNeedleRetrievalAgent, defineNeedleRetrievalEvals } from "./needle-retrieval";
+import { recordFetchedFile } from "./passages";
 import { readAcceptedResults } from "./results";
 import { readSessionSearches } from "./search-evidence";
 import { writeRecord } from "./session-files";
@@ -41,7 +42,8 @@ test("Agent controls attachment, rewrites and ranking within one question", asyn
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
     if (!("corpusAdd" in tools)) throw new Error("Expected Agent tools");
     expect(tools).not.toHaveProperty("selectCollections");
-    const session = { id: "question", async send() {
+    const session = { id: "question", async send(prompt: string) {
+      expect(prompt).toBe(question);
       const doc = { corpus: "org/law", q: question, k: 10 };
       expect(await tools.corpusSearch.execute(doc, parent)).toHaveProperty("error");
       await tools.corpusSearch.execute(catalog, child);
@@ -95,6 +97,36 @@ test("parallel parent and child searches share one budget, including zero-hit se
     expect(search).toHaveBeenCalledTimes(AGENT_SEARCH_LIMIT);
     expect(await readSessionSearches(dir)).toHaveLength(AGENT_SEARCH_LIMIT);
   } finally {
+    search.mockRestore();
+    await rm(sessionDir, { recursive: true, force: true });
+  }
+});
+
+test("Agent's submitted snippet stays verbatim even when a longer passage is available", async () => {
+  const sessionDir = await mkdtemp(join(tmpdir(), "needle-submit-"));
+  const dir = join(sessionDir, "question");
+  const snippet = "A new study tracked water quality across eight towns…";
+  const page = snippet.slice(0, -1) + " and found concentrations fell by half in six months.";
+  const doc = { ...hit("source"), meta: { title: "source", description: snippet } };
+  const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async id =>
+    id === "index" ? [hit("catalog", "org/law")] : [doc]);
+  const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
+  try {
+    const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
+    if (!("corpusAdd" in tools)) throw new Error("Expected Agent tools");
+    await writeRecord(dir, "phase", "research");
+    await tools.corpusSearch.execute(catalog, parent);
+    await tools.corpusAdd.execute({ corpus: snapshot.ref }, parent);
+    await tools.corpusSearch.execute({ corpus: snapshot.ref, q: "source", k: 2 }, parent);
+    await recordFetchedFile(dir, "/workspace/article.md", doc.url, page, 1);
+    const ctx = { session: { id: "question" }, abortSignal: signal,
+      getSandbox: async () => ({ readBinaryFile: async () => new TextEncoder().encode(page) }) };
+    const result = await tools.recordRanking.execute({ results: [{ url: doc.url, snippet }] }, ctx as never);
+    expect(result).toEqual({ recorded: true, warnings: [] });
+    const { ranked } = await Bun.file(join(dir, "research-decision.json")).json();
+    expect(ranked[0].hit).toEqual(doc);
+  } finally {
+    pinned.mockRestore();
     search.mockRestore();
     await rm(sessionDir, { recursive: true, force: true });
   }

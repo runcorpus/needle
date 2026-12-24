@@ -37,7 +37,7 @@ export default async function HomePage() {
             question. Eve ranks the retrieved URLs.
           </p>
           <p>
-            <strong>Corpus (Agent)</strong> receives the suite’s research context and chooses which collections to
+            <strong>Corpus (Agent)</strong> chooses which collections to
             search, how to phrase each query, and when to stop. Both modes use the same result limit and NEEDLE scoring.
           </p>
           <p>
@@ -57,13 +57,14 @@ export default async function HomePage() {
             <h3>How Corpus searches</h3>
             <p>
               Both modes start with the original question and the Library catalog (<code>_/index</code>).
+              New runs omit the suite label and search strategy hints.
               Paired runs share the model, catalog snapshot and snapshots of any collections they both use.
               Each question has its own attachments and evidence.
             </p>
             <p>
               In <strong>Corpus (Query)</strong>, Eve searches the catalog and calls <code>select_collections</code>.
-              The benchmark runs the question verbatim against each selection. Eve can request one more catalog
-              lookup before ranking the combined results.
+              The benchmark searches each selected collection once with the question verbatim.
+              Eve ranks the combined results.
             </p>
             <p>
               In <strong>Corpus (Agent)</strong>, Eve uses <code>corpus_search</code> to discover collections,

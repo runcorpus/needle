@@ -15,7 +15,7 @@ test("completed questions survive interruption and failed questions remain retry
   const params: NeedleEveRunParams = {
     suite: "legal-agent", cases: [{ index: 0, queryText: "First question" }, { index: 1, queryText: "Second question" }],
     indexSnapshot: { ...snapshot, ref: "_/index:latest", id: "index" }, registry: "https://example.com",
-    agentModel: "test/model", zeroDataRetention: true, k: 5, snippetChars: 2000, agentMode: true, scope: "legal",
+    agentModel: "test/model", zeroDataRetention: true, k: 5, snippetChars: 2000, agentMode: true,
   };
   try {
     const store = new CaseCheckpoints("test-batch", root);
@@ -32,7 +32,12 @@ test("completed questions survive interruption and failed questions remain retry
     const resumed = new CaseCheckpoints("test-batch", root);
     expect(await resumed.read(keys[1])).toBeNull();
     const restored = await runNeedleEveSuite({ ...params, cases: [params.cases[0]] }, resumed);
-    expect(restored.get(0)?.discovery).toMatchObject({ status: "not_found", projectScope: "legal" });
+    const discovery = restored.get(0)?.discovery;
+    expect(discovery?.status).toBe("not_found");
+    expect(discovery).not.toHaveProperty("projectScope");
+    expect(discovery).not.toHaveProperty("recovery");
+    expect(discovery).not.toHaveProperty("firstRanking");
+    expect(caseCheckpointKey({ ...params, agentMode: false }, params.cases[0])).not.toBe(keys[0]);
     expect(restored.get(0)?.timing?.agentMs).toBe(120);
     expect(restored.get(0)?.hits).toEqual([]);
     expect(caseCheckpointKey(params, { ...params.cases[0], queryText: "Changed question" })).not.toBe(keys[0]);

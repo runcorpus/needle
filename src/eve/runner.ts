@@ -17,7 +17,6 @@ import type {
   ProviderQueryResult,
   TokenUsage,
 } from "../lib/types";
-import type { Ranking } from "./retrieval-flow";
 import type { NeedleEveAgentOptions, NeedleEveCase } from "./needle-retrieval";
 import { checkpointDigest, isCheckpointSnapshot, type CaseCheckpoints } from "./checkpoints";
 import { readSessionSearches, type SearchEvidence } from "./search-evidence";
@@ -156,14 +155,13 @@ async function runEveProject<T>(
     );
     await writeFile(casesFile, JSON.stringify(cases, null, 2));
 
-    const { indexSnapshot, registry, zeroDataRetention, k, snippetChars, agentMode, scope, pinnedCorpora } = params;
+    const { indexSnapshot, registry, zeroDataRetention, k, snippetChars, agentMode, pinnedCorpora } = params;
     const module = JSON.stringify(join(eveModuleBase, "needle-retrieval.ts"));
     await writeFile(
       join(agentDir, "agent.ts"),
       `import { createNeedleRetrievalAgent } from ${module};
 export const harness = createNeedleRetrievalAgent(${JSON.stringify({
         indexSnapshot, registry, agentModel, zeroDataRetention, k, snippetChars, sessionDir, agentMode, pinnedCorpora,
-        scope: agentMode ? scope : undefined,
       })});
 export default harness.agent;
 `,
@@ -314,12 +312,6 @@ async function collectCase(params: NeedleEveRunParams, report: CaseReport, sessi
     }
   }
   const ranked = directory ? await readAcceptedResults(directory) : null;
-  const first: Ranking | undefined = ranked && directory && !params.agentMode
-    ? JSON.parse(await readFile(join(directory, "rank-decision.json"), "utf8")) : undefined;
-  const recovery = first?.recovery && directory ? {
-    ...first.recovery,
-    elapsedMs: Number(await readFile(join(directory, "recovery-ms.json"), "utf8")),
-  } : undefined;
   const attached = directory ? await readRecords<CorpusSnapshotRef>(join(directory, "attachments")) : [];
   const snapshots = [...new Map([...attached, ...searches.map(({ snapshot }) => snapshot)].map((snapshot) => [snapshot.ref, snapshot])).values()];
   const selected = ranked?.[0]?.snapshot ?? searches[0]?.snapshot;
@@ -335,11 +327,6 @@ async function collectCase(params: NeedleEveRunParams, report: CaseReport, sessi
     discovery: {
       status: failed ? "error" : selected ? "found" : "not_found",
       mode: "eve", model: params.agentModel,
-      ...(params.agentMode && params.scope ? { projectScope: params.scope } : {}),
-      ...(first ? { firstRanking: first.ranked.map(({ hit }) => ({
-        url: hit.url, title: hit.meta.title, snippet: hit.passage?.snippet ?? hit.meta.description, published_date: typeof hit.meta.published_date === "string" ? hit.meta.published_date : undefined,
-      })) } : {}),
-      ...(recovery ? { recovery } : {}),
       indexQueries: catalog.map(({ query }) => query), indexHits: [...indexHits.values()].sort((a, b) => b.score - a.score),
       selectedCorpus: selected?.ref.split(":")[0] ?? null, searchedCorpora,
       searchQueries: searches.map(({ snapshot, query }) => ({ corpus: snapshot.ref, query })),
@@ -395,8 +382,7 @@ function isCheckpointResult(value: unknown): value is NeedleEveResult {
 
 export function caseCheckpointKey(params: NeedleEveRunParams, row: NeedleEveCase) {
   return `${params.suite}-${row.index}-${checkpointDigest([
-    params.agentMode ? "agent-search-v1" : "bounded-recovery-v1", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
-    params.agentMode, params.agentMode ? params.scope : undefined,
+    params.agentMode ? "agent-search-v2" : "query-verbatim-v2", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
     params.k, params.snippetChars, params.pinnedCorpora,
   ])}`;
 }
@@ -410,8 +396,7 @@ export async function runNeedleEveSuite(params: NeedleEveRunParams, checkpoints?
     const key = caseCheckpointKey(params, row);
     keys[row.index] = key;
     const saved = await checkpoints?.read(key);
-    if (isCheckpointResult(saved) && saved.discovery.status !== "error"
-      && saved.discovery.projectScope === (params.agentMode ? params.scope : undefined)) {
+    if (isCheckpointResult(saved) && saved.discovery.status !== "error") {
       results.set(row.index, saved);
       for (const snapshot of saved.snapshots) pins[snapshot.ref] = snapshot;
     } else pending.push(row);

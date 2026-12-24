@@ -10,7 +10,6 @@ import { phase, resolveCollection } from "./retrieval-flow";
 import { readSessionSearches, searchResponse, searchWithEvidence } from "./search-evidence";
 import { questionDirectory, readRecords, writeRecord } from "./session-files";
 import { activeTraceContext } from "./trace-context";
-import { completeLeadingPassage } from "./web-fetch";
 
 export const AGENT_SEARCH_LIMIT = 8;
 
@@ -87,16 +86,6 @@ export function agentSearchTools(client: CorpusClient, options: NeedleEveAgentOp
       }));
       const result = await validateRanking(rows, evidence, dir, await ctx.getSandbox(), ctx.abortSignal, snippetChars);
       if ("error" in result) return { error: result.error };
-      const lead = result.ranked[0]?.hit;
-      if (lead) {
-        try {
-          const passage = await completeLeadingPassage(sessionDir, index.id, lead, snippetChars, ctx);
-          if (passage) lead.passage = passage;
-        } catch {
-          ctx.abortSignal.throwIfAborted();
-          result.warnings.push("Could not complete the leading snippet from its source.");
-        }
-      }
       await writeRecord(dir, "research-decision", { ranked: result.ranked });
       await writeRecord(dir, "phase", "finish");
       return { recorded: true, warnings: result.warnings };

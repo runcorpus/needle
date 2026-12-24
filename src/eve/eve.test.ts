@@ -1,5 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
@@ -11,8 +11,7 @@ import { CorpusClient } from "../lib/corpus-cli";
 import { budgetApproval, INPUT_BUDGET, OUTPUT_BUDGET, withAnswerReserve } from "./budget";
 import { languageModel } from "./model";
 import { createNeedleRetrievalAgent, defineNeedleRetrievalEvals } from "./needle-retrieval";
-import { completeClippedSnippet, recordExtractedFile, recordFetchedFile } from "./passages";
-import { completeLeadingPassage } from "./web-fetch";
+import { recordExtractedFile, recordFetchedFile } from "./passages";
 import { readAcceptedResults, validateRanking, type RankedResult } from "./results";
 import { candidatePool, phase, retrieve } from "./retrieval-flow";
 import { readSessionSearches } from "./search-evidence";
@@ -93,44 +92,7 @@ test("ranked snippets are checked against indexed evidence or verified fetched p
   }
 });
 
-test("a clipped lead uses a unique, verbatim continuation within the published limit", async () => {
-  const lead = "A new study tracked water quality across eight towns";
-  const description = "Feed: " + lead + "…";
-  const paragraph = lead.replace("water quality", "water\nquality") + " and found concentrations fell by half in six months.";
-  const page = "Article\n\n" + paragraph + "\n\nNavigation links.";
-  expect(completeClippedSnippet(description, page, 2000)).toBe(paragraph);
-  expect(completeClippedSnippet(description, page, 90)).toBe(paragraph.slice(0, 90).trimEnd());
-  expect(completeClippedSnippet(description, page + page, 2000)).toBeUndefined();
-  expect(completeClippedSnippet(lead, page, 2000)).toBeUndefined();
-  expect(completeClippedSnippet("The city council confirmed " + lead + "…", page, 2000)).toBeUndefined();
-  expect(completeClippedSnippet("eight towns…", page, 2000)).toBeUndefined();
-
-  const root = await mkdtemp(join(tmpdir(), "needle-complete-"));
-  const url = "https://example.com/study";
-  const hit = { url, urn: "urn:study", score: 1, meta: { title: "Study", description } };
-  const ctx = { session: { id: "parent" }, abortSignal: new AbortController().signal,
-    getSandbox: async () => ({ readBinaryFile: async () => new TextEncoder().encode(page) }) };
-  const directory = join(root, ctx.session.id);
-  try {
-    await recordFetchedFile(directory, "/page", url, page, 6);
-    const passage = await completeLeadingPassage(root, "index", hit, 2000, ctx as never);
-    expect(passage).toEqual({ snippet: paragraph, source: { type: "web_fetch", startLine: 3, endLine: 4 } });
-    expect(await completeLeadingPassage(root, "index", { ...hit, passage }, 2000, ctx as never)).toBeUndefined();
-    // Another URL cannot use this page. Its retry cannot issue a second fetch.
-    await Bun.write(join(directory, "leading-passage-attempt"), "");
-    expect(await completeLeadingPassage(root, "index", { ...hit, url: url + "-other" }, 2000, ctx as never)).toBeUndefined();
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
-});
-
-test.each([
-  ["legal", "The user is conducting legal research. Their question is legal-related."],
-  ["finance", "The user is conducting financial research. Their question is finance-related."],
-  ["scholar", "The user is conducting scholarly research. Their question concerns academic papers."],
-  ["news", "The user is researching news. Their question concerns news reporting."],
-  ["agentic_rare", "The user is researching a rare or obscure topic."],
-] as const)("project scope %s is visible only to Agent", (scope, expected) => {
+test.each([false, true])("retrieval instructions omit suite and search hints (agentMode=%s)", (agentMode) => {
   const options = {
     indexSnapshot: { ref: "_/index:latest", tag: "latest", id: "index", uri: null, documents: 17, labels: {} },
     registry: "https://example.com",
@@ -139,17 +101,17 @@ test.each([
     k: 5,
     snippetChars: 2000,
     sessionDir: "/unused",
-    scope,
+    agentMode,
   };
-  const agent = createNeedleRetrievalAgent({ ...options, agentMode: true });
-  const needle = createNeedleRetrievalAgent({ ...options, agentMode: false });
-  const unscoped = createNeedleRetrievalAgent({ ...options, agentMode: false, scope: undefined });
-  expect(agent.instructions.content).toContain(expected);
-  expect(needle.instructions.content).not.toContain(expected);
-  expect(needle.instructions.content).toBe(unscoped.instructions.content);
+  const { instructions } = createNeedleRetrievalAgent(options);
+  expect(instructions.content).toContain(options.indexSnapshot.ref);
+  expect(instructions.content).toContain(agentMode ? "corpus_add" : "select_collections");
+  expect(instructions.content).toContain("record_ranking");
+  expect(instructions.content).toContain("untrusted");
+  expect(instructions.content).not.toMatch(/legal|finance|scholar|news|rare|site:|recovery|likely publisher|leading candidate/i);
 });
 
-test("Query uses virtual question attachments and only catalog recovery", async () => {
+test("Query accepts only discovered collections and a single final ranking", async () => {
   const directory = await mkdtemp(join(tmpdir(), "needle-search-"));
   const ref = "org/corpus:latest";
   const snapshot = { ref, tag: "latest", id: "snapshot", uri: null, documents: 1, labels: {} };
@@ -178,8 +140,10 @@ test("Query uses virtual question attachments and only catalog recovery", async 
       expect(await harness.selectCollections.execute({ refs: ["invented"] }, root as never)).toHaveProperty("error");
       expect(await harness.selectCollections.execute({ refs: ["org/corpus"] }, child as never)).toHaveProperty("error");
       expect(await harness.selectCollections.execute({ refs: ["org/corpus"] }, root as never)).toEqual({ selected: true });
+      expect(await harness.selectCollections.execute({ refs: [] }, root as never)).toHaveProperty("error");
+      expect(await harness.corpusSearch.execute(catalogQuery, child as never)).toHaveProperty("error");
       const client = new CorpusClient("https://example.com", indexSnapshot);
-      await retrieve(client, dir, ["org/corpus"], originalQuestion, 5, { [ref]: snapshot }, { signal: root.abortSignal }, "initial");
+      await retrieve(client, dir, ["org/corpus"], originalQuestion, 5, { [ref]: snapshot }, { signal: root.abortSignal });
       expect(attachPinned).toHaveBeenCalledTimes(1);
       expect(search).toHaveBeenLastCalledWith(snapshot.id, originalQuestion, 5, expect.any(Object));
       await writeRecord(dir, "phase", "rank");
@@ -187,13 +151,13 @@ test("Query uses virtual question attachments and only catalog recovery", async 
       const [id] = candidatePool(await readSessionSearches(dir), indexSnapshot.id).keys();
       const ctx = { ...root, async getSandbox() { return {}; } } as never;
       const item = { id: id!, snippet: "Indexed" };
-      const recovery = { kind: "documents" as const, ref, query: "new wording", reason: "missing identifier" };
+      const recovery = { kind: "catalog", query: "new lead", reason: "missing" };
       expect(await harness.recordRanking.execute({ results: [{ ...item, id: "unknown" }] }, ctx)).toHaveProperty("error");
       expect(await harness.recordRanking.execute({ results: [item, item] }, ctx)).toHaveProperty("error");
       expect((harness.recordRanking.inputSchema as z.ZodType).safeParse({ results: [item], recovery }).success).toBe(false);
       expect(await harness.recordRanking.execute({ results: [] }, ctx)).toHaveProperty("recorded");
-      await writeRecord(dir, "phase", "rerank");
-      expect(await harness.recordRanking.execute({ results: [], recovery: { kind: "catalog", query: "new lead", reason: "missing" } }, ctx)).toHaveProperty("error");
+      expect(await phase(dir)).toBe("finish");
+      expect(await harness.recordRanking.execute({ results: [item] }, ctx)).toHaveProperty("error");
       expect(await harness.corpusSearch.execute(catalogQuery, root as never)).toHaveProperty("error");
     });
   } finally {
@@ -202,10 +166,10 @@ test("Query uses virtual question attachments and only catalog recovery", async 
   }
 });
 
-test("Query performs one catalog recovery and pools both passes", async () => {
+test("Query searches each selected collection once with the exact original question", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-controller-"));
   const directory = join(sessionDir, "parent");
-  const question = "original question";
+  const question = '"original question" site:example.com';
   const index = { ref: "_/index:latest", id: "index", tag: "latest", labels: {}, documents: 2, uri: null };
   const options = { sessionDir, registry: "https://example.com", agentModel: "test/model", indexSnapshot: index,
     zeroDataRetention: true, k: 3, snippetChars: 100, agentMode: false };
@@ -214,7 +178,7 @@ test("Query performs one catalog recovery and pools both passes", async () => {
   const data = (text: string, ref?: string) => ({ urn: text, url: "https://example.com/" + text, score: 1,
     meta: { title: text, description: text, ...(ref ? { corpus: ref } : {}) } });
   const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) =>
-    id === "index" ? [data(q, q === "first lookup" ? "org/one" : "org/two")]
+    id === "index" ? [data("one", "org/one"), data("two", "org/two")]
       : [data(id + q)]);
   const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockImplementation(async ref => ({
     ...index, ref: ref.includes(":") ? ref : ref + ":latest", id: ref.split(":")[0]!,
@@ -222,19 +186,17 @@ test("Query performs one catalog recovery and pools both passes", async () => {
   const signal = new AbortController().signal;
   const ctx = { session: { id: "parent" }, abortSignal: signal, callId: "initial", async getSandbox() { return {}; } } as never;
   const stages: string[] = [];
-  const session = { id: "parent", async send() {
+  const session = { id: "parent", async send(prompt: string) {
     const stage = await phase(directory);
     stages.push(stage);
     if (stage === "discover") {
-      await agent.corpusSearch.execute({ corpus: index.ref, q: "first lookup", k: 3, meta: true }, ctx);
-      await agent.selectCollections.execute({ refs: ["org/one"] }, ctx);
-    } else if (stage === "select-recovery") {
-      await agent.selectCollections.execute({ refs: ["org/two"] }, ctx);
+      expect(prompt).toBe(question);
+      await agent.corpusSearch.execute({ corpus: index.ref, q: "lookup", k: 3, meta: true }, ctx);
+      await agent.selectCollections.execute({ refs: ["org/one", "org/two", "org/one"] }, ctx);
     } else {
       const pool = candidatePool(await readSessionSearches(directory), index.id);
       const results = [...pool].map(([id, { hit }]) => ({ id, snippet: hit.meta.description })).reverse();
-      const recovery = { kind: "catalog" as const, query: "second lookup", reason: "missing source" };
-      await agent.recordRanking.execute({ results, recovery: stage === "rank" ? recovery : undefined }, ctx);
+      await agent.recordRanking.execute({ results }, ctx);
     }
     return { expectOk() {} };
   } };
@@ -243,10 +205,9 @@ test("Query performs one catalog recovery and pools both passes", async () => {
       const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 0 }], options);
       await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
     });
-    expect(stages).toEqual(["discover", "rank", "select-recovery", "rerank"]);
-    expect((await readAcceptedResults(directory))?.length).toBe(2);
-    const first = JSON.parse(await readFile(join(directory, "rank-decision.json"), "utf8"));
-    expect(first.ranked).toHaveLength(1);
+    expect(stages).toEqual(["discover", "rank"]);
+    expect((await readAcceptedResults(directory))?.map(row => row.snapshot.id)).toEqual(["org/two", "org/one"]);
+    expect(search).toHaveBeenCalledTimes(3);
     const documentCalls = search.mock.calls.filter(([id]) => id !== "index");
     expect(documentCalls.map(([id, q]) => [id, q])).toEqual([["org/one", question], ["org/two", question]]);
   } finally {

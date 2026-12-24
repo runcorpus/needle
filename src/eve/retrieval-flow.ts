@@ -12,18 +12,13 @@ import { readSessionSearches, searchWithEvidence, type SearchEvidence } from "./
 import { questionDirectory, writeRecord } from "./session-files";
 import { activeTraceContext } from "./trace-context";
 
-const query = z.string().trim().min(1).max(1000);
-const recoverySchema = z.strictObject({ kind: z.literal("catalog"), query, reason: query });
-export type Recovery = z.infer<typeof recoverySchema>;
-export type Phase = "research" | "discover" | "retrieve" | "select-recovery" | "rank" | "rerank" | "finish";
+export type Phase = "research" | "discover" | "retrieve" | "rank" | "finish";
 export interface Selection {
   refs: string[];
   traceContext?: RequestOptions["traceContext"];
 }
 export interface Ranking {
   ranked: RankedResult[];
-  recovery?: Recovery;
-  traceContext?: RequestOptions["traceContext"];
 }
 
 export async function phase(directory: string): Promise<Phase> {
@@ -49,38 +44,31 @@ export function decisionTools(root: string, index: CorpusSnapshotRef, k: number,
     async execute({ refs }, ctx) {
       const dir = questionDirectory(root, ctx.session);
       const stage = await phase(dir);
-      if (ctx.session.parent || (stage !== "discover" && stage !== "select-recovery")) {
+      if (ctx.session.parent || stage !== "discover") {
         return { error: "Only the parent can select collections during discovery." };
       }
       const searches = await readSessionSearches(dir);
-      const recoveryQuery = stage === "select-recovery" ? JSON.parse(await readFile(join(dir, "recovery-query.json"), "utf8")) : null;
-      const lookups = searches.filter(s => s.snapshot.id === index.id && (stage === "discover" || s.query === recoveryQuery));
+      const lookups = searches.filter(s => s.snapshot.id === index.id);
       const allowed = new Set(lookups.flatMap(s => s.hits.map(hit => hit.meta.corpus)));
       if (refs.some(ref => !allowed.has(ref))) return { error: "Select exact meta.corpus references from the current catalog results." };
-      await writeRecord(dir, stage + "-decision", { refs: isFinalizing() ? [] : [...new Set(refs)], traceContext: activeTraceContext() });
+      await writeRecord(dir, "discover-decision", { refs: isFinalizing() ? [] : [...new Set(refs)], traceContext: activeTraceContext() });
+      await writeRecord(dir, "phase", "retrieve");
       return { selected: true };
     },
   });
   const rank = defineTool({
-    description: "Record the ordered candidate IDs and verbatim snippets. Omit recovery to finish.",
+    description: "Record the ordered candidate IDs and verbatim snippets.",
     inputSchema: z.strictObject({
       results: z.array(z.strictObject({ id: z.string(), snippet: z.string() })).max(k),
-      recovery: recoverySchema.optional(),
     }),
-    async execute({ results, recovery }, ctx) {
+    async execute({ results }, ctx) {
       const dir = questionDirectory(root, ctx.session);
       const stage = await phase(dir);
-      if (ctx.session.parent || (stage !== "rank" && stage !== "rerank")) {
+      if (ctx.session.parent || stage !== "rank") {
         return { error: "Only the parent can record the current ranking." };
       }
       const searches = await readSessionSearches(dir);
       const documents = searches.filter(s => s.snapshot.id !== index.id);
-      if (recovery && !isFinalizing()) {
-        if (stage !== "rank") return { error: "Recovery was already used." };
-        if (searches.some(s => s.snapshot.id === index.id && s.query === recovery.query)) {
-          return { error: "This search was already tried. Choose a different lead or finish." };
-        }
-      }
       const pool = candidatePool(searches, index.id);
       const rows = [];
       for (const { id, snippet } of results) {
@@ -92,7 +80,8 @@ export function decisionTools(root: string, index: CorpusSnapshotRef, k: number,
       const sandbox = await ctx.getSandbox();
       const result = await validateRanking(rows, evidence, dir, sandbox, ctx.abortSignal, snippetChars);
       if ("error" in result) return { error: result.error };
-      await writeRecord(dir, stage + "-decision", { ranked: result.ranked, recovery: isFinalizing() ? undefined : recovery, traceContext: activeTraceContext() });
+      await writeRecord(dir, "rank-decision", { ranked: result.ranked });
+      await writeRecord(dir, "phase", "finish");
       return { recorded: true, warnings: result.warnings };
     },
   });
@@ -108,14 +97,14 @@ export function resolveCollection(
 
 export async function retrieve(
   client: CorpusClient, directory: string, refs: string[], query: string, k: number,
-  pins: Record<string, CorpusSnapshotRef>, options: RequestOptions, pass: string,
+  pins: Record<string, CorpusSnapshotRef>, options: RequestOptions,
 ) {
-  const searched = new Set((await readSessionSearches(directory)).filter(s => s.query === query).map(s => s.snapshot.id));
+  const searched = new Set<string>();
   for (const [i, ref] of refs.entries()) {
     const snapshot = await resolveCollection(client, ref, pins, options);
     if (searched.has(snapshot.id)) continue;
     searched.add(snapshot.id);
     await writeRecord(join(directory, "attachments"), snapshot.ref, snapshot);
-    await searchWithEvidence(client, snapshot, query, k, directory, pass + "-" + i, options);
+    await searchWithEvidence(client, snapshot, query, k, directory, "document-" + i, options);
   }
 }

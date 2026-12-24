@@ -56,7 +56,6 @@ function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompat
       k: config.searchK,
       snippetChars: config.snippetChars,
       agentMode,
-      scope: agentMode ? upstream.vertical : undefined,
       pinnedCorpora,
     }, ctx.caseCheckpoints) : null;
 
