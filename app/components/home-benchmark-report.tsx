@@ -326,7 +326,7 @@ function Leaderboards({ report, runs, weekly, period }: ReportPeriodProps) {
             </Link>
           )}
         </p>
-        <LeaderboardTable columns={columns} rows={rows} corpusRows={corpusRows} />
+        <LeaderboardTable columns={columns} rows={rows} corpusRows={corpusRows} logos={report.logos} />
       </div>
     </div>
   );
