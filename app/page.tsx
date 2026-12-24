@@ -62,17 +62,17 @@ export default async function HomePage() {
               Each question has its own attachments and evidence.
             </p>
             <p>
-              In <strong>Corpus (Query)</strong>, Eve searches the catalog and calls <code>select_collections</code>.
+              In <strong>Corpus (Query)</strong>, Eve uses <code>corpus_discover</code> to select collections.
               The benchmark searches each selected collection once with the question verbatim.
               Eve ranks the combined results.
             </p>
             <p>
-              In <strong>Corpus (Agent)</strong>, Eve uses <code>corpus_search</code> to discover collections
-              and search their documents. The first search attaches the collection automatically. Eve can revise queries or
+              In <strong>Corpus (Agent)</strong>, Eve uses <code>corpus_discover</code> to find collections
+              and <code>corpus_search</code> to search their documents. The first search attaches the collection automatically. Eve can revise queries or
               switch collections within eight searches per question, including catalog lookups and delegated work.
             </p>
             <p>
-              Both modes submit up to <var>K</var> distinct retrieved URLs in
+              Both modes return a structured list of up to <var>K</var> distinct retrieved URLs in
               relevance order. The grader receives the original question and the ranked evidence, including titles,
               snippets, and publication dates when available.
             </p>

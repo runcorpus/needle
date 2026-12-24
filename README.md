@@ -25,18 +25,22 @@ guide development priorities.
 Both modes start with the original question and the Library catalog attached in an
 isolated Eve session. Neither receives the suite label or a suggested search strategy.
 
-**Corpus (Query)** keeps the CLI identifier `needle-compatible`. Eve searches the
-catalog and submits one set of references with `select_collections`. The controller searches
-each selected snapshot once with the original question verbatim. Eve ranks the combined
-candidates with `record_ranking`.
+Both modes use `corpus_discover` to find collections. It returns collection references,
+titles and descriptions. Only document searches produce URLs eligible for ranking.
 
-**Corpus (Agent)** uses `corpus_search` for both discovery and document retrieval.
-Eve searches the catalog with `meta: true` and passes a returned `meta.corpus` value
-as `corpus` to search the collection. The first search attaches it automatically.
-Later searches reuse its snapshot. The eight searches per question include catalog
-lookups, document searches and delegated searches. An empty result counts. The parent
-submits its final URLs and snippets through `record_ranking`. The artifact records the
-catalog queries, document queries and snapshots.
+**Corpus (Query)** keeps the CLI identifier `needle-compatible`. Eve returns one set of
+collection references as structured output. The controller searches each selected
+snapshot once with the original question verbatim. Eve ranks the combined candidates
+in a second turn.
+
+**Corpus (Agent)** passes a discovered reference to `corpus_search` to search documents
+with its own query. The first search attaches the collection automatically. Later
+searches reuse its snapshot. The eight searches per question include catalog lookups,
+document searches and delegated searches. An empty result counts.
+
+In both modes, the parent returns ranked URLs and snippets as structured output.
+The controller checks them against the question’s retrieved evidence. The artifact
+records the catalog queries, document queries and snapshots.
 
 Both modes limit each document search and final ranking to the published depth.
 Eve can use `web_fetch` only on retrieved document URLs. Earlier runs may include

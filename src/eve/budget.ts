@@ -9,16 +9,12 @@ export const RESEARCH_OUTPUT_TOKENS = 4096;
 const FINAL_OUTPUT_TOKENS = 16_384;
 
 const FINISH = `Your budget is nearly exhausted. No new searches are available.
-Follow the required output format. Submit record_ranking with the available evidence. If the controller is waiting for select_collections, submit an empty selection.`;
-const finalTools = new Set(["bash", "write_file", "edit_file", "select_collections", "record_ranking", "web_fetch", "read_document", "grep", "read_file"]);
+Follow the required output format. Use only the available evidence.`;
+const finalTools = new Set(["bash", "write_file", "edit_file", "eve__reply", "web_fetch", "read_document", "grep", "read_file"]);
 
 type Model = Parameters<typeof wrapLanguageModel>[0]["model"];
 type Spent = { inputTokens: number; outputTokens: number };
 const finishing = defineState("corpus-needle-eval.finishing", () => false);
-
-export function isFinalizing() {
-  return finishing.get();
-}
 
 export function budgetApproval({ toolName }: { toolName?: string; toolInput?: Record<string, unknown> } = {}) {
   const canFinish = finalTools.has(toolName ?? "");

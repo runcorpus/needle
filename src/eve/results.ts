@@ -22,15 +22,15 @@ export async function readAcceptedResults(directory: string): Promise<RankedResu
 }
 
 export async function validateRanking(
-  rows: { url: string; title: string; snippet: string }[],
+  rows: { url: string; snippet: string }[],
   candidates: RankedResult[], directory: string,
-  sandbox: Parameters<typeof findFetchedPassage>[1], signal: AbortSignal, snippetChars: number,
+  signal: AbortSignal, snippetChars: number,
 ) {
   const submitted = new Set<string>();
   const ranked: RankedResult[] = [];
   const errors: string[] = [];
   const warnings: string[] = [];
-  for (const [index, { url, title, snippet: requestedSnippet }] of rows.entries()) {
+  for (const [index, { url, snippet: requestedSnippet }] of rows.entries()) {
     const label = `Result ${index + 1}`;
     if (submitted.has(url)) {
       errors.push(`${label} repeats an earlier URL.`);
@@ -39,19 +39,14 @@ export async function validateRanking(
     submitted.add(url);
     const byUrl = candidates.filter(({ hit }) => hit.url === url);
     if (!byUrl.length) {
-      errors.push(`${label} URL must come from corpus_search.`);
-      continue;
-    }
-    const byTitle = byUrl.filter(({ hit }) => (hit.meta.title ?? "") === title);
-    if (!byTitle.length) {
-      errors.push(`${label} title must match the corpus_search result.`);
+      errors.push(`${label} URL must come from the retrieved documents.`);
       continue;
     }
     const cappedSnippet = capSnippet(requestedSnippet, snippetChars);
     if (cappedSnippet !== requestedSnippet) warnings.push(`${label} snippet was capped to ${snippetChars} characters.`);
-    const original = byTitle.find(({ hit }) => (hit.meta.description ?? "").includes(cappedSnippet));
-    const source = original ? undefined : await findFetchedPassage(directory, sandbox, url, cappedSnippet, signal);
-    const { snapshot, hit } = original ?? byTitle[0]!;
+    const original = byUrl.find(({ hit }) => (hit.meta.description ?? "").includes(cappedSnippet));
+    const source = original ? undefined : await findFetchedPassage(directory, url, cappedSnippet, signal);
+    const { snapshot, hit } = original ?? byUrl[0]!;
     const snippet = original || source ? cappedSnippet : capSnippet(hit.meta.description ?? "", snippetChars);
     if (!original && !source) {
       warnings.push(`${label} snippet could not be verified and was replaced with ${snippet ? "the indexed description" : "an empty string"}.`);

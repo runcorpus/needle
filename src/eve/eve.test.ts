@@ -1,5 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { mkdir, mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
@@ -13,9 +13,8 @@ import { languageModel } from "./model";
 import { createNeedleRetrievalAgent, defineNeedleRetrievalEvals } from "./needle-retrieval";
 import { recordExtractedFile, recordFetchedFile } from "./passages";
 import { readAcceptedResults, validateRanking, type RankedResult } from "./results";
-import { candidatePool, phase, retrieve } from "./retrieval-flow";
+import { phase } from "./retrieval-flow";
 import { readSessionSearches } from "./search-evidence";
-import { writeRecord } from "./session-files";
 import { assertAcceptableEveErrors } from "./runner";
 
 test("Eve removes only the spurious Gateway token-pass deprecation", async () => {
@@ -71,17 +70,16 @@ test("ranked snippets are checked against indexed evidence or verified fetched p
   const url = "https://example.com/doc.pdf";
   const source = "First line\nExact source text.\nLast line.";
   const bytes = new TextEncoder().encode("PDF bytes");
-  let content = new TextEncoder().encode(source);
   const path = "/workspace/document.txt";
   const evidence = [{ hit: { url, meta: { title: "Document", description: "Indexed text." } } }] as RankedResult[];
-  const check = (snippet: string) => validateRanking([{ url, title: "Document", snippet }], evidence, directory,
-    { async readBinaryFile() { return content; } }, new AbortController().signal, 100);
+  const check = (snippet: string) => validateRanking([{ url, snippet }], evidence, directory, new AbortController().signal, 100);
   try {
     await recordFetchedFile(directory, "/workspace/doc.pdf", url, bytes);
     await recordExtractedFile(directory, "/workspace/doc.pdf", path, bytes, source, 3);
     expect((await check("Exact source text.")).ranked?.[0]?.hit.passage?.source).toEqual({ type: "web_fetch", startLine: 2, endLine: 2 });
-    content = new TextEncoder().encode(source + "edited");
-    expect((await check("Exact source text.")).ranked?.[0]?.hit.meta.description).toBe("Indexed text.");
+    await recordExtractedFile(directory, "/workspace/doc.pdf", path, new Uint8Array(1), "forged text", 1);
+    expect((await check("forged text")).ranked?.[0]?.hit.meta.description).toBe("Indexed text.");
+    expect((await check("Exact source text.")).ranked?.[0]?.hit.passage?.snippet).toBe("Exact source text.");
     expect((await check("Indexed")).ranked?.[0]?.hit.meta.description).toBe("Indexed");
     expect((await check("unverified")).warnings).toHaveLength(1);
     const long = "A".repeat(120);
@@ -103,67 +101,40 @@ test.each([false, true])("retrieval instructions omit suite and search hints (ag
     sessionDir: "/unused",
     agentMode,
   };
-  const { instructions } = createNeedleRetrievalAgent(options);
-  expect(instructions.content).toContain(options.indexSnapshot.ref);
-  expect(instructions.content).toContain(agentMode ? "meta.corpus" : "select_collections");
-  expect(instructions.content).not.toContain("corpus_add");
-  expect(instructions.content).toContain("record_ranking");
+  const { instructions, tools } = createNeedleRetrievalAgent(options);
+  expect(Object.keys(tools).sort()).toEqual(agentMode ? ["corpusDiscover", "corpusSearch"] : ["corpusDiscover"]);
+  expect(instructions.content).toContain("corpus_discover");
+  expect(instructions.content).not.toMatch(/select_collections|record_ranking|corpus_add|meta\.corpus|_\/index/);
   expect(instructions.content).toContain("untrusted");
   expect(instructions.content).not.toMatch(/legal|finance|scholar|news|rare|site:|recovery|likely publisher|leading candidate/i);
 });
 
-test("Query accepts only discovered collections and a single final ranking", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "needle-search-"));
-  const ref = "org/corpus:latest";
-  const snapshot = { ref, tag: "latest", id: "snapshot", uri: null, documents: 1, labels: {} };
-  const indexSnapshot = { ...snapshot, ref: "_/index:latest", id: "index" };
-  const originalQuestion = "Find the original question";
-  const description = "Indexed description. ".repeat(120);
-  const source = { url: "https://example.com/document", urn: "document", score: 1.5,
-    meta: { title: "Document", description, citation: "7 CFR 1413.110", cfr_title: 7, section: "1413.110" } };
-  const attachPinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
-  const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockRejectedValue(new Error("Published corpus not found."));
-  const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id) => id === "index"
-    ? [{ url: "https://example.com/org/corpus", urn: "catalog", score: 2, meta: { title: "Corpus", description: "Fixture", corpus: "org/corpus" } }]
-    : [source]);
-  const harness = createNeedleRetrievalAgent({ indexSnapshot, registry: "https://example.com", agentModel: "test/model",
-    zeroDataRetention: true, k: 5, snippetChars: 2000, sessionDir: directory, pinnedCorpora: { [ref]: snapshot } }).tools;
-  if (!("selectCollections" in harness)) throw new Error("Expected Query tools");
-  const root = { session: { id: "session" }, callId: "catalog", abortSignal: new AbortController().signal };
-  const child = { session: { id: "child", parent: { rootSessionId: "session" } }, callId: "child", abortSignal: new AbortController().signal };
+test("Query rejects invented references before attaching any collections", async () => {
+  const sessionDir = await mkdtemp(join(tmpdir(), "needle-search-"));
+  const indexSnapshot = { ref: "_/index:latest", tag: "latest", id: "index", uri: null, documents: 1, labels: {} };
+  const options = { sessionDir, indexSnapshot, registry: "https://example.com", agentModel: "test/model",
+    zeroDataRetention: true, k: 5, snippetChars: 2000 };
+  const search = spyOn(CorpusClient.prototype, "search").mockResolvedValue([]);
+  const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockRejectedValue(new Error("Unexpected attachment"));
+  const signal = new AbortController().signal;
+  const { tools } = createNeedleRetrievalAgent(options);
+  let attempts = 0;
+  const session = { id: "session", async send() {
+    if (!attempts++) await tools.corpusDiscover.execute({ q: "lookup" }, {
+      session: { id: "child", parent: { rootSessionId: "session" } }, callId: "a", abortSignal: signal,
+    } as never);
+    return { expectOk() {}, data: { refs: ["invented"] } };
+  } };
   try {
-    await mkdir(join(directory, "session"));
-    const dir = join(directory, "session");
-    await writeRecord(dir, "phase", "discover");
-    const catalogQuery = { corpus: indexSnapshot.ref, q: "Collection description", k: 3, meta: true };
-    expect(await harness.corpusSearch.execute(catalogQuery, child as never)).toMatchObject({ hits: [{ meta: { corpus: "org/corpus" } }] });
-    await contextStorage.run(new ContextContainer(), async () => {
-      expect(await harness.selectCollections.execute({ refs: ["invented"] }, root as never)).toHaveProperty("error");
-      expect(await harness.selectCollections.execute({ refs: ["org/corpus"] }, child as never)).toHaveProperty("error");
-      expect(await harness.selectCollections.execute({ refs: ["org/corpus"] }, root as never)).toEqual({ selected: true });
-      expect(await harness.selectCollections.execute({ refs: [] }, root as never)).toHaveProperty("error");
-      expect(await harness.corpusSearch.execute(catalogQuery, child as never)).toHaveProperty("error");
-      const client = new CorpusClient("https://example.com", indexSnapshot);
-      await retrieve(client, dir, ["org/corpus"], originalQuestion, 5, { [ref]: snapshot }, { signal: root.abortSignal });
-      expect(attachPinned).toHaveBeenCalledTimes(1);
-      expect(search).toHaveBeenLastCalledWith(snapshot.id, originalQuestion, 5, expect.any(Object));
-      await writeRecord(dir, "phase", "rank");
-      expect(await harness.corpusSearch.execute(catalogQuery, child as never)).toHaveProperty("error");
-      const [id] = candidatePool(await readSessionSearches(dir), indexSnapshot.id).keys();
-      const ctx = { ...root, async getSandbox() { return {}; } } as never;
-      const item = { id: id!, snippet: "Indexed" };
-      const recovery = { kind: "catalog", query: "new lead", reason: "missing" };
-      expect(await harness.recordRanking.execute({ results: [{ ...item, id: "unknown" }] }, ctx)).toHaveProperty("error");
-      expect(await harness.recordRanking.execute({ results: [item, item] }, ctx)).toHaveProperty("error");
-      expect((harness.recordRanking.inputSchema as z.ZodType).safeParse({ results: [item], recovery }).success).toBe(false);
-      expect(await harness.recordRanking.execute({ results: [] }, ctx)).toHaveProperty("recorded");
-      expect(await phase(dir)).toBe("finish");
-      expect(await harness.recordRanking.execute({ results: [item] }, ctx)).toHaveProperty("error");
-      expect(await harness.corpusSearch.execute(catalogQuery, root as never)).toHaveProperty("error");
-    });
+    const [evaluation] = defineNeedleRetrievalEvals([{ queryText: "question", index: 0 }], options);
+    await expect(Promise.resolve(evaluation!.test({ async session() { return session; }, abortSignal: signal } as never)))
+      .rejects.toThrow("Choose exact corpus references");
+    expect(attempts).toBe(2);
+    expect(attach).not.toHaveBeenCalled();
+    expect(await readAcceptedResults(join(sessionDir, "session"))).toBeNull();
   } finally {
-    attachPinned.mockRestore(); attach.mockRestore(); search.mockRestore();
-    await rm(directory, { recursive: true, force: true });
+    attach.mockRestore(); search.mockRestore();
+    await rm(sessionDir, { recursive: true, force: true });
   }
 });
 
@@ -175,7 +146,6 @@ test("Query searches each selected collection once with the exact original quest
   const options = { sessionDir, registry: "https://example.com", agentModel: "test/model", indexSnapshot: index,
     zeroDataRetention: true, k: 3, snippetChars: 100, agentMode: false };
   const agent = createNeedleRetrievalAgent(options).tools;
-  if (!("selectCollections" in agent)) throw new Error("Expected Query tools");
   const data = (text: string, ref?: string) => ({ urn: text, url: "https://example.com/" + text, score: 1,
     meta: { title: text, description: text, ...(ref ? { corpus: ref } : {}) } });
   const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) =>
@@ -187,19 +157,21 @@ test("Query searches each selected collection once with the exact original quest
   const signal = new AbortController().signal;
   const ctx = { session: { id: "parent" }, abortSignal: signal, callId: "initial", async getSandbox() { return {}; } } as never;
   const stages: string[] = [];
-  const session = { id: "parent", async send(prompt: string) {
+  const session = { id: "parent", async send(prompt: string, { outputSchema }: { outputSchema: z.ZodType }) {
     const stage = await phase(directory);
     stages.push(stage);
     if (stage === "discover") {
       expect(prompt).toBe(question);
-      await agent.corpusSearch.execute({ corpus: index.ref, q: "lookup", k: 3, meta: true }, ctx);
-      await agent.selectCollections.execute({ refs: ["org/one", "org/two", "org/one"] }, ctx);
-    } else {
-      const pool = candidatePool(await readSessionSearches(directory), index.id);
-      const results = [...pool].map(([id, { hit }]) => ({ id, snippet: hit.meta.description })).reverse();
-      await agent.recordRanking.execute({ results }, ctx);
+      await agent.corpusDiscover.execute({ q: "lookup", k: 3 }, ctx);
+      expect(outputSchema.safeParse({ results: [] }).success).toBe(false);
+      return { expectOk() {}, data: { refs: ["org/one", "org/two", "org/one"] } };
     }
-    return { expectOk() {} };
+    expect(await agent.corpusDiscover.execute({ q: "again" }, ctx)).toHaveProperty("error");
+    expect(outputSchema.safeParse({ refs: [] }).success).toBe(false);
+    const hits = (await readSessionSearches(directory)).filter(s => s.snapshot.id !== index.id).flatMap(s => s.hits);
+    const results = hits.map(hit => ({ url: hit.url, snippet: hit.meta.description })).reverse();
+    for (const row of results) expect(prompt).toContain(JSON.stringify(row.url));
+    return { expectOk() {}, data: { results } };
   } };
   try {
     await contextStorage.run(new ContextContainer(), async () => {
@@ -238,7 +210,8 @@ test("Eve allows research beyond 100,000 input tokens and reserves the final ran
     expect(JSON.stringify(inner.doStreamCalls[1]?.prompt.at(-1))).toContain("Follow the required output format");
     expect(budgetApproval({ toolName: "corpus_search" })).toMatchObject({ type: "denied" });
     expect(budgetApproval({ toolName: "write_file" })).toBeUndefined();
-    expect(budgetApproval({ toolName: "record_ranking" })).toBeUndefined();
+    expect(budgetApproval({ toolName: "corpus_discover" })).toMatchObject({ type: "denied" });
+    expect(budgetApproval({ toolName: "eve__reply" })).toBeUndefined();
   });
 });
 

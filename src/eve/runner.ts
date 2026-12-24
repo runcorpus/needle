@@ -54,13 +54,6 @@ interface EveCaseDetailFile {
     data?: unknown;
     sessionId?: string;
     derived?: {
-      toolCalls?: Array<{
-        callId?: string;
-        name: string;
-        status: string;
-        input?: Record<string, unknown>;
-        output?: Record<string, unknown>;
-      }>;
       usage?: Partial<TokenUsage>;
     };
   };
@@ -173,9 +166,8 @@ export default harness.agent;
       write_file: "eve/tools/write_file",
       edit_file: "eve/tools/edit_file",
     };
-    const tools = agentMode
-      ? { corpus_search: "corpusSearch", record_ranking: "recordRanking" }
-      : { corpus_search: "corpusSearch", select_collections: "selectCollections", record_ranking: "recordRanking" };
+    const tools: Record<string, string> = { corpus_discover: "corpusDiscover" };
+    if (agentMode) tools.corpus_search = "corpusSearch";
     await Promise.all([
       ...Object.entries(tools).map(([name, tool]) => writeFile(
         join(toolsDir, name + ".ts"), `import { harness } from "../agent";\nexport default harness.tools.${tool};\n`,
@@ -202,7 +194,7 @@ export default defineSandbox(() => environment.open());
         `import { readFileSync } from "node:fs";
 import { defineNeedleRetrievalEvals } from ${module};
 const cases = JSON.parse(readFileSync(${JSON.stringify(casesFile)}, "utf8"));
-export default defineNeedleRetrievalEvals(cases, ${JSON.stringify({ sessionDir, indexSnapshot, registry, k, pinnedCorpora, agentMode })});
+export default defineNeedleRetrievalEvals(cases, ${JSON.stringify({ sessionDir, indexSnapshot, registry, k, snippetChars, pinnedCorpora, agentMode })});
 `,
       ),
       writeFile(
@@ -317,8 +309,7 @@ async function collectCase(params: NeedleEveRunParams, report: CaseReport, sessi
   const selected = ranked?.[0]?.snapshot ?? searches[0]?.snapshot;
   const searchedCorpora = [...new Set(searches.map(({ snapshot }) => snapshot.ref))];
   const failed = ranked === null || report.verdict !== "passed";
-  const validation = detail.derived?.toolCalls?.findLast((call) => call.name === "record_ranking")?.output?.error;
-  const eveError = typeof validation === "string" ? validation : report.error?.trim();
+  const eveError = report.error?.trim();
   const reasoning = failed
     ? (eveError ? `Eve retrieval failed: ${eveError}` : "Eve retrieval did not complete successfully.")
     : ranked?.length ? `Eve submitted ${ranked.length} ranked results after searching ${searchedCorpora.length} ${searchedCorpora.length === 1 ? "corpus" : "corpora"}.`
@@ -382,7 +373,7 @@ function isCheckpointResult(value: unknown): value is NeedleEveResult {
 
 export function caseCheckpointKey(params: NeedleEveRunParams, row: NeedleEveCase) {
   return `${params.suite}-${row.index}-${checkpointDigest([
-    params.agentMode ? "agent-search-v3" : "query-verbatim-v2", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
+    params.agentMode ? "agent-search-v4" : "query-verbatim-v3", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
     params.k, params.snippetChars, params.pinnedCorpora,
   ])}`;
 }

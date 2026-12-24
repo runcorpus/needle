@@ -55,7 +55,7 @@ test("reads Eve's bundled active span and isolates concurrent search traces", as
   expect(activeTraceContext()).toBeUndefined();
 });
 
-test("corpus search forwards the active tool span and cancellation to SocketClient", async () => {
+test("corpus discovery forwards the active tool span and cancellation to SocketClient", async () => {
   const root = await mkdtemp(join(tmpdir(), "needle-traces-"));
   const request = spyOn(SocketClient.prototype, "request").mockResolvedValue({ hits: [] });
   const signal = new AbortController().signal;
@@ -69,7 +69,7 @@ test("corpus search forwards the active tool span and cancellation to SocketClie
       k: 5, snippetChars: 2000, sessionDir: root,
     });
     await context.with(trace.setSpanContext(context.active(), { traceId, spanId, traceFlags: 1 }), () =>
-      harness.tools.corpusSearch.execute({ corpus: "_/index:latest", q: "regulations", k: 5 }, {
+      harness.tools.corpusDiscover.execute({ q: "regulations", k: 5 }, {
         session: { id: "question" }, callId: "search", abortSignal: signal,
       } as never),
     );

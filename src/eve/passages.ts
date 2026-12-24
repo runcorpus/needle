@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
-import type { SandboxSession } from "eve/sandbox";
+import { readFile } from "node:fs/promises";
 import type { SnippetSource } from "../lib/types";
 import { readRecords, writeRecord } from "./session-files";
 
@@ -16,7 +16,10 @@ function digest(content: string | Uint8Array) {
 }
 
 export async function recordFetchedFile(directory: string, filePath: string, url: string, content: string | Uint8Array, totalLines = 0) {
-  await writeRecord(join(directory, "fetched"), filePath, { path: filePath, url, totalLines, digest: digest(content) });
+  const hash = digest(content);
+  // Structured replies are checked after the tool sandbox has closed.
+  if (typeof content === "string") await writeRecord(join(directory, "passages"), hash, content);
+  await writeRecord(join(directory, "fetched"), filePath, { path: filePath, url, totalLines, digest: hash });
 }
 
 export async function recordExtractedFile(directory: string, sourcePath: string, filePath: string, bytes: Uint8Array, text: string, totalLines: number) {
@@ -25,12 +28,12 @@ export async function recordExtractedFile(directory: string, sourcePath: string,
 }
 
 async function* fetchedPages(
-  directory: string, sandbox: Pick<SandboxSession, "readBinaryFile">, url: string, signal: AbortSignal,
+  directory: string, url: string, signal: AbortSignal,
 ) {
   for (const file of await readRecords<FetchedFile>(join(directory, "fetched"))) {
     if (file.url !== url || !file.totalLines) continue;
-    const bytes = await sandbox.readBinaryFile({ path: file.path, signal });
-    if (bytes && digest(bytes) === file.digest) yield new TextDecoder().decode(bytes);
+    const text: string = JSON.parse(await readFile(join(directory, "passages", file.digest + ".json"), { encoding: "utf8", signal }));
+    if (digest(text) === file.digest) yield text;
   }
 }
 
@@ -43,10 +46,10 @@ function passageSource(text: string, snippet: string): SnippetSource | undefined
 }
 
 export async function findFetchedPassage(
-  directory: string, sandbox: Pick<SandboxSession, "readBinaryFile">,
+  directory: string,
   url: string, snippet: string, signal: AbortSignal,
 ): Promise<SnippetSource | undefined> {
-  for await (const text of fetchedPages(directory, sandbox, url, signal)) {
+  for await (const text of fetchedPages(directory, url, signal)) {
     const source = passageSource(text, snippet);
     if (source) return source;
   }

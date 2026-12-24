@@ -5,8 +5,7 @@ import { z } from "zod";
 import type { CorpusClient } from "../lib/corpus-cli";
 import type { CorpusSnapshotRef } from "../lib/types";
 import type { NeedleEveAgentOptions } from "./needle-retrieval";
-import { validateRanking } from "./results";
-import { phase, resolveCollection } from "./retrieval-flow";
+import { collections, phase, resolveCollection } from "./retrieval-flow";
 import { readSessionSearches, searchResponse, searchWithEvidence } from "./search-evidence";
 import { questionDirectory, readRecords, writeRecord } from "./session-files";
 import { activeTraceContext } from "./trace-context";
@@ -31,56 +30,53 @@ function sameRef(a: string, b: string) {
   return a === b || (!a.includes(":") && b === a + ":latest") || (!b.includes(":") && a === b + ":latest");
 }
 
-export function agentSearchTools(client: CorpusClient, options: NeedleEveAgentOptions) {
-  const { sessionDir, indexSnapshot: index, pinnedCorpora = {}, k, snippetChars } = options;
-  const ref = z.string().trim().min(1);
+const query = z.string().trim().min(1).max(1000);
+const depth = z.int().min(1).max(10);
+const exhausted = { error: "Search budget exhausted. Return results using existing evidence." };
+
+export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOptions) {
+  const { sessionDir, indexSnapshot: index, pinnedCorpora = {}, k, agentMode } = options;
+  const corpusDiscover = defineTool({
+    description: "Find Library collections by topic, publisher or source type. Returns collection references and descriptions.",
+    inputSchema: z.strictObject({ q: query, k: depth.optional() }),
+    async execute({ q, k = 10 }, ctx) {
+      const dir = questionDirectory(sessionDir, ctx.session);
+      if (await phase(dir) !== (agentMode ? "research" : "discover")) return { error: "Discovery has ended." };
+      const call = agentMode ? await reserveSearch(dir) : ctx.session.id + ":" + ctx.callId;
+      if (!call) return exhausted;
+      const hits = await searchWithEvidence(client, index, q, k, dir, String(call), {
+        signal: ctx.abortSignal, traceContext: activeTraceContext(),
+      });
+      return { collections: collections(hits, index) };
+    },
+  });
+  if (!agentMode) return { corpusDiscover };
+
   const corpusSearch = defineTool({
-    description: `Search ${index.ref} with meta:true to find collections. To search documents, set corpus to a returned meta.corpus reference. The collection attaches automatically. Document searches return at most ${k} hits.`,
-    inputSchema: z.strictObject({ corpus: ref, q: z.string().trim().min(1).max(1000), k: z.int().min(1).max(10), meta: z.boolean().optional() }),
-    async execute({ corpus, q, k: depth, meta }, ctx) {
+    description: `Search documents in a collection returned by corpus_discover. The first search attaches it automatically. Returns up to ${k} hits.`,
+    inputSchema: z.strictObject({ corpus: z.string().trim().min(1), q: query, k: depth, meta: z.boolean().optional() }),
+    async execute({ corpus, q, k: searchK, meta }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);
       if (await phase(dir) !== "research") return { error: "Research has ended." };
-      const catalog = sameRef(index.ref, corpus);
       const attachments = join(dir, "attachments");
-      let snapshot = catalog ? index : (await readRecords<CorpusSnapshotRef>(attachments))
+      let snapshot = (await readRecords<CorpusSnapshotRef>(attachments))
         .find(s => sameRef(s.ref, corpus) || s.ref.split(":")[0] === corpus);
       if (!snapshot) {
         const searches = await readSessionSearches(dir);
-        const discovered = searches.some(s => s.snapshot.id === index.id && s.hits.some(h =>
-          typeof h.meta.corpus === "string" && sameRef(h.meta.corpus, corpus)));
-        if (!discovered) return { error: "Choose a document collection from this question's catalog results." };
+        const discovered = searches.some(s => s.snapshot.id === index.id &&
+          collections(s.hits, index).some(entry => sameRef(entry.corpus, corpus)));
+        if (!discovered) return { error: "Choose a document collection returned by corpus_discover." };
       }
       const slot = await reserveSearch(dir);
-      if (!slot) return { error: "Search budget exhausted. Submit record_ranking with existing evidence." };
+      if (!slot) return exhausted;
       const request = { signal: ctx.abortSignal, traceContext: activeTraceContext() };
       if (!snapshot) {
         snapshot = await resolveCollection(client, corpus, pinnedCorpora, request);
         await writeRecord(attachments, snapshot.ref, snapshot);
       }
-      const hits = await searchWithEvidence(client, snapshot, q, catalog ? depth : Math.min(k, depth), dir, String(slot), request);
+      const hits = await searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), request);
       return searchResponse(hits, meta);
     },
   });
-
-  const recordRanking = defineTool({
-    description: "Submit the final ranking of distinct retrieved document URLs with verbatim snippets. Only the parent can submit.",
-    inputSchema: z.strictObject({ results: z.array(z.strictObject({ url: z.string(), snippet: z.string() })).max(k) }),
-    async execute({ results }, ctx) {
-      const dir = questionDirectory(sessionDir, ctx.session);
-      if (ctx.session.parent || await phase(dir) !== "research") return { error: "Only the parent can submit the final ranking during research." };
-      const searches = await readSessionSearches(dir);
-      if (!searches.some(s => s.snapshot.id === index.id)) return { error: "Search the Library catalog first." };
-      const evidence = searches.filter(s => s.snapshot.id !== index.id)
-        .flatMap(({ snapshot, hits }) => hits.map(hit => ({ snapshot, hit })));
-      const rows = results.map(({ url, snippet }) => ({
-        url, snippet, title: evidence.find(({ hit }) => hit.url === url)?.hit.meta.title ?? "",
-      }));
-      const result = await validateRanking(rows, evidence, dir, await ctx.getSandbox(), ctx.abortSignal, snippetChars);
-      if ("error" in result) return { error: result.error };
-      await writeRecord(dir, "research-decision", { ranked: result.ranked });
-      await writeRecord(dir, "phase", "finish");
-      return { recorded: true, warnings: result.warnings };
-    },
-  });
-  return { corpusSearch, recordRanking };
+  return { corpusDiscover, corpusSearch };
 }

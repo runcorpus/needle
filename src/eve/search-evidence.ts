@@ -10,6 +10,7 @@ export interface SearchEvidence {
   query: string;
   hits: CorpusSearchHit[];
   searchMs: number;
+  traceContext?: RequestOptions["traceContext"];
 }
 
 export function sessionPath(root: string, sessionId: string) {
@@ -54,7 +55,7 @@ export async function searchWithEvidence(
   const path = searchDirectory(directory);
   await mkdir(path, { recursive: true });
   const pending = join(path, `${randomUUID()}.tmp`);
-  await writeFile(pending, JSON.stringify({ snapshot, query, hits, searchMs }));
+  await writeFile(pending, JSON.stringify({ snapshot, query, hits, searchMs, traceContext: options?.traceContext }));
   await rename(pending, join(path, `${encodeURIComponent(callId)}.json`));
   return hits;
 }
