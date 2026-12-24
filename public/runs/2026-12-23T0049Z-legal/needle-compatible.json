@@ -2,7 +2,7 @@
   "harness": "needle-compatible",
   "retrievalFile": "needle-compatible.retrieval.jsonl",
   "status": "completed",
-  "executedAt": "2026-12-23T19:59:26.114Z",
+  "executedAt": "2026-12-24T05:49:49.660Z",
   "method": "Eve ranks URLs retrieved with the verbatim NEEDLE query with NEEDLE's top-5 legal evidence scoring.",
   "k": 5,
   "snippetChars": 2000,
@@ -137,25 +137,6 @@
         "source.profile": "europepmc-jats-v4",
         "source.sha256": "e786369210deff5d3d0f43cdabafe6c17e182e531a38f4093cb78eaf6f1506e3",
         "website": "https://europepmc.org/"
-      }
-    },
-    "ror/organizations:latest": {
-      "ref": "ror/organizations:latest",
-      "tag": "latest",
-      "id": "0f45f431479fa3d2404aa1785c9bf987b36599b77585d9ada2790dd14c646e3a",
-      "uri": "https://library.runcorpus.com/v1/ror/organizations/manifests/0f45f431479fa3d2404aa1785c9bf987b36599b77585d9ada2790dd14c646e3a",
-      "documents": null,
-      "labels": {
-        "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
-        "name": "ROR Organizations",
-        "source.checksum": "md5:1cbe52036e1c87792a16935adf1daf88",
-        "source.complete": "true",
-        "source.cursor": "153858",
-        "source.mapping": "ccabd5c51dfc5eed93d4068e2a4efa8b9180e4b30749cba1084b27af44dd50ae",
-        "source.sha256": "7811484f69ecc2db94d1ecf2f74a7a6e82d0103722295c36094cda9c996392e8",
-        "source.snapshot": "2026-12-14",
-        "source.version": "v2.17",
-        "source.zenodo": "25205091"
       }
     },
     "usagov/pubmed:latest": {
@@ -1146,14 +1127,14 @@
       "displayName": "Corpus (Query)",
       "isCorpus": true,
       "isUltimate": false,
-      "recallAtK": 0.5512820512820513,
-      "mrrAtK": 0.5384615384615384,
-      "pctOfUltimate": 0.5512820512820513,
-      "hits": 43,
-      "scored": 78,
+      "recallAtK": 0.55,
+      "mrrAtK": 0.5291666666666667,
+      "pctOfUltimate": 0.55,
+      "hits": 44,
+      "scored": 80,
       "total": 80,
       "serviceErrors": 0,
-      "accountErrors": 2,
+      "accountErrors": 0,
       "judgeUpgrades": 0,
       "testedAt": "2026-12-23T19:38:35.069Z",
       "byBucket": {
@@ -1165,16 +1146,16 @@
           "total": 40
         },
         "code": {
-          "recall": 0.47368421052631576,
-          "mrr": 0.4473684210526316,
-          "hits": 18,
-          "scored": 38,
+          "recall": 0.475,
+          "mrr": 0.4333333333333333,
+          "hits": 19,
+          "scored": 40,
           "total": 40
         }
       },
-      "discoveryHits": 68,
+      "discoveryHits": 70,
       "discoveryTotal": 80,
-      "inCorpusRecallAtK": 0.6323529411764706
+      "inCorpusRecallAtK": 0.6285714285714286
     },
     {
       "engine": "ceramic",
@@ -21840,12 +21821,11 @@
       "queryId": "355731a28a07a25b_2026-12-22T21",
       "index": 58,
       "discovery": {
-        "status": "error",
+        "status": "found",
         "mode": "eve",
         "model": "deepseek/deepseek-v4.1-flash",
+        "firstRanking": [],
         "indexQueries": [
-          "accreditation assessment laboratory",
-          "laboratory accreditation onsite assessment LAAF",
           "LAAF laboratory within the previous 2 years onsite assessment"
         ],
         "indexHits": [
@@ -21910,43 +21890,51 @@
             "score": 0.06902721481844482
           }
         ],
-        "selectedCorpus": "ror/organizations",
+        "selectedCorpus": "usagov/pubmed",
         "searchedCorpora": [
-          "ror/organizations:latest",
-          "gdelt/news:today",
-          "usagov/pubmed:latest"
+          "usagov/pubmed:latest",
+          "europepmc/articles:latest",
+          "wikimedia/enwiki:latest"
         ],
         "searchQueries": [
           {
-            "corpus": "ror/organizations:latest",
-            "query": "LAAF laboratory within the previous 2 years onsite assessment"
-          },
-          {
-            "corpus": "gdelt/news:today",
-            "query": "LAAF laboratory within the previous 2 years onsite assessment"
-          },
-          {
             "corpus": "usagov/pubmed:latest",
+            "query": "LAAF laboratory within the previous 2 years onsite assessment"
+          },
+          {
+            "corpus": "europepmc/articles:latest",
+            "query": "LAAF laboratory within the previous 2 years onsite assessment"
+          },
+          {
+            "corpus": "wikimedia/enwiki:latest",
             "query": "LAAF laboratory within the previous 2 years onsite assessment"
           }
         ],
-        "resolvedTag": "ror/organizations:latest",
-        "resolvedSnapshotId": "0f45f431479fa3d2404aa1785c9bf987b36599b77585d9ada2790dd14c646e3a",
-        "reasoning": "Eve retrieval failed: corpusd returned 403: {\"error\":{\"type\":\"registry_auth\",\"message\":\"remote storage: V1 registry authentication failed\"}}",
+        "resolvedTag": "usagov/pubmed:latest",
+        "resolvedSnapshotId": "27a73eb9bcb72dcc7b0f25cb64ec75aa95082a2150ff09fb975d11f59cbab280",
+        "reasoning": "Eve returned no relevant URLs.",
         "usage": {
-          "inputTokens": 27984,
-          "outputTokens": 5217,
-          "totalTokens": 33201,
-          "cacheReadTokens": 26624,
-          "costUsd": 0.0034140719999999998
+          "inputTokens": 71374,
+          "outputTokens": 8602,
+          "totalTokens": 79976,
+          "cacheReadTokens": 65152,
+          "costUsd": 0.006289956000000001
         }
       },
       "corpusNeedle": {
         "engine": "corpus",
         "hitRank": null,
         "detRank": null,
-        "searchError": "Eve retrieval failed: corpusd returned 403: {\"error\":{\"type\":\"registry_auth\",\"message\":\"remote storage: V1 registry authentication failed\"}}",
-        "queriedAt": "2026-12-23T19:59:56.549Z",
+        "searchError": null,
+        "queriedAt": "2026-12-24T05:50:37.747Z",
+        "timing": {
+          "agentMs": 121798.598293,
+          "searchMs": [
+            10958.425408999996,
+            27292.570938000004,
+            12189.252943
+          ]
+        },
         "results": []
       },
       "providersNeedle": {
@@ -28645,9 +28633,36 @@
       "queryId": "0e00fc27508c1bee_2026-12-22T21",
       "index": 78,
       "discovery": {
-        "status": "error",
+        "status": "found",
         "mode": "eve",
         "model": "deepseek/deepseek-v4.1-flash",
+        "firstRanking": [
+          {
+            "url": "https://www.courtlistener.com/opinion/350966/sol-tabor-v-joint-board-for-the-enrollment-of-actuaries/",
+            "title": "Sol Tabor v. Joint Board for the Enrollment of Actuaries",
+            "snippet": "Opinion type: majority BAZELON, Chief Judge: This appeal involves regulations promulgated by the Joint Board for Enrollment of Actuaries (Board) that implement section 3042 of the Employment Retirement Income Security Act of 1974 (ERISA), 29 U.S. C.A. §"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-40/section-1068.650",
+            "title": "Procedures for informal hearings.",
+            "snippet": "(a) The following provisions apply for arranging the hearing: (1) After granting your request for an informal hearing, we will designate a Presiding Officer for the hearing. (2) The Presiding Officer will select the time and place for the hearing. The"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/section-5.81",
+            "title": "The hearing record.",
+            "snippet": "In formal hearings, the agency shall comply with the APA and shall include in the record of the hearing the testimony, exhibits, papers, and requests that are filed by parties to the hearing, in addition to the ALJ's or hearing officer's decision or the"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-28/section-814.9",
+            "title": "Procedures for hearing and final decisions.",
+            "snippet": "(a) Form of hearings—(1) General. After the employee requests a hearing, the hearing official shall notify the employee of the form of the hearing. If the hearing will be oral, the notice shall set forth the date, time, and location of the hearing. If the"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-42/section-423.890",
+            "title": "Appeals.",
+            "snippet": "(a) Informal written reconsideration—(1) Initial determinations. A sponsor is entitled to an informal written reconsideration of an adverse initial determination. An initial determination is a determination regarding the following: (i) The amount of the"
+          }
+        ],
         "indexQueries": [
           "informal hearing record contemporaneous findings agency decision"
         ],
@@ -28689,33 +28704,45 @@
             "score": 1.2917001576552394
           }
         ],
-        "selectedCorpus": "usagov/ecfr",
+        "selectedCorpus": "freelawproject/courtlistener-opinions",
         "searchedCorpora": [
-          "usagov/ecfr:latest"
+          "usagov/ecfr:latest",
+          "freelawproject/courtlistener-opinions:latest"
         ],
         "searchQueries": [
           {
             "corpus": "usagov/ecfr:latest",
             "query": "informal hearing record contemporaneous findings agency decision"
+          },
+          {
+            "corpus": "freelawproject/courtlistener-opinions:latest",
+            "query": "informal hearing record contemporaneous findings agency decision"
           }
         ],
-        "resolvedTag": "usagov/ecfr:latest",
-        "resolvedSnapshotId": "6630fa6c45c650f2b8d59e4b988180dd0660f099e2869c07290d2d883c2c59c7",
-        "reasoning": "Eve retrieval failed: corpusd returned 403: {\"error\":{\"type\":\"registry_auth\",\"message\":\"remote storage: V1 registry authentication failed\"}}",
+        "resolvedTag": "freelawproject/courtlistener-opinions:latest",
+        "resolvedSnapshotId": "131a827bd89078298a9b48cc72a58219f2a691623b9a24854fd26578acefbaf0",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
         "usage": {
-          "inputTokens": 10457,
-          "outputTokens": 414,
-          "totalTokens": 10871,
-          "cacheReadTokens": 9600,
-          "costUsd": 0.00040574999999999997
+          "inputTokens": 68434,
+          "outputTokens": 8287,
+          "totalTokens": 76721,
+          "cacheReadTokens": 64128,
+          "costUsd": 0.0058104839999999994
         }
       },
       "corpusNeedle": {
         "engine": "corpus",
-        "hitRank": null,
-        "detRank": null,
-        "searchError": "Eve retrieval failed: corpusd returned 403: {\"error\":{\"type\":\"registry_auth\",\"message\":\"remote storage: V1 registry authentication failed\"}}",
-        "queriedAt": "2026-12-23T20:01:09.690Z",
+        "hitRank": 3,
+        "detRank": 3,
+        "searchError": null,
+        "queriedAt": "2026-12-24T05:50:37.748Z",
+        "timing": {
+          "agentMs": 93266.038027,
+          "searchMs": [
+            4.452411000000211,
+            1171.9044570000005
+          ]
+        },
         "results": []
       },
       "providersNeedle": {
