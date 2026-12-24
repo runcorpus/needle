@@ -2,7 +2,7 @@
   "harness": "agent",
   "retrievalFile": "agent.retrieval.jsonl",
   "status": "completed",
-  "executedAt": "2026-12-24T05:52:43.841Z",
+  "executedAt": "2026-12-24T06:55:14.038Z",
   "method": "Eve ranks URLs retrieved with agent-selected queries with NEEDLE's top-5 legal evidence scoring.",
   "k": 5,
   "snippetChars": 2000,
@@ -118,44 +118,6 @@
         "source.updated_through": "2026-12-01T17:03:00Z",
         "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
         "website": "https://en.wikipedia.org/"
-      }
-    },
-    "europepmc/articles:latest": {
-      "ref": "europepmc/articles:latest",
-      "tag": "latest",
-      "id": "45db7f4f88ba1ec3d71db06f398e120dc87816758a5cfa9ebcbc989ea203eb7b",
-      "uri": "https://library.runcorpus.com/v1/europepmc/articles/manifests/45db7f4f88ba1ec3d71db06f398e120dc87816758a5cfa9ebcbc989ea203eb7b",
-      "documents": null,
-      "labels": {
-        "attribution": "Europe PMC",
-        "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
-        "name": "Europe PMC Articles",
-        "source.archive": "1321",
-        "source.article": "0",
-        "source.complete": "true",
-        "source.offset": "8145862",
-        "source.profile": "europepmc-jats-v4",
-        "source.sha256": "e786369210deff5d3d0f43cdabafe6c17e182e531a38f4093cb78eaf6f1506e3",
-        "website": "https://europepmc.org/"
-      }
-    },
-    "usagov/pubmed:latest": {
-      "ref": "usagov/pubmed:latest",
-      "tag": "latest",
-      "id": "27a73eb9bcb72dcc7b0f25cb64ec75aa95082a2150ff09fb975d11f59cbab280",
-      "uri": "https://library.runcorpus.com/v1/usagov/pubmed/manifests/27a73eb9bcb72dcc7b0f25cb64ec75aa95082a2150ff09fb975d11f59cbab280",
-      "documents": null,
-      "labels": {
-        "attribution": "U.S. National Library of Medicine, PubMed",
-        "description": "Find biomedical literature by title or abstract and open the source citation.",
-        "name": "PubMed",
-        "source.complete": "true",
-        "source.events": "48353694",
-        "source.file": "pubmed-books-20261124T172337Z-0201.xml.gz",
-        "source.profile": "pubmed-article-and-book-v2",
-        "source.record": "0",
-        "source.sha256": "c76d3f6f718876746317f963c952993370b5752bb865a25c32ad462b2d81a1d9",
-        "website": "https://pubmed.ncbi.nlm.nih.gov/"
       }
     }
   },
@@ -1037,7 +999,7 @@
       "hits": 50,
       "scored": 80,
       "total": 80,
-      "serviceErrors": 1,
+      "serviceErrors": 0,
       "accountErrors": 0,
       "judgeUpgrades": 0,
       "testedAt": "2026-12-24T05:53:06.322Z",
@@ -1057,9 +1019,9 @@
           "total": 40
         }
       },
-      "discoveryHits": 74,
+      "discoveryHits": 75,
       "discoveryTotal": 80,
-      "inCorpusRecallAtK": 0.6756756756756757
+      "inCorpusRecallAtK": 0.6666666666666666
     },
     {
       "engine": "google",
@@ -25951,36 +25913,36 @@
       "queryId": "72846e7f6c25e80e_2026-12-22T21",
       "index": 69,
       "discovery": {
-        "status": "error",
+        "status": "found",
         "mode": "eve",
         "model": "deepseek/deepseek-v4.1-flash",
         "projectScope": "legal",
         "indexQueries": [
           "2-(dimethylamino)ethyl ester polymer \"inhalation exposure\"",
           "dimethylaminoethyl ester polymer inhalation exposure",
-          "dimethylaminoethyl",
-          "chemical safety inhalation exposure polymer",
-          "toxicity chemical exposure",
-          "PubMed biomedical literature"
+          "inhalation exposure polymer",
+          "\"inhalation exposure\"",
+          "chemical safety occupational exposure inhalation",
+          "news"
         ],
         "indexHits": [
           {
-            "corpus": "usagov/pubmed",
-            "title": "PubMed",
-            "description": "Find biomedical literature by title or abstract and open the source citation.",
-            "score": 9.172172631131168
-          },
-          {
-            "corpus": "europepmc/articles",
-            "title": "Europe PMC Articles",
-            "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
-            "score": 4.3846098899371615
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Search recent news articles across major outlets by headline, summary, author, topic, and publisher.",
+            "score": 2.822604048209597
           },
           {
             "corpus": "gdelt/news",
             "title": "GDELT News",
             "description": "Search recent global web news articles from GDELT 2.0 GKG by headline, people, organizations, locations, themes, and publisher.",
-            "score": 2.6902182714529705
+            "score": 2.7628031149848176
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "Search curated daily world event summaries and cited news sources from English Wikipedia's Portal:Current events.",
+            "score": 2.4159577022810956
           },
           {
             "corpus": "gleif/lei",
@@ -25991,8 +25953,7 @@
         ],
         "selectedCorpus": "gdelt/news",
         "searchedCorpora": [
-          "gdelt/news:today",
-          "europepmc/articles:latest"
+          "gdelt/news:today"
         ],
         "searchQueries": [
           {
@@ -26000,27 +25961,34 @@
             "query": "\"2-(dimethylamino)ethyl\" polymer \"inhalation exposure\""
           },
           {
-            "corpus": "europepmc/articles:latest",
-            "query": "\"2-(dimethylamino)ethyl\" polymer \"inhalation exposure\""
+            "corpus": "gdelt/news:today",
+            "query": "\"dimethylaminoethyl\" polymer inhalation"
           }
         ],
         "resolvedTag": "gdelt/news:today",
         "resolvedSnapshotId": "0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
-        "reasoning": "Eve retrieval failed: The operation was aborted due to timeout",
+        "reasoning": "Eve returned no relevant URLs.",
         "usage": {
-          "inputTokens": 200502,
-          "outputTokens": 8779,
-          "totalTokens": 209281,
-          "cacheReadTokens": 188416,
-          "costUsd": 0.007645548
+          "inputTokens": 95601,
+          "outputTokens": 4585,
+          "totalTokens": 100186,
+          "cacheReadTokens": 88320,
+          "costUsd": 0.00410811
         }
       },
       "corpusNeedle": {
         "engine": "corpus-agent",
         "hitRank": null,
         "detRank": null,
-        "searchError": "Eve retrieval failed: The operation was aborted due to timeout",
-        "queriedAt": "2026-12-24T06:03:50.866Z",
+        "searchError": null,
+        "queriedAt": "2026-12-24T06:55:23.528Z",
+        "timing": {
+          "agentMs": 46823.551098,
+          "searchMs": [
+            2.613476000000446,
+            1.969333999999435
+          ]
+        },
         "results": []
       },
       "providersNeedle": {
