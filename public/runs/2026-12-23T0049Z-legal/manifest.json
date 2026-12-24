@@ -4,7 +4,7 @@
   "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-23T0049Z",
   "upstreamCodeUrl": "https://github.com/keenableai/needle",
   "upstreamRunDate": "2026-12-23T00:49:00Z",
-  "corpusRunDate": "2026-12-24T06:55:03.464Z",
+  "corpusRunDate": "2026-12-24T10:48:29.607Z",
   "vertical": "legal",
   "slice": null,
   "queryCount": 80,
@@ -17,8 +17,8 @@
     "indexSnapshot": {
       "ref": "_/index:latest",
       "tag": "latest",
-      "id": "a459a8856cc7bd2c0b46e963e45b6bf812ca7cdbf4627a1d0ec3a04cfa54d95a",
-      "uri": "https://library.runcorpus.com/v1/_/index/manifests/a459a8856cc7bd2c0b46e963e45b6bf812ca7cdbf4627a1d0ec3a04cfa54d95a",
+      "id": "12c7c2876420d72847f8a5792ef40580ace79c924be3a8ec50f1b8e2c8838ac7",
+      "uri": "https://library.runcorpus.com/v1/_/index/manifests/12c7c2876420d72847f8a5792ef40580ace79c924be3a8ec50f1b8e2c8838ac7",
       "documents": null,
       "labels": {
         "description": "Find a published corpus by name or topic so you can add it and search it locally.",
@@ -48,8 +48,8 @@
       "wikimedia/enwiki:latest": {
         "ref": "wikimedia/enwiki:latest",
         "tag": "latest",
-        "id": "45b39fa85c6f5ea58b56e686dc820e4022cb952ff2bb1b752b8353190327e706",
-        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/45b39fa85c6f5ea58b56e686dc820e4022cb952ff2bb1b752b8353190327e706",
+        "id": "3a62b6a12756f680519f075bbef3fc359d2462cd4255e42a889c381931481c9b",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/3a62b6a12756f680519f075bbef3fc359d2462cd4255e42a889c381931481c9b",
         "documents": null,
         "labels": {
           "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
@@ -63,7 +63,7 @@
           "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
           "source.parser": "enwiki/4",
           "source.snapshot": "2026-12-01",
-          "source.updated_through": "2026-12-01T17:03:00Z",
+          "source.updated_through": "2026-12-05T08:03:00Z",
           "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
           "website": "https://en.wikipedia.org/"
         }
@@ -71,33 +71,50 @@
       "_/news:latest": {
         "ref": "_/news:latest",
         "tag": "latest",
-        "id": "d0c742e06bbdce3fb9a9398a4a2b9fa24acd687c7fd6bd98af43c1d1f878e2f2",
-        "uri": "https://library.runcorpus.com/v1/_/news/manifests/d0c742e06bbdce3fb9a9398a4a2b9fa24acd687c7fd6bd98af43c1d1f878e2f2",
+        "id": "6803f7d4b6da6bf3365e59330a82e7b5efea7754e445492480409d9265469348",
+        "uri": "https://library.runcorpus.com/v1/_/news/manifests/6803f7d4b6da6bf3365e59330a82e7b5efea7754e445492480409d9265469348",
         "documents": null,
         "labels": {
           "description": "Search recent news articles across major outlets by headline, summary, author, topic, and publisher.",
           "language": "en",
           "name": "News",
-          "source.as_of": "2026-12-23T10:41:48.617Z",
-          "source.commit": "4af26bf08ad11004a19698061d63d73b9e669174",
-          "source.urls_sha256": "90d7c29105090e2e863e9811fac45529a3093da15b8c57a33e287aaed9721d26",
+          "source.as_of": "2026-12-24T08:43:23.926Z",
+          "source.commit": "5caf8495df12282ec2d102c77422944d919133ee",
+          "source.urls_sha256": "4eb75628b9660397fc116907a6b5f85c4e2460274d7520031b5521fafbdb94e3",
           "window": "7d"
         }
       },
-      "gdelt/news:today": {
-        "ref": "gdelt/news:today",
-        "tag": "today",
-        "id": "0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
-        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/0b0f2f39dc00841d4864830e8aef6638ddd7168a3965b5002658d02d6f66806e",
+      "wikimedia/current-events:latest": {
+        "ref": "wikimedia/current-events:latest",
+        "tag": "latest",
+        "id": "cfbf2610a94c66f19ce2cda8a5b1184bbb4000a4108aa3040bd3f9ac6205fbd5",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/current-events/manifests/cfbf2610a94c66f19ce2cda8a5b1184bbb4000a4108aa3040bd3f9ac6205fbd5",
+        "documents": null,
+        "labels": {
+          "description": "Search curated daily world event summaries and cited news sources from English Wikipedia's Portal:Current events.",
+          "language": "en",
+          "name": "Wikimedia Current Events",
+          "source.archive": "50e178d68bd7064a517bc25c1937492298dfa8f690894e559ed761c62d1bc6b6",
+          "source.cursor": "",
+          "source.metadata": "1",
+          "source.pending": ""
+        }
+      },
+      "gdelt/news:latest": {
+        "ref": "gdelt/news:latest",
+        "tag": "latest",
+        "id": "0f40693688d2b9a6ba213d829160884b8497a34d7af04eb63a793aaad11e9335",
+        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/0f40693688d2b9a6ba213d829160884b8497a34d7af04eb63a793aaad11e9335",
         "documents": null,
         "labels": {
           "description": "Search recent global web news articles from GDELT 2.0 GKG by headline, people, organizations, locations, themes, and publisher.",
           "language": "en",
           "name": "GDELT News",
-          "source.cursor": "20261221171500",
+          "source.cursor": "20261224101500",
+          "source.parser": "2",
           "source.pending": "",
           "source.pending_sha256": "",
-          "source.sha256": "340182e22ec4e56e69469c380035d6116c62dd6f9d788f6e7fdb64b2b487bfcb",
+          "source.sha256": "39a427ebb9c792d091ce270fb0916b7b3118e7f64553e5dfb8aad261c8274532",
           "window": "24h"
         }
       },
@@ -124,23 +141,24 @@
           "website": "https://www.ecfr.gov/"
         }
       },
-      "europepmc/articles:latest": {
-        "ref": "europepmc/articles:latest",
+      "arxiv/papers:latest": {
+        "ref": "arxiv/papers:latest",
         "tag": "latest",
-        "id": "45db7f4f88ba1ec3d71db06f398e120dc87816758a5cfa9ebcbc989ea203eb7b",
-        "uri": "https://library.runcorpus.com/v1/europepmc/articles/manifests/45db7f4f88ba1ec3d71db06f398e120dc87816758a5cfa9ebcbc989ea203eb7b",
+        "id": "125e3b6a8fa664aba6fb63669a61115b4486112390ea7682c69968af901b953d",
+        "uri": "https://library.runcorpus.com/v1/arxiv/papers/manifests/125e3b6a8fa664aba6fb63669a61115b4486112390ea7682c69968af901b953d",
         "documents": null,
         "labels": {
-          "attribution": "Europe PMC",
-          "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
-          "name": "Europe PMC Articles",
-          "source.archive": "1321",
-          "source.article": "0",
+          "description": "Find arXiv research papers by title or terms in the paper, then follow results to the source.",
+          "name": "arXiv Papers",
           "source.complete": "true",
-          "source.offset": "8145862",
-          "source.profile": "europepmc-jats-v4",
-          "source.sha256": "e786369210deff5d3d0f43cdabafe6c17e182e531a38f4093cb78eaf6f1506e3",
-          "website": "https://europepmc.org/"
+          "source.oai_through": "2026-12-21",
+          "source.offset": "3257308",
+          "source.paper": "0",
+          "source.partition": "347",
+          "source.profile": "arxiv-parquet-partitions",
+          "source.sha256": "c0433265c984f368550a33747993ee145bb25ac0755be49d3325bf32f4e73fb1",
+          "source.url": "https://huggingface.co/datasets/t14n/arxiv-complete-with-pdf-text/tree/953179ab022061df191982102ba247e8e285e0c5",
+          "website": "https://arxiv.org/"
         }
       },
       "usagov/pubmed:latest": {
@@ -161,13 +179,34 @@
           "source.sha256": "c76d3f6f718876746317f963c952993370b5752bb865a25c32ad462b2d81a1d9",
           "website": "https://pubmed.ncbi.nlm.nih.gov/"
         }
+      },
+      "peopledatalabs/companies:latest": {
+        "ref": "peopledatalabs/companies:latest",
+        "tag": "latest",
+        "id": "64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
+        "uri": "https://library.runcorpus.com/v1/peopledatalabs/companies/manifests/64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
+        "documents": null,
+        "labels": {
+          "attribution": "People Data Labs, Free Company Dataset",
+          "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+          "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
+          "name": "People Data Labs Companies",
+          "source": "People Data Labs Free Company Dataset. Snapshot: 2026-12-15. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04.",
+          "source.complete": "true",
+          "source.cursor": "37078159",
+          "source.profile": "pdl-companies/2",
+          "source.sha256": "f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04",
+          "source.snapshot": "2026-12-15",
+          "source.updated_at": "2026-12-15T23:05:52.000Z",
+          "website": "https://www.peopledatalabs.com/data-lab/dataset/company-dataset"
+        }
       }
     }
   },
   "harnesses": {
     "needle-compatible": {
       "status": "completed",
-      "executedAt": "2026-12-24T06:55:03.465Z",
+      "executedAt": "2026-12-24T10:48:29.608Z",
       "discoveryMode": "eve",
       "discoveryModel": "deepseek/deepseek-v4.1-flash",
       "primaryMetric": "Recall@5",
@@ -177,7 +216,7 @@
     },
     "agent": {
       "status": "completed",
-      "executedAt": "2026-12-24T06:55:14.038Z",
+      "executedAt": "2026-12-24T11:14:36.356Z",
       "discoveryMode": "eve",
       "discoveryModel": "deepseek/deepseek-v4.1-flash",
       "primaryMetric": "Recall@5",
