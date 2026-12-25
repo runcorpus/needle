@@ -23,7 +23,8 @@ guide development priorities.
 ### How Corpus searches
 
 Both modes start with the original question and the Library catalog attached in an
-isolated Eve session. Neither receives the suite label or a suggested search strategy.
+isolated Eve session. Neither receives the suite label. Only Agent receives general
+guidance on finding collections, searching documents and ranking evidence.
 
 Both modes use `corpus_discover` to find collections. It returns collection references,
 titles and descriptions. Only document searches produce URLs eligible for ranking.
@@ -35,12 +36,19 @@ in a second turn.
 
 **Corpus (Agent)** passes a discovered reference to `corpus_search` to search documents
 with its own query. The first search attaches the collection automatically. Later
-searches reuse its snapshot. The eight searches per question include catalog lookups,
+searches reuse its snapshot. The ten searches per question include catalog lookups,
 document searches and delegated searches. An empty result counts.
 
 In both modes, the parent returns ranked URLs and snippets as structured output.
-The controller checks them against the question’s retrieved evidence. The artifact
-records the catalog queries, document queries and snapshots.
+The controller accepts only distinct URLs retrieved for that question. Query snippets
+must be verbatim. Agent can write a snippet from the same document's title, description,
+metadata and fetched text during ranking. Generated snippets carry `snippetSource.type`
+of `agent` in the evidence. Exact fetched passages retain their line references.
+The controller checks lexical overlap and numbers before accepting generated text.
+These checks cannot verify every claim. If a generated snippet fails validation,
+Agent can retry the rejected snippets once with the ranking fixed and Corpus
+searches closed. The indexed description is the fallback for an unsuccessful repair. The artifact records the catalog queries,
+document queries and snapshots.
 
 Both modes limit each document search and final ranking to the published depth.
 Eve can use `web_fetch` only on retrieved document URLs. Earlier runs may include

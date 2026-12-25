@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { capSnippet } from "../lib/needle-scorer";
 import type { CorpusSearchHit, CorpusSnapshotRef } from "../lib/types";
-import { findFetchedPassage } from "./passages";
+import { findSnippetSource } from "./passages";
 
 export interface RankedResult {
   hit: CorpusSearchHit;
@@ -24,12 +24,13 @@ export async function readAcceptedResults(directory: string): Promise<RankedResu
 export async function validateRanking(
   rows: { url: string; snippet: string }[],
   candidates: RankedResult[], directory: string,
-  signal: AbortSignal, snippetChars: number,
+  signal: AbortSignal, snippetChars: number, agentMode = false,
 ) {
   const submitted = new Set<string>();
   const ranked: RankedResult[] = [];
   const errors: string[] = [];
   const warnings: string[] = [];
+  const rejected: number[] = [];
   for (const [index, { url, snippet: requestedSnippet }] of rows.entries()) {
     const label = `Result ${index + 1}`;
     if (submitted.has(url)) {
@@ -45,10 +46,13 @@ export async function validateRanking(
     const cappedSnippet = capSnippet(requestedSnippet, snippetChars);
     if (cappedSnippet !== requestedSnippet) warnings.push(`${label} snippet was capped to ${snippetChars} characters.`);
     const original = byUrl.find(({ hit }) => (hit.meta.description ?? "").includes(cappedSnippet));
-    const source = original ? undefined : await findFetchedPassage(directory, url, cappedSnippet, signal);
     const { snapshot, hit } = original ?? byUrl[0]!;
+    const source = original ? undefined : await findSnippetSource(
+      directory, url, cappedSnippet, signal, agentMode ? hit.meta : undefined,
+    );
     const snippet = original || source ? cappedSnippet : capSnippet(hit.meta.description ?? "", snippetChars);
     if (!original && !source) {
+      rejected.push(index);
       warnings.push(`${label} snippet could not be verified and was replaced with ${snippet ? "the indexed description" : "an empty string"}.`);
     }
     ranked.push({
@@ -57,5 +61,5 @@ export async function validateRanking(
     });
   }
   if (errors.length) return { error: errors.join("\n") };
-  return { ranked, warnings };
+  return { ranked, warnings, rejected };
 }

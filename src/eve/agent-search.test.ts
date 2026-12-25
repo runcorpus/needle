@@ -65,7 +65,7 @@ test("Agent searches discovered collections directly and shares attachments with
       await writeRecord(join(sessionDir, "unrelated"), "phase", "research");
       expect(await tools.corpusSearch.execute(doc, context("unrelated"))).toHaveProperty("error");
       const item = (name: string) => ({ url: hit(name).url, snippet: "Evidence." });
-      const results = [item("other"), item("pinned")];
+      const results = [{ ...item("other"), snippet: "Other evidence." }, item("pinned")];
       expect(outputSchema.safeParse({ results, recovery: {} }).success).toBe(false);
       expect(outputSchema.safeParse({ results: [...results, item("more")] }).success).toBe(false);
       return { expectOk() {}, data: { results } };
@@ -80,7 +80,9 @@ test("Agent searches discovered collections directly and shares attachments with
       ["index", catalog.q, 10], ["pinned", question, 2], ["pinned", "tank tightness", 2], ["other", "testing", 2],
       ["other", "second search", 2],
     ]);
-    expect((await readAcceptedResults(dir))?.map(r => r.snapshot.id)).toEqual(["other", "pinned"]);
+    const accepted = await readAcceptedResults(dir);
+    expect(accepted?.map(r => r.snapshot.id)).toEqual(["other", "pinned"]);
+    expect(accepted?.[0]?.hit.passage).toEqual({ snippet: "Other evidence.", source: { type: "agent" } });
   } finally {
     pinned.mockRestore(); attach.mockRestore(); search.mockRestore();
     await rm(sessionDir, { recursive: true, force: true });
@@ -160,3 +162,79 @@ test("Agent's submitted snippet stays verbatim even when a longer passage is ava
     await rm(sessionDir, { recursive: true, force: true });
   }
 });
+
+test("only Agent can compose snippets from the ranked document's evidence", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "needle-synthesis-"));
+  const meta = { title: "River survey", description: "Water quality improved.", year: 2025 };
+  const doc = { ...hit("river"), meta };
+  const candidates = [{ hit: doc, snapshot }];
+  const check = (snippet: string, agent = true) =>
+    validateRanking([{ url: doc.url, snippet }], candidates, dir, signal, 100, agent);
+  try {
+    const snippet = "The 2025 river survey reports improved water quality.";
+    const composed = (await check(snippet)).ranked?.[0]?.hit;
+    expect(composed?.meta).toEqual(meta);
+    expect(composed?.passage).toEqual({ snippet, source: { type: "agent" } });
+    expect((await check(snippet, false)).ranked?.[0]?.hit).toEqual(doc);
+
+    await recordFetchedFile(dir, "other", hit("other").url, "Water quality improved in 30 towns.", 1);
+    for (const unsupported of ["Water quality improved in 30 towns.", "Unrelated claims.", "River river confirmed an acquisition."]) {
+      const result = await check(unsupported);
+      expect(result.ranked?.[0]?.hit).toEqual(doc);
+      expect(result.warnings).toHaveLength(1);
+    }
+    await recordFetchedFile(dir, "page", doc.url, "Researchers sampled 12 towns.", 1);
+    expect((await check("The river survey covered 12 towns.")).ranked?.[0]?.hit.passage?.source)
+      .toEqual({ type: "agent" });
+    expect((await check("Researchers sampled 12 towns.")).ranked?.[0]?.hit.passage?.source)
+      .toEqual({ type: "web_fetch", startLine: 1, endLine: 1 });
+    expect((await check("")).ranked?.[0]?.hit.meta.description).toBe("");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+for (const outcome of ["fixed", "unsupported", "ended", "failed"] as const) {
+  test(`Agent freezes ranking and retries rejected snippets at most once (${outcome})`, async () => {
+    const sessionDir = await mkdtemp(join(tmpdir(), "needle-repair-"));
+    const dir = join(sessionDir, "question");
+    const first = hit("first"), second = hit("second");
+    const fixed = "Second evidence.";
+    let turns = 0;
+    const prompts: string[] = [];
+    const session = { id: "question", async send(prompt: string) {
+      prompts.push(prompt);
+      turns++;
+      if (turns === 1) {
+        await writeRecord(join(dir, "searches"), "catalog", { snapshot: indexSnapshot, hits: [] });
+        await writeRecord(join(dir, "searches"), "documents", { snapshot, hits: [first, second] });
+        return { expectOk() {}, sessionEnded: outcome === "ended", data: { results: [
+          { url: first.url, snippet: "First evidence." },
+          { url: second.url, snippet: "Second evidence. Fetch failed with 403." },
+        ] } };
+      }
+      if (outcome === "failed") throw new Error("Session unavailable");
+      return { expectOk() {}, data: { results: [
+        { url: second.url, snippet: outcome === "fixed" ? fixed : "Second evidence 404." },
+        { url: first.url, snippet: "Evidence." },
+      ] } };
+    } };
+    try {
+      const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 0 }], { ...options, sessionDir });
+      await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
+      expect(turns).toBe(outcome === "ended" ? 1 : 2);
+      if (turns === 2) {
+        expect(prompts[1]).toContain("eve__reply");
+        expect(prompts[1]).toContain(second.url);
+        expect(prompts[1]).not.toContain(first.url);
+      }
+      const accepted = await readAcceptedResults(dir);
+      expect(accepted?.map(r => r.hit.url)).toEqual([first.url, second.url]);
+      expect(accepted?.[0]?.hit.passage?.snippet).toBe("First evidence.");
+      expect(accepted?.[1]?.hit.passage?.snippet).toBe(outcome === "fixed" ? fixed : undefined);
+      expect(accepted?.[1]?.hit.meta.description).toBe("Evidence.");
+    } finally {
+      await rm(sessionDir, { recursive: true, force: true });
+    }
+  });
+}

@@ -57,7 +57,7 @@ export default async function HomePage() {
             <h3>How Corpus searches</h3>
             <p>
               Both modes start with the original question and the Library catalog (<code>_/index</code>).
-              New runs omit the suite label and search strategy hints.
+              Neither mode receives the suite label. Only Agent receives general guidance on discovery, retrieval and ranking.
               Paired runs share the model, catalog snapshot and snapshots of any collections they both use.
               Each question has its own attachments and evidence.
             </p>
@@ -69,7 +69,7 @@ export default async function HomePage() {
             <p>
               In <strong>Corpus (Agent)</strong>, Eve uses <code>corpus_discover</code> to find collections
               and <code>corpus_search</code> to search their documents. The first search attaches the collection automatically. Eve can revise queries or
-              switch collections within eight searches per question, including catalog lookups and delegated work.
+              switch collections within ten searches per question, including catalog lookups and delegated work.
             </p>
             <p>
               Both modes return a structured list of up to <var>K</var> distinct retrieved URLs in

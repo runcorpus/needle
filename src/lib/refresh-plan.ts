@@ -5,7 +5,7 @@ import type { UpstreamRunDescriptor } from "./upstream";
 
 const configPath = join(process.cwd(), "data", "config.json");
 const ledgerPath = join(process.cwd(), "data", "ledger.json");
-export const COMPARISON_VERSION = { "needle-compatible": 2, agent: 3 } as const;
+export const COMPARISON_VERSION = { "needle-compatible": 2, agent: 4 } as const;
 
 export async function loadConfig(): Promise<BenchConfig> {
   return JSON.parse(await readFile(configPath, "utf8"));

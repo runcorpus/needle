@@ -10,7 +10,7 @@ import { readSessionSearches, searchResponse, searchWithEvidence } from "./searc
 import { questionDirectory, readRecords, writeRecord } from "./session-files";
 import { activeTraceContext } from "./trace-context";
 
-export const AGENT_SEARCH_LIMIT = 8;
+export const AGENT_SEARCH_LIMIT = 10;
 
 // Parent and delegated sessions can race across workers. Reserve each search
 // before contacting the daemon, including searches that return no hits.
@@ -54,7 +54,7 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
 
   const corpusSearch = defineTool({
     description: `Search documents in a collection returned by corpus_discover. The first search attaches it automatically. Returns up to ${k} hits.`,
-    inputSchema: z.strictObject({ corpus: z.string().trim().min(1), q: query, k: depth, meta: z.boolean().optional() }),
+    inputSchema: z.strictObject({ corpus: z.string().trim().min(1), q: query, k: depth, meta: z.boolean().optional().describe("Include document metadata for ranking and snippet writing.") }),
     async execute({ corpus, q, k: searchK, meta }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);
       if (await phase(dir) !== "research") return { error: "Research has ended." };

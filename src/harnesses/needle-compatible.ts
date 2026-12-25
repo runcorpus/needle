@@ -297,9 +297,9 @@ function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompat
       retrievalFile,
       status: "completed",
       executedAt,
-      method: relevance
+      method: (agentMode && useEve ? "Agent snippets may synthesize retrieved evidence. " : "") + (relevance
         ? `Eve-ranked Corpus URLs graded with NEEDLE's ${upstream.judgeModel} rubric against the published pooled ideal.`
-        : `${useEve ? `Eve ranks URLs retrieved with ${queryMethod}` : "Verbatim NEEDLE retrieval"} with NEEDLE's top-${upstream.k} ${upstream.vertical} evidence scoring.`,
+        : `${useEve ? `Eve ranks URLs retrieved with ${queryMethod}` : "Verbatim NEEDLE retrieval"} with NEEDLE's top-${upstream.k} ${upstream.vertical} evidence scoring.`),
       k: config.searchK,
       snippetChars: config.snippetChars,
       discoveryMode,

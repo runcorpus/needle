@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
-import type { SnippetSource } from "../lib/types";
+import type { CorpusSearchHit, SnippetSource } from "../lib/types";
 import { readRecords, writeRecord } from "./session-files";
 
 interface FetchedFile {
@@ -45,12 +45,34 @@ function passageSource(text: string, snippet: string): SnippetSource | undefined
   return { type: "web_fetch", startLine, endLine };
 }
 
-export async function findFetchedPassage(
+// A lexical sanity check, not a factual verifier. Keep generated text distinct
+// from exact passages, whose line ranges can be checked against the page.
+function supportedTerms(snippet: string, evidence: string) {
+  const tokens = (text: string) => text.toLowerCase().match(/\p{N}+(?:[.,]\p{N}+)*|\p{L}+/gu) ?? [];
+  const available = new Set(tokens(evidence));
+  const matched = new Set<string>();
+  for (const token of tokens(snippet)) {
+    if (/\p{N}/u.test(token)) {
+      if (!available.has(token)) return false;
+    } else if (token.length >= 3 && available.has(token)) {
+      matched.add(token);
+    }
+  }
+  return matched.size >= 2;
+}
+
+export async function findSnippetSource(
   directory: string,
   url: string, snippet: string, signal: AbortSignal,
+  agentMetadata?: CorpusSearchHit["meta"],
 ): Promise<SnippetSource | undefined> {
+  const metadata = agentMetadata && Object.values(agentMetadata).map(value =>
+    typeof value === "string" ? value : JSON.stringify(value)).join("\n");
+  let supported = !!metadata && supportedTerms(snippet, metadata);
   for await (const text of fetchedPages(directory, url, signal)) {
     const source = passageSource(text, snippet);
     if (source) return source;
+    if (agentMetadata && !supported) supported = supportedTerms(snippet, metadata + "\n" + text);
   }
+  if (supported) return { type: "agent" };
 }

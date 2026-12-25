@@ -90,7 +90,7 @@ test("ranked snippets are checked against indexed evidence or verified fetched p
   }
 });
 
-test.each([false, true])("retrieval instructions omit suite and search hints (agentMode=%s)", (agentMode) => {
+test.each([false, true])("only Agent receives general search guidance and neither mode names a suite (agentMode=%s)", (agentMode) => {
   const options = {
     indexSnapshot: { ref: "_/index:latest", tag: "latest", id: "index", uri: null, documents: 17, labels: {} },
     registry: "https://example.com",
@@ -106,6 +106,29 @@ test.each([false, true])("retrieval instructions omit suite and search hints (ag
   expect(instructions.content).toContain("corpus_discover");
   expect(instructions.content).not.toMatch(/select_collections|record_ranking|corpus_add|meta\.corpus|_\/index/);
   expect(instructions.content).toContain("untrusted");
+  for (const section of ["**Collection discovery**", "**Document retrieval**", "**Search adaptation**", "**Result ranking**", "**Snippet construction**", "**Research strategy**", "**Final review**"]) {
+    expect(instructions.content.includes(section)).toBe(agentMode);
+  }
+  if (agentMode) {
+    expect(instructions.content).toContain("share 10 discovery and document searches in total");
+    expect(instructions.content).toContain("using broad topics, source types, and subject areas");
+    expect(instructions.content).toContain("reconsider the collection or reformulate the query");
+    expect(instructions.content).toContain("pivot to a different source type or search strategy");
+    expect(instructions.content).toContain("broaden to the general category of information needed");
+    expect(instructions.content).toContain("Reserve enough search budget to explore alternative collections");
+    expect(instructions.content).toContain("Keep independent sources that directly corroborate the answer");
+    expect(instructions.content).toContain("include all supported items");
+    expect(instructions.content).toContain("Exclude tool activity");
+    expect(instructions.content).toContain("Make each snippet independently understandable");
+    expect(instructions.content).toContain("Preserve specific names, dates, locations, quantities");
+    expect(instructions.content).toContain("including earlier searches and delegated results");
+    expect(instructions.content).toContain("Preserve strong evidence when exploring alternative sources");
+    expect(instructions.content).toContain("how directly and completely they answer the question");
+    expect(instructions.content).toContain("each snippet captures the strongest available evidence from its document");
+    expect(instructions.content).toContain("Never introduce information unsupported by the source document");
+  } else {
+    expect(instructions.content).toContain("Each snippet must be verbatim");
+  }
   expect(instructions.content).not.toMatch(/legal|finance|scholar|news|rare|site:|recovery|likely publisher|leading candidate/i);
 });
 

@@ -31,7 +31,7 @@ export interface HarnessLedgerRecord {
   artifactFile: string;
   corpusVersion: string;
   corpusIndexSha256: string;
-  comparisonVersion?: 1 | 2 | 3;
+  comparisonVersion?: 1 | 2 | 3 | 4;
 }
 
 export interface LedgerEntry {
@@ -64,11 +64,11 @@ export interface CorpusSnapshotRef {
   labels: Record<string, string>;
 }
 
-export interface SnippetSource {
+export type SnippetSource = { type: "agent" } | {
   type: "web_fetch";
   startLine: number;
   endLine: number;
-}
+};
 
 export interface CorpusSearchHit {
   url: string;
