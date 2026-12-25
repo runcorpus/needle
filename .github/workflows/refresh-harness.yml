@@ -46,11 +46,18 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: "1.4.5"
+          bun-version: "1.5.0"
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-1.5.0-${{ hashFiles('bun.lock', 'patches/**') }}
 
       - uses: astral-sh/setup-uv@v6
         with:
-          enable-cache: false
+          enable-cache: true
+          cache-dependency-glob: scripts/score-corpus.py
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -123,6 +130,10 @@ jobs:
         id: pack
         run: bun run scripts/refresh-artifact.ts pack "$RUNNER_TEMP/needle-results"
 
+      - name: Validate benchmark report
+        if: steps.pack.outputs.has_results == 'true'
+        run: bun run report:corpus
+
       - uses: actions/upload-artifact@v4
         if: steps.pack.outputs.has_results == 'true'
         with:
@@ -131,14 +142,6 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 14
-
-      - name: Verify site build
-        if: steps.pack.outputs.has_results == 'true'
-        run: |
-          bun run report:corpus
-          bun test src/
-          bun run typecheck
-          bun run build
 
       - name: Pack search traces
         if: always()
@@ -174,7 +177,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: "1.4.5"
+          bun-version: "1.5.0"
 
       - uses: actions/download-artifact@v4
         if: needs.benchmark.outputs.has_results == 'true'

@@ -48,7 +48,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: "1.4.5"
+          bun-version: "1.5.0"
 
       - name: Plan from published NEEDLE batches
         id: plan
@@ -77,3 +77,13 @@ jobs:
     secrets:
       AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
       CORPUS_CREDENTIAL: ${{ secrets.CORPUS_CREDENTIAL }}
+
+  # Publish pushes with GITHUB_TOKEN, so it won't trigger CI on push.
+  verify:
+    needs: refresh
+    if: ${{ !cancelled() && needs.refresh.result != 'skipped' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: main
