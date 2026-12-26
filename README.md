@@ -4,7 +4,7 @@
 
 This benchmark compares Corpus against live web search APIs on queries from Keenable’s
 [NEEDLE](https://keenableai.github.io/needle/). For each question, an [Eve](https://eve.dev/)
-agent running DeepSeek V4.1 Flash checks the Library index (`_/index`) to pick a relevant
+agent running DeepSeek V4.1 Flash 1214 checks the Library index (`_/index`) to pick a relevant
 corpus and searches it through the local Corpus daemon. This gives us a fast-model baseline.
 
 **Corpus (Agent)** chooses collections and search terms, then ranks retrieved URLs.
@@ -31,6 +31,11 @@ searches reuse its snapshot. The ten searches per question include catalog looku
 document searches and delegated searches. An empty result counts. After each lookup,
 `searchesRemaining` shows how many searches the Agent and its delegates can
 still make, accounting for calls already in progress.
+
+While searches remain, `corpus_search` can also return up to two references in
+`unsearchedCollections`. These collections ranked first in discovery or appeared
+in the top three for at least two distinct discovery queries. The Agent considers
+them when evidence is weak. The reminder itself uses no searches.
 
 When the parent Agent nears its input or output token limit, the harness
 reserves a turn for the final ranking. On that turn, the only available tool

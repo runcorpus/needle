@@ -48,6 +48,7 @@ const agentSearchInstructions = `**Collection discovery**
 - When results are irrelevant, pivot to a different source type or search strategy instead of repeatedly refining the same approach.
 - If specific discovery queries fail, broaden to the general category of information needed.
 - Reserve enough search budget to explore alternative collections when initial results are weak.
+- If the evidence is still weak, review any unsearchedCollections returned by corpus_search. Before repeating a search or finishing, consider trying one that could directly address the missing detail.
 
 **Result ranking**
 

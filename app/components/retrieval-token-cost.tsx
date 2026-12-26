@@ -1,7 +1,11 @@
 import type { DiscoveryOutcome, RunBundle } from "@/lib/types";
 import { corpusAgent } from "@/lib/report-results";
 
-const pricedModels = new Set(["deepseek/deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash-1017"]);
+const pricedModels = new Set([
+  "deepseek/deepseek-v4.1-flash",
+  "deepseek/deepseek-v4.1-flash-1017",
+  "deepseek/deepseek-v4.1-flash-1214",
+]);
 const priceSource = "https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1017";
 const number = new Intl.NumberFormat("en-US");
 const dollars = new Intl.NumberFormat("en-US", {

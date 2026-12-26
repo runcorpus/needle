@@ -124,6 +124,78 @@ test("Agent rejects a catalog URL and accepts a corrected empty ranking", async 
   }
 });
 
+test("Agent reminds delegates about high-ranked unsearched collections only while searches remain", async () => {
+  const sessionDir = await mkdtemp(join(tmpdir(), "needle-reminder-"));
+  const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
+  const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockResolvedValue({
+    ...snapshot, ref: "org/other:today", tag: "today", id: "other",
+  });
+  const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) => {
+    if (id !== "index") return [];
+    const refs = q === "topic"
+      ? ["org/first", "org/other", "org/once", "org/low"]
+      : ["org/law", "org/third", "org/other", "org/low"];
+    return refs.map(ref => hit(ref, ref));
+  });
+  try {
+    const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
+    if (!tools.corpusSearch) throw new Error("Expected Agent tools");
+    await writeRecord(join(sessionDir, "question"), "phase", "research");
+    const doc = { corpus: "org/law:latest", q: "details", k: 2 };
+    await tools.corpusDiscover.execute({ q: "topic" }, parent);
+    await tools.corpusDiscover.execute({ q: "topic" }, child);
+    await tools.corpusDiscover.execute({ q: "subject" }, child);
+    expect(await tools.corpusSearch.execute(doc, parent)).toEqual({
+      searchesRemaining: 6, unsearchedCollections: ["org/other", "org/first"], hits: [],
+    });
+    expect(attach).not.toHaveBeenCalled();
+    await tools.corpusSearch.execute({ ...doc, corpus: "org/other" }, child);
+    expect(await tools.corpusSearch.execute(doc, parent)).toEqual({
+      searchesRemaining: 4, unsearchedCollections: ["org/first"], hits: [],
+    });
+    for (let i = 0; i < 3; i++) await tools.corpusSearch.execute(doc, child);
+    expect(await tools.corpusSearch.execute(doc, child)).toEqual({ searchesRemaining: 0, hits: [] });
+    expect(search).toHaveBeenCalledTimes(AGENT_SEARCH_LIMIT);
+  } finally {
+    pinned.mockRestore(); attach.mockRestore(); search.mockRestore();
+    await rm(sessionDir, { recursive: true, force: true });
+  }
+});
+
+test("Agent omits a collection while a delegate is still attaching it", async () => {
+  const sessionDir = await mkdtemp(join(tmpdir(), "needle-attaching-"));
+  const started = Promise.withResolvers<void>();
+  const finish = Promise.withResolvers<void>();
+  const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockImplementation(async () => {
+    started.resolve();
+    await finish.promise;
+    return snapshot;
+  });
+  const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockResolvedValue({
+    ...snapshot, ref: "org/other:latest", id: "other",
+  });
+  const search = spyOn(CorpusClient.prototype, "search")
+    .mockResolvedValueOnce([hit("first", "org/law"), hit("second", "org/other")])
+    .mockResolvedValue([]);
+  try {
+    const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
+    if (!tools.corpusSearch) throw new Error("Expected Agent tools");
+    await writeRecord(join(sessionDir, "question"), "phase", "research");
+    await tools.corpusDiscover.execute(catalog, parent);
+    const doc = { corpus: "org/law:latest", q: "details", k: 2 };
+    const slow = tools.corpusSearch.execute(doc, child);
+    await started.promise;
+    const fast = await tools.corpusSearch.execute({ ...doc, corpus: "org/other" }, parent);
+    finish.resolve();
+    await slow;
+    expect(fast).toEqual({ searchesRemaining: 7, hits: [] });
+  } finally {
+    finish.resolve();
+    pinned.mockRestore(); attach.mockRestore(); search.mockRestore();
+    await rm(sessionDir, { recursive: true, force: true });
+  }
+});
+
 test("a slow discovery reports searches reserved by a delegate before it returns", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-parallel-"));
   const started = Promise.withResolvers<void>();

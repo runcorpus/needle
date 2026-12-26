@@ -37,6 +37,36 @@ function sameRef(a: string, b: string) {
   return a === b || (!a.includes(":") && b === a + ":latest") || (!b.includes(":") && a === b + ":latest");
 }
 
+function matchesCollection(ref: string, corpus: string) {
+  return sameRef(ref, corpus) || ref.split(":")[0] === corpus;
+}
+
+// Reuse the question's discovery results, including those from delegates.
+// The Agent decides whether any of these sources could fill an evidence gap.
+async function unsearchedCollections(dir: string, index: CorpusSnapshotRef) {
+  const [searches, searched] = await Promise.all([
+    readSessionSearches(dir),
+    readRecords<string>(join(dir, "search-targets")),
+  ]);
+  const candidates = new Map<string, { corpus: string; queries: Set<string>; first: boolean }>();
+  for (const { snapshot, hits, query } of searches) {
+    if (snapshot.id !== index.id) continue;
+    for (const [rank, { corpus }] of collections(hits, index).slice(0, 3).entries()) {
+      if (searched.some(ref => matchesCollection(ref, corpus))) continue;
+      const key = corpus.replace(/:latest$/, "");
+      const candidate = candidates.get(key) ?? { corpus, queries: new Set<string>(), first: false };
+      candidate.queries.add(query.trim().toLowerCase());
+      candidate.first ||= rank === 0;
+      candidates.set(key, candidate);
+    }
+  }
+  return [...candidates.values()]
+    .filter(c => c.first || c.queries.size > 1)
+    .sort((a, b) => b.queries.size - a.queries.size || Number(b.first) - Number(a.first))
+    .slice(0, 2)
+    .map(c => c.corpus);
+}
+
 const query = z.string().trim().min(1).max(1000);
 const depth = z.int().min(1).max(10);
 const exhausted = { searchesRemaining: 0, error: "Search budget exhausted. Return results using existing evidence." };
@@ -69,7 +99,7 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
       if (await phase(dir) !== "research") return { error: "Research has ended." };
       const attachments = join(dir, "attachments");
       let snapshot = (await readRecords<CorpusSnapshotRef>(attachments))
-        .find(s => sameRef(s.ref, corpus) || s.ref.split(":")[0] === corpus);
+        .find(s => matchesCollection(s.ref, corpus));
       if (!snapshot) {
         const searches = await readSessionSearches(dir);
         const discovered = searches.some(s => s.snapshot.id === index.id &&
@@ -81,13 +111,21 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
       }
       const slot = await reserveSearch(dir);
       if (!slot) return exhausted;
+      // A parallel search may finish while this collection is still attaching.
+      await writeRecord(join(dir, "search-targets"), String(slot), snapshot?.ref ?? corpus);
       const request = { signal: ctx.abortSignal, traceContext: activeTraceContext() };
       if (!snapshot) {
         snapshot = await resolveCollection(client, corpus, pinnedCorpora, request);
         await writeRecord(attachments, snapshot.ref, snapshot);
       }
       const hits = await searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), request);
-      return { searchesRemaining: await searchesRemaining(dir), ...searchResponse(hits, meta) };
+      const remaining = await searchesRemaining(dir);
+      const unsearched = remaining > 0 ? await unsearchedCollections(dir, index) : [];
+      return {
+        searchesRemaining: remaining,
+        ...(unsearched.length ? { unsearchedCollections: unsearched } : {}),
+        ...searchResponse(hits, meta),
+      };
     },
   });
   return { corpusDiscover, corpusSearch };

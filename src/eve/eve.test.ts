@@ -102,6 +102,7 @@ test("Agent receives suite-agnostic search and snippet guidance", () => {
   expect(instructions.content).not.toMatch(/select_collections|record_ranking|corpus_add|meta\.corpus|_\/index/);
   expect(instructions.content).toContain("untrusted");
   expect(instructions.content.includes("searchesRemaining")).toBe(true);
+  expect(instructions.content.includes("unsearchedCollections")).toBe(true);
   for (const section of ["**Collection discovery**", "**Document retrieval**", "**Search adaptation**", "**Result ranking**", "**Snippet construction**", "**Research strategy**", "**Final review**"]) {
     expect(instructions.content.includes(section)).toBe(true);
   }
