@@ -1,26 +1,13 @@
-import { describe, expect, test } from "bun:test";
-import { parseHarnessSelection } from "./index";
+import { expect, test } from "bun:test";
+import { requireAgent } from "../lib/refresh-plan";
 
-describe("harness selection", () => {
-  test("resolves configured defaults and the legacy 'all' alias", () => {
-    expect(parseHarnessSelection(undefined, ["needle-compatible", "agent"])).toEqual([
-      "needle-compatible",
-      "agent",
-    ]);
-    expect(parseHarnessSelection("configured", ["needle-compatible"])).toEqual(["needle-compatible"]);
-    expect(parseHarnessSelection("all", ["needle-compatible"])).toEqual(["needle-compatible"]);
-  });
+test("the default and explicit Agent runs are accepted", () => {
+  expect(() => requireAgent(undefined)).not.toThrow();
+  expect(() => requireAgent("agent")).not.toThrow();
+});
 
-  test("selects individual harnesses independently", () => {
-    expect(parseHarnessSelection("agent", ["needle-compatible"])).toEqual(["agent"]);
-    expect(parseHarnessSelection("needle-compatible", ["needle-compatible", "agent"])).toEqual(["needle-compatible"]);
-  });
-
-  test("opts into the pair independently of scheduled defaults", () => {
-    expect(parseHarnessSelection("both", ["needle-compatible"])).toEqual(["needle-compatible", "agent"]);
-  });
-
-  test("rejects unknown harness names", () => {
-    expect(() => parseHarnessSelection("invalid-harness", ["needle-compatible"])).toThrow();
-  });
+test("retired or invalid modes cannot start a benchmark", () => {
+  for (const name of ["needle-compatible", "both", "query", "agent,needle-compatible", true]) {
+    expect(() => requireAgent(name)).toThrow("Only Corpus (Agent)");
+  }
 });

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isLocalRunSlug, LOCAL_RUNS_DIR } from "@/lib/runs";
 
-const jsonFiles = /^(manifest|inputs|needle-compatible|agent)\.json$|^evidence\/\d+\.json$/;
+const jsonFiles = /^(manifest|inputs|agent)\.json$|^evidence\/\d+\.json$/;
 
 export async function GET(_request: Request, { params }: { params: Promise<{ parts: string[] }> }) {
   if (process.env.NODE_ENV !== "development") return new Response(null, { status: 404 });

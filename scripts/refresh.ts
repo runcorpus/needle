@@ -1,5 +1,5 @@
 import { hasGatewayApiKey } from "../src/lib/gateway";
-import { dueSuiteRuns, loadConfig, loadLedger, parseHarnessSelection } from "../src/lib/refresh-plan";
+import { dueSuiteRuns, loadConfig, loadLedger, requireAgent } from "../src/lib/refresh-plan";
 import { executeRun } from "../src/lib/runner";
 import { describeRun, discoverUpstreamRuns, fetchBatch, relevanceSuite } from "../src/lib/upstream";
 
@@ -31,24 +31,22 @@ async function main() {
   const config = await loadConfig();
   const ledger = await loadLedger();
   const gatewayReady = hasGatewayApiKey();
-  const harnessArg = typeof args.harness === "string" ? args.harness : undefined;
-  const targetHarnesses = parseHarnessSelection(harnessArg, config.enabledHarnesses);
-
+  requireAgent(args.harness);
   const requested = args.vertical;
   const enabledVerticals = config.verticals.filter((v) => v.enabled && (!requested || requested === v.id));
   if (!enabledVerticals.length) throw new Error("No matching enabled vertical");
 
   console.log(
-    `[refresh] Checking ${config.upstreamRepo} for runs >= ${config.startDate} (enabled: ${enabledVerticals.map((v) => v.id).join(", ")}; harnesses: ${targetHarnesses.join(", ")}; gateway=${gatewayReady})`,
+    `[refresh] Checking ${config.upstreamRepo} for runs >= ${config.startDate} (enabled: ${enabledVerticals.map((v) => v.id).join(", ")}; gateway=${gatewayReady})`,
   );
 
   const runId = typeof args.run === "string" ? args.run : undefined;
   const upstreamRuns = runId ? await describeRun(config.upstreamRepo, runId) : await discoverUpstreamRuns(config);
-  const dueRuns = dueSuiteRuns(enabledVerticals, upstreamRuns, ledger, targetHarnesses, upgradePending && gatewayReady);
+  const dueRuns = dueSuiteRuns(enabledVerticals, upstreamRuns, ledger, upgradePending && gatewayReady);
   const maxRunsPerWake = Number(process.env.MAX_RUNS_PER_WAKE ?? enabledVerticals.length);
   if (!Number.isSafeInteger(maxRunsPerWake) || maxRunsPerWake < 1) throw new Error("MAX_RUNS_PER_WAKE must be a positive integer");
   let executed = 0;
-  for (const { suite, run, harnesses } of dueRuns) {
+  for (const { suite, run } of dueRuns) {
     if (executed >= maxRunsPerWake) break;
     const runSlug = `${run.runId}-${run.vertical}`;
     if (!dryRun && relevanceSuite(run.vertical) && !gatewayReady) {
@@ -57,8 +55,8 @@ async function main() {
     }
     const upstream = await fetchBatch({ upstreamRepo: config.upstreamRepo, runId: run.runId, vertical: run.vertical });
     if (upstream.queries.length < suite.minQueries) continue;
-    console.log(`[refresh] ${dryRun ? "[dry-run] " : ""}${runSlug}: ${upstream.queries.length} queries · ${harnesses.join(", ")}`);
-    if (!dryRun) await executeRun({ upstream, harnesses, config });
+    console.log(`[refresh] ${dryRun ? "[dry-run] " : ""}${runSlug}: ${upstream.queries.length} queries · Agent`);
+    if (!dryRun) await executeRun({ upstream, config });
     executed++;
   }
 

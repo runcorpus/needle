@@ -2,19 +2,15 @@ import { describe, expect, spyOn, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { z } from "zod";
 import { gateway, simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { ContextContainer, contextStorage } from "../../node_modules/eve/dist/src/context/container.js";
 import { isAccountError } from "../harnesses/native-scoring";
-import { CorpusClient } from "../lib/corpus-cli";
 import { budgetApproval, INPUT_BUDGET, OUTPUT_BUDGET, withAnswerReserve } from "./budget";
 import { languageModel } from "./model";
-import { createNeedleRetrievalAgent, defineNeedleRetrievalEvals } from "./needle-retrieval";
+import { createNeedleRetrievalAgent } from "./needle-retrieval";
 import { recordExtractedFile, recordFetchedFile } from "./passages";
-import { readAcceptedResults, validateRanking, type RankedResult } from "./results";
-import { phase } from "./retrieval-flow";
-import { readSessionSearches } from "./search-evidence";
+import { validateRanking, type RankedResult } from "./results";
 import { assertAcceptableEveErrors } from "./runner";
 
 test("Eve removes only the spurious Gateway token-pass deprecation", async () => {
@@ -90,7 +86,7 @@ test("ranked snippets are checked against indexed evidence or verified fetched p
   }
 });
 
-test.each([false, true])("only Agent receives general search guidance and neither mode names a suite (agentMode=%s)", (agentMode) => {
+test("Agent receives suite-agnostic search and snippet guidance", () => {
   const options = {
     indexSnapshot: { ref: "_/index:latest", tag: "latest", id: "index", uri: null, documents: 17, labels: {} },
     registry: "https://example.com",
@@ -99,120 +95,33 @@ test.each([false, true])("only Agent receives general search guidance and neithe
     k: 5,
     snippetChars: 2000,
     sessionDir: "/unused",
-    agentMode,
   };
   const { instructions, tools } = createNeedleRetrievalAgent(options);
-  expect(Object.keys(tools).sort()).toEqual(agentMode ? ["corpusDiscover", "corpusSearch"] : ["corpusDiscover"]);
+  expect(Object.keys(tools).sort()).toEqual(["corpusDiscover", "corpusSearch"]);
   expect(instructions.content).toContain("corpus_discover");
   expect(instructions.content).not.toMatch(/select_collections|record_ranking|corpus_add|meta\.corpus|_\/index/);
   expect(instructions.content).toContain("untrusted");
-  expect(instructions.content.includes("searchesRemaining")).toBe(agentMode);
+  expect(instructions.content.includes("searchesRemaining")).toBe(true);
   for (const section of ["**Collection discovery**", "**Document retrieval**", "**Search adaptation**", "**Result ranking**", "**Snippet construction**", "**Research strategy**", "**Final review**"]) {
-    expect(instructions.content.includes(section)).toBe(agentMode);
+    expect(instructions.content.includes(section)).toBe(true);
   }
-  if (agentMode) {
-    expect(instructions.content).toContain("share 10 discovery and document searches in total");
-    expect(instructions.content).toContain("using broad topics, source types, and subject areas");
-    expect(instructions.content).toContain("reconsider the collection or reformulate the query");
-    expect(instructions.content).toContain("pivot to a different source type or search strategy");
-    expect(instructions.content).toContain("broaden to the general category of information needed");
-    expect(instructions.content).toContain("Reserve enough search budget to explore alternative collections");
-    expect(instructions.content).toContain("Keep independent sources that directly corroborate the answer");
-    expect(instructions.content).toContain("include all supported items");
-    expect(instructions.content).toContain("Exclude tool activity");
-    expect(instructions.content).toContain("Make each snippet independently understandable");
-    expect(instructions.content).toContain("Preserve specific names, dates, locations, quantities");
-    expect(instructions.content).toContain("including earlier searches and delegated results");
-    expect(instructions.content).toContain("Preserve strong evidence when exploring alternative sources");
-    expect(instructions.content).toContain("how directly and completely they answer the question");
-    expect(instructions.content).toContain("each snippet captures the strongest available evidence from its document");
-    expect(instructions.content).toContain("Never introduce information unsupported by the source document");
-  } else {
-    expect(instructions.content).toContain("Each snippet must be verbatim");
-  }
+  expect(instructions.content).toContain("share 10 discovery and document searches in total");
+  expect(instructions.content).toContain("using broad topics, source types, and subject areas");
+  expect(instructions.content).toContain("reconsider the collection or reformulate the query");
+  expect(instructions.content).toContain("pivot to a different source type or search strategy");
+  expect(instructions.content).toContain("broaden to the general category of information needed");
+  expect(instructions.content).toContain("Reserve enough search budget to explore alternative collections");
+  expect(instructions.content).toContain("Keep independent sources that directly corroborate the answer");
+  expect(instructions.content).toContain("include all supported items");
+  expect(instructions.content).toContain("Exclude tool activity");
+  expect(instructions.content).toContain("Make each snippet independently understandable");
+  expect(instructions.content).toContain("Preserve specific names, dates, locations, quantities");
+  expect(instructions.content).toContain("including earlier searches and delegated results");
+  expect(instructions.content).toContain("Preserve strong evidence when exploring alternative sources");
+  expect(instructions.content).toContain("how directly and completely they answer the question");
+  expect(instructions.content).toContain("each snippet captures the strongest available evidence from its document");
+  expect(instructions.content).toContain("Never introduce information unsupported by the source document");
   expect(instructions.content).not.toMatch(/legal|finance|scholar|news|rare|site:|recovery|likely publisher|leading candidate/i);
-});
-
-test("Query rejects invented references before attaching any collections", async () => {
-  const sessionDir = await mkdtemp(join(tmpdir(), "needle-search-"));
-  const indexSnapshot = { ref: "_/index:latest", tag: "latest", id: "index", uri: null, documents: 1, labels: {} };
-  const options = { sessionDir, indexSnapshot, registry: "https://example.com", agentModel: "test/model",
-    zeroDataRetention: true, k: 5, snippetChars: 2000 };
-  const search = spyOn(CorpusClient.prototype, "search").mockResolvedValue([]);
-  const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockRejectedValue(new Error("Unexpected attachment"));
-  const signal = new AbortController().signal;
-  const { tools } = createNeedleRetrievalAgent(options);
-  let attempts = 0;
-  const session = { id: "session", async send() {
-    if (!attempts++) await tools.corpusDiscover.execute({ q: "lookup" }, {
-      session: { id: "child", parent: { rootSessionId: "session" } }, callId: "a", abortSignal: signal,
-    } as never);
-    return { expectOk() {}, data: { refs: ["invented"] } };
-  } };
-  try {
-    const [evaluation] = defineNeedleRetrievalEvals([{ queryText: "question", index: 0 }], options);
-    await expect(Promise.resolve(evaluation!.test({ async session() { return session; }, abortSignal: signal } as never)))
-      .rejects.toThrow("Choose exact corpus references");
-    expect(attempts).toBe(2);
-    expect(attach).not.toHaveBeenCalled();
-    expect(await readAcceptedResults(join(sessionDir, "session"))).toBeNull();
-  } finally {
-    attach.mockRestore(); search.mockRestore();
-    await rm(sessionDir, { recursive: true, force: true });
-  }
-});
-
-test("Query searches each selected collection once with the exact original question", async () => {
-  const sessionDir = await mkdtemp(join(tmpdir(), "needle-controller-"));
-  const directory = join(sessionDir, "parent");
-  const question = '"original question" site:example.com';
-  const index = { ref: "_/index:latest", id: "index", tag: "latest", labels: {}, documents: 2, uri: null };
-  const options = { sessionDir, registry: "https://example.com", agentModel: "test/model", indexSnapshot: index,
-    zeroDataRetention: true, k: 3, snippetChars: 100, agentMode: false };
-  const agent = createNeedleRetrievalAgent(options).tools;
-  const data = (text: string, ref?: string) => ({ urn: text, url: "https://example.com/" + text, score: 1,
-    meta: { title: text, description: text, ...(ref ? { corpus: ref } : {}) } });
-  const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) =>
-    id === "index" ? [data("one", "org/one"), data("two", "org/two")]
-      : [data(id + q)]);
-  const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockImplementation(async ref => ({
-    ...index, ref: ref.includes(":") ? ref : ref + ":latest", id: ref.split(":")[0]!,
-  }));
-  const signal = new AbortController().signal;
-  const ctx = { session: { id: "parent" }, abortSignal: signal, callId: "initial", async getSandbox() { return {}; } } as never;
-  const stages: string[] = [];
-  const session = { id: "parent", async send(prompt: string, { outputSchema }: { outputSchema: z.ZodType }) {
-    const stage = await phase(directory);
-    stages.push(stage);
-    if (stage === "discover") {
-      expect(prompt).toBe(question);
-      const discovered = await agent.corpusDiscover.execute({ q: "lookup", k: 3 }, ctx);
-      expect(discovered).not.toHaveProperty("searchesRemaining");
-      expect(outputSchema.safeParse({ results: [] }).success).toBe(false);
-      return { expectOk() {}, data: { refs: ["org/one", "org/two", "org/one"] } };
-    }
-    expect(await agent.corpusDiscover.execute({ q: "again" }, ctx)).toHaveProperty("error");
-    expect(outputSchema.safeParse({ refs: [] }).success).toBe(false);
-    const hits = (await readSessionSearches(directory)).filter(s => s.snapshot.id !== index.id).flatMap(s => s.hits);
-    const results = hits.map(hit => ({ url: hit.url, snippet: hit.meta.description })).reverse();
-    for (const row of results) expect(prompt).toContain(JSON.stringify(row.url));
-    return { expectOk() {}, data: { results } };
-  } };
-  try {
-    await contextStorage.run(new ContextContainer(), async () => {
-      const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 0 }], options);
-      await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
-    });
-    expect(stages).toEqual(["discover", "rank"]);
-    expect((await readAcceptedResults(directory))?.map(row => row.snapshot.id)).toEqual(["org/two", "org/one"]);
-    expect(search).toHaveBeenCalledTimes(3);
-    const documentCalls = search.mock.calls.filter(([id]) => id !== "index");
-    expect(documentCalls.map(([id, q]) => [id, q])).toEqual([["org/one", question], ["org/two", question]]);
-  } finally {
-    search.mockRestore();
-    attach.mockRestore();
-    await rm(sessionDir, { recursive: true, force: true });
-  }
 });
 
 test("Eve allows research beyond 100,000 input tokens and reserves the final ranking", async () => {

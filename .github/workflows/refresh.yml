@@ -7,16 +7,6 @@ on:
         description: "Upstream NEEDLE batch ID to rerun (blank selects latest due batches)"
         required: false
         type: string
-      harness:
-        description: "Corpus mode ('both' runs Corpus (Query) and Corpus (Agent); 'configured' uses data/config.json)"
-        required: false
-        default: "both"
-        type: choice
-        options:
-          - configured
-          - needle-compatible
-          - agent
-          - both
       upgrade_pending:
         description: "Rerun pending or outdated benchmark results"
         required: false
@@ -34,7 +24,6 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       has_work: ${{ steps.plan.outputs.has_work }}
-      requested_harness: ${{ steps.plan.outputs.requested_harness }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,7 +43,6 @@ jobs:
         id: plan
         env:
           RUN_ID: ${{ inputs.run_id }}
-          HARNESS: ${{ inputs.harness || 'both' }}
           UPGRADE_PENDING: ${{ inputs.upgrade_pending }}
         run: bun run scripts/plan-refresh.ts
 
@@ -72,7 +60,6 @@ jobs:
       vertical: ${{ matrix.vertical }}
       run_id: ${{ matrix.run_id }}
       force_run: ${{ inputs.run_id != '' }}
-      harness: ${{ needs.plan.outputs.requested_harness }}
       upgrade_pending: ${{ inputs.upgrade_pending }}
     secrets:
       AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}

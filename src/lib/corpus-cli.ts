@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { CorpusSearchHit, CorpusSnapshotRef, DiscoveryIndexHit } from "./types";
+import type { CorpusSearchHit, CorpusSnapshotRef } from "./types";
 import { SocketClient, type RequestOptions } from "./corpus-socket";
 
 function resolveCorpusBin(): string {
@@ -192,23 +192,5 @@ export class CorpusClient {
         description: typeof meta?.description === "string" ? meta.description : "",
       },
     }));
-  }
-
-  async searchIndex(indexRef: string, query: string, k = 5): Promise<DiscoveryIndexHit[]> {
-    const hits = await this.search(indexRef, query, k);
-    return hits
-      .map((hit) => {
-        const corpusMeta =
-          typeof hit.meta.corpus === "string"
-            ? hit.meta.corpus
-            : hit.url.replace(/^https?:\/\/[^/]+\/v1\//, "").replace(/\/+$/, "");
-        return {
-          corpus: corpusMeta,
-          title: hit.meta.title ?? corpusMeta,
-          description: hit.meta.description ?? "",
-          score: hit.score,
-        };
-      })
-      .filter((h) => Boolean(h.corpus) && h.corpus !== "_/index");
   }
 }

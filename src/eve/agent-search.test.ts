@@ -23,7 +23,7 @@ const child = context("delegate", "question");
 const catalog = { q: "federal regulations" };
 const question = "tank tightness site:law.cornell.edu";
 const options = {
-  indexSnapshot, agentMode: true, registry: "https://example.com", agentModel: "test/model",
+  indexSnapshot, registry: "https://example.com", agentModel: "test/model",
   zeroDataRetention: true, pinnedCorpora: { [snapshot.ref]: snapshot }, k: 2, snippetChars: 100,
 };
 const hit = (name: string, corpus?: string) => ({
@@ -195,19 +195,18 @@ test("Agent's submitted snippet stays verbatim even when a longer passage is ava
   }
 });
 
-test("only Agent can compose snippets from the ranked document's evidence", async () => {
+test("Agent composes snippets only from the ranked document's evidence", async () => {
   const dir = await mkdtemp(join(tmpdir(), "needle-synthesis-"));
   const meta = { title: "River survey", description: "Water quality improved.", year: 2025 };
   const doc = { ...hit("river"), meta };
   const candidates = [{ hit: doc, snapshot }];
-  const check = (snippet: string, agent = true) =>
-    validateRanking([{ url: doc.url, snippet }], candidates, dir, signal, 100, agent);
+  const check = (snippet: string) =>
+    validateRanking([{ url: doc.url, snippet }], candidates, dir, signal, 100);
   try {
     const snippet = "The 2025 river survey reports improved water quality.";
     const composed = (await check(snippet)).ranked?.[0]?.hit;
     expect(composed?.meta).toEqual(meta);
     expect(composed?.passage).toEqual({ snippet, source: { type: "agent" } });
-    expect((await check(snippet, false)).ranked?.[0]?.hit).toEqual(doc);
 
     await recordFetchedFile(dir, "other", hit("other").url, "Water quality improved in 30 towns.", 1);
     for (const unsupported of ["Water quality improved in 30 towns.", "Unrelated claims.", "River river confirmed an acquisition."]) {

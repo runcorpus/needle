@@ -33,12 +33,8 @@ export default async function HomePage() {
             {cliVersion && ` The latest full batch used Corpus CLI ${cliVersion}.`}
           </p>
           <p>
-            <strong>Corpus (Query)</strong> searches each selected collection with the exact wording of the
-            question. Eve ranks the retrieved URLs.
-          </p>
-          <p>
             <strong>Corpus (Agent)</strong> chooses which collections to
-            search, how to phrase each query, and when to stop. Both modes use the same result limit and NEEDLE scoring.
+            search, how to phrase each query, and when to stop. NEEDLE scores the ranked URLs at the published retrieval depth.
           </p>
           <p>
             <small>
@@ -56,15 +52,8 @@ export default async function HomePage() {
           <section>
             <h3>How Corpus searches</h3>
             <p>
-              Both modes start with the original question and the Library catalog (<code>_/index</code>).
-              Neither mode receives the suite label. Only Agent receives general guidance on discovery, retrieval and ranking.
-              Paired runs share the model, catalog snapshot and snapshots of any collections they both use.
-              Each question has its own attachments and evidence.
-            </p>
-            <p>
-              In <strong>Corpus (Query)</strong>, Eve uses <code>corpus_discover</code> to select collections.
-              The benchmark searches each selected collection once with the question verbatim.
-              Eve ranks the combined results.
+              Eve starts with the original question and the Library catalog (<code>_/index</code>).
+              Each question has its own attachments and evidence. The search instructions are the same for every suite.
             </p>
             <p>
               In <strong>Corpus (Agent)</strong>, Eve uses <code>corpus_discover</code> to find collections
@@ -72,12 +61,12 @@ export default async function HomePage() {
               switch collections within ten searches per question, including catalog lookups and delegated work.
             </p>
             <p>
-              Both modes return a structured list of up to <var>K</var> distinct retrieved URLs in
+              Agent returns a structured list of up to <var>K</var> distinct retrieved URLs in
               relevance order. The grader receives the original question and the ranked evidence, including titles,
               snippets, and publication dates when available.
             </p>
             <p>
-              Both use Eve’s 64,000-token context window, with cumulative limits of 200,000 input and 32,768 output
+              Agent uses Eve’s 64,000-token context window, with cumulative limits of 200,000 input and 32,768 output
               tokens per question. Eve allows up to 4,096 output tokens per research call and reserves up to 16,384 for
               the final ranking. When Eve switches to the final ranking, it can still verify retrieved evidence
               and submit the ranked URLs. Each question has a five-minute timeout.
@@ -86,7 +75,7 @@ export default async function HomePage() {
 
           <section>
             <h3>How each suite is scored</h3>
-            <p>Both variants use the same pinned upstream NEEDLE evaluator for each suite.</p>
+            <p>Each suite uses its pinned upstream NEEDLE evaluator.</p>
             <p>
               <strong>Finance</strong> checks for answer evidence in the top results, using NEEDLE’s fallback judge when
               the batch enables it. <strong>Scholar</strong> checks for the target paper. <strong>Legal</strong> checks for
@@ -95,7 +84,7 @@ export default async function HomePage() {
             <p>
               <strong>News and AgenticRare</strong> grade ranking quality with nDCG@5. They use the published batch’s judge
               model and query profile and normalize against its <em>Ultimate</em> ranking. Ultimate pools results from
-              the original providers. Both variants are compared with the same published provider scores.
+              the original providers. The report compares Agent with the published provider scores.
             </p>
           </section>
 

@@ -1,5 +1,5 @@
 import type { DiscoveryOutcome, RunBundle } from "@/lib/types";
-import { corpusAgent, corpusNeedle } from "@/lib/report-results";
+import { corpusAgent } from "@/lib/report-results";
 
 const pricedModels = new Set(["deepseek/deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash-1017"]);
 const priceSource = "https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1017";
@@ -46,15 +46,9 @@ function summarize(outcomes: (Pick<DiscoveryOutcome, "model" | "usage"> | null |
 }
 
 export function RetrievalTokenCost({ questions, localUsage, isLocal }: Pick<RunBundle, "questions" | "localUsage"> & { isLocal: boolean }) {
-  const usage = localUsage ?? {
-    agent: questions.map(q => q.agentDiscovery),
-    "needle-compatible": questions.map(q => q.discovery),
-  };
-  const rows = [
-    { name: corpusAgent, ...summarize(usage.agent ?? []) },
-    { name: corpusNeedle, ...summarize(usage["needle-compatible"] ?? []) },
-  ];
-  if (!rows.some(row => row.metered)) return null;
+  const usage = localUsage?.agent ?? questions.map(q => q.agentDiscovery);
+  const { metered, input, cacheReads, output, reportedCost, usd } = summarize(usage);
+  if (!metered) return null;
   return (
     <section id="token-cost" className="report-section report-column">
       <h2 className="report-section-heading">Retrieval token usage and cost</h2>
@@ -70,9 +64,9 @@ export function RetrievalTokenCost({ questions, localUsage, isLocal }: Pick<RunB
             <th scope="col" className="num">Est. USD</th>
             <th scope="col" className="num">Est. USD/question</th>
           </tr></thead>
-          <tbody>{rows.filter(row => row.metered).map(({ name, metered, input, cacheReads, output, reportedCost, usd }) => (
-            <tr key={name}>
-              <th scope="row">{name}</th>
+          <tbody>
+            <tr>
+              <th scope="row">{corpusAgent}</th>
               <td className="num">{metered}/{questions.length}</td>
               <td className="num">{number.format(input)}</td>
               <td className="num">{cacheReads === null ? "—" : number.format(cacheReads)}</td>
@@ -81,10 +75,10 @@ export function RetrievalTokenCost({ questions, localUsage, isLocal }: Pick<RunB
               <td className="num">{usd === null ? "—" : dollars.format(usd)}</td>
               <td className="num">{usd === null ? "—" : dollars.format(usd / metered)}</td>
             </tr>
-          ))}</tbody>
+          </tbody>
         </table>
       </div>
-      {rows.some(row => row.usd !== null) && <p className="report-source-date mt-3">
+      {usd !== null && <p className="report-source-date mt-3">
         Costs cover metered retrieval questions from the {isLocal || localUsage ? "local run" : "published run"} and exclude judging. DeepSeek estimates use
         ${deepSeekPerMillion.input.toFixed(2)} per million uncached input tokens, ${deepSeekPerMillion.cacheRead} per
         million cache-read tokens and ${deepSeekPerMillion.output.toFixed(2)} per million output tokens.

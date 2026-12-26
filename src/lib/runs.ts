@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { benchmarkSuites, type CorpusWeeklyReport } from "./corpus-report";
-import type { CorpusReportMode, ReportRunLink, ReportRunScore } from "./report-results";
+import type { ReportRunLink, ReportRunScore } from "./report-results";
 import type {
   NeedleCompatibleArtifact,
   QuestionComparison,
@@ -20,16 +20,12 @@ export function isLocalRunSlug(runSlug: string) {
   return /^[\w.-]+-preview-[1-9]\d*$/.test(runSlug);
 }
 
-function summary<T extends { questions: unknown[] }>(artifact: T | null) {
-  if (!artifact) return null;
+function summary<T extends { questions: unknown[] }>(artifact: T) {
   const { questions: _details, ...rest } = artifact;
   return rest;
 }
 
-export function buildCsv(
-  needle: NeedleCompatibleArtifact | null,
-  agent: NeedleCompatibleArtifact | null,
-): string {
+export function buildCsv(artifact: NeedleCompatibleArtifact): string {
   const headers = [
     "harness",
     "engine",
@@ -43,22 +39,18 @@ export function buildCsv(
   ];
   const rows: string[][] = [headers];
 
-  for (const artifact of [needle, agent]) {
-    if (!artifact) continue;
-    for (const p of artifact.providers) {
-      if (artifact === agent && needle && !p.isCorpus) continue;
-      rows.push([
-        artifact.harness,
-        p.engine,
-        p.displayName,
-        (p.meanNdcg ?? p.recallAtK)?.toFixed(4) ?? "",
-        p.mrrAtK?.toFixed(4) ?? "",
-        p.meanNdcg === undefined && p.pctOfUltimate !== null ? p.pctOfUltimate.toFixed(4) : "",
-        p.meanNdcg === undefined ? String(p.hits) : "",
-        String(p.scored),
-        p.testedAt ?? "",
-      ]);
-    }
+  for (const p of artifact.providers) {
+    rows.push([
+      artifact.harness,
+      p.engine,
+      p.displayName,
+      (p.meanNdcg ?? p.recallAtK)?.toFixed(4) ?? "",
+      p.mrrAtK?.toFixed(4) ?? "",
+      p.meanNdcg === undefined && p.pctOfUltimate !== null ? p.pctOfUltimate.toFixed(4) : "",
+      p.meanNdcg === undefined ? String(p.hits) : "",
+      String(p.scored),
+      p.testedAt ?? "",
+    ]);
   }
 
   return `${rows.map((r) => r.map((v) => `"${v.replaceAll('"', '""')}"`).join(",")).join("\n")}\n`;
@@ -67,32 +59,26 @@ export function buildCsv(
 export function assembleRunBundle(
   manifest: RunManifest,
   inputs: RunInputsArtifact,
-  needle: NeedleCompatibleArtifact | null,
-  agent: NeedleCompatibleArtifact | null,
+  agent: NeedleCompatibleArtifact,
 ): RunBundle {
-  const needleByIdx = new Map((needle?.questions ?? []).map((q) => [q.index, q]));
-  const agentByIdx = new Map((agent?.questions ?? []).map((q) => [q.index, q]));
+  const agentByIdx = new Map(agent.questions.map((q) => [q.index, q]));
 
   const questions: QuestionComparison[] = inputs.queries.map((q) => {
-    const nRow = needleByIdx.get(q.index);
     const aRow = agentByIdx.get(q.index);
     return {
       ...q,
-      discovery: nRow?.discovery ?? null,
-      corpusNeedle: nRow?.corpusNeedle ?? null,
       corpusAgent: aRow?.corpusNeedle,
       agentDiscovery: aRow?.discovery,
-      evidenceFile: nRow?.evidenceFile ?? aRow?.evidenceFile,
-      providersNeedle: nRow?.providersNeedle ?? aRow?.providersNeedle ?? {},
+      evidenceFile: aRow?.evidenceFile,
+      providersNeedle: aRow?.providersNeedle ?? {},
     };
   });
 
   return {
     manifest,
-    needleCompatible: summary(needle),
     agent: summary(agent),
     questions,
-    diagnostics: needle?.diagnostics ?? [],
+    diagnostics: agent.diagnostics ?? [],
   };
 }
 
@@ -110,12 +96,15 @@ export async function loadRunIndex(): Promise<RunIndex> {
     startDate: "2026-11-22T00:00:00Z",
     runs: [],
   };
-  index.runs = index.runs.filter((run) => !run.simulated);
+  index.runs = index.runs.filter((run) => !run.simulated && run.agentPath);
   return index;
 }
 
 export async function loadCorpusWeeklyReport(): Promise<CorpusWeeklyReport | null> {
-  return readJsonOptional<CorpusWeeklyReport>(join(process.cwd(), "data", "corpus-report.json"));
+  const weekly = await readJsonOptional<CorpusWeeklyReport>(join(process.cwd(), "data", "corpus-report.json"));
+  // Older files include another set of scores at the root. Only the Agent
+  // section represents this benchmark.
+  return weekly?.agent ? { windowEnd: weekly.windowEnd, agent: weekly.agent } : null;
 }
 
 export async function loadViewerRunIndex(): Promise<RunIndex> {
@@ -125,7 +114,7 @@ export async function loadViewerRunIndex(): Promise<RunIndex> {
     readJsonOptional<RunIndex>(join(LOCAL_RUNS_DIR, "index.json")),
   ]);
   const publishedCounts = new Map(published.runs.filter(isFullRun).map(run => [run.id, run.queryCount]));
-  const previews = (local?.runs ?? []).filter(run => !run.simulated && isLocalRunSlug(run.id)).map(run => ({
+  const previews = (local?.runs ?? []).filter(run => !run.simulated && run.agentPath && isLocalRunSlug(run.id)).map(run => ({
     ...run,
     batchQueryCount: run.batchQueryCount ?? publishedCounts.get(`${run.upstreamRunId}-${run.vertical}`),
   }));
@@ -159,13 +148,10 @@ export async function loadReportRunLinks(
   const links = await Promise.all(benchmarkSuites.map(async (suite) => {
     const suiteRuns = fullRuns.filter((run) => run.vertical === suite);
     if (!suiteRuns.length) return null;
-    const [needle, agent] = await Promise.all([
-      loadLatestRunScore(suiteRuns, "needle", !weekly?.suites[suite]),
-      loadLatestRunScore(suiteRuns, "agent", !weekly?.agent?.suites[suite]),
-    ]);
+    const score = await loadLatestRunScore(suiteRuns, !weekly?.agent?.suites[suite]);
     const latest = suiteRuns[0];
     return {
-      suite, href: `/runs/${latest.id}`, scores: { needle, agent },
+      suite, href: `/runs/${latest.id}`, score,
       ...(latest.sampleSize ? { localQueryCount: latest.queryCount } : {}),
     };
   }));
@@ -174,18 +160,16 @@ export async function loadReportRunLinks(
 
 async function loadLatestRunScore(
   runs: RunIndexEntry[],
-  mode: CorpusReportMode,
   includeBuckets: boolean,
 ): Promise<ReportRunScore | null> {
   for (const run of runs) {
-    const agent = mode === "agent";
-    const indexedNdcg = agent ? run.corpusAgentMeanNdcg : run.corpusNeedleMeanNdcg;
-    const indexedRecall = agent ? run.corpusAgentRecallAtK : run.corpusNeedleRecallAtK;
-    const path = agent ? run.agentPath : run.needleCompatiblePath;
+    const indexedNdcg = run.corpusAgentMeanNdcg;
+    const indexedRecall = run.corpusAgentRecallAtK;
+    const path = run.agentPath;
     const missingIndexScore = indexedNdcg == null && indexedRecall == null;
     const needsBuckets = includeBuckets && indexedNdcg == null;
     const bundle = path && (run.sampleSize || missingIndexScore || needsBuckets) ? await loadRunBundle(run.id) : null;
-    const artifact = agent ? bundle?.agent : bundle?.needleCompatible;
+    const artifact = bundle?.agent;
     if (run.sampleSize && (artifact?.status !== "completed" || artifact.discoveryMode !== "eve" || artifact.grading !== "needle")) continue;
     const corpus = artifact?.providers.find((provider) => provider.isCorpus && provider.scored > 0);
     const ndcg = indexedNdcg ?? corpus?.meanNdcg;
@@ -209,16 +193,11 @@ export async function loadRunBundle(runSlug: string): Promise<RunBundle | null> 
   if (!bundle || process.env.NODE_ENV !== "development") return bundle;
 
   const localDir = join(LOCAL_RUNS_DIR, runSlug + "-preview-" + bundle.questions.length);
-  const modes = ["agent", "needle-compatible"] as const;
-  const localArtifacts = await Promise.all(modes.map(mode =>
-    readJsonOptional<NeedleCompatibleArtifact>(join(localDir, mode + ".json"))
-  ));
-  for (const [i, rerun] of localArtifacts.entries()) {
-    if (!rerun || rerun.harness !== modes[i] || rerun.status !== "completed" || rerun.discoveryMode !== "eve") continue;
-    if (rerun.questions.length !== bundle.questions.length ||
-        !rerun.questions.every((q, i) => q.queryId === bundle.questions[i]?.queryId)) continue;
-    bundle.localUsage ??= {};
-    bundle.localUsage[rerun.harness] = rerun.questions.map(({ discovery }) => ({ model: discovery.model, usage: discovery.usage }));
+  const rerun = await readJsonOptional<NeedleCompatibleArtifact>(join(localDir, "agent.json"));
+  if (rerun?.harness === "agent" && rerun.status === "completed" && rerun.discoveryMode === "eve" &&
+      rerun.questions.length === bundle.questions.length &&
+      rerun.questions.every((q, i) => q.queryId === bundle.questions[i]?.queryId)) {
+    bundle.localUsage = { agent: rerun.questions.map(({ discovery }) => ({ model: discovery.model, usage: discovery.usage })) };
   }
   return bundle;
 }
@@ -229,12 +208,11 @@ export async function loadLocalRunBundle(runSlug: string): Promise<RunBundle | n
 }
 
 async function readRunBundle(dir: string): Promise<RunBundle | null> {
-  const [manifest, inputs, needle, agent] = await Promise.all([
+  const [manifest, inputs, agent] = await Promise.all([
     readJsonOptional<RunManifest>(join(dir, "manifest.json")),
     readJsonOptional<RunInputsArtifact>(join(dir, "inputs.json")),
-    readJsonOptional<NeedleCompatibleArtifact>(join(dir, "needle-compatible.json")),
     readJsonOptional<NeedleCompatibleArtifact>(join(dir, "agent.json")),
   ]);
-  if (!manifest || manifest.simulated || !inputs) return null;
-  return assembleRunBundle(manifest, inputs, needle, agent);
+  if (!manifest || manifest.simulated || !inputs || agent?.harness !== "agent") return null;
+  return assembleRunBundle(manifest, inputs, agent);
 }

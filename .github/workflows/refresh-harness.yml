@@ -1,4 +1,4 @@
-name: Refresh one Corpus mode
+name: Run Corpus Agent
 
 on:
   workflow_call:
@@ -11,9 +11,6 @@ on:
         type: string
       force_run:
         type: boolean
-      harness:
-        required: true
-        type: string
       revision:
         required: true
         type: string
@@ -94,7 +91,7 @@ jobs:
           corpus --version
           corpus status
 
-      - name: Run due NEEDLE harnesses
+      - name: Run NEEDLE Agent
         uses: actions/github-script@v8
         env:
           CORPUS_CREDENTIAL: ${{ secrets.CORPUS_CREDENTIAL }}
@@ -104,7 +101,6 @@ jobs:
           VERTICAL: ${{ inputs.vertical }}
           RUN_ID: ${{ inputs.run_id }}
           FORCE_RUN: ${{ inputs.force_run }}
-          HARNESS: ${{ inputs.harness }}
           NEEDLE_SANDBOX: bwrap
           UPGRADE_PENDING: ${{ inputs.upgrade_pending }}
           BENCH_CHECKPOINT_NAMESPACE: ${{ hashFiles('src/eve/**', 'src/lib/corpus-cli.ts', 'src/lib/corpus-socket.ts', 'src/lib/public-run-json.ts', 'scripts/with-registry.ts', 'bun.lock') }}
@@ -123,7 +119,7 @@ jobs:
             core.notice(env.AI_GATEWAY_SPEND_POLICY, { title: "AI Gateway spend" });
             const force = env.FORCE_RUN === "true";
             const args = ["run", force ? "bench:run" : "bench:refresh", "--run", env.RUN_ID,
-              "--vertical", env.VERTICAL, "--harness", env.HARNESS];
+              "--vertical", env.VERTICAL];
             if (!force && env.UPGRADE_PENDING === "true") args.push("--upgrade-pending");
             // Stream snapshots into the job log: final artifact steps can be
             // skipped entirely when the hosted runner receives a shutdown signal.
@@ -156,7 +152,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.pack.outputs.has_results == 'true'
         with:
-          name: needle-results-${{ inputs.vertical }}-${{ inputs.harness }}
+          name: needle-results-${{ inputs.vertical }}-agent
           path: ${{ runner.temp }}/needle-results
           if-no-files-found: error
           overwrite: true
@@ -170,7 +166,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: needle-traces-${{ inputs.vertical }}-${{ inputs.harness }}
+          name: needle-traces-${{ inputs.vertical }}-agent
           path: ${{ runner.temp }}/needle-traces
           if-no-files-found: ignore
           overwrite: true
@@ -201,7 +197,7 @@ jobs:
       - uses: actions/download-artifact@v4
         if: needs.benchmark.outputs.has_results == 'true'
         with:
-          name: needle-results-${{ inputs.vertical }}-${{ inputs.harness }}
+          name: needle-results-${{ inputs.vertical }}-agent
           path: ${{ runner.temp }}/needle-results
 
       - name: Publish updated runs and reports

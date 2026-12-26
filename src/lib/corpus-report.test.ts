@@ -7,8 +7,8 @@ import type { RunIndexEntry } from "./types";
 test("Latest batch includes a local run only when it covers the full suite batch", () => {
   const published: RunIndexEntry = {
     id: "published", upstreamRunId: "older", vertical: "legal", slice: null, queryCount: 95,
-    upstreamRunDate: "", corpusRunDate: "", corpusCliVersion: "", corpusNeedleRecallAtK: null,
-    corpusNeedleMrrAtK: null, ultimateRecallAtK: null, discoveryRate: null, manifestPath: "", needleCompatiblePath: "",
+    upstreamRunDate: "", corpusRunDate: "", corpusCliVersion: "",
+    ultimateRecallAtK: null, discoveryRate: null, manifestPath: "", agentPath: "agent.json",
   };
   const local = { ...published, id: "local", upstreamRunId: "newer", queryCount: 96, sampleSize: 96, batchQueryCount: 96 };
   const incomplete = [
@@ -63,7 +63,6 @@ test("Overall counts unavailable suite shares as zero", () => {
   const legacyReport = { ...partial, overall: { mean: 0.5, interval: null }, windowEnd: "2026-11-24T00:00:00Z", latency: { search: null, agent: null } };
   expect(reportCorpusRows("overall", ["engine", "of ultimate", "95% CI"], [], legacyReport)).toEqual([
     ["Corpus (Agent)", "0%", "—"],
-    ["Corpus (Query)", "20%", "—"],
   ]);
 });
 
@@ -72,11 +71,24 @@ test("leaderboard bucket columns show zero recall and leave unavailable scores b
   const runs = [{
     suite: "legal" as const,
     href: "/runs/legal",
-    scores: { agent: null, needle: { retrieval: 0, share: 0, byBucket: { caselaw: 0 } } },
+    score: { retrieval: 0, share: 0, byBucket: { caselaw: 0 } },
   }];
   expect(reportCorpusRows("legal", columns, runs, null)).toEqual([
-    ["Corpus (Agent)", "—", "—", "—", "—"],
-    ["Corpus (Query)", "0.000", "—", "0.000", "—"],
+    ["Corpus (Agent)", "0.000", "—", "0.000", "—"],
+  ]);
+});
+
+test("an archived report uses the Agent score even when the older top-level score differs", () => {
+  const stats = (score: number) => ({
+    ...aggregateCorpusWeek([{
+      id: "example", suite: "legal",
+      questions: [{ queryId: "a", bucket: "code", score, ultimate: 1 }],
+    }]),
+    latency: { search: null, agent: null },
+  });
+  const weekly = { windowEnd: "2026-11-24T00:00:00Z", ...stats(1), agent: stats(0) };
+  expect(reportCorpusRows("legal", ["engine", "recall@5", "CODE"], [], weekly)).toEqual([
+    ["Corpus (Agent)", "0.000", "0.000"],
   ]);
 });
 
@@ -85,14 +97,12 @@ test("Latest Overall counts missing full runs as zero", () => {
   const runs = benchmarkSuites.map((suite) => ({
     suite,
     href: `/runs/${suite}`,
-    scores: { agent: { retrieval: 0, share: 0 }, needle: { retrieval: 0.25, share: 0.5 } },
+    score: { retrieval: 0.25, share: 0.5 },
   }));
   expect(reportCorpusRows("overall", columns, runs, null)).toEqual([
-    ["Corpus (Agent)", "0%", "—"],
-    ["Corpus (Query)", "50%", "—"],
+    ["Corpus (Agent)", "50%", "—"],
   ]);
   expect(reportCorpusRows("overall", columns, runs.slice(1), null)).toEqual([
-    ["Corpus (Agent)", "0%", "—"],
-    ["Corpus (Query)", "40%", "—"],
+    ["Corpus (Agent)", "40%", "—"],
   ]);
 });

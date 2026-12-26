@@ -1,3 +1,2 @@
-export { parseHarnessSelection } from "../lib/refresh-plan";
-export { agentHarness, needleCompatibleHarness } from "./needle-compatible";
+export { agentHarness } from "./agent";
 export type { BenchmarkHarness, HarnessContext } from "./types";

@@ -1,6 +1,5 @@
-import { parseHarnessSelection } from "../src/harnesses";
 import { executeRun } from "../src/lib/runner";
-import { loadConfig } from "../src/lib/refresh-plan";
+import { loadConfig, requireAgent } from "../src/lib/refresh-plan";
 import { describeRun, discoverUpstreamRuns, fetchBatch } from "../src/lib/upstream";
 
 function parseArgs(argv: string[]) {
@@ -22,9 +21,10 @@ function parseArgs(argv: string[]) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const supported = new Set(["run", "vertical", "sample", "harness", "no-llm", "dry-run"]);
+  const supported = new Set(["run", "vertical", "sample", "harness", "dry-run"]);
   const unknown = Object.keys(args).find((key) => !supported.has(key));
   if (unknown) throw new Error(`Unknown option: --${unknown}`);
+  requireAgent(args.harness);
   const sampleSize = typeof args.sample === "string" ? Number(args.sample) : undefined;
   if (args.sample !== undefined && (!sampleSize || !Number.isSafeInteger(sampleSize) || sampleSize < 1)) {
     throw new Error("--sample requires a positive question count.");
@@ -40,7 +40,6 @@ async function main() {
     (!vertical || run.vertical === vertical) && (runId || config.verticals.some((v) => v.id === run.vertical && v.enabled)));
   const latest = new Map(selected.map((run) => [run.vertical, run]));
   if (!latest.size) throw new Error("No matching published NEEDLE batch.");
-  const harnesses = parseHarnessSelection(typeof args.harness === "string" ? args.harness : undefined, config.enabledHarnesses);
   for (const run of latest.values()) {
     const suite = config.verticals.find((v) => v.id === run.vertical)!;
     const batch = await fetchBatch({ upstreamRepo: config.upstreamRepo, runId: run.runId, vertical: suite.id });
@@ -52,9 +51,9 @@ async function main() {
       perEngine: Object.fromEntries(Object.entries(batch.perEngine).map(([engine, rows]) => [engine, rows.slice(0, sampleSize)])),
       publishedMetrics: {},
     } : batch;
-    console.log(`[needle] ${run.runId} ${suite.id}: ${upstream.queries.length} queries${sampleSize ? " (preview)" : ""} · ${harnesses.join(", ")}`);
+    console.log(`[needle] ${run.runId} ${suite.id}: ${upstream.queries.length} queries${sampleSize ? " (preview)" : ""} · Agent`);
     if (!args["dry-run"]) {
-      await executeRun({ upstream, sampleSize, batchQueryCount: batch.queries.length, harnesses, skipLlm: Boolean(args["no-llm"]), config });
+      await executeRun({ upstream, sampleSize, batchQueryCount: batch.queries.length, config });
     }
   }
 }

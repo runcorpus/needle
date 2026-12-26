@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { PublishedReport } from "@/lib/published-report";
-import { corpusAgent, corpusNeedle } from "@/lib/report-results";
+import { corpusAgent } from "@/lib/report-results";
 import { CorpusModeMark } from "./corpus-mode-mark";
 
 export function EngineName({ engine, logos, showModeMark = true }: {
@@ -19,12 +19,12 @@ export function EngineName({ engine, logos, showModeMark = true }: {
       </span>
     );
   }
-  const mode = engine === corpusAgent ? "agent" : engine === corpusNeedle ? "needle" : null;
-  const logo = mode ? "/icon.svg"
+  const isCorpus = engine === corpusAgent;
+  const logo = isCorpus ? "/icon.svg"
     : logos[engine] ?? (engine === "bing/searchapi" ? "/searchapi-icon.png" : null);
   return (
     <span className="report-engine">
-      {mode && showModeMark && <CorpusModeMark mode={mode} />}
+      {isCorpus && showModeMark && <CorpusModeMark />}
       {logo && <Image className="report-engine-logo" src={logo} alt="" width={16} height={16} unoptimized />}
       {engine}
     </span>

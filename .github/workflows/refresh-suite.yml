@@ -11,9 +11,6 @@ on:
         type: string
       force_run:
         type: boolean
-      harness:
-        required: true
-        type: string
       upgrade_pending:
         type: boolean
     secrets:
@@ -30,7 +27,6 @@ jobs:
       contents: read
     outputs:
       run_id: ${{ steps.plan.outputs.run_id }}
-      harness: ${{ steps.plan.outputs.due_harness }}
       revision: ${{ steps.revision.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
@@ -54,11 +50,10 @@ jobs:
         env:
           VERTICAL: ${{ inputs.vertical }}
           RUN_ID: ${{ inputs.force_run && inputs.run_id || '' }}
-          HARNESS: ${{ inputs.harness }}
           UPGRADE_PENDING: ${{ inputs.upgrade_pending }}
         run: bun run scripts/plan-refresh.ts
 
-  modes:
+  agent:
     needs: check
     if: needs.check.outputs.run_id != ''
     uses: ./.github/workflows/refresh-harness.yml
@@ -66,7 +61,6 @@ jobs:
       vertical: ${{ inputs.vertical }}
       run_id: ${{ needs.check.outputs.run_id }}
       force_run: ${{ inputs.force_run }}
-      harness: ${{ needs.check.outputs.harness }}
       revision: ${{ needs.check.outputs.revision }}
       upgrade_pending: ${{ inputs.upgrade_pending }}
     secrets:

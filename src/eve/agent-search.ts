@@ -42,25 +42,24 @@ const depth = z.int().min(1).max(10);
 const exhausted = { searchesRemaining: 0, error: "Search budget exhausted. Return results using existing evidence." };
 
 export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOptions) {
-  const { sessionDir, indexSnapshot: index, pinnedCorpora = {}, k, agentMode } = options;
+  const { sessionDir, indexSnapshot: index, pinnedCorpora = {}, k } = options;
   const corpusDiscover = defineTool({
     description: "Find Library collections by topic, publisher or source type. Returns collection references and descriptions.",
     inputSchema: z.strictObject({ q: query, k: depth.optional() }),
     async execute({ q, k = 10 }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);
-      if (await phase(dir) !== (agentMode ? "research" : "discover")) return { error: "Discovery has ended." };
-      const call = agentMode ? await reserveSearch(dir) : ctx.session.id + ":" + ctx.callId;
+      if (await phase(dir) !== "research") return { error: "Discovery has ended." };
+      const call = await reserveSearch(dir);
       if (!call) return exhausted;
       const hits = await searchWithEvidence(client, index, q, k, dir, String(call), {
         signal: ctx.abortSignal, traceContext: activeTraceContext(),
       });
       return {
-        ...(agentMode ? { searchesRemaining: await searchesRemaining(dir) } : {}),
+        searchesRemaining: await searchesRemaining(dir),
         collections: collections(hits, index),
       };
     },
   });
-  if (!agentMode) return { corpusDiscover };
 
   const corpusSearch = defineTool({
     description: `Search documents in a collection returned by corpus_discover. The first search attaches it automatically. Returns up to ${k} hits.`,

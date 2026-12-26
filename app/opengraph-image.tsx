@@ -3,17 +3,16 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { benchmarkSuites } from "@/lib/corpus-report";
 import type { PublishedReport } from "@/lib/published-report";
-import { corpusAgent, corpusNeedle, reportLabels, reportPercent, reportStandings } from "@/lib/report-results";
+import { corpusAgent, reportLabels, reportPercent, reportStandings } from "@/lib/report-results";
 import { loadCorpusWeeklyReport } from "@/lib/runs";
 import publishedReport from "../data/needle-report.json";
 
-export const alt = "Corpus NEEDLE benchmark standings. Corpus (Agent) and Corpus (Query) are highlighted across five search suites.";
+export const alt = "Corpus NEEDLE benchmark standings. Corpus (Agent) is highlighted across five search suites.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const background = "#111111";
 const green = "#5ee69c";
-const needleGreen = "#a6f0d4";
 const muted = "#b8b8b8";
 const border = "#303532";
 const grid = "#3b4440";
@@ -30,8 +29,8 @@ function radarPoint(axis: number, fraction: number) {
   ] as const;
 }
 
-function StandingSymbol({ square }: { square: boolean }) {
-  return <span style={{ width: 12, height: 12, borderRadius: square ? 1 : 6, background: square ? green : needleGreen }} />;
+function StandingSymbol() {
+  return <span style={{ width: 12, height: 12, borderRadius: 1, background: green }} />;
 }
 
 export default async function OpenGraphImage() {
@@ -42,19 +41,18 @@ export default async function OpenGraphImage() {
     readFile(join(fonts, "Geist-SemiBold.ttf")),
   ]);
   const { rows } = reportStandings(publishedReport as PublishedReport, [], weekly);
-  const corpus = rows.filter(({ engine }) => engine === corpusAgent || engine === corpusNeedle);
-  const providers = rows.filter(({ engine }) => engine !== corpusAgent && engine !== corpusNeedle);
+  const corpus = rows.filter(({ engine }) => engine === corpusAgent);
+  const providers = rows.filter(({ engine }) => engine !== corpusAgent);
   const extent = Math.max(1, ...rows.flatMap(({ shares }) => shares.map((share) => share ?? 0)));
 
   const series = [...providers, ...corpus].map(({ engine, shares }) => {
-    const square = engine === corpusAgent;
-    const selected = square || engine === corpusNeedle;
+    const selected = engine === corpusAgent;
     const points = shares.map((share, axis) => share == null ? null : radarPoint(axis, share / extent));
     const path = points.flatMap((point, axis) => {
       const next = points[(axis + 1) % benchmarkSuites.length];
       return point && next ? [`M ${point.join(" ")} L ${next.join(" ")}`] : [];
     }).join(" ");
-    return { engine, square, selected, points, path, color: square ? green : needleGreen };
+    return { engine, selected, points, path };
   });
 
   const scores = [
@@ -80,8 +78,8 @@ export default async function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", marginTop: 22, height: 44, fontSize: 25, fontWeight: 600, color: muted }}>
             <span style={{ flex: 1 }}>Suite</span>
             {corpus.map(({ engine }) => (
-              <span key={engine} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, width: scoreColumnWidth, color: engine === corpusAgent ? green : needleGreen }}>
-                <StandingSymbol square={engine === corpusAgent} />
+              <span key={engine} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, width: scoreColumnWidth, color: green }}>
+                <StandingSymbol />
                 {engine}
               </span>
             ))}
@@ -110,15 +108,13 @@ export default async function OpenGraphImage() {
               const [x, y] = radarPoint(axis, 1);
               return <line key={suite} x1={center.x} y1={center.y} x2={x} y2={y} stroke={grid} />;
             })}
-            {series.map(({ engine, square, selected, points, path, color }) => (
+            {series.map(({ engine, selected, points, path }) => (
               <g key={engine}>
-                <path d={path} fill="none" stroke={selected ? color : provider} strokeOpacity={selected ? 1 : 0.24} strokeWidth={selected ? 2.5 : 1.3} strokeLinejoin="round" />
+                <path d={path} fill="none" stroke={selected ? green : provider} strokeOpacity={selected ? 1 : 0.24} strokeWidth={selected ? 2.5 : 1.3} strokeLinejoin="round" />
                 {selected ? points.map((point, axis) => {
                   if (point == null) return null;
                   const [x, y] = point;
-                  return square
-                    ? <rect key={axis} x={x - 5.5} y={y - 5.5} width={11} height={11} rx={1} fill={color} stroke={background} />
-                    : <circle key={axis} cx={x} cy={y} r={4.5} fill={color} stroke={background} />;
+                  return <rect key={axis} x={x - 5.5} y={y - 5.5} width={11} height={11} rx={1} fill={green} stroke={background} />;
                 }) : null}
               </g>
             ))}

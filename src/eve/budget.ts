@@ -21,7 +21,7 @@ export function budgetApproval({ toolName }: { toolName?: string; toolInput?: Re
   return finishing.get() && !canFinish ? { type: "denied" as const, reason: FINISH } : undefined;
 }
 
-export function budgetedModel(model: Model, options: Omit<ModelSelection, "model"> = {}, agentMode = false) {
+export function budgetedModel(model: Model, options: Omit<ModelSelection, "model"> = {}) {
   return defineDynamic((ctx) => ({
     ...options,
     model: withAnswerReserve(
@@ -29,7 +29,7 @@ export function budgetedModel(model: Model, options: Omit<ModelSelection, "model
       usage(ctx.view).total,
       runs(ctx.view).filter((run) => run.usage).at(-1)?.usage?.inputTokens ?? 0,
       `session=${ctx.session.id} root=${ctx.session.parent?.rootSessionId ?? ctx.session.id}`,
-      agentMode && !ctx.session.parent,
+      !ctx.session.parent,
     ),
   }));
 }

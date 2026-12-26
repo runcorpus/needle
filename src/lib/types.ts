@@ -1,5 +1,5 @@
 export type VerticalId = "finance" | "scholar" | "legal" | "news" | "agentic_rare";
-export type RetrievalHarnessId = "needle-compatible" | "agent";
+export type RetrievalHarnessId = "agent";
 export type HarnessId = RetrievalHarnessId;
 
 export interface VerticalConfig {
@@ -17,7 +17,6 @@ export interface BenchConfig {
   corpusRegistry: string;
   searchK: number;
   snippetChars: number;
-  enabledHarnesses: RetrievalHarnessId[];
   models: {
     agent: string;
     zeroDataRetention: boolean;
@@ -241,8 +240,6 @@ export interface NeedleCompatibleArtifact {
 }
 
 export interface QuestionComparison extends BenchmarkInputQuery {
-  discovery: DiscoveryOutcome | null;
-  corpusNeedle: ProviderQueryResult | null;
   corpusAgent?: ProviderQueryResult;
   agentDiscovery?: DiscoveryOutcome;
   evidenceFile?: string;
@@ -282,13 +279,11 @@ export interface RunManifest {
     resolvedCorpora: Record<string, CorpusSnapshotRef>;
   };
   harnesses: {
-    "needle-compatible": RetrievalManifest;
     agent?: RetrievalManifest;
   };
   files: {
     manifest: string;
     inputs: string;
-    needleCompatible: string;
     agent?: string;
     scoresCsv: string;
   };
@@ -297,8 +292,7 @@ export interface RunManifest {
 export interface RunBundle {
   localUsage?: Partial<Record<RetrievalHarnessId, Pick<DiscoveryOutcome, "model" | "usage">[]>>;
   manifest: RunManifest;
-  needleCompatible: Omit<NeedleCompatibleArtifact, "questions"> | null;
-  agent: Omit<NeedleCompatibleArtifact, "questions"> | null;
+  agent: Omit<NeedleCompatibleArtifact, "questions">;
   questions: QuestionComparison[];
   diagnostics: DiagnosticCheck[];
 }
@@ -315,15 +309,11 @@ export interface RunIndexEntry {
   upstreamRunDate: string;
   corpusRunDate: string;
   corpusCliVersion: string;
-  corpusNeedleMeanNdcg?: number | null;
-  corpusNeedleRecallAtK: number | null;
-  corpusNeedleMrrAtK: number | null;
   corpusAgentMeanNdcg?: number | null;
   corpusAgentRecallAtK?: number | null;
   ultimateRecallAtK: number | null;
   discoveryRate: number | null;
   manifestPath: string;
-  needleCompatiblePath: string;
   agentPath?: string;
 }
 

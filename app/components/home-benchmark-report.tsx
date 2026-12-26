@@ -5,24 +5,24 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEve
 import { reportTabs, type PublishedReport, type ReportTab } from "@/lib/published-report";
 import { benchmarkSuites as axisSuites, type CorpusWeeklyReport } from "@/lib/corpus-report";
 import {
-  corpusAgent, corpusNeedle, reportCorpusRows, reportLabels as labels, reportLatency,
+  corpusAgent, reportCorpusRows, reportLabels as labels, reportLatency,
   reportPercent as percent, reportStandings, type ReportRunLink,
 } from "@/lib/report-results";
 import { BenchmarkPeriodToggle, type BenchmarkPeriod } from "./benchmark-period";
-import { corpusMarkerPaths } from "./corpus-mode-mark";
+import { agentMarker } from "./corpus-mode-mark";
 import { EngineName, LeaderboardTable } from "./leaderboard-table";
 import { ReportCardActions } from "./report-card-actions";
 import { LocalTime, ReportCaption } from "./local-time";
 
 const colors = Array.from({ length: 10 }, (_, index) => `var(--series-${index + 1})`);
 const axisCount = axisSuites.length;
-const corpusEngines = [corpusAgent, corpusNeedle];
+const corpusEngines = [corpusAgent];
 const corpusColor = "var(--corpus-ink)";
 const radarSize = { width: 444, height: 390 };
 const radarCenter = { x: radarSize.width / 2, y: 214 };
 const markerShapes = [
-  corpusMarkerPaths.needle,
-  corpusMarkerPaths.agent,
+  "M-3.4 0a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0Z",
+  agentMarker,
   "M0-4.4 4.4 0 0 4.4-4.4 0Z",
   "M0-4 4 3.4h-8Z",
   "M0 4 4-3.4h-8Z",
@@ -74,15 +74,14 @@ function RadarStandings({ report, runs, weekly, period }: ReportPeriodProps) {
   const radius = 176 / extent;
   const pointAt = (axis: number, value: number) => radarPoint(axis, value, radius);
   const intervals = new Map(report.leaderboards.overall.rows.map(([engine, , interval]) => [engine, interval]));
-  for (const [engine, score] of [[corpusNeedle, weekly?.overall], [corpusAgent, weekly?.agent?.overall]] as const) {
-    if (score?.interval) intervals.set(engine, `[${score.interval.map((value) => `${(value * 100).toFixed(1)}%`).join(", ")}]`);
-  }
+  const score = weekly?.agent?.overall;
+  if (score?.interval) intervals.set(corpusAgent, `[${score.interval.map((value) => `${(value * 100).toFixed(1)}%`).join(", ")}]`);
   const series = rows.map((row, index) => {
     const slot = markerOrder.indexOf(row.engine);
     const isCorpus = corpusEngines.includes(row.engine);
     const color = isCorpus ? corpusColor : colors[(index - corpusEngines.length) % colors.length];
     const marker = isCorpus
-      ? corpusMarkerPaths[row.engine === corpusAgent ? "agent" : "needle"]
+      ? agentMarker
       : markerShapes[(slot < 0 ? index - corpusEngines.length : slot) % markerShapes.length];
     const points = row.shares.map((value, axis) => value == null ? null : pointAt(axis, value));
     const segments = points.flatMap((point, axis) => {
@@ -275,7 +274,7 @@ function Leaderboards({ report, runs, weekly, period }: ReportPeriodProps) {
 
   const { caption, latestRunAt, columns, rows } = report.leaderboards[tab];
   const run = runs.find(({ suite }) => suite === tab);
-  const weeklySuite = tab === "overall" ? null : (weekly?.suites[tab] ?? weekly?.agent?.suites[tab] ?? null);
+  const weeklySuite = tab === "overall" ? null : (weekly?.agent?.suites[tab] ?? null);
   const corpusRows = reportCorpusRows(tab, columns, period === "latest" ? runs : [], weekly);
 
   return (

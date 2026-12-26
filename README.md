@@ -7,13 +7,9 @@ This benchmark compares Corpus against live web search APIs on queries from Keen
 agent running DeepSeek V4.1 Flash checks the Library index (`_/index`) to pick a relevant
 corpus and searches it through the local Corpus daemon. This gives us a fast-model baseline.
 
-**Corpus (Query)** searches with the original query verbatim at the published depth, then
-ranks the URLs it finds. We use NEEDLE’s metrics to compare the ranking with the published
-provider scores.
-
-**Corpus (Agent)** chooses its own collections and search terms from the first search
-onward. It returns the same ranked URL format and uses the same
-retrieval depth and NEEDLE scoring as Corpus (Query).
+**Corpus (Agent)** chooses collections and search terms, then ranks retrieved URLs.
+Each suite uses NEEDLE’s published retrieval depth and scoring rules. The report compares
+Agent with the provider scores from the same batch.
 
 NEEDLE is Keenable’s public benchmark; this mirror exists solely to track Corpus performance and
 guide development priorities.
@@ -22,19 +18,14 @@ guide development priorities.
 
 ### How Corpus searches
 
-Both modes start with the original question and the Library catalog attached in an
-isolated Eve session. Neither receives the suite label. Only Agent receives general
-guidance on finding collections, searching documents and ranking evidence.
+Agent starts with the original question and the Library catalog in an isolated Eve
+session. It receives general guidance on finding collections, searching documents
+and ranking evidence. The suite label stays outside the prompt.
 
-Both modes use `corpus_discover` to find collections. It returns collection references,
-titles and descriptions. Only document searches produce URLs eligible for ranking.
+`corpus_discover` returns collection references, titles and descriptions.
+Only document searches produce URLs eligible for ranking.
 
-**Corpus (Query)** keeps the CLI identifier `needle-compatible`. Eve returns one set of
-collection references as structured output. The controller searches each selected
-snapshot once with the original question verbatim. Eve ranks the combined candidates
-in a second turn.
-
-**Corpus (Agent)** passes a discovered reference to `corpus_search` to search documents
+Agent passes a discovered reference to `corpus_search` to search documents
 with its own query. The first search attaches the collection automatically. Later
 searches reuse its snapshot. The ten searches per question include catalog lookups,
 document searches and delegated searches. An empty result counts. After each lookup,
@@ -45,9 +36,9 @@ When the parent Agent nears its input or output token limit, the harness
 reserves a turn for the final ranking. On that turn, the only available tool
 is `eve__reply`, so further research cannot use the remaining answer budget.
 
-In both modes, the parent returns ranked URLs and snippets as structured output.
-The controller accepts only distinct URLs retrieved for that question. Query snippets
-must be verbatim. Agent can write a snippet from the same document's title, description,
+The parent Agent returns ranked URLs and snippets as structured output.
+The controller accepts only distinct URLs retrieved for that question. Agent
+can write a snippet from the same document's title, description,
 metadata and fetched text during ranking. Generated snippets carry `snippetSource.type`
 of `agent` in the evidence. Exact fetched passages retain their line references.
 The controller checks lexical overlap and numbers before accepting generated text.
@@ -56,7 +47,7 @@ Agent can retry the rejected snippets once with the ranking fixed and Corpus
 searches closed. The indexed description is the fallback for an unsuccessful repair. The artifact records the catalog queries,
 document queries and snapshots.
 
-Both modes limit each document search and final ranking to the published depth.
+Agent limits each document search and final ranking to the published depth.
 Eve can use `web_fetch` only on retrieved document URLs. Earlier runs may include
 suite context, a first ranking or a recovery search in their recorded evidence.
 
@@ -67,16 +58,16 @@ of the 1.0.0 binary and `CORPUS_HOME` to a dedicated directory.
 
 ```sh
 export CORPUS_HOME="$PWD/.evals/corpus-v1"
-bun run bench:run --sample 1 --harness both
+bun run bench:run --sample 1
 ```
 
 The benchmark starts the daemon when needed. Previews stay in `.evals/local-runs/`.
 On first attachment, NEEDLE resolves a published V1 tag and records its manifest
-digest. Subsequent searches, retries and paired runs use that digest. Historical
-results remain readable. Use `--harness both` when rerunning a pre-V1 batch.
+digest. Subsequent searches and retries use that digest. Both the CLI and
+GitHub Actions run Agent only. Existing scripts can still specify `--harness agent`.
 
 In GitHub Actions, `runcorpus/setup-corpus` restores the public V1 store before
-starting the daemon. Query and Agent share a cache per suite, such as
+starting the daemon. Each suite uses its own cache, such as
 `needle-legal`. The action trims resident chunks to a 1 GiB target before
 saving a new daily entry after a successful job. The benchmark still resolves
 published tags on first attachment. Question checkpoints use a separate cache.
@@ -86,7 +77,7 @@ virtual attachments, evidence, and sandbox. Other questions have separate worksp
 Socket requests forward Eve's active trace context and cancellation.
 Eve traces remain in `.evals/traces/`. The daemon records detailed search traces in
 `$CORPUS_HOME/traces/corpusd.jsonl` by default; matching trace IDs link the two.
-Actions saves both in a `needle-traces-<suite>-<mode>` artifact for 14 days,
+Actions saves both in a `needle-traces-<suite>-agent` artifact for 14 days,
 including failed runs, with signed URL parameters removed.
 
 ### Eve sandbox
@@ -124,12 +115,9 @@ Rotate before the 90-day expiry. Create a replacement, update the secret,
 verify a manual run and revoke the old token in Account Settings. If a token
 is exposed, revoke it immediately. Issued registry tokens expire within five
 minutes. For a Legal-only run, use **Run Benchmarks** with a Legal-only batch
-ID and `both`. Leaving the batch ID empty checks every enabled suite.
+ID. Leaving the batch ID empty checks every enabled suite.
 
-### Paired runs and evidence
-
-Paired runs use the same model and Library index snapshot and reuse the same snapshot for every corpus both
-variants search. Either variant can discover and attach additional published collections.
+### Evidence and checkpoints
 
 The controller checks the parent’s ranking against the question's retrieved documents,
 validates copied snippets against indexed or fetched evidence, and sends titles, URLs,
@@ -149,7 +137,7 @@ ends new searches and allows evidence inspection and submission. Each question h
 
 ### How each suite is scored
 
-Both variants use the same pinned upstream NEEDLE evaluator for each suite.
+Each suite uses its pinned upstream NEEDLE evaluator.
 
 - **Finance** checks for answer evidence in the top results, using NEEDLE’s fallback judge
   when the batch enables it.
@@ -158,8 +146,8 @@ Both variants use the same pinned upstream NEEDLE evaluator for each suite.
 - **News and AgenticRare** grade ranking quality with nDCG@5, using the batch’s recorded judge
   model and query profile and normalizing against its *Ultimate* ranking.
 
-Ultimate pools results from the original providers. Both Corpus variants are compared with
-the same published provider scores.
+Ultimate pools results from the original providers. The report compares Agent with
+the published provider scores.
 
 ### How seven-day results are calculated
 

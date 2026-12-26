@@ -27,7 +27,7 @@ export function renderResultsMarkdown(report: PublishedReport, runs: RunIndexEnt
     `[Interactive report](${site}/) · [Original NEEDLE](https://keenableai.github.io/needle/)`,
     latest ? `Latest full batch · ${dateUtc.format(new Date(latest.upstreamRunDate))} UTC` : "Full batches pending",
     `NEEDLE provider data through ${report.sourceUpdated}`,
-    "Corpus (Query) searches selected collections with the original question verbatim. Corpus (Agent) chooses its own collections and search terms. Both submit ranked URLs at the published retrieval depth and use the same NEEDLE evaluator.",
+    "Corpus (Agent) chooses its own collections and search terms. NEEDLE scores the ranked URLs at the published retrieval depth.",
     "## Standings across all suites",
     "Scores are shown as a share of Ultimate, NEEDLE’s pooled ceiling across providers.",
     markdownTable(
@@ -41,7 +41,7 @@ export function renderResultsMarkdown(report: PublishedReport, runs: RunIndexEnt
   for (const tab of reportTabs) {
     const { caption, columns, rows } = report.leaderboards[tab];
     const ultimate = rows.find(([engine]) => engine === "ultimate");
-    const suite = tab === "overall" ? undefined : (weekly?.suites[tab] ?? weekly?.agent?.suites[tab]);
+    const suite = tab === "overall" ? undefined : weekly?.agent?.suites[tab];
     const runId = suite?.latestRunId ?? latestRuns.find(({ vertical }) => vertical === tab)?.id;
     sections.push(`### ${reportLabels[tab]}`, caption);
     if (runId) sections.push(`[View ${reportLabels[tab]} run](${site}/runs/${runId})`);

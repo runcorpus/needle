@@ -151,13 +151,13 @@ async function runEveProject<T>(
     );
     await writeFile(casesFile, JSON.stringify(cases, null, 2));
 
-    const { indexSnapshot, registry, zeroDataRetention, k, snippetChars, agentMode, pinnedCorpora } = params;
+    const { indexSnapshot, registry, zeroDataRetention, k, snippetChars, pinnedCorpora } = params;
     const module = JSON.stringify(join(eveModuleBase, "needle-retrieval.ts"));
     await writeFile(
       join(agentDir, "agent.ts"),
       `import { createNeedleRetrievalAgent } from ${module};
 export const harness = createNeedleRetrievalAgent(${JSON.stringify({
-        indexSnapshot, registry, agentModel, zeroDataRetention, k, snippetChars, sessionDir, agentMode, pinnedCorpora,
+        indexSnapshot, registry, agentModel, zeroDataRetention, k, snippetChars, sessionDir, pinnedCorpora,
       })});
 export default harness.agent;
 `,
@@ -169,8 +169,7 @@ export default harness.agent;
       write_file: "eve/tools/write_file",
       edit_file: "eve/tools/edit_file",
     };
-    const tools: Record<string, string> = { corpus_discover: "corpusDiscover" };
-    if (agentMode) tools.corpus_search = "corpusSearch";
+    const tools = { corpus_discover: "corpusDiscover", corpus_search: "corpusSearch" };
     await Promise.all([
       ...Object.entries(tools).map(([name, tool]) => writeFile(
         join(toolsDir, name + ".ts"), `import { harness } from "../agent";\nexport default harness.tools.${tool};\n`,
@@ -192,7 +191,7 @@ export default harness.agent;
         `import { readFileSync } from "node:fs";
 import { defineNeedleRetrievalEvals } from ${module};
 const cases = JSON.parse(readFileSync(${JSON.stringify(casesFile)}, "utf8"));
-export default defineNeedleRetrievalEvals(cases, ${JSON.stringify({ sessionDir, indexSnapshot, registry, k, snippetChars, pinnedCorpora, agentMode })});
+export default defineNeedleRetrievalEvals(cases, ${JSON.stringify({ sessionDir, indexSnapshot, k, snippetChars })});
 `,
       ),
       writeFile(
@@ -375,7 +374,7 @@ function isCheckpointResult(value: unknown): value is NeedleEveResult {
 
 export function caseCheckpointKey(params: NeedleEveRunParams, row: NeedleEveCase) {
   return `${params.suite}-${row.index}-${checkpointDigest([
-    params.agentMode ? "agent-search-v14-budget" : "query-verbatim-v3", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
+    "agent-search-v14-budget", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
     params.k, params.snippetChars, params.pinnedCorpora, params.sandbox ?? selectedSandbox(),
   ])}`;
 }

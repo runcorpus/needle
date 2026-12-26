@@ -42,7 +42,7 @@ export interface CorpusWeeklyStats {
   latency: { search: Interval | null; agent: Interval | null };
 }
 
-export interface CorpusWeeklyReport extends CorpusWeeklyStats {
+export interface CorpusWeeklyReport {
   windowEnd: string;
   agent?: CorpusWeeklyStats;
 }
@@ -112,8 +112,8 @@ export function measuredOverall(suites: CorpusWeeklyStats["suites"]) {
   return { mean: overallSuiteMean(shares), suiteCount: shares.length };
 }
 
-export function aggregateCorpusWeek(batches: MeasuredBatch[]): Pick<CorpusWeeklyReport, "suites" | "overall"> {
-  const suites: CorpusWeeklyReport["suites"] = {};
+export function aggregateCorpusWeek(batches: MeasuredBatch[]): Pick<CorpusWeeklyStats, "suites" | "overall"> {
+  const suites: CorpusWeeklyStats["suites"] = {};
   const runsBySuite: ScoreGroup[][] = [];
   for (const suite of benchmarkSuites) {
     const selected = batches.filter((batch) => batch.suite === suite && batch.questions.length);

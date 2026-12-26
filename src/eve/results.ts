@@ -24,7 +24,7 @@ export async function readAcceptedResults(directory: string): Promise<RankedResu
 export async function validateRanking(
   rows: { url: string; snippet: string }[],
   candidates: RankedResult[], directory: string,
-  signal: AbortSignal, snippetChars: number, agentMode = false,
+  signal: AbortSignal, snippetChars: number,
 ) {
   const submitted = new Set<string>();
   const ranked: RankedResult[] = [];
@@ -48,7 +48,7 @@ export async function validateRanking(
     const original = byUrl.find(({ hit }) => (hit.meta.description ?? "").includes(cappedSnippet));
     const { snapshot, hit } = original ?? byUrl[0]!;
     const source = original ? undefined : await findSnippetSource(
-      directory, url, cappedSnippet, signal, agentMode ? hit.meta : undefined,
+      directory, url, cappedSnippet, signal, hit.meta,
     );
     const snippet = original || source ? cappedSnippet : capSnippet(hit.meta.description ?? "", snippetChars);
     if (!original && !source) {

@@ -62,7 +62,7 @@ test("corpus discovery forwards the active tool span and cancellation to SocketC
   const traceId = "0123456789abcdef0123456789abcdef";
   const spanId = "1111111111111111";
   try {
-    await writeRecord(join(root, "question"), "phase", "discover");
+    await writeRecord(join(root, "question"), "phase", "research");
     const harness = createNeedleRetrievalAgent({
       indexSnapshot: { ref: "_/index:latest", id: "index", uri: null, tag: null, documents: 1, labels: {} },
       registry: "https://example.com", agentModel: "test/model", zeroDataRetention: true,

@@ -3,7 +3,7 @@ import { COMPARISON_VERSION, dueSuiteRuns } from "./refresh-plan";
 import type { HarnessLedgerRecord, Ledger, VerticalConfig } from "./types";
 import type { UpstreamRunDescriptor } from "./upstream";
 
-test("refresh schedules only outstanding modes on the latest published batch", () => {
+test("refresh schedules only outstanding Agent work on the latest published batch", () => {
   const suite: VerticalConfig = { id: "scholar", enabled: true, minQueries: 1, description: "" };
   function published(runId: string): UpstreamRunDescriptor {
     return { runId, vertical: "scholar", files: [], runDateIso: "", upstreamUrl: "" };
@@ -16,7 +16,7 @@ test("refresh schedules only outstanding modes on the latest published batch", (
     artifactFile: "needle-compatible.json",
     corpusVersion: "corpus 0.5.0",
     corpusIndexSha256: "",
-    comparisonVersion: COMPARISON_VERSION["needle-compatible"],
+    comparisonVersion: 2,
   };
   const ledger: Ledger = {
     version: 2,
@@ -31,19 +31,15 @@ test("refresh schedules only outstanding modes on the latest published batch", (
     },
   };
 
-  expect(dueSuiteRuns([suite], [oldest, latest], ledger, ["needle-compatible", "agent"], false)).toEqual([
-    { suite, run: latest, harnesses: ["agent"] },
-  ]);
-  expect(dueSuiteRuns([suite], [oldest, latest], ledger, ["needle-compatible"], false)).toEqual([]);
-
+  const pending = (upgrade = true) => dueSuiteRuns([suite], [oldest, latest], ledger, upgrade);
+  const expected = [{ suite, run: latest }];
+  expect(pending(false)).toEqual(expected);
   const recorded = ledger.processed[`${latest.runId}-scholar`].harnesses;
-  const pending = () => dueSuiteRuns([suite], [latest], ledger, ["needle-compatible", "agent"], true);
-  completed.corpusVersion = "corpus 1.0.0";
   recorded.agent = { ...completed, artifactFile: "agent.json", comparisonVersion: 2 };
-  expect(pending()).toEqual([{ suite, run: latest, harnesses: ["agent"] }]);
+  expect(pending(false)).toEqual([]);
+  expect(pending()).toEqual(expected);
   recorded.agent.comparisonVersion = COMPARISON_VERSION.agent;
   expect(pending()).toEqual([]);
-  recorded.agent.comparisonVersion = 2;
-  completed.corpusVersion = recorded.agent.corpusVersion = "corpus 0.10.1";
-  expect(pending()).toEqual([{ suite, run: latest, harnesses: ["needle-compatible", "agent"] }]);
+  recorded.agent.status = "pending_gateway_key";
+  expect(pending()).toEqual(expected);
 });

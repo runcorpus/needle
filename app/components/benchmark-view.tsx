@@ -3,7 +3,7 @@
 import { Input } from "@ui-sdk/react/input";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { corpusAgent as corpusAgentLabel, corpusNeedle as needleLabel, type CorpusReportMode } from "@/lib/report-results";
+import { corpusAgent as corpusAgentLabel } from "@/lib/report-results";
 import type {
   RunBundle,
   RunIndexEntry,
@@ -93,7 +93,7 @@ function EvidenceList({
   subtitle,
   result,
   k,
-  mode,
+  isCorpus = false,
   published,
   discovery,
 }: {
@@ -101,12 +101,11 @@ function EvidenceList({
   subtitle: string;
   result: ProviderQueryResult | null | undefined;
   k: number;
-  mode?: CorpusReportMode;
+  isCorpus?: boolean;
   published?: boolean;
   discovery?: DiscoveryOutcome | null;
 }) {
   const { label, style } = retrievalOutcome(result, k, published, discovery);
-  const isCorpus = mode !== undefined;
   const results = result?.results ?? [];
   const rawError = result?.unscoredReason ?? result?.searchError;
   const error = isDiscoveryMissError(rawError) ? null : rawError;
@@ -114,8 +113,8 @@ function EvidenceList({
     <div className="panel-box">
       <div className="panel-header">
         <div>
-          <h3 className={mode ? "report-engine text-(--corpus-ink)" : undefined}>
-            {mode && <CorpusModeMark mode={mode} />}
+          <h3 className={isCorpus ? "report-engine text-(--corpus-ink)" : undefined}>
+            {isCorpus && <CorpusModeMark />}
             {title}
           </h3>
           <div className="text-[11px] text-(--ui-muted-foreground)">{subtitle}</div>
@@ -203,7 +202,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   weeklyLeaderboard?: LeaderboardTableProps & { caption: string; latestRunAt?: string | null };
 }) {
   const router = useRouter();
-  const { manifest, needleCompatible, agent, questions } = bundle;
+  const { manifest, agent, questions } = bundle;
   const [showAllProviders, setShowAllProviders] = useState(false);
   const [period, setPeriod] = useState<BenchmarkPeriod>("latest");
   const showWeekly = period === "weekly" && weeklyLeaderboard !== undefined;
@@ -212,7 +211,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   const [bucketFilter, setBucketFilter] = useState<string>("all");
   const [selectedIdx, setSelectedIdx] = useState<number>(questions[0]?.index ?? 0);
 
-  const needleProviders = (needleCompatible ?? agent)?.providers ?? [];
+  const needleProviders = agent.providers;
 
   const comparableProviders = useMemo(
     () =>
@@ -227,8 +226,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   );
 
   const provider = comparableProviders.find((p) => p.engine === compareEngine) ?? comparableProviders[0];
-  const corpusNeedle = needleCompatible?.providers.find((p) => p.isCorpus);
-  const corpusAgent = agent?.providers.find((p) => p.isCorpus);
+  const corpusAgent = agent.providers.find((p) => p.isCorpus);
 
   const buckets = useMemo(() => [...new Set(questions.map((q) => q.bucket))], [questions]);
 
@@ -267,40 +265,28 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
     return { ...result, results: evidence.rows[result.engine] ?? result.results };
   }
   const evidenceReady = !file || (evidence?.file === file && evidence.rows);
-  const activeRetrieval = withEvidence(activeQuestion?.corpusNeedle);
   const agentRetrieval = withEvidence(activeQuestion?.corpusAgent);
   const agentDiscovery = activeQuestion?.agentDiscovery;
   const agentOutcome = retrievalOutcome(agentRetrieval, manifest.k, true, agentDiscovery);
   const providerResult = provider && withEvidence(activeQuestion?.providersNeedle[provider.engine]);
-  const showPublishedGrade = !manifest.slice || (needleCompatible ?? agent)?.grading === "needle";
+  const showPublishedGrade = !manifest.slice || agent.grading === "needle";
   const providerOutcome = retrievalOutcome(providerResult, manifest.k, showPublishedGrade);
-  const discoveryMissed = activeQuestion?.discovery?.status === "not_found";
-  const activeRetrievalOutcome = retrievalOutcome(activeRetrieval, manifest.k, true, activeQuestion?.discovery);
 
   const relevance = manifest.vertical === "news" || manifest.vertical === "agentic_rare";
   const retrievalMetric = relevance ? `nDCG@${manifest.k}` : `Recall@${manifest.k}`;
   const displayedProviders = showAllProviders ? comparableProviders : comparableProviders.slice(0, 5);
   const ultimate = needleProviders.find((p) => p.isUltimate);
   const detailedProviders = useMemo(() => {
-    const merged = [...needleProviders];
-    if (corpusAgent && !merged.some((p) => p.engine === corpusAgent.engine)) {
-      merged.push(corpusAgent);
-    }
-    return merged.sort((a, b) => {
+    return [...needleProviders].sort((a, b) => {
       if (a.isUltimate !== b.isUltimate) return a.isUltimate ? -1 : 1;
       if (relevance) return (b.meanNdcg ?? -1) - (a.meanNdcg ?? -1);
       if (b.recallAtK !== a.recallAtK) return (b.recallAtK ?? -1) - (a.recallAtK ?? -1);
       if (b.mrrAtK !== a.mrrAtK) return (b.mrrAtK ?? -1) - (a.mrrAtK ?? -1);
       return a.displayName.localeCompare(b.displayName);
     });
-  }, [needleProviders, corpusAgent, relevance]);
+  }, [needleProviders, relevance]);
   const retrievalRows = [
-    ...(agent || !manifest.slice ? [{ id: "corpus-agent", name: corpusAgentLabel, summary: corpusAgent }] : []),
-    {
-      id: "corpus",
-      name: needleLabel,
-      summary: corpusNeedle,
-    },
+    { id: "corpus-agent", name: corpusAgentLabel, summary: corpusAgent },
     ...displayedProviders.map((p) => ({
       id: p.engine,
       name: p.displayName,
@@ -315,8 +301,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   const questionLabel = manifest.queryCount === 1 ? "question" : "questions";
   const selectedRun = runs.find((run) => run.id === manifest.id)?.id ?? "";
 
-  const harness = agent ? (needleCompatible ? "both" : "agent") : "needle-compatible";
-  const runCommand = `bun run bench:run --run ${manifest.upstreamRunId} --vertical ${manifest.vertical} --harness ${harness} --sample ${manifest.queryCount}`;
+  const runCommand = `bun run bench:run --run ${manifest.upstreamRunId} --vertical ${manifest.vertical} --sample ${manifest.queryCount}`;
   const recordedVersion = manifest.corpus.cliVersion.trim().replace(/^corpus\s+/i, "");
   const releaseVersion = /^v?1\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(recordedVersion)
     ? recordedVersion
@@ -374,9 +359,9 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
             </a>{" "}· <LocalTime iso={manifest.upstreamRunDate} />
           </p>
           <p>
-            For each question in this batch, the agent checks <code>_/index</code> to pick a relevant corpus.{" "}
-            <strong>Corpus (Query)</strong> keeps the question verbatim. <strong>Corpus (Agent)</strong> can
-            rewrite queries. Both return ranked URLs for NEEDLE scoring. Provider scores come from the same published batch.
+            <strong>Corpus (Agent)</strong> searches the Library catalog (<code>_/index</code>),
+            selects collections and ranks retrieved URLs. NEEDLE scores them against the same
+            batch used for the published provider results.
           </p>
           {manifest.sampleSize && (
             <p>
@@ -399,12 +384,6 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
               </div>
             </>
           )}
-          {!showWeekly && manifest.vertical === "finance" && !manifest.slice && !agent && needleCompatible?.discoveryMode !== "eve" && comparableProviders.some((p) => p.judgeUpgrades > 0) && (
-            <p className="mb-3 text-sm text-(--ui-muted-foreground)">
-              Corpus Finance recall is scored with NEEDLE’s exact matcher only, whereas this batch’s provider scores
-              also include LLM-judged matches.
-            </p>
-          )}
           <div className="panel-box overflow-x-auto" hidden={showWeekly}>
             <table className="data-table results-table">
               <thead>
@@ -415,11 +394,11 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
               </thead>
               <tbody>
                 {retrievalRows.map(({ id, name, summary }) => {
-                  const mode = id === "corpus-agent" ? "agent" : id === "corpus" ? "needle" : null;
+                  const isCorpus = id === "corpus-agent";
                   return (
-                    <tr key={id} className={summary?.isUltimate ? "row--ultimate" : mode ? "row--corpus" : undefined}>
-                      <th scope="row" className={mode ? "result--corpus" : undefined}>
-                        {mode ? <span className="report-engine"><CorpusModeMark mode={mode} />{name}</span> : name}
+                    <tr key={id} className={summary?.isUltimate ? "row--ultimate" : isCorpus ? "row--corpus" : undefined}>
+                      <th scope="row" className={isCorpus ? "result--corpus" : undefined}>
+                        {isCorpus ? <span className="report-engine"><CorpusModeMark />{name}</span> : name}
                       </th>
                       <RetrievalScore summary={summary} relevance={relevance} />
                     </tr>
@@ -436,7 +415,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
               {showAllProviders ? "Show fewer providers" : `Show all ${comparableProviders.length} published providers`}
             </button>}
           </div>
-          {(needleCompatible || agent) && !relevance && <details className="trace-detail mt-3" hidden={showWeekly}>
+          {!relevance && <details className="trace-detail mt-3" hidden={showWeekly}>
             <summary>Retrieval metrics by provider</summary>
             <div className="panel-box overflow-x-auto">
                 <table className="data-table">
@@ -460,11 +439,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                       const rankIdx = detailedProviders
                         .filter((x) => !x.isUltimate)
                         .findIndex((x) => x.engine === p.engine);
-                      const providerName = p.engine === "corpus-agent"
-                        ? corpusAgentLabel
-                        : p.isCorpus
-                          ? needleLabel
-                          : p.displayName;
+                      const providerName = p.isCorpus ? corpusAgentLabel : p.displayName;
                       return (
                         <tr
                           key={p.engine}
@@ -489,7 +464,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                                     : ""
                               }
                             >
-                              {p.isCorpus && <CorpusModeMark mode={p.engine === "corpus-agent" ? "agent" : "needle"} />}
+                              {p.isCorpus && <CorpusModeMark />}
                               {providerName}
                             </span>
                             {p.isCorpus && (
@@ -584,7 +559,6 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
               )}
               {filteredQuestions.map((q) => {
                 const active = activeQuestion?.index === q.index;
-                const retrieval = retrievalOutcome(q.corpusNeedle, manifest.k, true, q.discovery);
                 const agentItem = q.corpusAgent && retrievalOutcome(q.corpusAgent, manifest.k, true, q.agentDiscovery);
                 return (
                   <button
@@ -598,11 +572,8 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       {agentItem && <span className={`badge ${agentItem.style}`} title={corpusAgentLabel}>
-                        <CorpusModeMark mode="agent" labeled />{agentItem.label}
+                        <CorpusModeMark labeled />{agentItem.label}
                       </span>}
-                      <span className={`badge ${retrieval.style}`} title={needleLabel}>
-                        <CorpusModeMark mode="needle" labeled />{retrieval.label}
-                      </span>
                     </div>
                     <div className="mt-1.5 text-[13px] font-medium text-(--ui-foreground)">
                       {q.queryText}
@@ -666,9 +637,9 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                 </div>
 
                   <div key={activeQuestion.queryId} className="question-comparison">
-                    {(agent || agentRetrieval) && <div>
+                    <div>
                       <div className="comparison-heading">
-                        <h4 className="report-engine"><CorpusModeMark mode="agent" />{corpusAgentLabel}</h4>
+                        <h4 className="report-engine"><CorpusModeMark />{corpusAgentLabel}</h4>
                         <span className={`badge ${agentOutcome.style}`}>{agentOutcome.label}</span>
                       </div>
                       {agentDiscovery && <>
@@ -682,29 +653,10 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                       </>}
                       {evidenceReady && agentRetrieval && <details className="trace-detail">
                         <summary>Corpus retrieval evidence</summary>
-                        <EvidenceList title={corpusAgentLabel} subtitle={activeQuestion.queryText} result={agentRetrieval} k={manifest.k} mode="agent" discovery={agentDiscovery} />
-                      </details>}
-                    </div>}
-                    {!evidenceReady && <p role="status">{evidence?.file === file ? "Evidence could not be loaded." : "Loading evidence…"}</p>}
-                    <div>
-                      <div className="comparison-heading">
-                        <h4 className="report-engine"><CorpusModeMark mode="needle" />{needleLabel}</h4>
-                        <span className={`badge ${activeRetrievalOutcome.style}`}>{activeRetrievalOutcome.label}</span>
-                      </div>
-                      <p><code>_/index</code> → <code>{selectedCorpus(activeQuestion.discovery)}</code></p>
-                      <p>{discoveryMissed ? "Skipped search because no relevant corpus was found." : activeQuestion.discovery?.mode === "eve"
-                        ? `Original query · Eve-ranked URLs · up to ${manifest.k} results`
-                        : `Original query · top ${manifest.k} results`}</p>
-                      {activeQuestion.discovery && <details className="trace-detail">
-                        <summary>Index queries and routing decision</summary>
-                        <ul>{activeQuestion.discovery.indexQueries.map((query, i) => <li key={i}>{query}</li>)}</ul>
-                        <p>{activeQuestion.discovery.reasoning}</p>
-                      </details>}
-                      {evidenceReady && activeRetrieval && <details className="trace-detail">
-                        <summary>Corpus retrieval evidence</summary>
-                        <EvidenceList title={needleLabel} subtitle={activeQuestion.queryText} result={activeRetrieval} k={manifest.k} mode="needle" discovery={activeQuestion.discovery} />
+                        <EvidenceList title={corpusAgentLabel} subtitle={activeQuestion.queryText} result={agentRetrieval} k={manifest.k} isCorpus discovery={agentDiscovery} />
                       </details>}
                     </div>
+                    {!evidenceReady && <p role="status">{evidence?.file === file ? "Evidence could not be loaded." : "Loading evidence…"}</p>}
                     {provider && <div>
                       <div className="comparison-heading">
                         <h4>{provider.displayName} <span className="font-normal text-(--ui-muted-foreground)">· Published NEEDLE</span></h4>
@@ -739,12 +691,6 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                 <a className="badge badge--neutral hover:text-(--ui-foreground)" href={manifest.files.inputs}>
                   inputs.json
                 </a>
-                {needleCompatible && <a
-                  className="badge badge--neutral hover:text-(--ui-foreground)"
-                  href={manifest.files.needleCompatible}
-                >
-                  needle-compatible.json
-                </a>}
                 {manifest.files.agent && <a className="badge badge--neutral hover:text-(--ui-foreground)" href={manifest.files.agent}>agent.json</a>}
                 {manifest.files.scoresCsv && <a className="badge badge--neutral hover:text-(--ui-foreground)" href={manifest.files.scoresCsv}>scores.csv</a>}
                 <a
@@ -789,7 +735,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
               <h3 className="text-sm font-semibold">Rerun locally</h3>
               <p className="mt-1 text-xs text-(--ui-muted-foreground)">
                 Reading from the Corpus Library at <code>{manifest.corpus.registry}</code> is public and
-                requires no login. Set <code>AI_GATEWAY_API_KEY</code> in <code>.env.local</code> to run both modes.
+                requires no login. Set <code>AI_GATEWAY_API_KEY</code> in <code>.env.local</code> to run Agent.
                 A fresh run resolves published tags, so its snapshots can differ from the ones above.
               </p>
               <pre className="code-block mt-3">{reproCommands}</pre>
