@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { defineTool } from "eve/tools";
 import { z } from "zod";
@@ -11,13 +11,14 @@ import { questionDirectory, readRecords, writeRecord } from "./session-files";
 import { activeTraceContext } from "./trace-context";
 
 export const AGENT_SEARCH_LIMIT = 10;
+const slotPrefix = "search-slot-";
 
 // Parent and delegated sessions can race across workers. Reserve each search
 // before contacting the daemon, including searches that return no hits.
 async function reserveSearch(dir: string) {
   for (let slot = 1; slot <= AGENT_SEARCH_LIMIT; slot++) {
     try {
-      await mkdir(join(dir, "search-slot-" + slot));
+      await mkdir(join(dir, slotPrefix + slot));
       return slot;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
@@ -26,13 +27,19 @@ async function reserveSearch(dir: string) {
   return null;
 }
 
+// Count reservations at response time so slower calls include parallel searches.
+async function searchesRemaining(dir: string) {
+  const reserved = (await readdir(dir)).filter(name => name.startsWith(slotPrefix));
+  return AGENT_SEARCH_LIMIT - reserved.length;
+}
+
 function sameRef(a: string, b: string) {
   return a === b || (!a.includes(":") && b === a + ":latest") || (!b.includes(":") && a === b + ":latest");
 }
 
 const query = z.string().trim().min(1).max(1000);
 const depth = z.int().min(1).max(10);
-const exhausted = { error: "Search budget exhausted. Return results using existing evidence." };
+const exhausted = { searchesRemaining: 0, error: "Search budget exhausted. Return results using existing evidence." };
 
 export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOptions) {
   const { sessionDir, indexSnapshot: index, pinnedCorpora = {}, k, agentMode } = options;
@@ -47,7 +54,10 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
       const hits = await searchWithEvidence(client, index, q, k, dir, String(call), {
         signal: ctx.abortSignal, traceContext: activeTraceContext(),
       });
-      return { collections: collections(hits, index) };
+      return {
+        ...(agentMode ? { searchesRemaining: await searchesRemaining(dir) } : {}),
+        collections: collections(hits, index),
+      };
     },
   });
   if (!agentMode) return { corpusDiscover };
@@ -65,7 +75,10 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
         const searches = await readSessionSearches(dir);
         const discovered = searches.some(s => s.snapshot.id === index.id &&
           collections(s.hits, index).some(entry => sameRef(entry.corpus, corpus)));
-        if (!discovered) return { error: "Choose a document collection returned by corpus_discover." };
+        if (!discovered) return {
+          searchesRemaining: await searchesRemaining(dir),
+          error: "Choose a document collection returned by corpus_discover.",
+        };
       }
       const slot = await reserveSearch(dir);
       if (!slot) return exhausted;
@@ -75,7 +88,7 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
         await writeRecord(attachments, snapshot.ref, snapshot);
       }
       const hits = await searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), request);
-      return searchResponse(hits, meta);
+      return { searchesRemaining: await searchesRemaining(dir), ...searchResponse(hits, meta) };
     },
   });
   return { corpusDiscover, corpusSearch };

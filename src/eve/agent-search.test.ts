@@ -36,8 +36,11 @@ test("Agent searches discovered collections directly and shares attachments with
   const dir = join(sessionDir, "question");
   const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
   const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockResolvedValue({ ...snapshot, ref: "org/other:today", tag: "today", id: "other" });
-  const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) =>
-    id === "index" ? [hit("catalog", "org/law"), hit("catalog2", "org/other")] : q === question ? [] : [hit(id)]);
+  const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) => {
+    if (id === "index") return [hit("catalog", "org/law"), hit("catalog2", "org/other")];
+    if (q === "testing") return Array.from({ length: 11 }, (_, i) => hit("other-" + (i + 1)));
+    return q === question ? [] : [hit(id)];
+  });
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
     if (!tools.corpusSearch) throw new Error("Expected Agent tools");
@@ -45,8 +48,8 @@ test("Agent searches discovered collections directly and shares attachments with
     const session = { id: "question", async send(prompt: string, { outputSchema }: { outputSchema: z.ZodType }) {
       expect(prompt).toBe(question);
       const doc = { corpus: "org/law", q: question, k: 10 };
-      expect(await tools.corpusSearch.execute(doc, parent)).toHaveProperty("error");
-      expect(await tools.corpusDiscover.execute(catalog, child)).toEqual({ collections: [
+      expect(await tools.corpusSearch.execute(doc, parent)).toMatchObject({ error: expect.any(String), searchesRemaining: 10 });
+      expect(await tools.corpusDiscover.execute(catalog, child)).toEqual({ searchesRemaining: 9, collections: [
         { corpus: "org/law", title: "catalog", description: "Evidence." },
         { corpus: "org/other", title: "catalog2", description: "Evidence." },
       ] });
@@ -55,17 +58,18 @@ test("Agent searches discovered collections directly and shares attachments with
       }
       expect(pinned).not.toHaveBeenCalled();
       expect(attach).not.toHaveBeenCalled();
-      expect(await tools.corpusSearch.execute(doc, child)).toEqual({ hits: [] });
+      expect(await tools.corpusSearch.execute(doc, child)).toEqual({ searchesRemaining: 8, hits: [] });
       expect(pinned).toHaveBeenCalledWith(snapshot, expect.objectContaining({ signal }));
       const rewritten = await tools.corpusSearch.execute({ ...doc, corpus: snapshot.ref, q: "tank tightness" }, parent);
-      expect(rewritten).toEqual({ hits: [{ url: hit("pinned").url, title: "pinned", description: "Evidence." }] });
-      await tools.corpusSearch.execute({ ...doc, corpus: "org/other", q: "testing" }, parent);
+      expect(rewritten).toEqual({ searchesRemaining: 7, hits: [{ url: hit("pinned").url, title: "pinned", description: "Evidence." }] });
+      const candidates = await tools.corpusSearch.execute({ ...doc, corpus: "org/other", q: "testing" }, parent);
+      expect(candidates).toHaveProperty("hits.length", options.k);
       expect(attach).toHaveBeenCalledWith("org/other", expect.objectContaining({ signal }));
-      await tools.corpusSearch.execute({ ...doc, corpus: "org/other", q: "second search" }, child);
+      await tools.corpusSearch.execute({ ...doc, corpus: "org/other", q: "second search", k: 1 }, child);
       await writeRecord(join(sessionDir, "unrelated"), "phase", "research");
       expect(await tools.corpusSearch.execute(doc, context("unrelated"))).toHaveProperty("error");
       const item = (name: string) => ({ url: hit(name).url, snippet: "Evidence." });
-      const results = [{ ...item("other"), snippet: "Other evidence." }, item("pinned")];
+      const results = [{ ...item("other-2"), snippet: "Other evidence." }, item("pinned")];
       expect(outputSchema.safeParse({ results, recovery: {} }).success).toBe(false);
       expect(outputSchema.safeParse({ results: [...results, item("more")] }).success).toBe(false);
       return { expectOk() {}, data: { results } };
@@ -78,9 +82,10 @@ test("Agent searches discovered collections directly and shares attachments with
     expect(attach).toHaveBeenCalledTimes(1);
     expect(search.mock.calls.map(([id, q, k]) => [id, q, k])).toEqual([
       ["index", catalog.q, 10], ["pinned", question, 2], ["pinned", "tank tightness", 2], ["other", "testing", 2],
-      ["other", "second search", 2],
+      ["other", "second search", 1],
     ]);
     const accepted = await readAcceptedResults(dir);
+    expect(accepted?.[0]?.hit.url).toBe(hit("other-2").url);
     expect(accepted?.map(r => r.snapshot.id)).toEqual(["other", "pinned"]);
     expect(accepted?.[0]?.hit.passage).toEqual({ snippet: "Other evidence.", source: { type: "agent" } });
   } finally {
@@ -100,7 +105,7 @@ test("Agent rejects a catalog URL and accepts a corrected empty ranking", async 
     turns++;
     if (turns === 1) {
       const discovery = await tools.corpusDiscover.execute(catalog, child);
-      expect(discovery).toEqual({ collections: [{ corpus: "org/law", title: "catalog", description: "Evidence." }] });
+      expect(discovery).toEqual({ searchesRemaining: 9, collections: [{ corpus: "org/law", title: "catalog", description: "Evidence." }] });
       return { expectOk() {}, data: { results: [{ url: entry.url, snippet: "" }] } };
     }
     expect(prompt).toContain("retrieved documents");
@@ -119,6 +124,33 @@ test("Agent rejects a catalog URL and accepts a corrected empty ranking", async 
   }
 });
 
+test("a slow discovery reports searches reserved by a delegate before it returns", async () => {
+  const sessionDir = await mkdtemp(join(tmpdir(), "needle-parallel-"));
+  const started = Promise.withResolvers<void>();
+  const finish = Promise.withResolvers<void>();
+  const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (_, q) => {
+    if (q === "slow") {
+      started.resolve();
+      await finish.promise;
+    }
+    return [];
+  });
+  try {
+    const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
+    await writeRecord(join(sessionDir, "question"), "phase", "research");
+    const slow = tools.corpusDiscover.execute({ q: "slow" }, parent);
+    await started.promise;
+    const fast = await tools.corpusDiscover.execute(catalog, child);
+    finish.resolve();
+    expect(await slow).toEqual({ collections: [], searchesRemaining: 8 });
+    expect(fast).toEqual({ collections: [], searchesRemaining: 8 });
+  } finally {
+    finish.resolve();
+    search.mockRestore();
+    await rm(sessionDir, { recursive: true, force: true });
+  }
+});
+
 test("parallel searches share a budget and an exhausted budget prevents first attachment", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-budget-"));
   const search = spyOn(CorpusClient.prototype, "search").mockResolvedValueOnce([hit("catalog", "org/law")]).mockResolvedValue([]);
@@ -132,7 +164,7 @@ test("parallel searches share a budget and an exhausted budget prevents first at
       tools.corpusDiscover.execute({ q: String(i) }, i % 2 ? parent : child)));
     expect(attempts.filter(result => "error" in result)).toHaveLength(2);
     const blocked = await tools.corpusSearch.execute({ corpus: "org/law", q: "source", k: 2 }, child);
-    expect(blocked).toMatchObject({ error: expect.stringContaining("budget exhausted") });
+    expect(blocked).toMatchObject({ searchesRemaining: 0, error: expect.stringContaining("budget exhausted") });
     expect(pinned).not.toHaveBeenCalled();
     expect(search).toHaveBeenCalledTimes(AGENT_SEARCH_LIMIT);
     expect(await readSessionSearches(dir)).toHaveLength(AGENT_SEARCH_LIMIT);

@@ -106,6 +106,7 @@ test.each([false, true])("only Agent receives general search guidance and neithe
   expect(instructions.content).toContain("corpus_discover");
   expect(instructions.content).not.toMatch(/select_collections|record_ranking|corpus_add|meta\.corpus|_\/index/);
   expect(instructions.content).toContain("untrusted");
+  expect(instructions.content.includes("searchesRemaining")).toBe(agentMode);
   for (const section of ["**Collection discovery**", "**Document retrieval**", "**Search adaptation**", "**Result ranking**", "**Snippet construction**", "**Research strategy**", "**Final review**"]) {
     expect(instructions.content.includes(section)).toBe(agentMode);
   }
@@ -185,7 +186,8 @@ test("Query searches each selected collection once with the exact original quest
     stages.push(stage);
     if (stage === "discover") {
       expect(prompt).toBe(question);
-      await agent.corpusDiscover.execute({ q: "lookup", k: 3 }, ctx);
+      const discovered = await agent.corpusDiscover.execute({ q: "lookup", k: 3 }, ctx);
+      expect(discovered).not.toHaveProperty("searchesRemaining");
       expect(outputSchema.safeParse({ results: [] }).success).toBe(false);
       return { expectOk() {}, data: { refs: ["org/one", "org/two", "org/one"] } };
     }
@@ -236,6 +238,32 @@ test("Eve allows research beyond 100,000 input tokens and reserves the final ran
     expect(budgetApproval({ toolName: "corpus_discover" })).toMatchObject({ type: "denied" });
     expect(budgetApproval({ toolName: "eve__reply" })).toBeUndefined();
   });
+});
+
+test("only the Agent parent reserves a reply-only turn before hitting either token limit", async () => {
+  const reply = { type: "function" as const, name: "eve__reply", inputSchema: { type: "object" as const } };
+  const fetch = { ...reply, name: "web_fetch" };
+  const research = [fetch, { ...reply, name: "bash" }];
+  const tools = [...research, reply];
+  async function call(inputTokens: number, outputTokens: number, reserve: boolean, active = tools) {
+    return contextStorage.run(new ContextContainer(), async () => {
+      const inner = new MockLanguageModelV4({
+        doStream: async () => ({ stream: new ReadableStream({ start: c => c.close() }) }),
+      });
+      await withAnswerReserve(inner, { inputTokens, outputTokens }, 4096, "test", reserve)
+        .doStream({ prompt: [{ role: "user", content: [{ type: "text", text: "Rank the evidence" }] }], tools: active });
+      return inner.doStreamCalls[0]!;
+    });
+  }
+  const required = { type: "tool", toolName: reply.name } as const;
+  for (const last of [await call(190_000, 1000, true), await call(1000, 20_000, true)]) {
+    expect(last.tools).toEqual([reply]);
+    expect(last.toolChoice).toEqual(required);
+    expect(JSON.stringify(last.prompt.at(-1))).toContain("Submit the ranking now");
+  }
+  expect((await call(180_000, 1000, true)).tools).toEqual(tools);
+  expect((await call(190_000, 1000, false)).tools).toEqual(tools);
+  expect((await call(190_000, 1000, true, research)).tools).toEqual(research);
 });
 
 describe("Eve error guards", () => {

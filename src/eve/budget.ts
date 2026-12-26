@@ -21,7 +21,7 @@ export function budgetApproval({ toolName }: { toolName?: string; toolInput?: Re
   return finishing.get() && !canFinish ? { type: "denied" as const, reason: FINISH } : undefined;
 }
 
-export function budgetedModel(model: Model, options: Omit<ModelSelection, "model"> = {}) {
+export function budgetedModel(model: Model, options: Omit<ModelSelection, "model"> = {}, agentMode = false) {
   return defineDynamic((ctx) => ({
     ...options,
     model: withAnswerReserve(
@@ -29,11 +29,12 @@ export function budgetedModel(model: Model, options: Omit<ModelSelection, "model
       usage(ctx.view).total,
       runs(ctx.view).filter((run) => run.usage).at(-1)?.usage?.inputTokens ?? 0,
       `session=${ctx.session.id} root=${ctx.session.parent?.rootSessionId ?? ctx.session.id}`,
+      agentMode && !ctx.session.parent,
     ),
   }));
 }
 
-export function withAnswerReserve(model: Model, spent: Spent, lastInputTokens: number, identity = "session=unknown") {
+export function withAnswerReserve(model: Model, spent: Spent, lastInputTokens: number, identity = "session=unknown", reserveReply = false) {
   return wrapLanguageModel({
     model,
     middleware: {
@@ -61,10 +62,19 @@ export function withAnswerReserve(model: Model, spent: Spent, lastInputTokens: n
         console.info(
           `[eve-qa ${identity}] Finishing: ${spent.inputTokens} input tokens used; reserving ~${inputPerCall} for the answer.`,
         );
+        // The parent needs one call to submit its ranking. Leave earlier finishing
+        // turns available for checking evidence, including any delegated work.
+        const lastTurn = spent.inputTokens + 2 * inputPerCall >= INPUT_BUDGET ||
+          remaining < RESEARCH_OUTPUT_TOKENS + FINAL_OUTPUT_TOKENS;
+        const reply = reserveReply && lastTurn
+          ? params.tools.find(tool => tool.type === "function" && tool.name === "eve__reply")
+          : undefined;
+        const text = reply ? FINISH + " Submit the ranking now using eve__reply." : FINISH;
         return {
           ...params,
+          ...(reply ? { tools: [reply], toolChoice: { type: "tool" as const, toolName: reply.name } } : {}),
           maxOutputTokens: Math.min(remaining, FINAL_OUTPUT_TOKENS),
-          prompt: [...params.prompt, { role: "user", content: [{ type: "text", text: FINISH }] }],
+          prompt: [...params.prompt, { role: "user", content: [{ type: "text", text }] }],
         };
       },
     },

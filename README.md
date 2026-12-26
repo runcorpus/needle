@@ -37,7 +37,13 @@ in a second turn.
 **Corpus (Agent)** passes a discovered reference to `corpus_search` to search documents
 with its own query. The first search attaches the collection automatically. Later
 searches reuse its snapshot. The ten searches per question include catalog lookups,
-document searches and delegated searches. An empty result counts.
+document searches and delegated searches. An empty result counts. After each lookup,
+`searchesRemaining` shows how many searches the Agent and its delegates can
+still make, accounting for calls already in progress.
+
+When the parent Agent nears its input or output token limit, the harness
+reserves a turn for the final ranking. On that turn, the only available tool
+is `eve__reply`, so further research cannot use the remaining answer budget.
 
 In both modes, the parent returns ranked URLs and snippets as structured output.
 The controller accepts only distinct URLs retrieved for that question. Query snippets
