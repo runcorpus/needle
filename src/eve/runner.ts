@@ -30,7 +30,7 @@ import { sandboxModule, selectedSandbox, type EveSandbox } from "./sandbox";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const EVALS_WORK_DIR = join(REPO_ROOT, ".evals");
-const DEFAULT_MAX_CONCURRENCY = 5;
+const DEFAULT_MAX_CONCURRENCY = 8;
 
 export interface NeedleEveRunParams extends Omit<NeedleEveAgentOptions, "sessionDir"> {
   suite: string;
