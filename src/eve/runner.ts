@@ -26,6 +26,7 @@ import type { EveEvalResult } from "eve/evals";
 import { modelSettings } from "./model";
 import { readAcceptedResults } from "./results";
 import { sessionPath } from "./search-evidence";
+import { sandboxModule, selectedSandbox, type EveSandbox } from "./sandbox";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const EVALS_WORK_DIR = join(REPO_ROOT, ".evals");
@@ -35,6 +36,7 @@ export interface NeedleEveRunParams extends Omit<NeedleEveAgentOptions, "session
   suite: string;
   cases: NeedleEveCase[];
   maxConcurrency?: number;
+  sandbox?: EveSandbox;
 }
 
 interface EveSummaryFile {
@@ -105,6 +107,7 @@ async function runEveProject<T>(
 ): Promise<T> {
   const { suite, cases, agentModel } = params;
   const maxConcurrency = resolveMaxConcurrency(params.maxConcurrency);
+  const sandbox = params.sandbox ?? selectedSandbox();
 
   const { major } = checkNodeMajor();
   if (major < 24) {
@@ -175,12 +178,7 @@ export default harness.agent;
       writeFile(join(agentDir, "instructions.ts"), 'import { harness } from "./agent";\nexport default harness.instructions;\n'),
       writeFile(
         join(agentDir, "sandbox.ts"),
-        `import { defineSandbox } from "eve/sandbox";
-import { JustBashSandbox } from "eve/sandbox/just-bash";
-
-export const environment = JustBashSandbox.environment({ autoInstall: false });
-export default defineSandbox(() => environment.open());
-`,
+        sandboxModule(sandbox, join(eveModuleBase, "bubblewrap.ts")),
       ),
       writeFile(join(toolsDir, "web_fetch.ts"), `import { webFetchTool } from ${JSON.stringify(join(eveModuleBase, "web-fetch.ts"))};\nexport default webFetchTool(${JSON.stringify(sessionDir)}, ${JSON.stringify(indexSnapshot.id)});\n`),
       writeFile(join(toolsDir, "read_document.ts"), `import { readDocumentTool } from ${JSON.stringify(join(eveModuleBase, "read-document.ts"))};\nexport default readDocumentTool(${JSON.stringify(sessionDir)});\n`),
@@ -211,7 +209,11 @@ export default defineEvalConfig({ maxConcurrency: ${maxConcurrency}, timeoutMs: 
     await mkdir(eveStateDir, { recursive: true });
     await symlink(tracesDir, join(eveStateDir, "traces"), "dir");
 
-    console.log(`[eve-retrieval] Launching Eve ${evePkg.version} for ${suite} (${cases.length} cases, maxConcurrency=${maxConcurrency})...`);
+    if (sandbox === "bwrap") {
+      const { checkBubblewrap } = await import("./bubblewrap");
+      await checkBubblewrap();
+    }
+    console.log(`[eve-retrieval] Launching Eve ${evePkg.version} for ${suite} (${cases.length} cases, maxConcurrency=${maxConcurrency}, sandbox=${sandbox})...`);
     const env = { ...process.env };
     delete env.ACTIONS_RUNTIME_TOKEN;
     const child = Bun.spawn(["node", eveCli, "eval", suite, "--max-concurrency", String(maxConcurrency)], {
@@ -374,7 +376,7 @@ function isCheckpointResult(value: unknown): value is NeedleEveResult {
 export function caseCheckpointKey(params: NeedleEveRunParams, row: NeedleEveCase) {
   return `${params.suite}-${row.index}-${checkpointDigest([
     params.agentMode ? "agent-search-v14-budget" : "query-verbatim-v3", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
-    params.k, params.snippetChars, params.pinnedCorpora,
+    params.k, params.snippetChars, params.pinnedCorpora, params.sandbox ?? selectedSandbox(),
   ])}`;
 }
 

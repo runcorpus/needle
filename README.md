@@ -82,12 +82,29 @@ saving a new daily entry after a successful job. The benchmark still resolves
 published tags on first attachment. Question checkpoints use a separate cache.
 
 Eve's default `agent` delegation is available. Delegated tasks share their question's
-virtual attachments, evidence, and JustBash sandbox; other questions and modes keep
-separate attachments. Socket requests forward Eve's active trace context and cancellation.
+virtual attachments, evidence, and sandbox. Other questions have separate workspaces.
+Socket requests forward Eve's active trace context and cancellation.
 Eve traces remain in `.evals/traces/`. The daemon records detailed search traces in
 `$CORPUS_HOME/traces/corpusd.jsonl` by default; matching trace IDs link the two.
 Actions saves both in a `needle-traces-<suite>-<mode>` artifact for 14 days,
 including failed runs, with signed URL parameters removed.
+
+### Eve sandbox
+
+NEEDLE uses Bubblewrap by default. Shell commands run native Bash, grep and
+ripgrep inside a Linux sandbox with a per-question workspace, a private
+temporary directory and no external network access. File operations run in
+the same isolation boundary. Each file is limited to 16 MiB. The host-side
+`web_fetch` tool still checks URLs against the documents retrieved for the question.
+
+On a Linux host with a merged `/usr`, install `bubblewrap`, `ripgrep` and
+`util-linux`. The host must allow Bubblewrap to create user and network namespaces.
+Run `node --test scripts/check-bwrap.mjs` with Node.js 24 to test the sandbox
+without model credentials. GitHub Actions runs this check before starting Corpus.
+
+If the preflight fails, NEEDLE stops before launching Eve. For an explicit
+local comparison, set `NEEDLE_SANDBOX=just-bash`. Runs record the sandbox and
+keep completed question checkpoints separate for each provider.
 
 ### Registry authentication in GitHub Actions
 

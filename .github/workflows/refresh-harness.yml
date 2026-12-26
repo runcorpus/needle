@@ -62,6 +62,24 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Verify native Bubblewrap sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap ripgrep
+          # Ubuntu runners may restrict user namespaces. Allow only the packaged
+          # launcher for this job, leaving the system-wide restriction in place.
+          if [[ $(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null) == 1 ]] &&
+              ! bwrap --unshare-user --unshare-net --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 -- /usr/bin/true; then
+            sudo apparmor_parser --add --skip-cache <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile needle-bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          fi
+          node --test scripts/check-bwrap.mjs
+
       - name: Install Corpus, restore the suite store and start the daemon
         uses: runcorpus/setup-corpus@68ee51c402b330cd75529628b250aa6c1dd86ad3
         env:
@@ -87,6 +105,7 @@ jobs:
           RUN_ID: ${{ inputs.run_id }}
           FORCE_RUN: ${{ inputs.force_run }}
           HARNESS: ${{ inputs.harness }}
+          NEEDLE_SANDBOX: bwrap
           UPGRADE_PENDING: ${{ inputs.upgrade_pending }}
           BENCH_CHECKPOINT_NAMESPACE: ${{ hashFiles('src/eve/**', 'src/lib/corpus-cli.ts', 'src/lib/corpus-socket.ts', 'src/lib/public-run-json.ts', 'scripts/with-registry.ts', 'bun.lock') }}
         with:

@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { runNeedleEveSuite } from "../eve/runner";
+import { selectedSandbox } from "../eve/sandbox";
 import {
   discoverCorpusLexical,
   hasAgentProvider,
@@ -46,7 +47,9 @@ function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompat
       `[harness:${id}] Preparing ${upstream.queries.length} queries (retrieval=${useEve ? config.models.agent : discoveryMode})...`,
     );
 
+    const sandbox = useEve ? selectedSandbox() : undefined;
     const eveResults = useEve ? await runNeedleEveSuite({
+      sandbox,
       suite: `needle-${upstream.vertical}-${agentMode ? "agent" : "retrieval"}`,
       cases: upstream.queries.map(({ index, queryText }) => ({ index, queryText })),
       indexSnapshot,
@@ -304,6 +307,7 @@ function retrievalHarness(id: RetrievalHarnessId): BenchmarkHarness<NeedleCompat
       snippetChars: config.snippetChars,
       discoveryMode,
       discoveryModel: useEve ? config.models.agent : null,
+      ...(sandbox ? { sandbox } : {}),
       grading: "needle",
       corpusCliVersion: cliVersion,
       indexSnapshot,
