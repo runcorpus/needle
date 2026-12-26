@@ -75,6 +75,12 @@ published tags on first attachment. Question checkpoints use a separate cache.
 Eve's default `agent` delegation is available. Delegated tasks share their question's
 virtual attachments, evidence, and sandbox. Other questions have separate workspaces.
 Socket requests forward Eve's active trace context and cancellation.
+Within one Eve host, all questions and delegates share a queue for eight
+simultaneous daemon reads and two collection attachments. Each attachment
+keeps its slot across all steps and uses one reader per daemon request.
+Waiting does not spend an additional search. Cancelling a question removes
+its pending requests from the queue.
+
 Eve traces remain in `.evals/traces/`. The daemon records detailed search traces in
 `$CORPUS_HOME/traces/corpusd.jsonl` by default; matching trace IDs link the two.
 Actions saves both in a `needle-traces-<suite>-agent` artifact for 14 days,

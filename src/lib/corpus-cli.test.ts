@@ -95,3 +95,84 @@ test("a bare reference and its explicit tag share an in-flight attachment", asyn
   expect(await bare).toEqual(await tagged);
   expect(request).toHaveBeenCalledTimes(1);
 });
+
+test("all clients share eight readers across searches and every attachment step", async () => {
+  let active = 0, peak = 0, jobs = 0, peakJobs = 0;
+  const started: string[] = [];
+  const request = spyOn(SocketClient.prototype, "request").mockImplementation(async (_method, path, body) => {
+    const { ref, cursor, q } = body as { ref: string; cursor?: string; q?: string };
+    const add = path === "/v1/corpus/add";
+    if (add && !cursor) peakJobs = Math.max(peakJobs, ++jobs);
+    peak = Math.max(peak, ++active);
+    started.push(cursor ?? q ?? ref);
+    await new Promise(resolve => setImmediate(resolve));
+    active--;
+    if (!add) return { hits: [] };
+    if (!cursor) return { done: false, cursor: "continue " + ref };
+    jobs--;
+    return { done: true, sha256: firstId };
+  });
+  const read = async () => Response.json({});
+  spyOn(globalThis, "fetch").mockImplementation(Object.assign(read, { preconnect: fetch.preconnect }));
+  const clients = Array.from({ length: 32 }, () => new CorpusClient(registry));
+  const results = await Promise.all(clients.map((client, i) => {
+    const ref = "org/item" + i + ":latest";
+    if (i % 4 === 0) return client.attachPinned({ ref, id: firstId, tag: "latest", uri: null, documents: null, labels: {} });
+    if (i % 4 === 1) return client.attachAndInfo(ref);
+    return client.search(firstId, "search" + i);
+  }));
+  expect(results).toHaveLength(32);
+  expect(peak).toBe(8);
+  expect(peakJobs).toBe(2);
+  expect(jobs).toBe(0);
+  expect(request).toHaveBeenCalledTimes(48);
+  expect(started.filter(s => s.startsWith("search"))).toEqual(
+    clients.flatMap((_, i) => i % 4 >= 2 ? ["search" + i] : []),
+  );
+});
+
+test("queued cancellations never reach the daemon and failed calls free their slots", async () => {
+  const gate = Promise.withResolvers<void>();
+  const request = spyOn(SocketClient.prototype, "request").mockImplementation(async (_method, _path, body) => {
+    const { q } = body as { q: string };
+    if (q === "fail") throw new Error("reader failed");
+    await gate.promise;
+    return { hits: [] };
+  });
+  const client = new CorpusClient(registry);
+  const active = Array.from({ length: 8 }, () => client.search(firstId, "running"));
+  const cancel = new AbortController();
+  const pending = client.search(firstId, "cancelled", 5, { signal: cancel.signal });
+  const error = client.search(firstId, "fail");
+  const options = { traceContext: { traceparent: "waiting-trace" } };
+  const next = client.search(firstId, "next", 5, options);
+  cancel.abort(new Error("question expired"));
+  await expect(pending).rejects.toThrow("question expired");
+  expect(request).toHaveBeenCalledTimes(8);
+  gate.resolve();
+  await expect(error).rejects.toThrow("reader failed");
+  await Promise.all([...active, next]);
+  expect(request).toHaveBeenCalledTimes(10);
+  expect(request.mock.calls.at(-1)?.[3]).toBe(options);
+});
+
+test("queued tag lookups release slots before qualified adds and recover from failed attachments", async () => {
+  let lookups = 0, peak = 0;
+  const read = async () => {
+    peak = Math.max(peak, ++lookups);
+    await new Promise(resolve => setImmediate(resolve));
+    lookups--;
+    return Response.json({ tags: ["latest"] });
+  };
+  spyOn(globalThis, "fetch").mockImplementation(Object.assign(read, { preconnect: fetch.preconnect }));
+  const request = spyOn(SocketClient.prototype, "request")
+    .mockRejectedValueOnce(new Error("add failed"))
+    .mockRejectedValueOnce(new Error("add failed"))
+    .mockResolvedValue({ done: true, sha256: firstId });
+  const client = new CorpusClient(registry);
+  const results = await Promise.allSettled(["a", "b", "c", "d"].map(name => client.attachAndInfo("org/" + name)));
+  expect(peak).toBe(2);
+  expect(results.map(r => r.status)).toEqual(["rejected", "rejected", "fulfilled", "fulfilled"]);
+  expect((await client.attachAndInfo("org/a")).id).toBe(firstId);
+  expect(request).toHaveBeenCalledTimes(5);
+});

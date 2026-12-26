@@ -5,6 +5,50 @@ import { join } from "node:path";
 import type { CorpusSearchHit, CorpusSnapshotRef } from "./types";
 import { SocketClient, type RequestOptions } from "./corpus-socket";
 
+class RequestQueue {
+  private readonly waiting = new Set<() => void>();
+
+  constructor(private available: number) {}
+
+  async run<T>(signal: AbortSignal | undefined, work: () => Promise<T>): Promise<T> {
+    signal?.throwIfAborted();
+    if (this.available > 0) {
+      this.available--;
+    } else {
+      await new Promise<void>((resolve, reject) => {
+        const admit = () => {
+          signal?.removeEventListener("abort", cancel);
+          resolve();
+        };
+        const cancel = () => {
+          this.waiting.delete(admit);
+          reject(signal?.reason);
+        };
+        this.waiting.add(admit);
+        signal?.addEventListener("abort", cancel, { once: true });
+      });
+    }
+    try {
+      // Cancellation can race with a slot being handed to this waiter.
+      signal?.throwIfAborted();
+      return await work();
+    } finally {
+      const next = this.waiting.values().next().value;
+      if (next) {
+        this.waiting.delete(next);
+        next();
+      } else {
+        this.available++;
+      }
+    }
+  }
+}
+
+// All questions and delegates in the Eve host share the same daemon. Each
+// add job spans multiple requests, each of which also needs a data reader.
+const readers = new RequestQueue(8);
+const attachments = new RequestQueue(2);
+
 function resolveCorpusBin(): string {
   if (process.env.CORPUS_BIN) return process.env.CORPUS_BIN;
   const homeBin = join(homedir(), ".corpus", "bin", "corpus");
@@ -120,11 +164,15 @@ export class CorpusClient {
     throw new Error(`No unambiguous published tag for ${slug}`);
   }
 
+  private read(path: "/v1/corpus/add" | "/v1/corpus/search", body: unknown, options?: RequestOptions) {
+    return readers.run(options?.signal, () => this.socket.request("POST", path, body, options));
+  }
+
   private async add(ref: string, options?: RequestOptions, sha256?: string): Promise<string> {
     let body: object = { ref, registry: this.registry, ...(sha256 && { sha256 }) };
     // A continuation advances one phase. The same cursor is reused across phases.
     for (let step = 0; step < 8; step++) {
-      const result = await this.socket.request("POST", "/v1/corpus/add", body, options) as {
+      const result = await this.read("/v1/corpus/add", body, options) as {
         cursor: string; done: boolean; sha256: string | null;
       };
       if (result.done) {
@@ -158,11 +206,14 @@ export class CorpusClient {
   }
 
   attachAndInfo(ref: string, options?: RequestOptions): Promise<CorpusSnapshotRef> {
-    return this.attach(ref, async () => {
-      if (!ref.includes(":")) {
-        const qualified = await this.resolveTag(ref, options);
+    if (!ref.includes(":")) {
+      return this.attach(ref, async () => {
+        // Release the slot before joining or starting the qualified attachment.
+        const qualified = await attachments.run(options?.signal, () => this.resolveTag(ref, options));
         return this.attachAndInfo(qualified, options);
-      }
+      });
+    }
+    return this.attach(ref, () => attachments.run(options?.signal, async () => {
       const id = await this.add(ref, options);
       const [slug, tag] = ref.split(":");
       const uri = `${this.registry}/v1/${slug}/manifests/${id}`;
@@ -170,18 +221,18 @@ export class CorpusClient {
       const response = await this.readRegistry(uri, options);
       const manifest = await response.json() as { labels?: Record<string, string> };
       return { ref, tag, id, uri, documents: null, labels: manifest.labels ?? {} };
-    });
+    }));
   }
 
   attachPinned(snapshot: CorpusSnapshotRef, options?: RequestOptions): Promise<CorpusSnapshotRef> {
-    return this.attach(snapshot.id, async () => {
+    return this.attach(snapshot.id, () => attachments.run(options?.signal, async () => {
       await this.add(snapshot.ref, options, snapshot.id);
       return snapshot;
-    });
+    }));
   }
 
   async search(ref: string, q: string, k = 5, options?: RequestOptions): Promise<CorpusSearchHit[]> {
-    const { hits } = await this.socket.request("POST", "/v1/corpus/search", { ref, q, k, meta: true }, options) as {
+    const { hits } = await this.read("/v1/corpus/search", { ref, q, k, meta: true }, options) as {
       hits: Array<{ url: string; score: number; meta?: Record<string, unknown> }>;
     };
     return hits.map(({ url, score, meta }) => ({
