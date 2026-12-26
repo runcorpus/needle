@@ -49,7 +49,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ runner.arch }}-1.5.0-${{ hashFiles('bun.lock', 'patches/**') }}
+          key: bun-${{ runner.os }}-${{ runner.arch }}-1.5.0-${{ hashFiles('bun.lock') }}
 
       - uses: astral-sh/setup-uv@v6
         with:
@@ -101,7 +101,6 @@ jobs:
           VERTICAL: ${{ inputs.vertical }}
           RUN_ID: ${{ inputs.run_id }}
           FORCE_RUN: ${{ inputs.force_run }}
-          NEEDLE_SANDBOX: bwrap
           UPGRADE_PENDING: ${{ inputs.upgrade_pending }}
           BENCH_CHECKPOINT_NAMESPACE: ${{ hashFiles('src/eve/**', 'src/lib/corpus-cli.ts', 'src/lib/corpus-socket.ts', 'src/lib/public-run-json.ts', 'scripts/with-registry.ts', 'bun.lock') }}
         with:

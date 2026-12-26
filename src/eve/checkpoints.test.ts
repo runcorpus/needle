@@ -42,8 +42,6 @@ test("completed questions survive interruption and failed questions remain retry
     expect(caseCheckpointKey(params, { ...params.cases[0], queryText: "Changed question" })).not.toBe(keys[0]);
     expect(caseCheckpointKey({ ...params, indexSnapshot: { ...params.indexSnapshot, id: "other-index" } }, params.cases[0])).not.toBe(keys[0]);
     expect(caseCheckpointKey({ ...params, agentModel: "other/model" }, params.cases[0])).not.toBe(keys[0]);
-    expect(caseCheckpointKey({ ...params, sandbox: "bwrap" }, params.cases[0]))
-      .not.toBe(caseCheckpointKey({ ...params, sandbox: "just-bash" }, params.cases[0]));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

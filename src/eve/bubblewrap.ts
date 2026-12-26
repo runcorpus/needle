@@ -58,7 +58,7 @@ function helper(root: string, script: string, args: string[], signal?: AbortSign
 }
 
 export async function checkBubblewrap() {
-  if (process.platform !== "linux") throw new Error("NEEDLE_SANDBOX=bwrap requires Linux.");
+  if (process.platform !== "linux") throw new Error("The NEEDLE Bubblewrap sandbox requires Linux.");
   const root = await createRoot(tmpdir());
   try {
     await helper(root, 'rg --version && grep --version && realpath -e /workspace', []);

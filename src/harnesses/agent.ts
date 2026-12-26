@@ -1,6 +1,5 @@
 import { join } from "node:path";
-import { runNeedleEveSuite } from "../eve/runner";
-import { selectedSandbox } from "../eve/sandbox";
+import { EVE_SANDBOX, runNeedleEveSuite } from "../eve/runner";
 import { hasGatewayApiKey } from "../lib/gateway";
 import {
   capSnippet,
@@ -37,9 +36,7 @@ async function run(ctx: HarnessContext): Promise<NeedleCompatibleArtifact> {
     `[harness:${id}] Preparing ${upstream.queries.length} queries (retrieval=${config.models.agent})...`,
   );
 
-  const sandbox = selectedSandbox();
   const eveResults = await runNeedleEveSuite({
-    sandbox,
     suite: `needle-${upstream.vertical}-agent`,
     cases: upstream.queries.map(({ index, queryText }) => ({ index, queryText })),
     indexSnapshot,
@@ -266,7 +263,7 @@ async function run(ctx: HarnessContext): Promise<NeedleCompatibleArtifact> {
     snippetChars: config.snippetChars,
     discoveryMode: "eve",
     discoveryModel: config.models.agent,
-    sandbox,
+    sandbox: EVE_SANDBOX,
     grading: "needle",
     corpusCliVersion: cliVersion,
     indexSnapshot,

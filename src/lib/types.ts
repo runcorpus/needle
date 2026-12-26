@@ -219,7 +219,7 @@ export interface DiagnosticCheck {
 
 export interface NeedleCompatibleArtifact {
   harness: RetrievalHarnessId;
-  sandbox?: "just-bash" | "bwrap";
+  sandbox?: "bwrap";
   retrievalFile?: string;
   status: "completed";
   executedAt: string;

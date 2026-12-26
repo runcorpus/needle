@@ -82,7 +82,7 @@ including failed runs, with signed URL parameters removed.
 
 ### Eve sandbox
 
-NEEDLE uses Bubblewrap by default. Shell commands run native Bash, grep and
+NEEDLE requires Bubblewrap for retrieval. Shell commands run native Bash, grep and
 ripgrep inside a Linux sandbox with a per-question workspace, a private
 temporary directory and no external network access. File operations run in
 the same isolation boundary. Each file is limited to 16 MiB. The host-side
@@ -93,9 +93,8 @@ On a Linux host with a merged `/usr`, install `bubblewrap`, `ripgrep` and
 Run `node --test scripts/check-bwrap.mjs` with Node.js 24 to test the sandbox
 without model credentials. GitHub Actions runs this check before starting Corpus.
 
-If the preflight fails, NEEDLE stops before launching Eve. For an explicit
-local comparison, set `NEEDLE_SANDBOX=just-bash`. Runs record the sandbox and
-keep completed question checkpoints separate for each provider.
+If the preflight fails, NEEDLE stops before launching Eve. Run artifacts and
+question checkpoint keys record the sandbox as `bwrap`.
 
 ### Registry authentication in GitHub Actions
 
