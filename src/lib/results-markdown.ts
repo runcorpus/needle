@@ -1,6 +1,6 @@
 import { benchmarkSuites, type CorpusWeeklyReport } from "./corpus-report";
 import { reportTabs, type PublishedReport } from "./published-report";
-import { reportCorpusRows, reportLabels, reportLatency, reportPercent, reportStandings } from "./report-results";
+import { reportLeaderboardRows, reportLabels, reportLatency, reportPercent, reportStandings } from "./report-results";
 import { latestFullRunsBySuite } from "./runs";
 import type { RunIndexEntry } from "./types";
 
@@ -39,17 +39,16 @@ export function renderResultsMarkdown(report: PublishedReport, runs: RunIndexEnt
   ];
 
   for (const tab of reportTabs) {
-    const { caption, columns, rows } = report.leaderboards[tab];
-    const ultimate = rows.find(([engine]) => engine === "ultimate");
+    const leaderboard = report.leaderboards[tab];
+    const { caption, columns } = leaderboard;
+    const rows = reportLeaderboardRows(tab, leaderboard, [], weekly);
     const suite = tab === "overall" ? undefined : weekly?.agent?.suites[tab];
     const runId = suite?.latestRunId ?? latestRuns.find(({ vertical }) => vertical === tab)?.id;
     sections.push(`### ${reportLabels[tab]}`, caption);
     if (runId) sections.push(`[View ${reportLabels[tab]} run](${site}/runs/${runId})`);
-    sections.push(markdownTable(columns, [
-      ...(ultimate ? [["Ultimate", ...ultimate.slice(1)]] : []),
-      ...reportCorpusRows(tab, columns, [], weekly),
-      ...rows.filter(([engine]) => engine !== "ultimate"),
-    ]));
+    sections.push(markdownTable(columns, rows.map(row =>
+      row[0] === "ultimate" ? ["Ultimate", ...row.slice(1)] : row
+    )));
   }
 
   sections.push(

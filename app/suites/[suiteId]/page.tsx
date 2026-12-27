@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { reportCorpusRows } from "@/lib/report-results";
+import { reportLeaderboardRows } from "@/lib/report-results";
 import { loadCorpusWeeklyReport, loadRunBundle, loadViewerRunIndex } from "@/lib/runs";
 import publishedReport from "../../../data/needle-report.json";
 import { BenchmarkView } from "../../components/benchmark-view";
@@ -23,7 +23,7 @@ export default async function SuitePage({ params }: { params: Promise<{ suiteId:
     const weeklyLeaderboard = {
       ...leaderboard,
       logos: publishedReport.logos,
-      corpusRows: reportCorpusRows(suite.id, leaderboard.columns, [], weekly),
+      rows: reportLeaderboardRows(suite.id, leaderboard, [], weekly),
     };
     return <BenchmarkView key={bundle.manifest.id} bundle={bundle} runs={suiteRuns} startDate={startDate} weeklyLeaderboard={weeklyLeaderboard} />;
   }

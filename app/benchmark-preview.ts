@@ -8,8 +8,8 @@ export const previewSize = { width: 1200, height: 630 };
 
 export async function loadBenchmarkPreview() {
   const weekly = await loadCorpusWeeklyReport();
-  const { measured, rows } = reportStandings(publishedReport as PublishedReport, [], weekly);
-  const [agent, ...providers] = rows;
+  const { measured, agent } = reportStandings(publishedReport as PublishedReport, [], weekly);
+  const providers = publishedReport.standings;
   const date = new Date(weekly?.windowEnd ?? publishedReport.sourceUpdatedAt).toLocaleDateString("en-US", {
     month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   });

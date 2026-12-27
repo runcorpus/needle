@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEve
 import { reportTabs, type PublishedReport, type ReportTab } from "@/lib/published-report";
 import { benchmarkSuites as axisSuites, type CorpusWeeklyReport } from "@/lib/corpus-report";
 import {
-  corpusAgent, reportCorpusRows, reportLabels as labels, reportLatency,
+  corpusAgent, reportLeaderboardRows, reportLabels as labels, reportLatency,
   reportPercent as percent, reportStandings, type ReportRunLink,
 } from "@/lib/report-results";
 import { BenchmarkPeriodToggle, type BenchmarkPeriod } from "./benchmark-period";
@@ -76,13 +76,14 @@ function RadarStandings({ report, runs, weekly, period }: ReportPeriodProps) {
   const intervals = new Map(report.leaderboards.overall.rows.map(([engine, , interval]) => [engine, interval]));
   const score = weekly?.agent?.overall;
   if (score?.interval) intervals.set(corpusAgent, `[${score.interval.map((value) => `${(value * 100).toFixed(1)}%`).join(", ")}]`);
-  const series = rows.map((row, index) => {
+  const series = rows.map(row => {
+    const providerIndex = report.standings.indexOf(row);
     const slot = markerOrder.indexOf(row.engine);
     const isCorpus = corpusEngines.includes(row.engine);
-    const color = isCorpus ? corpusColor : colors[(index - corpusEngines.length) % colors.length];
+    const color = isCorpus ? corpusColor : colors[providerIndex % colors.length];
     const marker = isCorpus
       ? agentMarker
-      : markerShapes[(slot < 0 ? index - corpusEngines.length : slot) % markerShapes.length];
+      : markerShapes[(slot < 0 ? providerIndex : slot) % markerShapes.length];
     const points = row.shares.map((value, axis) => value == null ? null : pointAt(axis, value));
     const segments = points.flatMap((point, axis) => {
       const next = points[(axis + 1) % axisCount];
@@ -272,10 +273,11 @@ function Leaderboards({ report, runs, weekly, period }: ReportPeriodProps) {
     return () => window.removeEventListener("hashchange", selectLinkedTab);
   }, []);
 
-  const { caption, latestRunAt, columns, rows } = report.leaderboards[tab];
+  const leaderboard = report.leaderboards[tab];
+  const { caption, latestRunAt, columns } = leaderboard;
   const run = runs.find(({ suite }) => suite === tab);
   const weeklySuite = tab === "overall" ? null : (weekly?.agent?.suites[tab] ?? null);
-  const corpusRows = reportCorpusRows(tab, columns, period === "latest" ? runs : [], weekly);
+  const rows = reportLeaderboardRows(tab, leaderboard, period === "latest" ? runs : [], weekly);
 
   return (
     <div id="leaderboards" className="panel-box report-chart-card">
@@ -325,7 +327,7 @@ function Leaderboards({ report, runs, weekly, period }: ReportPeriodProps) {
             </Link>
           )}
         </p>
-        <LeaderboardTable columns={columns} rows={rows} corpusRows={corpusRows} logos={report.logos} />
+        <LeaderboardTable columns={columns} rows={rows} logos={report.logos} />
       </div>
     </div>
   );

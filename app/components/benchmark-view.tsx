@@ -226,7 +226,6 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   );
 
   const provider = comparableProviders.find((p) => p.engine === compareEngine) ?? comparableProviders[0];
-  const corpusAgent = agent.providers.find((p) => p.isCorpus);
 
   const buckets = useMemo(() => [...new Set(questions.map((q) => q.bucket))], [questions]);
 
@@ -274,26 +273,24 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
 
   const relevance = manifest.vertical === "news" || manifest.vertical === "agentic_rare";
   const retrievalMetric = relevance ? `nDCG@${manifest.k}` : `Recall@${manifest.k}`;
-  const displayedProviders = showAllProviders ? comparableProviders : comparableProviders.slice(0, 5);
-  const ultimate = needleProviders.find((p) => p.isUltimate);
-  const detailedProviders = useMemo(() => {
+  const rankedProviders = useMemo(() => {
+    const metric = (p: NeedleCompatibleProviderSummary) => p.scored ? (relevance ? p.meanNdcg : p.recallAtK) : null;
+    let rank = 0;
     return [...needleProviders].sort((a, b) => {
       if (a.isUltimate !== b.isUltimate) return a.isUltimate ? -1 : 1;
-      if (relevance) return (b.meanNdcg ?? -1) - (a.meanNdcg ?? -1);
-      if (b.recallAtK !== a.recallAtK) return (b.recallAtK ?? -1) - (a.recallAtK ?? -1);
-      if (b.mrrAtK !== a.mrrAtK) return (b.mrrAtK ?? -1) - (a.mrrAtK ?? -1);
+      const difference = (metric(b) ?? -Infinity) - (metric(a) ?? -Infinity);
+      if (difference) return difference;
+      if (!relevance && b.mrrAtK !== a.mrrAtK) return (b.mrrAtK ?? -1) - (a.mrrAtK ?? -1);
       return a.displayName.localeCompare(b.displayName);
-    });
+    }).map(summary => ({
+      summary,
+      rank: summary.isUltimate ? "★" : metric(summary) == null ? "—" : ++rank,
+    }));
   }, [needleProviders, relevance]);
-  const retrievalRows = [
-    { id: "corpus-agent", name: corpusAgentLabel, summary: corpusAgent },
-    ...displayedProviders.map((p) => ({
-      id: p.engine,
-      name: p.displayName,
-      summary: p,
-    })),
-    ...(ultimate ? [{ id: ultimate.engine, name: "Ultimate (published ceiling)", summary: ultimate }] : []),
-  ];
+  const topProviders = rankedProviders.filter(({ summary }) => !summary.isUltimate && !summary.isCorpus).slice(0, 5);
+  const retrievalRows = showAllProviders ? rankedProviders : rankedProviders.filter(row =>
+    row.summary.isUltimate || row.summary.isCorpus || topProviders.includes(row)
+  );
 
   const resolvedCorporaList = Object.entries(manifest.corpus.resolvedCorpora);
   const suiteLabel = suites.find(({ id }) => id === manifest.vertical)?.label ?? manifest.vertical;
@@ -388,15 +385,18 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
             <table className="data-table results-table">
               <thead>
                 <tr>
+                  <th scope="col">#</th>
                   <th scope="col">Provider</th>
                   <th scope="col" className="num">{retrievalMetric}</th>
                 </tr>
               </thead>
               <tbody>
-                {retrievalRows.map(({ id, name, summary }) => {
-                  const isCorpus = id === "corpus-agent";
+                {retrievalRows.map(({ rank, summary }) => {
+                  const { isCorpus, isUltimate } = summary;
+                  const name = isCorpus ? corpusAgentLabel : isUltimate ? "Ultimate (published ceiling)" : summary.displayName;
                   return (
-                    <tr key={id} className={summary?.isUltimate ? "row--ultimate" : isCorpus ? "row--corpus" : undefined}>
+                    <tr key={summary.engine} className={isUltimate ? "row--ultimate" : isCorpus ? "row--corpus" : undefined}>
+                      <td className="mono text-(--ui-muted-foreground)">{rank}</td>
                       <th scope="row" className={isCorpus ? "result--corpus" : undefined}>
                         {isCorpus ? <span className="report-engine"><CorpusModeMark />{name}</span> : name}
                       </th>
@@ -435,10 +435,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                     </tr>
                   </thead>
                   <tbody>
-                    {detailedProviders.map((p) => {
-                      const rankIdx = detailedProviders
-                        .filter((x) => !x.isUltimate)
-                        .findIndex((x) => x.engine === p.engine);
+                    {rankedProviders.map(({ summary: p, rank }) => {
                       const providerName = p.isCorpus ? corpusAgentLabel : p.displayName;
                       return (
                         <tr
@@ -452,7 +449,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
                           }
                         >
                           <td className="mono text-(--ui-muted-foreground)">
-                            {p.isUltimate ? "★" : rankIdx + 1}
+                            {rank}
                           </td>
                           <td className="font-medium">
                             <span

@@ -34,16 +34,13 @@ export function EngineName({ engine, logos, showModeMark = true }: {
 export interface LeaderboardTableProps {
   columns: string[];
   rows: string[][];
-  corpusRows: string[][];
   logos: PublishedReport["logos"];
 }
 
-export function LeaderboardTable({ columns, rows, corpusRows, logos }: LeaderboardTableProps) {
-  const ultimateRow = rows.find(([engine]) => engine === "ultimate");
-
-  function renderRow([engine, ...values]: string[], corpus = false) {
+export function LeaderboardTable({ columns, rows, logos }: LeaderboardTableProps) {
+  function renderRow([engine, ...values]: string[]) {
     return (
-      <tr key={engine} className={corpus ? "row--corpus report-corpus-row" : engine === "ultimate" ? "row--ultimate" : undefined}>
+      <tr key={engine} className={engine === corpusAgent ? "row--corpus report-corpus-row" : engine === "ultimate" ? "row--ultimate" : undefined}>
         <th scope="row"><EngineName engine={engine} logos={logos} showModeMark={false} /></th>
         {values.map((value, index) => {
           const heading = columns[index + 1];
@@ -59,11 +56,7 @@ export function LeaderboardTable({ columns, rows, corpusRows, logos }: Leaderboa
         <thead>
           <tr>{columns.map((heading, index) => <th scope="col" className={index ? "num" : undefined} key={heading}>{heading}</th>)}</tr>
         </thead>
-        <tbody>
-          {ultimateRow && renderRow(ultimateRow)}
-          {corpusRows.map((row) => renderRow(row, true))}
-          {rows.filter(([engine]) => engine !== "ultimate").map((row) => renderRow(row))}
-        </tbody>
+        <tbody>{rows.map(renderRow)}</tbody>
       </table>
     </div>
   );

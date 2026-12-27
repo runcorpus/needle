@@ -44,15 +44,17 @@ export function reportStandings(report: PublishedReport, runs: ReportRunLink[], 
     return runs.find((run) => run.suite === suite)?.score?.share ?? null;
   });
   const overall = overallScore(runs, stats);
+  const agent = { engine: corpusAgent, overall: overall.mean, shares };
   return {
     measured,
-    rows: [{ engine: corpusAgent, overall: overall.mean, shares }, ...report.standings],
+    agent,
+    rows: [...report.standings, agent].sort((a, b) => b.overall - a.overall),
   };
 }
 
-export function reportCorpusRows(
+export function reportLeaderboardRows(
   tab: ReportTab,
-  columns: string[],
+  { columns, rows }: { columns: string[]; rows: string[][] },
   runs: ReportRunLink[],
   weekly: CorpusWeeklyReport | null,
 ) {
@@ -62,17 +64,24 @@ export function reportCorpusRows(
   const aggregate = tab === "overall" ? undefined : stats?.suites[tab];
   const fallback = run?.score;
   const score = tab === "overall" ? overallScore(runs, stats) : aggregate?.score;
-  const metric = tab === "overall" ? reportPercent(score?.mean ?? null)
-    : (aggregate?.score.mean ?? fallback?.retrieval)?.toFixed(3) ?? "—";
+  const metric = score?.mean ?? fallback?.retrieval ?? null;
   const interval = score?.interval ? `[${score.interval.map(format).join(", ")}]` : "—";
   const byBucket = aggregate?.byBucket ?? fallback?.byBucket;
   const values = columns.slice(1).map((heading, index) => {
-    if (index === 0) return metric;
+    if (index === 0) return tab === "overall" ? reportPercent(metric) : metric?.toFixed(3) ?? "—";
     if (heading === "95% CI") return interval;
     const bucket = byBucket?.[heading.toLowerCase()];
     return bucket == null ? "—" : format(bucket);
   });
-  return [[corpusAgent, ...values]];
+  // Rank before rounding Corpus for display. Published scores are percentages or decimals.
+  const ranked = rows.map(row => {
+    if (row[0] === "ultimate") return { row, score: Infinity };
+    const value = Number.parseFloat(row[1].replace("−", "-"));
+    const score = row[1].endsWith("%") ? value / 100 : value;
+    return { row, score: Number.isFinite(score) ? score : -Infinity };
+  });
+  ranked.push({ row: [corpusAgent, ...values], score: metric ?? -Infinity });
+  return ranked.sort((a, b) => b.score - a.score).map(({ row }) => row);
 }
 
 export function reportLatency(report: PublishedReport, weekly: CorpusWeeklyReport | null) {
@@ -83,5 +92,5 @@ export function reportLatency(report: PublishedReport, weekly: CorpusWeeklyRepor
   const row = timing
     ? { engine: corpusAgent, p50: timing[0], p95: timing[1], p50Label: label(timing[0]), p95Label: label(timing[1]) }
     : { engine: corpusAgent };
-  return [row, ...[...report.latency].sort((a, b) => a.p50 - b.p50)];
+  return [...report.latency, row].sort((a, b) => (a.p50 ?? Infinity) - (b.p50 ?? Infinity));
 }
