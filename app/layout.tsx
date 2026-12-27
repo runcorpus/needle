@@ -3,6 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { loadBenchmarkPreview } from "./benchmark-preview";
 import { ReportMasthead } from "./components/report-masthead";
 import { themeStorageKey } from "./theme";
 import "./globals.css";
@@ -19,30 +20,34 @@ const restoreTheme = `try {
 
 const title = "Corpus NEEDLE Benchmark";
 const description =
-  "See how Corpus compares with live web search APIs on Keenable’s NEEDLE benchmark across Scholar, News, Finance, AgenticRare, and Legal.";
+  "Compare Corpus (Agent) with live web search APIs across five suites on Keenable’s NEEDLE benchmark.";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://needle.corpusd.dev"),
-  alternates: {
-    types: {
-      "text/markdown": [{ url: "/results.md", title: "Corpus NEEDLE results as Markdown" }],
+export async function generateMetadata(): Promise<Metadata> {
+  const { image } = await loadBenchmarkPreview();
+  return {
+    metadataBase: new URL("https://needle.corpusd.dev"),
+    alternates: {
+      types: {
+        "text/markdown": [{ url: "/results.md", title: "Corpus NEEDLE results as Markdown" }],
+      },
     },
-  },
-  title: {
-    default: title,
-    template: "%s · Corpus NEEDLE",
-  },
-  description,
-  openGraph: {
-    type: "website",
-    siteName: "Corpus NEEDLE",
-    title,
+    title: {
+      default: title,
+      template: "%s · Corpus NEEDLE",
+    },
     description,
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-};
+    openGraph: {
+      type: "website",
+      images: [image],
+      siteName: "Corpus NEEDLE",
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+    },
+  };
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
