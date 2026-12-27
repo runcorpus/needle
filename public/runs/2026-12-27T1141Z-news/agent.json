@@ -1,0 +1,5028 @@
+{
+  "harness": "agent",
+  "retrievalFile": "agent.retrieval.jsonl",
+  "status": "completed",
+  "executedAt": "2026-12-27T11:58:40.301Z",
+  "method": "Agent snippets may synthesize retrieved evidence. Eve-ranked Corpus URLs graded with NEEDLE's openai/gpt-6-luna rubric against the published pooled ideal.",
+  "k": 5,
+  "snippetChars": 2000,
+  "discoveryMode": "eve",
+  "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
+  "sandbox": "bwrap",
+  "grading": "needle",
+  "corpusCliVersion": "corpus 1.1.0",
+  "indexSnapshot": {
+    "ref": "_/index:latest",
+    "tag": "latest",
+    "id": "9e1a4c4abe9fef358b2ab4e4f420aabff544a22c75ab8778ad9d695a908ec243",
+    "uri": "https://library.runcorpus.com/v1/_/index/manifests/9e1a4c4abe9fef358b2ab4e4f420aabff544a22c75ab8778ad9d695a908ec243",
+    "documents": null,
+    "labels": {
+      "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+      "name": "Corpus Index",
+      "source.cursor": ""
+    }
+  },
+  "resolvedCorpora": {
+    "_/news:latest": {
+      "ref": "_/news:latest",
+      "tag": "latest",
+      "id": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+      "uri": "https://library.runcorpus.com/v1/_/news/manifests/c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+      "documents": null,
+      "labels": {
+        "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+        "language": "en",
+        "name": "News",
+        "source.as_of": "2026-12-27T07:52:37.663Z",
+        "source.commit": "e4e7b475681fe8d61558c73fa6941e27b86b01be",
+        "source.url_version": "2",
+        "source.urls_sha256": "747b432baa60c1b1d1e9cf6d6cab7fa305c2d229e477279ed27ac542ab1a6c21",
+        "window": "7d"
+      }
+    },
+    "gdelt/news:latest": {
+      "ref": "gdelt/news:latest",
+      "tag": "latest",
+      "id": "4331b86738917fe12f184054837ca2019ad591fe4c47ca8bf81fd362a5262c61",
+      "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/4331b86738917fe12f184054837ca2019ad591fe4c47ca8bf81fd362a5262c61",
+      "documents": null,
+      "labels": {
+        "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+        "language": "en",
+        "name": "GDELT News",
+        "source.cursor": "20261227101500",
+        "source.parser": "2",
+        "source.pending": "",
+        "source.pending_sha256": "",
+        "source.sha256": "99eb43dbd886a00b80c7772adad9f452eeb7566933e3594a7ed54145aeb6f030",
+        "window": "24h"
+      }
+    },
+    "wikimedia/enwiki:latest": {
+      "ref": "wikimedia/enwiki:latest",
+      "tag": "latest",
+      "id": "7caa0902a4ad5e08a4ce46b94ad1f98398b9681b4aa9482620c88563e2cd3638",
+      "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/7caa0902a4ad5e08a4ce46b94ad1f98398b9681b4aa9482620c88563e2cd3638",
+      "documents": null,
+      "labels": {
+        "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+        "language": "en",
+        "license": "CC BY-SA 4.0",
+        "name": "English Wikipedia",
+        "source.complete": "true",
+        "source.cursor": "20",
+        "source.language": "en",
+        "source.last_suppressed_move": "2026-12-23T02:39:27Z",
+        "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+        "source.parser": "enwiki/4",
+        "source.snapshot": "2026-12-01",
+        "source.updated_through": "2026-12-27T06:37:45Z",
+        "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+        "website": "https://en.wikipedia.org/"
+      }
+    },
+    "wikimedia/current-events:latest": {
+      "ref": "wikimedia/current-events:latest",
+      "tag": "latest",
+      "id": "4600dc0937430a4614e1040dfea3cc06944820133d35edd3c791662ba4c2020a",
+      "uri": "https://library.runcorpus.com/v1/wikimedia/current-events/manifests/4600dc0937430a4614e1040dfea3cc06944820133d35edd3c791662ba4c2020a",
+      "documents": null,
+      "labels": {
+        "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+        "language": "en",
+        "name": "Wikimedia Current Events",
+        "source.archive": "903696c0b8b76690679224ae7eed08c952297225d08ab298a4814fa0227aeabe",
+        "source.cursor": "",
+        "source.metadata": "1",
+        "source.pending": ""
+      }
+    },
+    "peopledatalabs/companies:latest": {
+      "ref": "peopledatalabs/companies:latest",
+      "tag": "latest",
+      "id": "64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
+      "uri": "https://library.runcorpus.com/v1/peopledatalabs/companies/manifests/64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
+      "documents": null,
+      "labels": {
+        "attribution": "People Data Labs, Free Company Dataset",
+        "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
+        "name": "People Data Labs Companies",
+        "source": "People Data Labs Free Company Dataset. Snapshot: 2026-12-15. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04.",
+        "source.complete": "true",
+        "source.cursor": "37078159",
+        "source.profile": "pdl-companies/2",
+        "source.sha256": "f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04",
+        "source.snapshot": "2026-12-15",
+        "source.updated_at": "2026-12-15T23:05:52.000Z",
+        "website": "https://www.peopledatalabs.com/data-lab/dataset/company-dataset"
+      }
+    }
+  },
+  "ultimateRecallAtK": null,
+  "ultimateMrrAtK": null,
+  "providers": [
+    {
+      "engine": "ultimate",
+      "displayName": "Ultimate (Oracle Ceiling)",
+      "isCorpus": false,
+      "isUltimate": true,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:41:00Z",
+      "byBucket": {},
+      "meanNdcg": 1
+    },
+    {
+      "engine": "octen-premier",
+      "displayName": "octen-premier",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.199Z",
+      "byBucket": {},
+      "meanNdcg": 0.805604580811322
+    },
+    {
+      "engine": "perplexity",
+      "displayName": "Perplexity",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.178Z",
+      "byBucket": {},
+      "meanNdcg": 0.7800653258680348
+    },
+    {
+      "engine": "perplexity-fast",
+      "displayName": "Perplexity Fast",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.168Z",
+      "byBucket": {},
+      "meanNdcg": 0.7512078193083062
+    },
+    {
+      "engine": "epochal",
+      "displayName": "epochal",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.315Z",
+      "byBucket": {},
+      "meanNdcg": 0.7507769251119263
+    },
+    {
+      "engine": "exa-lite",
+      "displayName": "Exa Lite",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.066Z",
+      "byBucket": {},
+      "meanNdcg": 0.7185316741379931
+    },
+    {
+      "engine": "parallel-fast",
+      "displayName": "Parallel Fast",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.127Z",
+      "byBucket": {},
+      "meanNdcg": 0.7039709996527512
+    },
+    {
+      "engine": "keenable-realtime",
+      "displayName": "Keenable",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.034Z",
+      "byBucket": {},
+      "meanNdcg": 0.7026702289490123
+    },
+    {
+      "engine": "keenable",
+      "displayName": "Keenable (Standard)",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.046Z",
+      "byBucket": {},
+      "meanNdcg": 0.6819609665390578
+    },
+    {
+      "engine": "parallel-turbo",
+      "displayName": "Parallel Turbo",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.117Z",
+      "byBucket": {},
+      "meanNdcg": 0.6641822043608248
+    },
+    {
+      "engine": "exa",
+      "displayName": "Exa",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.056Z",
+      "byBucket": {},
+      "meanNdcg": 0.6579744162504976
+    },
+    {
+      "engine": "deepseek",
+      "displayName": "DeepSeek",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.281Z",
+      "byBucket": {},
+      "meanNdcg": 0.6444964667847058
+    },
+    {
+      "engine": "linkup",
+      "displayName": "Linkup",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.158Z",
+      "byBucket": {},
+      "meanNdcg": 0.6311530776406706
+    },
+    {
+      "engine": "brave",
+      "displayName": "Brave",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.097Z",
+      "byBucket": {},
+      "meanNdcg": 0.625139770612522
+    },
+    {
+      "engine": "octen",
+      "displayName": "Octen",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.189Z",
+      "byBucket": {},
+      "meanNdcg": 0.6231563967791202
+    },
+    {
+      "engine": "parallel",
+      "displayName": "Parallel Advanced",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.138Z",
+      "byBucket": {},
+      "meanNdcg": 0.6230610933692026
+    },
+    {
+      "engine": "you",
+      "displayName": "You.com",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.219Z",
+      "byBucket": {},
+      "meanNdcg": 0.620637678435733
+    },
+    {
+      "engine": "brave-llmcontext",
+      "displayName": "Brave LLM Context",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.107Z",
+      "byBucket": {},
+      "meanNdcg": 0.6067093568177564
+    },
+    {
+      "engine": "webiq",
+      "displayName": "Web IQ",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.303Z",
+      "byBucket": {},
+      "meanNdcg": 0.5589882675122424
+    },
+    {
+      "engine": "sofya",
+      "displayName": "sofya",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.339Z",
+      "byBucket": {},
+      "meanNdcg": 0.5438746502923666
+    },
+    {
+      "engine": "seltz",
+      "displayName": "Seltz",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.292Z",
+      "byBucket": {},
+      "meanNdcg": 0.5337479170925455
+    },
+    {
+      "engine": "tinyfish",
+      "displayName": "TinyFish",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.239Z",
+      "byBucket": {},
+      "meanNdcg": 0.5108542806139083
+    },
+    {
+      "engine": "yep",
+      "displayName": "yep",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 1,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.326Z",
+      "byBucket": {},
+      "meanNdcg": 0.48754041085465694
+    },
+    {
+      "engine": "kagi",
+      "displayName": "Kagi",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.249Z",
+      "byBucket": {},
+      "meanNdcg": 0.4709022523128092
+    },
+    {
+      "engine": "context",
+      "displayName": "Context",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.269Z",
+      "byBucket": {},
+      "meanNdcg": 0.4428761477533868
+    },
+    {
+      "engine": "tavily",
+      "displayName": "Tavily",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.148Z",
+      "byBucket": {},
+      "meanNdcg": 0.41294509391809886
+    },
+    {
+      "engine": "claude-search",
+      "displayName": "Claude Search",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.351Z",
+      "byBucket": {},
+      "meanNdcg": 0.37360623514634533
+    },
+    {
+      "engine": "google",
+      "displayName": "Google",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.076Z",
+      "byBucket": {},
+      "meanNdcg": 0.31307561863716654
+    },
+    {
+      "engine": "firecrawl",
+      "displayName": "Firecrawl",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.229Z",
+      "byBucket": {},
+      "meanNdcg": 0.30705742145511666
+    },
+    {
+      "engine": "bing",
+      "displayName": "Bing",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.086Z",
+      "byBucket": {},
+      "meanNdcg": 0.2688039249972063
+    },
+    {
+      "engine": "corpus-agent",
+      "displayName": "Corpus (Agent)",
+      "isCorpus": true,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:58:44.768Z",
+      "byBucket": {},
+      "meanNdcg": 0.2080843505461379,
+      "discoveryHits": 10,
+      "discoveryTotal": 10,
+      "inCorpusRecallAtK": null
+    },
+    {
+      "engine": "chatgpt-search",
+      "displayName": "ChatGPT Search",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.363Z",
+      "byBucket": {},
+      "meanNdcg": 0.2062824906535025
+    },
+    {
+      "engine": "jina",
+      "displayName": "Jina",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.259Z",
+      "byBucket": {},
+      "meanNdcg": 0.1612172129192168
+    },
+    {
+      "engine": "ceramic",
+      "displayName": "Ceramic",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T11:23:56.209Z",
+      "byBucket": {},
+      "meanNdcg": 0.03679988590355936
+    }
+  ],
+  "questions": [
+    {
+      "queryId": "f7d85e0ab266ab59_2026-12-27T11",
+      "index": 0,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Flatiron Building residential conversion real estate news",
+          "New York City commercial real estate office-to-residential conversion"
+        ],
+        "indexHits": [
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.6709567695061813
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.6384704264132064
+          },
+          {
+            "corpus": "fda/devices",
+            "title": "FDA Medical Devices",
+            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+            "score": 3.4751364648321874
+          },
+          {
+            "corpus": "usagov/usc",
+            "title": "United States Code",
+            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
+            "score": 3.3797986626370298
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Find U.S. agency rules, proposals, notices, presidential documents and corrections by publication date, agency, docket, CFR citation or text.",
+            "score": 3.216464640853574
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 2.8750413637282923
+          },
+          {
+            "corpus": "peopledatalabs/companies",
+            "title": "People Data Labs Companies",
+            "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+            "score": 2.5523112403164823
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
+            "score": 2.5387396250809586
+          },
+          {
+            "corpus": "usagov/pubmed",
+            "title": "PubMed",
+            "description": "Find biomedical literature by title or abstract and open the source citation.",
+            "score": 1.1728686295930917
+          },
+          {
+            "corpus": "europepmc/articles",
+            "title": "Europe PMC Articles",
+            "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
+            "score": 1.0263586688278366
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+            "score": 1.0158194232852524
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 1.000215404766583
+          }
+        ],
+        "selectedCorpus": "wikimedia/enwiki",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest",
+          "wikimedia/enwiki:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Flatiron Building residential conversion"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Flatiron Building apartments conversion"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Flatiron Building 36 luxury residences scaffolding retrofit"
+          },
+          {
+            "corpus": "wikimedia/enwiki:latest",
+            "query": "Flatiron Building residential conversion"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Flatiron Building\""
+          }
+        ],
+        "resolvedTag": "wikimedia/enwiki:latest",
+        "resolvedSnapshotId": "7caa0902a4ad5e08a4ce46b94ad1f98398b9681b4aa9482620c88563e2cd3638",
+        "reasoning": "Eve submitted 2 ranked results after searching 3 corpora.",
+        "usage": {
+          "inputTokens": 109611,
+          "outputTokens": 2427,
+          "totalTokens": 112038,
+          "cacheReadTokens": 91904,
+          "costUsd": 0.0043879620000000005
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:58:44.768Z",
+        "timing": {
+          "agentMs": 33383.522807,
+          "searchMs": [
+            1614.0155689999992,
+            2063.51455,
+            792.1417060000003,
+            1531.3870100000004,
+            2.2304650000005495
+          ]
+        },
+        "results": [],
+        "ndcg": 0.2512562498914417
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.421230558504479,
+          "queriedAt": "2026-12-27T11:23:56.086Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.31503003801747875,
+          "queriedAt": "2026-12-27T11:23:56.097Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8285811088537353,
+          "queriedAt": "2026-12-27T11:23:56.107Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.06022825905139026,
+          "queriedAt": "2026-12-27T11:23:56.209Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.24917813081197812,
+          "queriedAt": "2026-12-27T11:23:56.363Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.04487726498244627,
+          "queriedAt": "2026-12-27T11:23:56.351Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.36852471124503344,
+          "queriedAt": "2026-12-27T11:23:56.269Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6422272152893782,
+          "queriedAt": "2026-12-27T11:23:56.281Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8870596516438858,
+          "queriedAt": "2026-12-27T11:23:56.315Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7579287180624673,
+          "queriedAt": "2026-12-27T11:23:56.056Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.851197774512712,
+          "queriedAt": "2026-12-27T11:23:56.066Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2881871188315449,
+          "queriedAt": "2026-12-27T11:23:56.229Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2836972408919824,
+          "queriedAt": "2026-12-27T11:23:56.076Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.05228186300904719,
+          "queriedAt": "2026-12-27T11:23:56.259Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5017299158600526,
+          "queriedAt": "2026-12-27T11:23:56.249Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5822556964399002,
+          "queriedAt": "2026-12-27T11:23:56.046Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7593320513092311,
+          "queriedAt": "2026-12-27T11:23:56.034Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5977787347909943,
+          "queriedAt": "2026-12-27T11:23:56.158Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7234701741780571,
+          "queriedAt": "2026-12-27T11:23:56.189Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8145514729108332,
+          "queriedAt": "2026-12-27T11:23:56.199Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8276757423785451,
+          "queriedAt": "2026-12-27T11:23:56.138Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6996027559426257,
+          "queriedAt": "2026-12-27T11:23:56.127Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7077775557243262,
+          "queriedAt": "2026-12-27T11:23:56.117Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9513592395023788,
+          "queriedAt": "2026-12-27T11:23:56.178Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7545799540613553,
+          "queriedAt": "2026-12-27T11:23:56.168Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4082990944677231,
+          "queriedAt": "2026-12-27T11:23:56.292Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7551675636454925,
+          "queriedAt": "2026-12-27T11:23:56.339Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.11699999999999999,
+          "queriedAt": "2026-12-27T11:23:56.148Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:56.239Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6568302479317871,
+          "queriedAt": "2026-12-27T11:23:56.303Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6518807782457757,
+          "queriedAt": "2026-12-27T11:23:56.326Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.30685523823577815,
+          "queriedAt": "2026-12-27T11:23:56.219Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/0.json"
+    },
+    {
+      "queryId": "969e00c0f59d59b7_2026-12-27T11",
+      "index": 1,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Trump Putin Russian detainees prisoner exchange 2026",
+          "Russia United States diplomatic relations news"
+        ],
+        "indexHits": [
+          {
+            "corpus": "usagov/usc",
+            "title": "United States Code",
+            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
+            "score": 8.309394065002781
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 5.630764863152299
+          },
+          {
+            "corpus": "freelawproject/courtlistener-opinions",
+            "title": "CourtListener Opinions",
+            "description": "Search CourtListener opinions across courts and years by case name, citation, docket number, court, or language from the decision.",
+            "score": 4.288719517420789
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.6709567695061813
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.6384704264132064
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 2.163505827984595
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Reported financial measures from SEC Company Facts, grouped by issuer and filing.",
+            "score": 1.8188765810489957
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest",
+          "wikimedia/current-events:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Russia prisoner swap released detainees deal"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Trump Putin Russian detainees"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Trump Putin Russian detainees prisoner release"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Americans detained in Russia released"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Russian detainees released prisoner swap Trump administration"
+          },
+          {
+            "corpus": "wikimedia/current-events:latest",
+            "query": "prisoner exchange Russia United States Trump Putin detainees"
+          },
+          {
+            "corpus": "wikimedia/current-events:latest",
+            "query": "Russian detainees released 2026"
+          },
+          {
+            "corpus": "wikimedia/current-events:latest",
+            "query": "2026 Russia United States prisoner swap released Americans"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
+        "usage": {
+          "inputTokens": 155718,
+          "outputTokens": 7205,
+          "totalTokens": 162923,
+          "cacheReadTokens": 122112,
+          "costUsd": 0.009730236
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "timing": {
+          "agentMs": 103890.818173,
+          "searchMs": [
+            476.48594199999934,
+            1707.4199499999995,
+            2136.971436,
+            356.17033400000037,
+            525.5662299999985,
+            1196.4767270000011,
+            1053.9006010000012,
+            507.976200000001
+          ]
+        },
+        "results": [],
+        "ndcg": 0.06471813699095282
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.10164900593105601,
+          "queriedAt": "2026-12-27T11:23:58.034Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:57.093Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5291026475971323,
+          "queriedAt": "2026-12-27T11:23:57.183Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:23:56.662Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.035191866077450534,
+          "queriedAt": "2026-12-27T11:24:39.634Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5242711614220702,
+          "queriedAt": "2026-12-27T11:24:08.935Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5979483148936311,
+          "queriedAt": "2026-12-27T11:23:57.483Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6868238725761783,
+          "queriedAt": "2026-12-27T11:23:57.437Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7382574261565977,
+          "queriedAt": "2026-12-27T11:23:57.299Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5206757007334339,
+          "queriedAt": "2026-12-27T11:23:56.874Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7225648077028668,
+          "queriedAt": "2026-12-27T11:23:56.694Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5015681509179676,
+          "queriedAt": "2026-12-27T11:23:58.776Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5015681509179676,
+          "queriedAt": "2026-12-27T11:23:57.226Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.46179376769527786,
+          "queriedAt": "2026-12-27T11:24:15.691Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4001242946860226,
+          "queriedAt": "2026-12-27T11:23:58.547Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8801018133457811,
+          "queriedAt": "2026-12-27T11:23:56.766Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9287425738434023,
+          "queriedAt": "2026-12-27T11:23:56.712Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:58.277Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.767161464989667,
+          "queriedAt": "2026-12-27T11:23:56.866Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9563087091883903,
+          "queriedAt": "2026-12-27T11:23:57.064Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.48942090358011925,
+          "queriedAt": "2026-12-27T11:23:57.222Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6174222343613653,
+          "queriedAt": "2026-12-27T11:23:57.232Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5369320612775682,
+          "queriedAt": "2026-12-27T11:23:56.767Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6303536983981212,
+          "queriedAt": "2026-12-27T11:23:57.296Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7593320513092311,
+          "queriedAt": "2026-12-27T11:23:56.652Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:57.131Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7234701741780571,
+          "queriedAt": "2026-12-27T11:23:57.475Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7234701741780571,
+          "queriedAt": "2026-12-27T11:23:57.054Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7156407604976213,
+          "queriedAt": "2026-12-27T11:23:58.252Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8433683608322761,
+          "queriedAt": "2026-12-27T11:23:56.748Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6449883697063533,
+          "queriedAt": "2026-12-27T11:23:56.904Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7156407604976213,
+          "queriedAt": "2026-12-27T11:23:57.048Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/1.json"
+    },
+    {
+      "queryId": "c16570b471daa05a_2026-12-27T11",
+      "index": 2,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Colorado economy job growth forecast 2026",
+          "state labor market employment projections news"
+        ],
+        "indexHits": [
+          {
+            "corpus": "freelawproject/courtlistener-opinions",
+            "title": "CourtListener Opinions",
+            "description": "Search CourtListener opinions across courts and years by case name, citation, docket number, court, or language from the decision.",
+            "score": 4.782317296620555
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.6709567695061813
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.6384704264132064
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 2.8750413637282923
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Find country and aggregate development statistics and compare historical observations across economies and years.",
+            "score": 2.3358204514523946
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
+            "score": 2.125213689436195
+          },
+          {
+            "corpus": "usagov/usc",
+            "title": "United States Code",
+            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
+            "score": 2.0294833430651953
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Colorado labor market 2026 jobs"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Colorado job growth lag 2026"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Colorado job growth lagging"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Colorado job growth slowest nation ranking"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Colorado economy jobs unemployment rate"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Colorado jobs report hiring slowdown Denver"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Colorado employment growth 2026 forecast"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Colorado lagging nation job growth economy 2026"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve returned no relevant URLs.",
+        "usage": {
+          "inputTokens": 57383,
+          "outputTokens": 1812,
+          "totalTokens": 59195,
+          "cacheReadTokens": 49152,
+          "costUsd": 0.002469306
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "timing": {
+          "agentMs": 26395.673342000002,
+          "searchMs": [
+            510.1171350000004,
+            1643.319966000001,
+            2135.8043319999997,
+            670.8602219999993,
+            416.382262000001,
+            496.088327999998,
+            437.69799799999964,
+            5.817220000000816
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.11699999999999999,
+          "queriedAt": "2026-12-27T11:23:59.057Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5015681509179676,
+          "queriedAt": "2026-12-27T11:23:57.719Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.493393351136267,
+          "queriedAt": "2026-12-27T11:23:57.658Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:23:56.732Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:25:30.878Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2586608479180426,
+          "queriedAt": "2026-12-27T11:24:20.209Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3871928306492667,
+          "queriedAt": "2026-12-27T11:23:58.368Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4771447617642218,
+          "queriedAt": "2026-12-27T11:23:58.518Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.43583359114688797,
+          "queriedAt": "2026-12-27T11:23:58.005Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5857570411113211,
+          "queriedAt": "2026-12-27T11:23:57.180Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7790349818809239,
+          "queriedAt": "2026-12-27T11:23:56.885Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2631507258576052,
+          "queriedAt": "2026-12-27T11:24:00.022Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2881871188315449,
+          "queriedAt": "2026-12-27T11:23:58.365Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.0369308689401032,
+          "queriedAt": "2026-12-27T11:24:34.101Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5144996149547234,
+          "queriedAt": "2026-12-27T11:23:59.529Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.45327734352879034,
+          "queriedAt": "2026-12-27T11:23:57.001Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.39921892821083227,
+          "queriedAt": "2026-12-27T11:23:56.861Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.11699999999999999,
+          "queriedAt": "2026-12-27T11:23:59.801Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5689788463018796,
+          "queriedAt": "2026-12-27T11:23:57.057Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7579287180624673,
+          "queriedAt": "2026-12-27T11:23:57.568Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:57.669Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7106912908116099,
+          "queriedAt": "2026-12-27T11:23:57.571Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.493393351136267,
+          "queriedAt": "2026-12-27T11:23:57.035Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6174222343613653,
+          "queriedAt": "2026-12-27T11:23:58.048Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.30685523823577815,
+          "queriedAt": "2026-12-27T11:23:56.777Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.28976524130418146,
+          "queriedAt": "2026-12-27T11:23:57.555Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2753482940004656,
+          "queriedAt": "2026-12-27T11:23:58.409Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.0369308689401032,
+          "queriedAt": "2026-12-27T11:23:57.645Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.07731825598298692,
+          "queriedAt": "2026-12-27T11:24:00.253Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.18523266347630474,
+          "queriedAt": "2026-12-27T11:23:56.894Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5737309435497556,
+          "queriedAt": "2026-12-27T11:23:57.194Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4862171568490236,
+          "queriedAt": "2026-12-27T11:23:57.560Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/2.json"
+    },
+    {
+      "queryId": "c7e4dad3e07dbabb_2026-12-27T11",
+      "index": 3,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Neushade game demo performance RTX 4070",
+          "video game reviews PC performance benchmarks",
+          "video games technology news",
+          "gaming hardware graphics cards"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 7.218555656434138
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.6709567695061813
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 2.8750413637282923
+          },
+          {
+            "corpus": "usagov/pubmed",
+            "title": "PubMed",
+            "description": "Find biomedical literature by title or abstract and open the source citation.",
+            "score": 2.144098644136354
+          },
+          {
+            "corpus": "europepmc/articles",
+            "title": "Europe PMC Articles",
+            "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
+            "score": 1.8842078993925535
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Find U.S. agency rules, proposals, notices, presidential documents and corrections by publication date, agency, docket, CFR citation or text.",
+            "score": 1.624317154648753
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "RTX 4070 60 FPS demo"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Neushade"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Neushade demo RTX 4070 60 FPS"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Neushade"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Neushade game demo Steam"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "\"Neushade\" OR \"Neu Shade\" OR \"Neon Shade\" game"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve returned no relevant URLs.",
+        "usage": {
+          "inputTokens": 31806,
+          "outputTokens": 1295,
+          "totalTokens": 33101,
+          "cacheReadTokens": 27392,
+          "costUsd": 0.001521276
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "timing": {
+          "agentMs": 16518.413198000002,
+          "searchMs": [
+            308.435845,
+            1580.000607,
+            1961.4021219999995,
+            149.9686980000006,
+            402.8563030000005,
+            305.83580500000244
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.49218598079080667,
+          "queriedAt": "2026-12-27T11:24:02.049Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:58.316Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:58.347Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:23:56.911Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:26:14.139Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7521888165204224,
+          "queriedAt": "2026-12-27T11:24:40.420Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5130190988700193,
+          "queriedAt": "2026-12-27T11:23:59.274Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6596653398418711,
+          "queriedAt": "2026-12-27T11:23:59.092Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7521888165204224,
+          "queriedAt": "2026-12-27T11:23:58.653Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7042943162945594,
+          "queriedAt": "2026-12-27T11:23:57.490Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7042943162945594,
+          "queriedAt": "2026-12-27T11:23:57.078Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4890837819658737,
+          "queriedAt": "2026-12-27T11:24:01.695Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4890837819658737,
+          "queriedAt": "2026-12-27T11:23:58.909Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.025438960877361062,
+          "queriedAt": "2026-12-27T11:24:55.243Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5691891308665639,
+          "queriedAt": "2026-12-27T11:24:00.482Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6430852718097306,
+          "queriedAt": "2026-12-27T11:23:57.337Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6430852718097306,
+          "queriedAt": "2026-12-27T11:23:57.061Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:24:01.662Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.946556268966759,
+          "queriedAt": "2026-12-27T11:23:57.260Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8969952092069393,
+          "queriedAt": "2026-12-27T11:23:58.066Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:59.053Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:57.929Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:57.281Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:58.828Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:56.907Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:57.973Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:59.218Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7626701306349322,
+          "queriedAt": "2026-12-27T11:23:58.759Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7626701306349322,
+          "queriedAt": "2026-12-27T11:24:02.253Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:57.031Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4671718537426226,
+          "queriedAt": "2026-12-27T11:23:57.508Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8551936073134833,
+          "queriedAt": "2026-12-27T11:23:58.107Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/3.json"
+    },
+    {
+      "queryId": "f979bdb9f10d914a_2026-12-27T11",
+      "index": 4,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "European technology startups venture capital statistics",
+          "Europe unicorns startup companies report"
+        ],
+        "indexHits": [
+          {
+            "corpus": "europepmc/articles",
+            "title": "Europe PMC Articles",
+            "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
+            "score": 4.969723575884319
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 3.8002415316737572
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.580085230020932
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Find country and aggregate development statistics and compare historical observations across economies and years.",
+            "score": 3.1973935687913926
+          },
+          {
+            "corpus": "peopledatalabs/companies",
+            "title": "People Data Labs Companies",
+            "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+            "score": 3.1527929744256356
+          },
+          {
+            "corpus": "arxiv/papers",
+            "title": "arXiv Papers",
+            "description": "Find arXiv research papers by title or terms in the paper, then follow results to the source.",
+            "score": 2.584719352016994
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
+            "score": 2.125213689436195
+          },
+          {
+            "corpus": "ror/organizations",
+            "title": "ROR Organizations",
+            "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
+            "score": 1.9423456717443648
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Reported financial measures from SEC Company Facts, grouped by issuer and filing.",
+            "score": 1.9423456717443648
+          },
+          {
+            "corpus": "fda/recalls",
+            "title": "FDA Recalls",
+            "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+            "score": 1.8719708285652215
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Europe 57 unicorns 2026"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "European unicorns number 2026 startup"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"57\" unicorns Europe 2026 new unicorn cohort"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "State of European Tech 2026 unicorns Atomico"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Atomico State of European Tech report November 2026 Helsinki unicorn every week"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "European unicorn born every week 2026 Slush Noora Saksa"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve submitted 1 ranked results after searching 1 corpus.",
+        "usage": {
+          "inputTokens": 139782,
+          "outputTokens": 3070,
+          "totalTokens": 142852,
+          "cacheReadTokens": 117376,
+          "costUsd": 0.005555028
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "timing": {
+          "agentMs": 46720.711809,
+          "searchMs": [
+            2687.4564090000003,
+            2370.540353999999,
+            230.24811699999918,
+            342.58974899999885,
+            200.25297099999807,
+            375.9053950000016
+          ]
+        },
+        "results": [],
+        "ndcg": 0.35465556468837145
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:24:07.274Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2454149411680788,
+          "queriedAt": "2026-12-27T11:23:58.744Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:23:58.800Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.04149470106853946,
+          "queriedAt": "2026-12-27T11:23:56.971Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:26:53.451Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:24:52.611Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:24:00.097Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.43550629337054153,
+          "queriedAt": "2026-12-27T11:23:59.761Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.43550629337054153,
+          "queriedAt": "2026-12-27T11:23:59.455Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.43550629337054153,
+          "queriedAt": "2026-12-27T11:23:57.770Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.43550629337054153,
+          "queriedAt": "2026-12-27T11:23:57.291Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:24:04.183Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:24:00.079Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.06479838708844754,
+          "queriedAt": "2026-12-27T11:25:06.597Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2454149411680788,
+          "queriedAt": "2026-12-27T11:24:02.524Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:23:57.536Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:23:57.210Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5585758047879107,
+          "queriedAt": "2026-12-27T11:24:03.079Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.27892586156062565,
+          "queriedAt": "2026-12-27T11:23:57.460Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5195143042164014,
+          "queriedAt": "2026-12-27T11:23:58.565Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:24:00.374Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.43550629337054153,
+          "queriedAt": "2026-12-27T11:23:58.437Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.43550629337054153,
+          "queriedAt": "2026-12-27T11:23:57.552Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7906159620384032,
+          "queriedAt": "2026-12-27T11:23:59.588Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3199279362625951,
+          "queriedAt": "2026-12-27T11:23:57.051Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:23:58.384Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:24:00.128Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:23:59.282Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.287831379292149,
+          "queriedAt": "2026-12-27T11:24:06.460Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.12234542975070963,
+          "queriedAt": "2026-12-27T11:23:57.162Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.47650836807251096,
+          "queriedAt": "2026-12-27T11:23:57.748Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2198757100400118,
+          "queriedAt": "2026-12-27T11:23:58.662Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/4.json"
+    },
+    {
+      "queryId": "22c167a8adc1aed7_2026-12-27T11",
+      "index": 5,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "news current events Middle East conflict",
+          "Israel Lebanon strikes military"
+        ],
+        "indexHits": [
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 9.578620998669628
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 6.045069359506975
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 4.045248460578201
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.6384704264132064
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Find U.S. agency rules, proposals, notices, presidential documents and corrections by publication date, agency, docket, CFR citation or text.",
+            "score": 1.9146069274199955
+          },
+          {
+            "corpus": "peopledatalabs/companies",
+            "title": "People Data Labs Companies",
+            "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+            "score": 1.8578958599293929
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+            "score": 1.8517215562995784
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 1.351196989039558
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "wikimedia/current-events:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Israel strikes eastern Lebanon"
+          },
+          {
+            "corpus": "wikimedia/current-events:latest",
+            "query": "Israel strikes Lebanon 2026"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"eastern Lebanon\" strike Hezbollah evacuation warning"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Israel strike eastern Lebanon Baalbek"
+          },
+          {
+            "corpus": "wikimedia/current-events:latest",
+            "query": "Baalbek eastern Lebanon Israeli strikes"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Baalbek Bekaa Israeli strike Lebanon"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
+        "usage": {
+          "inputTokens": 123741,
+          "outputTokens": 5023,
+          "totalTokens": 128764,
+          "cacheReadTokens": 108928,
+          "costUsd": 0.005562533999999999
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "timing": {
+          "agentMs": 69688.597266,
+          "searchMs": [
+            2734.988265,
+            662.5402610000001,
+            312.5131000000001,
+            305.66196599999967,
+            680.7547350000023,
+            509.4102550000025
+          ]
+        },
+        "results": [],
+        "ndcg": 0.21026905645024443
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3838757053139774,
+          "queriedAt": "2026-12-27T11:24:08.192Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7106912908116099,
+          "queriedAt": "2026-12-27T11:23:59.174Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5369320612775682,
+          "queriedAt": "2026-12-27T11:23:59.277Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2509249048467199,
+          "queriedAt": "2026-12-27T11:23:57.118Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.08455900899945937,
+          "queriedAt": "2026-12-27T11:27:35.094Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:25:31.601Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5866624075865114,
+          "queriedAt": "2026-12-27T11:24:01.189Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:24:00.474Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.786898186654219,
+          "queriedAt": "2026-12-27T11:24:00.119Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:58.012Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:57.492Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5493075543960099,
+          "queriedAt": "2026-12-27T11:24:05.636Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4771447617642218,
+          "queriedAt": "2026-12-27T11:24:00.829Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2631507258576052,
+          "queriedAt": "2026-12-27T11:25:26.878Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.493393351136267,
+          "queriedAt": "2026-12-27T11:24:04.576Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7156407604976213,
+          "queriedAt": "2026-12-27T11:23:57.755Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7156407604976213,
+          "queriedAt": "2026-12-27T11:23:57.360Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7382574261565977,
+          "queriedAt": "2026-12-27T11:24:04.652Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7382574261565977,
+          "queriedAt": "2026-12-27T11:23:57.648Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8364105225341711,
+          "queriedAt": "2026-12-27T11:23:59.065Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5241531779111209,
+          "queriedAt": "2026-12-27T11:24:00.866Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7156407604976213,
+          "queriedAt": "2026-12-27T11:23:58.773Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:57.787Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.851197774512712,
+          "queriedAt": "2026-12-27T11:24:00.311Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.851197774512712,
+          "queriedAt": "2026-12-27T11:23:57.219Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:58.823Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:24:01.103Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:23:59.833Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.594837207368212,
+          "queriedAt": "2026-12-27T11:24:10.874Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.663149259771703,
+          "queriedAt": "2026-12-27T11:23:57.292Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4804618870995111,
+          "queriedAt": "2026-12-27T11:23:58.078Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7234701741780571,
+          "queriedAt": "2026-12-27T11:23:59.130Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/5.json"
+    },
+    {
+      "queryId": "a1d6d75c777325ae_2026-12-27T11",
+      "index": 6,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "ISS spacewalk cooling system",
+          "NASA International Space Station news"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 6.692186677152862
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 4.775492434667333
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.6709567695061813
+          },
+          {
+            "corpus": "gleif/lei",
+            "title": "GLEIF Legal Entity Identifiers",
+            "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
+            "score": 1.9816669286714788
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "wikimedia/current-events:latest",
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "wikimedia/current-events:latest",
+            "query": "ISS spacewalk cooling system December 2026"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "ISS spacewalk cooling system"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "second spacewalk ISS cooling pump Sunday December 27"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "ISS spacewalk cooling pump"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "US spacewalk 103 Kutryk Menon pump module"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
+        "usage": {
+          "inputTokens": 136079,
+          "outputTokens": 5057,
+          "totalTokens": 141136,
+          "cacheReadTokens": 117376,
+          "costUsd": 0.006191778
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "timing": {
+          "agentMs": 67402.386487,
+          "searchMs": [
+            566.8790200000003,
+            2299.38055,
+            417.9080049999993,
+            493.80529600000045,
+            220.9674739999973
+          ]
+        },
+        "results": [],
+        "ndcg": 0.6406602567088757
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3486838392365269,
+          "queriedAt": "2026-12-27T11:24:09.234Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8364105225341711,
+          "queriedAt": "2026-12-27T11:23:59.796Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.851197774512712,
+          "queriedAt": "2026-12-27T11:23:59.838Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:23:57.210Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.16958010263680806,
+          "queriedAt": "2026-12-27T11:27:53.304Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7382574261565977,
+          "queriedAt": "2026-12-27T11:25:44.771Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6449883697063533,
+          "queriedAt": "2026-12-27T11:24:03.827Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:24:01.044Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:24:01.091Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9563087091883903,
+          "queriedAt": "2026-12-27T11:23:58.633Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9563087091883903,
+          "queriedAt": "2026-12-27T11:23:57.670Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3722882067602084,
+          "queriedAt": "2026-12-27T11:24:07.236Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.32709619319327854,
+          "queriedAt": "2026-12-27T11:24:01.493Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.14272883857792987,
+          "queriedAt": "2026-12-27T11:25:29.738Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7860137352654724,
+          "queriedAt": "2026-12-27T11:24:06.251Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9563087091883903,
+          "queriedAt": "2026-12-27T11:23:57.986Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.820154161990037,
+          "queriedAt": "2026-12-27T11:23:57.457Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8948890653243217,
+          "queriedAt": "2026-12-27T11:24:06.164Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6992148198508501,
+          "queriedAt": "2026-12-27T11:23:57.848Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:23:59.565Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.710521710708973,
+          "queriedAt": "2026-12-27T11:24:01.422Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.830419897363192,
+          "queriedAt": "2026-12-27T11:23:59.088Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6843515475204855,
+          "queriedAt": "2026-12-27T11:23:58.025Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:24:00.967Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:23:57.357Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.823631639167724,
+          "queriedAt": "2026-12-27T11:23:59.232Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.48942090358011925,
+          "queriedAt": "2026-12-27T11:24:02.308Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5531464700081437,
+          "queriedAt": "2026-12-27T11:24:00.461Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7344066859283007,
+          "queriedAt": "2026-12-27T11:24:12.875Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3545111993425601,
+          "queriedAt": "2026-12-27T11:23:57.426Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.594998972310297,
+          "queriedAt": "2026-12-27T11:23:58.325Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.851197774512712,
+          "queriedAt": "2026-12-27T11:23:59.766Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/6.json"
+    },
+    {
+      "queryId": "cfae3523ac75512e_2026-12-27T11",
+      "index": 7,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Roman Space Telescope astronomy news",
+          "space telescope star survey images"
+        ],
+        "indexHits": [
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.6709567695061813
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.6384704264132064
+          },
+          {
+            "corpus": "arxiv/papers",
+            "title": "arXiv Papers",
+            "description": "Find arXiv research papers by title or terms in the paper, then follow results to the source.",
+            "score": 3.179680960873854
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 2.8750413637282923
+          },
+          {
+            "corpus": "wikimedia/wikidata",
+            "title": "Wikidata",
+            "description": "Find entities by English names, aliases, identifiers, and structured facts, including dated statements and source references.",
+            "score": 2.3358204514523946
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Find U.S. agency rules, proposals, notices, presidential documents and corrections by publication date, agency, docket, CFR citation or text.",
+            "score": 1.9146069274199955
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Roman Space Telescope 10 million stars"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Roman telescope captures 10 million stars"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Roman Space Telescope Large Magellanic Cloud image stars"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "NASA Roman first images release Nancy Grace Roman Space Telescope"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"10 million stars\" Roman telescope galactic neighbor"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "NASA Releases First Images Nancy Grace Roman Space Telescope news release"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 119751,
+          "outputTokens": 4194,
+          "totalTokens": 123945,
+          "cacheReadTokens": 103808,
+          "costUsd": 0.005219274
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "timing": {
+          "agentMs": 54689.246998,
+          "searchMs": [
+            1812.9121790000008,
+            2127.5366139999987,
+            198.92871200000081,
+            205.70708500000183,
+            231.97571699999753,
+            522.9692030000006
+          ]
+        },
+        "results": [],
+        "ndcg": 0.28818711883154485
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.421230558504479,
+          "queriedAt": "2026-12-27T11:24:12.225Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8384188911462646,
+          "queriedAt": "2026-12-27T11:24:00.305Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7947276003346548,
+          "queriedAt": "2026-12-27T11:24:00.356Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.01535099406894399,
+          "queriedAt": "2026-12-27T11:23:57.304Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:28:35.298Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.19733759241348858,
+          "queriedAt": "2026-12-27T11:26:17.560Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.779940348356114,
+          "queriedAt": "2026-12-27T11:24:04.772Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6292641125867993,
+          "queriedAt": "2026-12-27T11:24:01.767Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:24:01.674Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9563087091883903,
+          "queriedAt": "2026-12-27T11:23:58.920Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8998385350103332,
+          "queriedAt": "2026-12-27T11:23:57.839Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.11699999999999999,
+          "queriedAt": "2026-12-27T11:24:12.432Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.30685523823577815,
+          "queriedAt": "2026-12-27T11:24:02.533Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5650487171463963,
+          "queriedAt": "2026-12-27T11:25:51.178Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6518807782457757,
+          "queriedAt": "2026-12-27T11:24:08.294Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:23:58.213Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9435298258219429,
+          "queriedAt": "2026-12-27T11:23:57.566Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8948890653243217,
+          "queriedAt": "2026-12-27T11:24:07.939Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4171654717426547,
+          "queriedAt": "2026-12-27T11:23:58.052Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9435298258219429,
+          "queriedAt": "2026-12-27T11:24:00.065Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.9563087091883903,
+          "queriedAt": "2026-12-27T11:24:01.947Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8710216470888903,
+          "queriedAt": "2026-12-27T11:23:59.409Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:23:58.235Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.907667948690769,
+          "queriedAt": "2026-12-27T11:24:01.680Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:23:57.485Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8364105225341711,
+          "queriedAt": "2026-12-27T11:23:59.619Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.851197774512712,
+          "queriedAt": "2026-12-27T11:24:03.179Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7382574261565977,
+          "queriedAt": "2026-12-27T11:24:01.022Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.667,
+          "queriedAt": "2026-12-27T11:24:14.875Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7344066859283007,
+          "queriedAt": "2026-12-27T11:23:57.547Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7145658139197942,
+          "queriedAt": "2026-12-27T11:23:58.632Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8384188911462646,
+          "queriedAt": "2026-12-27T11:24:00.195Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/7.json"
+    },
+    {
+      "queryId": "a692a4c92260e8de_2026-12-27T11",
+      "index": 8,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Product Hunt launches 2026",
+          "Reverse API Engineer",
+          "technology startup product launch announcements"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.580085230020932
+          },
+          {
+            "corpus": "fda/devices",
+            "title": "FDA Medical Devices",
+            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+            "score": 2.927593476252376
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 2.8994435389807185
+          },
+          {
+            "corpus": "fda/recalls",
+            "title": "FDA Recalls",
+            "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+            "score": 2.8431436644374037
+          },
+          {
+            "corpus": "peopledatalabs/companies",
+            "title": "People Data Labs Companies",
+            "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+            "score": 2.8263118490888304
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Find country and aggregate development statistics and compare historical observations across economies and years.",
+            "score": 1.9816669286714788
+          },
+          {
+            "corpus": "freelawproject/courtlistener-opinions",
+            "title": "CourtListener Opinions",
+            "description": "Search CourtListener opinions across courts and years by case name, citation, docket number, court, or language from the decision.",
+            "score": 1.8192352132066032
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "peopledatalabs/companies:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "API engineer AI agent launch Product Hunt 2026"
+          },
+          {
+            "corpus": "peopledatalabs/companies:latest",
+            "query": "Reverse API Engineer"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Product Hunt launch 2026"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Reverse API Engineer\" Product Hunt"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "reverse engineer API Product Hunt"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Reverse API Engineer\""
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Reverse API\""
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve submitted 4 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 39623,
+          "outputTokens": 3188,
+          "totalTokens": 42811,
+          "cacheReadTokens": 33024,
+          "costUsd": 0.003001722
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:59:01.439Z",
+        "timing": {
+          "agentMs": 44544.236608,
+          "searchMs": [
+            240.17087100000208,
+            2431.1621909999994,
+            190.89242399999785,
+            279.18947000000117,
+            2.6300090000004275,
+            2.1254559999943012,
+            2.593403999999282
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:24:13.224Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.594998972310297,
+          "queriedAt": "2026-12-27T11:24:00.781Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.481889043851546,
+          "queriedAt": "2026-12-27T11:24:00.894Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:23:57.409Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4820586239541828,
+          "queriedAt": "2026-12-27T11:29:18.179Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3716011962741567,
+          "queriedAt": "2026-12-27T11:26:29.700Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.019840872008506545,
+          "queriedAt": "2026-12-27T11:24:05.913Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5648203134070389,
+          "queriedAt": "2026-12-27T11:24:02.348Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7077775557243262,
+          "queriedAt": "2026-12-27T11:24:02.919Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.579486213299268,
+          "queriedAt": "2026-12-27T11:23:59.208Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.579486213299268,
+          "queriedAt": "2026-12-27T11:23:58.020Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.05503273808595708,
+          "queriedAt": "2026-12-27T11:24:14.072Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.1778280654497038,
+          "queriedAt": "2026-12-27T11:24:03.571Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:26:09.208Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2955205110536939,
+          "queriedAt": "2026-12-27T11:24:09.604Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.710521710708973,
+          "queriedAt": "2026-12-27T11:23:58.428Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8948890653243217,
+          "queriedAt": "2026-12-27T11:23:57.693Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2955205110536939,
+          "queriedAt": "2026-12-27T11:24:09.229Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6951960447960144,
+          "queriedAt": "2026-12-27T11:23:58.254Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6685591434199507,
+          "queriedAt": "2026-12-27T11:24:00.566Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5241015813194333,
+          "queriedAt": "2026-12-27T11:24:02.529Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.779940348356114,
+          "queriedAt": "2026-12-27T11:23:59.720Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7077775557243262,
+          "queriedAt": "2026-12-27T11:23:58.507Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.49724003792049,
+          "queriedAt": "2026-12-27T11:24:02.386Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.8850512830317925,
+          "queriedAt": "2026-12-27T11:23:57.651Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.017089996931596654,
+          "queriedAt": "2026-12-27T11:23:59.991Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.11310992845875098,
+          "queriedAt": "2026-12-27T11:24:03.987Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.18241058259494297,
+          "queriedAt": "2026-12-27T11:24:01.605Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.48483838643488014,
+          "queriedAt": "2026-12-27T11:24:16.875Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3236474462625872,
+          "queriedAt": "2026-12-27T11:23:57.676Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": "{\"error_type\":\"http_error\",\"error_message\":\"503: {\\\"code\\\":\\\"upstream\\\",\\\"reason\\\":\\\"dependency_unavailable\\\",\\\"message\\\":\\\"search is temporarily unavailable\\\",\\\"recovery\\\":null,\\\"request_id\\\":\\\"01a2b73e-48d0-7d70-b233-855af511d6e6\\\"}\"}",
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:23:58.979Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.610349966379241,
+          "queriedAt": "2026-12-27T11:24:00.710Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/8.json"
+    },
+    {
+      "queryId": "4001e19b8cfe63bf_2026-12-27T11",
+      "index": 9,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Asahi Linux progress report",
+          "Linux kernel development news",
+          "open source software releases changelog",
+          "technology blogs and RSS feeds"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 10.336358082583514
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Find country and aggregate development statistics and compare historical observations across economies and years.",
+            "score": 4.734191652856627
+          },
+          {
+            "corpus": "europepmc/articles",
+            "title": "Europe PMC Articles",
+            "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
+            "score": 4.242311170633638
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.6709567695061813
+          },
+          {
+            "corpus": "usagov/pubmed",
+            "title": "PubMed",
+            "description": "Find biomedical literature by title or abstract and open the source citation.",
+            "score": 3.454368286965601
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 2.8750413637282923
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 2.209770075825111
+          },
+          {
+            "corpus": "ror/organizations",
+            "title": "ROR Organizations",
+            "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
+            "score": 1.9744075127104532
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Reported financial measures from SEC Company Facts, grouped by issuer and filing.",
+            "score": 1.9423456717443648
+          },
+          {
+            "corpus": "peopledatalabs/companies",
+            "title": "People Data Labs Companies",
+            "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+            "score": 1.888563707809999
+          },
+          {
+            "corpus": "fda/recalls",
+            "title": "FDA Recalls",
+            "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+            "score": 1.8719708285652215
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
+            "score": 1.8029920416601157
+          },
+          {
+            "corpus": "gleif/lei",
+            "title": "GLEIF Legal Entity Identifiers",
+            "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
+            "score": 1.7454906996425748
+          },
+          {
+            "corpus": "fda/devices",
+            "title": "FDA Medical Devices",
+            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+            "score": 1.1665611999493617
+          },
+          {
+            "corpus": "wikimedia/wikidata",
+            "title": "Wikidata",
+            "description": "Find entities by English names, aliases, identifiers, and structured facts, including dated statements and source references.",
+            "score": 0.6298990437082633
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+            "score": 0.04513002179588518
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 0.04475077791524748
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Asahi Linux progress report"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Asahi Linux"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Asahi Linux"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Linux 7.4 release features"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Asahi Linux 7.4 progress report kernel Apple Silicon"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 151227,
+          "outputTokens": 5229,
+          "totalTokens": 156456,
+          "cacheReadTokens": 136064,
+          "costUsd": 0.005820041999999999
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2026-12-27T11:59:11.300Z",
+        "timing": {
+          "agentMs": 58902.38007099999,
+          "searchMs": [
+            375.3381609999997,
+            472.27738500000123,
+            1.8742259999999078,
+            310.1928179999959,
+            307.3589709999942
+          ]
+        },
+        "results": [],
+        "ndcg": 0.2710971218999482
+      },
+      "providersNeedle": {
+        "bing": {
+          "engine": "bing",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2798381719400282,
+          "queriedAt": "2026-12-27T11:24:16.375Z",
+          "results": []
+        },
+        "brave": {
+          "engine": "brave",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6866712919058698,
+          "queriedAt": "2026-12-27T11:24:01.261Z",
+          "results": []
+        },
+        "brave-llmcontext": {
+          "engine": "brave-llmcontext",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5737309435497556,
+          "queriedAt": "2026-12-27T11:24:01.323Z",
+          "results": []
+        },
+        "ceramic": {
+          "engine": "ceramic",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:23:57.498Z",
+          "results": []
+        },
+        "chatgpt-search": {
+          "engine": "chatgpt-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.06471813699095282,
+          "queriedAt": "2026-12-27T11:29:57.238Z",
+          "results": []
+        },
+        "claude-search": {
+          "engine": "claude-search",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.059522616025519635,
+          "queriedAt": "2026-12-27T11:27:07.563Z",
+          "results": []
+        },
+        "context": {
+          "engine": "context",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.4082990944677231,
+          "queriedAt": "2026-12-27T11:24:06.857Z",
+          "results": []
+        },
+        "deepseek": {
+          "engine": "deepseek",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6825127590110289,
+          "queriedAt": "2026-12-27T11:24:02.911Z",
+          "results": []
+        },
+        "epochal": {
+          "engine": "epochal",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7642477299023833,
+          "queriedAt": "2026-12-27T11:24:03.489Z",
+          "results": []
+        },
+        "exa": {
+          "engine": "exa",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.416478461256603,
+          "queriedAt": "2026-12-27T11:23:59.508Z",
+          "results": []
+        },
+        "exa-lite": {
+          "engine": "exa-lite",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.590085110120336,
+          "queriedAt": "2026-12-27T11:23:58.217Z",
+          "results": []
+        },
+        "firecrawl": {
+          "engine": "firecrawl",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.3126105079852906,
+          "queriedAt": "2026-12-27T11:24:15.235Z",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.15695020537060483,
+          "queriedAt": "2026-12-27T11:24:04.164Z",
+          "results": []
+        },
+        "jina": {
+          "engine": "jina",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0,
+          "queriedAt": "2026-12-27T11:26:16.815Z",
+          "results": []
+        },
+        "kagi": {
+          "engine": "kagi",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2512562498914417,
+          "queriedAt": "2026-12-27T11:24:10.860Z",
+          "results": []
+        },
+        "keenable": {
+          "engine": "keenable",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7560729301206828,
+          "queriedAt": "2026-12-27T11:23:59.144Z",
+          "results": []
+        },
+        "keenable-realtime": {
+          "engine": "keenable-realtime",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.7997642209322925,
+          "queriedAt": "2026-12-27T11:23:57.814Z",
+          "results": []
+        },
+        "linkup": {
+          "engine": "linkup",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6924265616553822,
+          "queriedAt": "2026-12-27T11:24:10.812Z",
+          "results": []
+        },
+        "octen": {
+          "engine": "octen",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.39663758924809644,
+          "queriedAt": "2026-12-27T11:23:58.457Z",
+          "results": []
+        },
+        "octen-premier": {
+          "engine": "octen-premier",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6622479027521241,
+          "queriedAt": "2026-12-27T11:24:01.096Z",
+          "results": []
+        },
+        "parallel": {
+          "engine": "parallel",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.553890071541249,
+          "queriedAt": "2026-12-27T11:24:03.900Z",
+          "results": []
+        },
+        "parallel-fast": {
+          "engine": "parallel-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5242711614220702,
+          "queriedAt": "2026-12-27T11:24:00.713Z",
+          "results": []
+        },
+        "parallel-turbo": {
+          "engine": "parallel-turbo",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.553890071541249,
+          "queriedAt": "2026-12-27T11:23:58.729Z",
+          "results": []
+        },
+        "perplexity": {
+          "engine": "perplexity",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6996027559426257,
+          "queriedAt": "2026-12-27T11:24:03.120Z",
+          "results": []
+        },
+        "perplexity-fast": {
+          "engine": "perplexity-fast",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.779940348356114,
+          "queriedAt": "2026-12-27T11:23:57.794Z",
+          "results": []
+        },
+        "seltz": {
+          "engine": "seltz",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.6507436394558657,
+          "queriedAt": "2026-12-27T11:24:00.622Z",
+          "results": []
+        },
+        "sofya": {
+          "engine": "sofya",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5864928274838747,
+          "queriedAt": "2026-12-27T11:24:04.820Z",
+          "results": []
+        },
+        "tavily": {
+          "engine": "tavily",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.22621985691750196,
+          "queriedAt": "2026-12-27T11:24:02.246Z",
+          "results": []
+        },
+        "tinyfish": {
+          "engine": "tinyfish",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.11699999999999999,
+          "queriedAt": "2026-12-27T11:24:18.875Z",
+          "results": []
+        },
+        "ultimate": {
+          "engine": "ultimate",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 1,
+          "queriedAt": "2026-12-27T11:41:00Z",
+          "results": []
+        },
+        "webiq": {
+          "engine": "webiq",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.851197774512712,
+          "queriedAt": "2026-12-27T11:23:57.810Z",
+          "results": []
+        },
+        "yep": {
+          "engine": "yep",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.2710971218999482,
+          "queriedAt": "2026-12-27T11:24:02.611Z",
+          "results": []
+        },
+        "you": {
+          "engine": "you",
+          "hitRank": null,
+          "detRank": null,
+          "searchError": null,
+          "ndcg": 0.5991575052051378,
+          "queriedAt": "2026-12-27T11:24:01.201Z",
+          "results": []
+        }
+      },
+      "evidenceFile": "/runs/2026-12-27T1141Z-news/evidence/9.json"
+    }
+  ],
+  "diagnostics": []
+}
