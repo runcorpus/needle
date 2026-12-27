@@ -14,6 +14,18 @@ Agent with the provider scores from the same batch.
 NEEDLE is Keenable’s public benchmark; this mirror exists solely to track Corpus performance and
 guide development priorities.
 
+## Benchmark schedule
+
+[Run Benchmarks](https://github.com/runcorpus/needle/actions/workflows/refresh.yml)
+checks the published NEEDLE index every hour at minute 35 UTC. For each enabled
+suite it selects the latest available batch if the Agent result is missing,
+pending or outdated. Each suite rechecks the ledger before starting and
+publishes its completed results to the seven-day report.
+
+To run the same check manually, leave `run_id` blank and keep
+`upgrade_pending` enabled. To rerun a specific batch, enter its published
+NEEDLE batch ID.
+
 ## Appendix
 
 ### How Corpus searches
