@@ -76,7 +76,10 @@ searches closed. The indexed description is the fallback for an unsuccessful rep
 document queries and snapshots.
 
 Agent limits each document search and final ranking to the published depth.
-Eve can use `web_fetch` only on retrieved document URLs. Earlier runs may include
+Eve can use `web_fetch` only on HTTP or HTTPS document URLs retrieved for that
+question. It opens the original URL, checks each redirect for a public destination
+and rejects redirects from HTTPS to HTTP. The original URL remains the citation
+even when the publisher redirects the request. Earlier runs may include
 suite context, a first ranking or a recovery search in their recorded evidence.
 
 GitHub Actions installs the [latest stable Corpus release](https://github.com/runcorpus/corpus/releases/latest)

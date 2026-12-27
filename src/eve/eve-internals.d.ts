@@ -1,13 +1,24 @@
 // Eve runtime helpers omit declarations. These contracts match the installed implementations.
-declare module "*node_modules/eve/dist/src/execution/web-fetch/request.js" {
-  export function requestPublicUrl(
-    urlText: string,
+declare module "*node_modules/eve/dist/src/execution/public-destination.js" {
+  interface PublicDispatcher {
+    close(): Promise<void>;
+  }
+  interface DestinationPolicy {
+    allowLoopback: boolean;
+  }
+  export function assertPublicHostname(hostname: string, policy: DestinationPolicy): void;
+  export function createPublicDispatcher(policy: DestinationPolicy): Promise<PublicDispatcher>;
+  export function fetchWithDispatcher(
+    url: URL,
     options: {
+      readonly dispatcher: PublicDispatcher;
       readonly headers: Readonly<Record<string, string>>;
-      readonly maxResponseSize: number;
+      readonly redirect: "manual";
       readonly signal: AbortSignal;
     },
   ): Promise<Response>;
+  export function cancelResponseBody(response: Response): Promise<void>;
+  export function readBoundedResponse(response: Response, maxResponseSize: number): Promise<Response>;
 }
 
 declare module "*node_modules/eve/dist/src/execution/web-fetch/html.js" {
