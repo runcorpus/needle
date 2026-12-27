@@ -67,7 +67,7 @@ test("ranked snippets are checked against indexed evidence or verified fetched p
   const source = "First line\nExact source text.\nLast line.";
   const bytes = new TextEncoder().encode("PDF bytes");
   const path = "/workspace/document.txt";
-  const evidence = [{ hit: { url, meta: { title: "Document", description: "Indexed text." } } }] as RankedResult[];
+  const evidence = [{ snapshot: { id: "snapshot" }, hit: { url, meta: { title: "Document", description: "Indexed text." } } }] as RankedResult[];
   const check = (snippet: string) => validateRanking([{ url, snippet }], evidence, directory, new AbortController().signal, 100);
   try {
     await recordFetchedFile(directory, "/workspace/doc.pdf", url, bytes);

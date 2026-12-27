@@ -81,7 +81,7 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
       if (await phase(dir) !== "research") return { error: "Discovery has ended." };
       const call = await reserveSearch(dir);
       if (!call) return exhausted;
-      const hits = await searchWithEvidence(client, index, q, k, dir, String(call), {
+      const { hits } = await searchWithEvidence(client, index, q, k, dir, String(call), {
         signal: ctx.abortSignal, traceContext: activeTraceContext(),
       });
       return {
@@ -92,7 +92,7 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
   });
 
   const corpusSearch = defineTool({
-    description: `Search documents in a collection returned by corpus_discover. The first search attaches it automatically. Returns up to ${k} hits.`,
+    description: `Search documents in a collection returned by corpus_discover. The first search attaches it automatically. Returns up to ${k} hits with short body snippets when available. snippetsUnavailable means the collection has no stored bodies. An empty snippets list means no passage for that hit. Use other document evidence in either case.`,
     inputSchema: z.strictObject({ corpus: z.string().trim().min(1), q: query, k: depth, meta: z.boolean().optional().describe("Include document metadata for ranking and snippet writing.") }),
     async execute({ corpus, q, k: searchK, meta }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);
@@ -118,13 +118,15 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
         snapshot = await resolveCollection(client, corpus, pinnedCorpora, request);
         await writeRecord(attachments, snapshot.ref, snapshot);
       }
-      const hits = await searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), request);
+      const result = await searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), {
+        ...request, snippets: true,
+      });
       const remaining = await searchesRemaining(dir);
       const unsearched = remaining > 0 ? await unsearchedCollections(dir, index) : [];
       return {
         searchesRemaining: remaining,
         ...(unsearched.length ? { unsearchedCollections: unsearched } : {}),
-        ...searchResponse(hits, meta),
+        ...searchResponse(result, meta),
       };
     },
   });

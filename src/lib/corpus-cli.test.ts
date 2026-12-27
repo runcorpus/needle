@@ -68,7 +68,7 @@ test("V1 search preserves catalog metadata and handles hits without metadata", a
     { url, score: 2, meta: { title: "News", corpus: "org/news", language: "en" } },
     { url: "https://example.com/doc", score: 1 },
   ] });
-  const hits = await new CorpusClient(registry).search(firstId, "original query", 2);
+  const { hits } = await new CorpusClient(registry).search(firstId, "original query", 2);
   expect(request.mock.calls[0]).toEqual([
     "POST", "/v1/corpus/search", { ref: firstId, q: "original query", k: 2, meta: true }, undefined,
   ]);

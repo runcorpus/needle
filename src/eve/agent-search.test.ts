@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
 import { CorpusClient } from "../lib/corpus-cli";
+import { SocketClient } from "../lib/corpus-socket";
 import { AGENT_SEARCH_LIMIT } from "./agent-search";
 import { createNeedleRetrievalAgent, defineNeedleRetrievalEvals } from "./needle-retrieval";
 import { recordFetchedFile } from "./passages";
@@ -37,9 +38,9 @@ test("Agent searches discovered collections directly and shares attachments with
   const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
   const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockResolvedValue({ ...snapshot, ref: "org/other:today", tag: "today", id: "other" });
   const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) => {
-    if (id === "index") return [hit("catalog", "org/law"), hit("catalog2", "org/other")];
-    if (q === "testing") return Array.from({ length: 11 }, (_, i) => hit("other-" + (i + 1)));
-    return q === question ? [] : [hit(id)];
+    if (id === "index") return { hits: [hit("catalog", "org/law"), hit("catalog2", "org/other")] };
+    if (q === "testing") return { hits: Array.from({ length: 11 }, (_, i) => hit("other-" + (i + 1))) };
+    return { hits: q === question ? [] : [hit(id)] };
   });
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
@@ -94,11 +95,45 @@ test("Agent searches discovered collections directly and shares attachments with
   }
 });
 
+test("document searches request snippets and distinguish absent bodies from empty passages in one call", async () => {
+  const sessionDir = await mkdtemp(join(tmpdir(), "needle-body-"));
+  const dir = join(sessionDir, "question");
+  const doc = { corpus: snapshot.ref, q: "water quality", k: 2 };
+  const snippets = ["The water quality survey included 36 towns."];
+  const request = spyOn(SocketClient.prototype, "request")
+    .mockResolvedValueOnce({ hits: [{ ...hit("river"), snippets }, { ...hit("lake"), snippets: [] }] })
+    .mockResolvedValueOnce({ hits: [hit("bay")], warnings: [{ type: "snippets_unavailable" }] });
+  try {
+    const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
+    await writeRecord(dir, "phase", "research");
+    await writeRecord(join(dir, "attachments"), snapshot.ref, snapshot);
+    await writeRecord(join(dir, "attachments"), "org/other:latest", { ...snapshot, ref: "org/other:latest", id: "other" });
+    expect(await tools.corpusSearch.execute(doc, child)).toEqual({
+      searchesRemaining: 9, hits: [
+        { url: hit("river").url, title: "river", description: "Evidence.", snippets },
+        { url: hit("lake").url, title: "lake", description: "Evidence.", snippets: [] },
+      ],
+    });
+    expect(await tools.corpusSearch.execute({ ...doc, corpus: "org/other" }, parent)).toEqual({
+      searchesRemaining: 8, snippetsUnavailable: true,
+      hits: [{ url: hit("bay").url, title: "bay", description: "Evidence." }],
+    });
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(request.mock.calls[0][2]).toEqual({ ref: snapshot.id, q: doc.q, k: 2, meta: true, snippets: true });
+    const searches = await readSessionSearches(dir);
+    expect(searches[0].hits[0].snippets).toEqual(snippets);
+    expect(searches[1].snippetsUnavailable).toBe(true);
+  } finally {
+    request.mockRestore();
+    await rm(sessionDir, { recursive: true, force: true });
+  }
+});
+
 test("Agent rejects a catalog URL and accepts a corrected empty ranking", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-catalog-"));
   const dir = join(sessionDir, "question");
   const entry = hit("catalog", "org/law");
-  const search = spyOn(CorpusClient.prototype, "search").mockResolvedValue([entry, hit("index", "_/index")]);
+  const search = spyOn(CorpusClient.prototype, "search").mockResolvedValue({ hits: [entry, hit("index", "_/index")] });
   const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
   let turns = 0;
   const session = { id: "question", async send(prompt: string) {
@@ -131,11 +166,11 @@ test("Agent reminds delegates about high-ranked unsearched collections only whil
     ...snapshot, ref: "org/other:today", tag: "today", id: "other",
   });
   const search = spyOn(CorpusClient.prototype, "search").mockImplementation(async (id, q) => {
-    if (id !== "index") return [];
+    if (id !== "index") return { hits: [] };
     const refs = q === "topic"
       ? ["org/first", "org/other", "org/once", "org/low"]
       : ["org/law", "org/third", "org/other", "org/low"];
-    return refs.map(ref => hit(ref, ref));
+    return { hits: refs.map(ref => hit(ref, ref)) };
   });
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
@@ -175,8 +210,8 @@ test("Agent omits a collection while a delegate is still attaching it", async ()
     ...snapshot, ref: "org/other:latest", id: "other",
   });
   const search = spyOn(CorpusClient.prototype, "search")
-    .mockResolvedValueOnce([hit("first", "org/law"), hit("second", "org/other")])
-    .mockResolvedValue([]);
+    .mockResolvedValueOnce({ hits: [hit("first", "org/law"), hit("second", "org/other")] })
+    .mockResolvedValue({ hits: [] });
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
     if (!tools.corpusSearch) throw new Error("Expected Agent tools");
@@ -205,7 +240,7 @@ test("a slow discovery reports searches reserved by a delegate before it returns
       started.resolve();
       await finish.promise;
     }
-    return [];
+    return { hits: [] };
   });
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
@@ -225,7 +260,7 @@ test("a slow discovery reports searches reserved by a delegate before it returns
 
 test("parallel searches share a budget and an exhausted budget prevents first attachment", async () => {
   const sessionDir = await mkdtemp(join(tmpdir(), "needle-budget-"));
-  const search = spyOn(CorpusClient.prototype, "search").mockResolvedValueOnce([hit("catalog", "org/law")]).mockResolvedValue([]);
+  const search = spyOn(CorpusClient.prototype, "search").mockResolvedValueOnce({ hits: [hit("catalog", "org/law")] }).mockResolvedValue({ hits: [] });
   const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
   try {
     const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
@@ -264,6 +299,34 @@ test("Agent's submitted snippet stays verbatim even when a longer passage is ava
     }
   } finally {
     await rm(sessionDir, { recursive: true, force: true });
+  }
+});
+
+test("body evidence follows the URL and snapshot across searches and stays out of ranked metadata", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "needle-body-validation-"));
+  const river = hit("river");
+  const candidates = [
+    { snapshot: { ...snapshot, id: "other" }, hit: { ...river, snippets: ["Water quality in 1999."] } },
+    { snapshot, hit: { ...river, snippets: ["Water quality measured in 12 towns."] } },
+    { snapshot, hit: { ...river, snippets: ["Results published in 2025."] } },
+    { snapshot, hit: { ...hit("lake"), snippets: ["Water quality in 42 towns."] } },
+  ];
+  const check = (snippet: string) => validateRanking([{ url: river.url, snippet }], candidates, dir, signal, 100);
+  try {
+    const exact = (await check("measured in 12 towns")).ranked?.[0];
+    expect(exact?.snapshot.id).toBe(snapshot.id);
+    expect(exact?.hit.passage?.source).toEqual({ type: "body", snapshotId: snapshot.id });
+    expect(exact?.hit).not.toHaveProperty("snippets");
+    const composed = (await check("River water quality in 12 towns, published in 2025.")).ranked?.[0];
+    expect(composed?.hit.passage?.source).toEqual({ type: "agent", bodySnapshotId: snapshot.id });
+    expect(composed?.hit.meta).toEqual(river.meta);
+    for (const snippet of ["Water quality in 12 towns in 1999.", "Water quality in 42 towns.", "Water quality in 72 towns."]) {
+      const result = await check(snippet);
+      expect(result.rejected).toEqual([0]);
+      expect(result.ranked?.[0].hit).toEqual(river);
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
   }
 });
 

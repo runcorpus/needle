@@ -1,14 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { CorpusClient } from "../lib/corpus-cli";
-import type { CorpusSearchHit, CorpusSnapshotRef } from "../lib/types";
+import type { CorpusClient, CorpusSearchResult, SearchOptions } from "../lib/corpus-cli";
+import type { CorpusSnapshotRef } from "../lib/types";
 import type { RequestOptions } from "../lib/corpus-socket";
 
-export interface SearchEvidence {
+export interface SearchEvidence extends CorpusSearchResult {
   snapshot: CorpusSnapshotRef;
   query: string;
-  hits: CorpusSearchHit[];
   searchMs: number;
   traceContext?: RequestOptions["traceContext"];
 }
@@ -31,11 +30,12 @@ export async function readSessionSearches(directory: string): Promise<SearchEvid
   )));
 }
 
-export function searchResponse(hits: CorpusSearchHit[], meta?: boolean) {
+export function searchResponse({ hits, snippetsUnavailable }: CorpusSearchResult, meta?: boolean) {
   return {
-    hits: hits.map(({ url, meta: fields }) => {
+    ...(snippetsUnavailable && { snippetsUnavailable }),
+    hits: hits.map(({ url, meta: fields, snippets }) => {
       const { title, description, ...metadata } = fields;
-      return { url, title, description, ...(meta ? { meta: metadata } : {}) };
+      return { url, title, description, ...(snippets && { snippets }), ...(meta ? { meta: metadata } : {}) };
     }),
   };
 }
@@ -47,15 +47,16 @@ export async function searchWithEvidence(
   k: number,
   directory: string,
   callId: string,
-  options?: RequestOptions,
-): Promise<CorpusSearchHit[]> {
+  options?: SearchOptions,
+): Promise<CorpusSearchResult> {
   const start = performance.now();
-  const hits = (await client.search(snapshot.id, query, k, options)).slice(0, k);
+  const result = await client.search(snapshot.id, query, k, options);
+  const evidence = { ...result, hits: result.hits.slice(0, k) };
   const searchMs = performance.now() - start;
   const path = searchDirectory(directory);
   await mkdir(path, { recursive: true });
   const pending = join(path, `${randomUUID()}.tmp`);
-  await writeFile(pending, JSON.stringify({ snapshot, query, hits, searchMs, traceContext: options?.traceContext }));
+  await writeFile(pending, JSON.stringify({ snapshot, query, ...evidence, searchMs, traceContext: options?.traceContext }));
   await rename(pending, join(path, `${encodeURIComponent(callId)}.json`));
-  return hits;
+  return evidence;
 }

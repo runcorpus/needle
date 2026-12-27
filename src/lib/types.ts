@@ -63,7 +63,10 @@ export interface CorpusSnapshotRef {
   labels: Record<string, string>;
 }
 
-export type SnippetSource = { type: "agent" } | {
+export type SnippetSource = { type: "agent"; bodySnapshotId?: string } | {
+  type: "body";
+  snapshotId: string;
+} | {
   type: "web_fetch";
   startLine: number;
   endLine: number;
@@ -72,6 +75,7 @@ export type SnippetSource = { type: "agent" } | {
 export interface CorpusSearchHit {
   url: string;
   score: number;
+  snippets?: string[];
   passage?: { snippet: string; source: SnippetSource };
   meta: {
     title: string;

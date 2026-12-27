@@ -46,10 +46,10 @@ export async function validateRanking(
     const cappedSnippet = capSnippet(requestedSnippet, snippetChars);
     if (cappedSnippet !== requestedSnippet) warnings.push(`${label} snippet was capped to ${snippetChars} characters.`);
     const original = byUrl.find(({ hit }) => (hit.meta.description ?? "").includes(cappedSnippet));
-    const { snapshot, hit } = original ?? byUrl[0]!;
-    const source = original ? undefined : await findSnippetSource(
-      directory, url, cappedSnippet, signal, hit.meta,
-    );
+    const verified = original ? undefined : await findSnippetSource(directory, byUrl, cappedSnippet, signal);
+    const source = verified?.source;
+    // Only the submitted snippet and provenance belong in ranked evidence and checkpoints.
+    const { snapshot, hit: { snippets: _passages, ...hit } } = original ?? verified?.document ?? byUrl[0]!;
     const snippet = original || source ? cappedSnippet : capSnippet(hit.meta.description ?? "", snippetChars);
     if (!original && !source) {
       rejected.push(index);

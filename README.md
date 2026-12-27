@@ -44,6 +44,14 @@ document searches and delegated searches. An empty result counts. After each loo
 `searchesRemaining` shows how many searches the Agent and its delegates can
 still make, accounting for calls already in progress.
 
+Document searches request short passages from stored bodies in the same call.
+Agent receives up to two query-related passages of up to 240 characters each
+in each hit's `snippets` array, even when it omits `meta`. An empty array means
+that hit has no extractable passage. If the collection has no stored bodies,
+the search returns `snippetsUnavailable: true` alongside its usual hits. Agent
+can still use descriptions, metadata and retrieved pages. Catalog searches
+do not request passages.
+
 While searches remain, `corpus_search` can also return up to two references in
 `unsearchedCollections`. These collections ranked first in discovery or appeared
 in the top three for at least two distinct discovery queries. The Agent considers
@@ -56,8 +64,11 @@ is `eve__reply`, so further research cannot use the remaining answer budget.
 The parent Agent returns ranked URLs and snippets as structured output.
 The controller accepts only distinct URLs retrieved for that question. Agent
 can write a snippet from the same document's title, description,
-metadata and fetched text during ranking. Generated snippets carry `snippetSource.type`
-of `agent` in the evidence. Exact fetched passages retain their line references.
+metadata, body passages and fetched text during ranking. Validation groups
+stored passages by URL and snapshot across searches. Exact body excerpts carry
+`snippetSource.type` of `body` and a `snapshotId`. Generated snippets carry
+type `agent` and include `bodySnapshotId` when the lexical check relied on
+stored passages. Exact fetched passages retain their line references.
 The controller checks lexical overlap and numbers before accepting generated text.
 These checks cannot verify every claim. If a generated snippet fails validation,
 Agent can retry the rejected snippets once with the ranking fixed and Corpus

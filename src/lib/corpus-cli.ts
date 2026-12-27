@@ -62,6 +62,15 @@ interface ExecResult {
   stderr: string;
 }
 
+export interface SearchOptions extends RequestOptions {
+  snippets?: boolean;
+}
+
+export interface CorpusSearchResult {
+  hits: CorpusSearchHit[];
+  snippetsUnavailable?: true;
+}
+
 /**
  * Uses standard Node.js `child_process.spawn` so CorpusClient works identically
  * under both Bun scripts and Node.js >= 24 (required by Eve 1.0.0).
@@ -231,17 +240,23 @@ export class CorpusClient {
     }));
   }
 
-  async search(ref: string, q: string, k = 5, options?: RequestOptions): Promise<CorpusSearchHit[]> {
-    const { hits } = await this.read("/v1/corpus/search", { ref, q, k, meta: true }, options) as {
-      hits: Array<{ url: string; score: number; meta?: Record<string, unknown> }>;
+  async search(ref: string, q: string, k = 5, options?: SearchOptions): Promise<CorpusSearchResult> {
+    const request = { ref, q, k, meta: true, ...(options?.snippets && { snippets: true }) };
+    const { hits, warnings } = await this.read("/v1/corpus/search", request, options) as {
+      hits: Array<{ url: string; score: number; meta?: Record<string, unknown>; snippets?: string[] }>;
+      warnings?: Array<{ type: string }>;
     };
-    return hits.map(({ url, score, meta }) => ({
-      url, score,
-      meta: {
-        ...meta,
-        title: typeof meta?.title === "string" ? meta.title : url,
-        description: typeof meta?.description === "string" ? meta.description : "",
-      },
-    }));
+    return {
+      ...(warnings?.some(w => w.type === "snippets_unavailable") && { snippetsUnavailable: true }),
+      hits: hits.map(({ url, score, meta, snippets }) => ({
+        url, score,
+        ...(snippets && { snippets }),
+        meta: {
+          ...meta,
+          title: typeof meta?.title === "string" ? meta.title : url,
+          description: typeof meta?.description === "string" ? meta.description : "",
+        },
+      })),
+    };
   }
 }

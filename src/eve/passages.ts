@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
-import type { CorpusSearchHit, SnippetSource } from "../lib/types";
+import type { SnippetSource } from "../lib/types";
+import type { RankedResult } from "./results";
 import { readRecords, writeRecord } from "./session-files";
 
 interface FetchedFile {
@@ -62,17 +63,42 @@ function supportedTerms(snippet: string, evidence: string) {
 }
 
 export async function findSnippetSource(
-  directory: string,
-  url: string, snippet: string, signal: AbortSignal,
-  agentMetadata?: CorpusSearchHit["meta"],
-): Promise<SnippetSource | undefined> {
-  const metadata = agentMetadata && Object.values(agentMetadata).map(value =>
-    typeof value === "string" ? value : JSON.stringify(value)).join("\n");
-  let supported = !!metadata && supportedTerms(snippet, metadata);
-  for await (const text of fetchedPages(directory, url, signal)) {
-    const source = passageSource(text, snippet);
-    if (source) return source;
-    if (agentMetadata && !supported) supported = supportedTerms(snippet, metadata + "\n" + text);
+  directory: string, byUrl: RankedResult[], snippet: string, signal: AbortSignal,
+): Promise<{ document: RankedResult; source: SnippetSource } | undefined> {
+  // Different searches can expose different parts of one document. A URL
+  // shared by two snapshots must not let their stored evidence mix.
+  const documents = new Map<string, { document: RankedResult; metadata: string; body: Set<string> }>();
+  for (const document of byUrl) {
+    const { hit, snapshot } = document;
+    let entry = documents.get(snapshot.id);
+    if (!entry) {
+      const metadata = Object.values(hit.meta).map(value =>
+        typeof value === "string" ? value : JSON.stringify(value)).join("\n");
+      entry = { document, metadata, body: new Set() };
+      documents.set(snapshot.id, entry);
+    }
+    for (const passage of hit.snippets ?? []) {
+      if (passage.includes(snippet)) return { document, source: { type: "body", snapshotId: snapshot.id } };
+      entry.body.add(passage);
+    }
   }
-  if (supported) return { type: "agent" };
+
+  function support(page = "") {
+    for (const { document, metadata, body } of documents.values()) {
+      const evidence = metadata + "\n" + page;
+      if (supportedTerms(snippet, evidence)) return { document, source: { type: "agent" as const } };
+      if (body.size && supportedTerms(snippet, evidence + "\n" + [...body].join("\n"))) {
+        return { document, source: { type: "agent" as const, bodySnapshotId: document.snapshot.id } };
+      }
+    }
+  }
+
+  let supported = support();
+  const first = byUrl[0]!;
+  for await (const text of fetchedPages(directory, first.hit.url, signal)) {
+    const source = passageSource(text, snippet);
+    if (source) return { document: first, source };
+    supported ??= support(text);
+  }
+  return supported;
 }
