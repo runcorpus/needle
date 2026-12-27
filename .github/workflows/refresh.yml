@@ -10,6 +10,11 @@ on:
         description: "Upstream NEEDLE batch ID to rerun (blank selects latest due batches)"
         required: false
         type: string
+      force_fresh:
+        description: "Force fresh answers for selected batches (ignore checkpoints from earlier runs)"
+        required: false
+        default: false
+        type: boolean
       upgrade_pending:
         description: "Rerun pending or outdated benchmark results"
         required: false
@@ -63,6 +68,7 @@ jobs:
       vertical: ${{ matrix.vertical }}
       run_id: ${{ matrix.run_id }}
       force_run: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id != '' }}
+      force_fresh: ${{ github.event_name == 'workflow_dispatch' && inputs.force_fresh }}
       upgrade_pending: ${{ github.event_name == 'schedule' || inputs.upgrade_pending }}
     secrets:
       AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}

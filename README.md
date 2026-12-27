@@ -26,6 +26,13 @@ To run the same check manually, leave `run_id` blank and keep
 `upgrade_pending` enabled. To rerun a specific batch, enter its published
 NEEDLE batch ID.
 
+To get new Agent answers for the same questions, enter the batch ID in
+`run_id` and check **Force fresh answers** (`force_fresh`). Each new dispatch
+starts with empty question checkpoints and resolves the Library index again.
+Retrying a failed job within that dispatch can still resume its own progress.
+With `run_id` blank, the option applies only to due batches. It defaults to
+off and leaves dependency and Corpus data caches intact.
+
 ## Appendix
 
 ### How Corpus searches

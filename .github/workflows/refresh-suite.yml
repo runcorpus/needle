@@ -11,6 +11,8 @@ on:
         type: string
       force_run:
         type: boolean
+      force_fresh:
+        type: boolean
       upgrade_pending:
         type: boolean
     secrets:
@@ -61,6 +63,7 @@ jobs:
       vertical: ${{ inputs.vertical }}
       run_id: ${{ needs.check.outputs.run_id }}
       force_run: ${{ inputs.force_run }}
+      force_fresh: ${{ inputs.force_fresh }}
       revision: ${{ needs.check.outputs.revision }}
       upgrade_pending: ${{ inputs.upgrade_pending }}
     secrets:
