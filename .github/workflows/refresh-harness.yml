@@ -27,7 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CORPUS_REGISTRY: https://library.runcorpus.com
-      NEEDLE_CORPUS_VERSION: '1.1.0'
     timeout-minutes: 360
     permissions:
       contents: read
@@ -83,9 +82,9 @@ jobs:
         env:
           CORPUS_CREDENTIAL: ${{ secrets.CORPUS_CREDENTIAL }}
         with:
-          corpus-version: ${{ env.NEEDLE_CORPUS_VERSION }}
+          corpus-version: latest
           cache: true
-          cache-key: needle-${{ inputs.vertical }}-${{ env.NEEDLE_CORPUS_VERSION }}
+          cache-key: needle-${{ inputs.vertical }}
 
       - name: Check Corpus versions
         run: |

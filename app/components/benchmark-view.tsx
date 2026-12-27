@@ -305,10 +305,10 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   const recordedVersion = manifest.corpus.cliVersion.trim().replace(/^corpus\s+/i, "");
   const releaseVersion = /^v?1\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/.test(recordedVersion)
     ? recordedVersion
-    : "1.1.0";
+    : null;
   const reproCommands = [
-    `# Install Corpus CLI ${releaseVersion}`,
-    `curl -fsSL https://runcorpus.com/install.sh | sh -s -- ${releaseVersion}`,
+    releaseVersion ? `# Install Corpus CLI ${releaseVersion}` : "# Install the latest stable Corpus CLI for this V1 rerun",
+    `curl -fsSL https://runcorpus.com/install.sh | sh -s -- ${releaseVersion ?? "--channel stable"}`,
     'export CORPUS_HOME="$PWD/.evals/corpus-v1"',
     `corpus daemon start`,
     ``,

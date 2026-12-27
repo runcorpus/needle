@@ -56,10 +56,12 @@ Agent limits each document search and final ranking to the published depth.
 Eve can use `web_fetch` only on retrieved document URLs. Earlier runs may include
 suite context, a first ranking or a recovery search in their recorded evidence.
 
-Use [Corpus 1.1.0](https://github.com/runcorpus/corpus/releases/tag/v1.1.0)
-to match CI. NEEDLE uses the V1 daemon API and checks that the daemon and CLI versions
-match. To keep another installation separate, set `CORPUS_BIN` to the absolute path
-of the 1.1.0 binary and `CORPUS_HOME` to a dedicated directory.
+GitHub Actions installs the [latest stable Corpus release](https://github.com/runcorpus/corpus/releases/latest)
+for each benchmark job. NEEDLE checks that the V1 daemon and CLI versions match
+and records the installed version in `manifest.json` under `corpus.cliVersion`.
+To reproduce a run locally, use the version shown in its appendix. Set
+`CORPUS_BIN` to the absolute path of that executable and `CORPUS_HOME` to a
+dedicated directory to keep it separate from another installation.
 
 ```sh
 export CORPUS_HOME="$PWD/.evals/corpus-v1"
@@ -72,10 +74,11 @@ digest. Subsequent searches and retries use that digest. Both the CLI and
 GitHub Actions run Agent only. Existing scripts can still specify `--harness agent`.
 
 In GitHub Actions, `runcorpus/setup-corpus` restores the public V1 store before
-starting the daemon. Each suite and CLI version has its own cache, such
-as `needle-legal-1.1.0`. The action trims resident chunks to a 1 GiB target before
-saving a new daily entry after a successful job. The benchmark still resolves
-published tags on first attachment. Question checkpoints use a separate cache.
+starting the daemon. Each suite shares its store across compatible V1 releases.
+The action trims resident chunks to a 1 GiB target before saving a new daily
+entry after a successful job. The benchmark still resolves published tags on
+first attachment. Question checkpoints use a separate cache keyed by the
+installed CLI version, so a new release starts with fresh answers.
 
 Eve's default `agent` delegation is available. Delegated tasks share their question's
 virtual attachments, evidence, and sandbox. Other questions have separate workspaces.
