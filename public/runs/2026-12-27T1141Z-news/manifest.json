@@ -4,14 +4,14 @@
   "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-27T1141Z",
   "upstreamCodeUrl": "https://github.com/keenableai/needle",
   "upstreamRunDate": "2026-12-27T11:41:00Z",
-  "corpusRunDate": "2026-12-27T11:58:40.300Z",
+  "corpusRunDate": "2026-12-27T12:32:55.963Z",
   "vertical": "news",
   "slice": null,
   "queryCount": 10,
   "k": 5,
   "snippetChars": 2000,
   "corpus": {
-    "cliVersion": "corpus 1.1.0",
+    "cliVersion": "corpus 1.2.0",
     "registry": "https://library.runcorpus.com",
     "indexRef": "_/index:latest",
     "indexSnapshot": {
@@ -62,30 +62,6 @@
           "window": "24h"
         }
       },
-      "wikimedia/enwiki:latest": {
-        "ref": "wikimedia/enwiki:latest",
-        "tag": "latest",
-        "id": "7caa0902a4ad5e08a4ce46b94ad1f98398b9681b4aa9482620c88563e2cd3638",
-        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/7caa0902a4ad5e08a4ce46b94ad1f98398b9681b4aa9482620c88563e2cd3638",
-        "documents": null,
-        "labels": {
-          "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
-          "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
-          "language": "en",
-          "license": "CC BY-SA 4.0",
-          "name": "English Wikipedia",
-          "source.complete": "true",
-          "source.cursor": "20",
-          "source.language": "en",
-          "source.last_suppressed_move": "2026-12-23T02:39:27Z",
-          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
-          "source.parser": "enwiki/4",
-          "source.snapshot": "2026-12-01",
-          "source.updated_through": "2026-12-27T06:37:45Z",
-          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
-          "website": "https://en.wikipedia.org/"
-        }
-      },
       "wikimedia/current-events:latest": {
         "ref": "wikimedia/current-events:latest",
         "tag": "latest",
@@ -101,34 +77,13 @@
           "source.metadata": "1",
           "source.pending": ""
         }
-      },
-      "peopledatalabs/companies:latest": {
-        "ref": "peopledatalabs/companies:latest",
-        "tag": "latest",
-        "id": "64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
-        "uri": "https://library.runcorpus.com/v1/peopledatalabs/companies/manifests/64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
-        "documents": null,
-        "labels": {
-          "attribution": "People Data Labs, Free Company Dataset",
-          "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
-          "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
-          "name": "People Data Labs Companies",
-          "source": "People Data Labs Free Company Dataset. Snapshot: 2026-12-15. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04.",
-          "source.complete": "true",
-          "source.cursor": "37078159",
-          "source.profile": "pdl-companies/2",
-          "source.sha256": "f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04",
-          "source.snapshot": "2026-12-15",
-          "source.updated_at": "2026-12-15T23:05:52.000Z",
-          "website": "https://www.peopledatalabs.com/data-lab/dataset/company-dataset"
-        }
       }
     }
   },
   "harnesses": {
     "agent": {
       "status": "completed",
-      "executedAt": "2026-12-27T11:58:40.301Z",
+      "executedAt": "2026-12-27T12:32:55.964Z",
       "discoveryMode": "eve",
       "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
       "primaryMetric": "nDCG@5",

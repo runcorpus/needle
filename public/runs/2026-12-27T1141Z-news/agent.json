@@ -2,7 +2,7 @@
   "harness": "agent",
   "retrievalFile": "agent.retrieval.jsonl",
   "status": "completed",
-  "executedAt": "2026-12-27T11:58:40.301Z",
+  "executedAt": "2026-12-27T12:32:55.964Z",
   "method": "Agent snippets may synthesize retrieved evidence. Eve-ranked Corpus URLs graded with NEEDLE's openai/gpt-6-luna rubric against the published pooled ideal.",
   "k": 5,
   "snippetChars": 2000,
@@ -10,7 +10,7 @@
   "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
   "sandbox": "bwrap",
   "grading": "needle",
-  "corpusCliVersion": "corpus 1.1.0",
+  "corpusCliVersion": "corpus 1.2.0",
   "indexSnapshot": {
     "ref": "_/index:latest",
     "tag": "latest",
@@ -59,30 +59,6 @@
         "window": "24h"
       }
     },
-    "wikimedia/enwiki:latest": {
-      "ref": "wikimedia/enwiki:latest",
-      "tag": "latest",
-      "id": "7caa0902a4ad5e08a4ce46b94ad1f98398b9681b4aa9482620c88563e2cd3638",
-      "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/7caa0902a4ad5e08a4ce46b94ad1f98398b9681b4aa9482620c88563e2cd3638",
-      "documents": null,
-      "labels": {
-        "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
-        "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
-        "language": "en",
-        "license": "CC BY-SA 4.0",
-        "name": "English Wikipedia",
-        "source.complete": "true",
-        "source.cursor": "20",
-        "source.language": "en",
-        "source.last_suppressed_move": "2026-12-23T02:39:27Z",
-        "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
-        "source.parser": "enwiki/4",
-        "source.snapshot": "2026-12-01",
-        "source.updated_through": "2026-12-27T06:37:45Z",
-        "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
-        "website": "https://en.wikipedia.org/"
-      }
-    },
     "wikimedia/current-events:latest": {
       "ref": "wikimedia/current-events:latest",
       "tag": "latest",
@@ -97,27 +73,6 @@
         "source.cursor": "",
         "source.metadata": "1",
         "source.pending": ""
-      }
-    },
-    "peopledatalabs/companies:latest": {
-      "ref": "peopledatalabs/companies:latest",
-      "tag": "latest",
-      "id": "64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
-      "uri": "https://library.runcorpus.com/v1/peopledatalabs/companies/manifests/64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
-      "documents": null,
-      "labels": {
-        "attribution": "People Data Labs, Free Company Dataset",
-        "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
-        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
-        "name": "People Data Labs Companies",
-        "source": "People Data Labs Free Company Dataset. Snapshot: 2026-12-15. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04.",
-        "source.complete": "true",
-        "source.cursor": "37078159",
-        "source.profile": "pdl-companies/2",
-        "source.sha256": "f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04",
-        "source.snapshot": "2026-12-15",
-        "source.updated_at": "2026-12-15T23:05:52.000Z",
-        "website": "https://www.peopledatalabs.com/data-lab/dataset/company-dataset"
       }
     }
   },
@@ -665,27 +620,6 @@
       "meanNdcg": 0.2688039249972063
     },
     {
-      "engine": "corpus-agent",
-      "displayName": "Corpus (Agent)",
-      "isCorpus": true,
-      "isUltimate": false,
-      "recallAtK": null,
-      "mrrAtK": null,
-      "pctOfUltimate": null,
-      "hits": null,
-      "scored": 10,
-      "total": 10,
-      "serviceErrors": 0,
-      "accountErrors": 0,
-      "judgeUpgrades": 0,
-      "testedAt": "2026-12-27T11:58:44.768Z",
-      "byBucket": {},
-      "meanNdcg": 0.2080843505461379,
-      "discoveryHits": 10,
-      "discoveryTotal": 10,
-      "inCorpusRecallAtK": null
-    },
-    {
       "engine": "chatgpt-search",
       "displayName": "ChatGPT Search",
       "isCorpus": false,
@@ -702,6 +636,27 @@
       "testedAt": "2026-12-27T11:23:56.363Z",
       "byBucket": {},
       "meanNdcg": 0.2062824906535025
+    },
+    {
+      "engine": "corpus-agent",
+      "displayName": "Corpus (Agent)",
+      "isCorpus": true,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 10,
+      "total": 10,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2026-12-27T12:33:02.534Z",
+      "byBucket": {},
+      "meanNdcg": 0.16274876923133297,
+      "discoveryHits": 10,
+      "discoveryTotal": 10,
+      "inCorpusRecallAtK": null
     },
     {
       "engine": "jina",
@@ -750,20 +705,20 @@
         "model": "deepseek/deepseek-v4.1-flash-1214",
         "indexQueries": [
           "Flatiron Building residential conversion real estate news",
-          "New York City commercial real estate office-to-residential conversion"
+          "New York City commercial office to residential conversion news"
         ],
         "indexHits": [
-          {
-            "corpus": "gdelt/news",
-            "title": "GDELT News",
-            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
-            "score": 3.6709567695061813
-          },
           {
             "corpus": "_/news",
             "title": "News",
             "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
-            "score": 3.6384704264132064
+            "score": 5.7616097679019
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.6944698901057182
           },
           {
             "corpus": "fda/devices",
@@ -787,7 +742,7 @@
             "corpus": "wikimedia/current-events",
             "title": "Wikimedia Current Events",
             "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
-            "score": 2.8750413637282923
+            "score": 2.916189324777482
           },
           {
             "corpus": "peopledatalabs/companies",
@@ -812,25 +767,13 @@
             "title": "Europe PMC Articles",
             "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
             "score": 1.0263586688278366
-          },
-          {
-            "corpus": "wikimedia/enwiki",
-            "title": "English Wikipedia",
-            "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
-            "score": 1.0158194232852524
-          },
-          {
-            "corpus": "sec/edgar",
-            "title": "SEC EDGAR",
-            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
-            "score": 1.000215404766583
           }
         ],
-        "selectedCorpus": "wikimedia/enwiki",
+        "selectedCorpus": "_/news",
         "searchedCorpora": [
           "_/news:latest",
           "gdelt/news:latest",
-          "wikimedia/enwiki:latest"
+          "wikimedia/current-events:latest"
         ],
         "searchQueries": [
           {
@@ -843,26 +786,34 @@
           },
           {
             "corpus": "_/news:latest",
-            "query": "Flatiron Building 36 luxury residences scaffolding retrofit"
-          },
-          {
-            "corpus": "wikimedia/enwiki:latest",
-            "query": "Flatiron Building residential conversion"
+            "query": "Flatiron Building 36 luxury residences"
           },
           {
             "corpus": "_/news:latest",
-            "query": "\"Flatiron Building\""
+            "query": "Flatiron Building"
+          },
+          {
+            "corpus": "wikimedia/current-events:latest",
+            "query": "Flatiron Building New York conversion apartments"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Flatiron"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Flatiron Building New York landmark retrofit scaffolding"
           }
         ],
-        "resolvedTag": "wikimedia/enwiki:latest",
-        "resolvedSnapshotId": "7caa0902a4ad5e08a4ce46b94ad1f98398b9681b4aa9482620c88563e2cd3638",
-        "reasoning": "Eve submitted 2 ranked results after searching 3 corpora.",
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "reasoning": "Eve submitted 1 ranked results after searching 3 corpora.",
         "usage": {
-          "inputTokens": 109611,
-          "outputTokens": 2427,
-          "totalTokens": 112038,
-          "cacheReadTokens": 91904,
-          "costUsd": 0.0043879620000000005
+          "inputTokens": 53841,
+          "outputTokens": 1693,
+          "totalTokens": 55534,
+          "cacheReadTokens": 46464,
+          "costUsd": 0.002261742
         }
       },
       "corpusNeedle": {
@@ -870,19 +821,21 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:58:44.768Z",
+        "queriedAt": "2026-12-27T12:33:02.534Z",
         "timing": {
-          "agentMs": 33383.522807,
+          "agentMs": 26338.52627,
           "searchMs": [
-            1614.0155689999992,
-            2063.51455,
-            792.1417060000003,
-            1531.3870100000004,
-            2.2304650000005495
+            1216.187406000001,
+            1206.905369,
+            291.7212870000003,
+            77.8510099999985,
+            490.03472300000067,
+            3.4256679999998596,
+            327.6549070000001
           ]
         },
         "results": [],
-        "ndcg": 0.2512562498914417
+        "ndcg": 0.03968174401701309
       },
       "providersNeedle": {
         "bing": {
@@ -1193,39 +1146,39 @@
         "mode": "eve",
         "model": "deepseek/deepseek-v4.1-flash-1214",
         "indexQueries": [
-          "Trump Putin Russian detainees prisoner exchange 2026",
-          "Russia United States diplomatic relations news"
+          "news articles international diplomacy",
+          "Trump Putin detainees prisoner exchange"
         ],
         "indexHits": [
           {
-            "corpus": "usagov/usc",
-            "title": "United States Code",
-            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
-            "score": 8.309394065002781
-          },
-          {
-            "corpus": "wikimedia/current-events",
-            "title": "Wikimedia Current Events",
-            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
-            "score": 5.630764863152299
-          },
-          {
-            "corpus": "freelawproject/courtlistener-opinions",
-            "title": "CourtListener Opinions",
-            "description": "Search CourtListener opinions across courts and years by case name, citation, docket number, court, or language from the decision.",
-            "score": 4.288719517420789
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 9.259484638154715
           },
           {
             "corpus": "gdelt/news",
             "title": "GDELT News",
             "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
-            "score": 3.6709567695061813
+            "score": 5.578883965685044
           },
           {
-            "corpus": "_/news",
-            "title": "News",
-            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
-            "score": 3.6384704264132064
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 4.775492434667333
+          },
+          {
+            "corpus": "europepmc/articles",
+            "title": "Europe PMC Articles",
+            "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
+            "score": 2.4530492522299663
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+            "score": 2.431244369987922
           },
           {
             "corpus": "sec/edgar",
@@ -1234,13 +1187,37 @@
             "score": 2.163505827984595
           },
           {
+            "corpus": "dblp/publications",
+            "title": "DBLP Computer Science Publications",
+            "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+            "score": 2.0387564896311274
+          },
+          {
+            "corpus": "gleif/lei",
+            "title": "GLEIF Legal Entity Identifiers",
+            "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
+            "score": 1.9816669286714788
+          },
+          {
             "corpus": "sec/companyfacts",
             "title": "SEC Company Facts",
             "description": "Reported financial measures from SEC Company Facts, grouped by issuer and filing.",
             "score": 1.8188765810489957
+          },
+          {
+            "corpus": "usagov/pubmed",
+            "title": "PubMed",
+            "description": "Find biomedical literature by title or abstract and open the source citation.",
+            "score": 1.4391222279749138
+          },
+          {
+            "corpus": "wikimedia/wikidata",
+            "title": "Wikidata",
+            "description": "Find entities by English names, aliases, identifiers, and structured facts, including dated statements and source references.",
+            "score": 1.330097816764693
           }
         ],
-        "selectedCorpus": "_/news",
+        "selectedCorpus": "wikimedia/current-events",
         "searchedCorpora": [
           "_/news:latest",
           "gdelt/news:latest",
@@ -1249,7 +1226,7 @@
         "searchQueries": [
           {
             "corpus": "_/news:latest",
-            "query": "Russia prisoner swap released detainees deal"
+            "query": "Russia Ukraine prisoner exchange 3,404 POWs Gomel Belarus"
           },
           {
             "corpus": "_/news:latest",
@@ -1261,34 +1238,34 @@
           },
           {
             "corpus": "_/news:latest",
+            "query": "Russian detainees released prisoner swap"
+          },
+          {
+            "corpus": "gdelt/news:latest",
             "query": "Americans detained in Russia released"
           },
           {
             "corpus": "_/news:latest",
-            "query": "Russian detainees released prisoner swap Trump administration"
+            "query": "Russia prisoner exchange American freed Kremlin"
           },
           {
             "corpus": "wikimedia/current-events:latest",
-            "query": "prisoner exchange Russia United States Trump Putin detainees"
+            "query": "Russia United States prisoner exchange detainees December 2026"
           },
           {
             "corpus": "wikimedia/current-events:latest",
-            "query": "Russian detainees released 2026"
-          },
-          {
-            "corpus": "wikimedia/current-events:latest",
-            "query": "2026 Russia United States prisoner swap released Americans"
+            "query": "Trump Putin detainees released 2026"
           }
         ],
-        "resolvedTag": "_/news:latest",
-        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
-        "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
+        "resolvedTag": "wikimedia/current-events:latest",
+        "resolvedSnapshotId": "4600dc0937430a4614e1040dfea3cc06944820133d35edd3c791662ba4c2020a",
+        "reasoning": "Eve submitted 4 ranked results after searching 3 corpora.",
         "usage": {
-          "inputTokens": 155718,
-          "outputTokens": 7205,
-          "totalTokens": 162923,
-          "cacheReadTokens": 122112,
-          "costUsd": 0.009730236
+          "inputTokens": 133740,
+          "outputTokens": 4339,
+          "totalTokens": 138079,
+          "cacheReadTokens": 114048,
+          "costUsd": 0.005899344
         }
       },
       "corpusNeedle": {
@@ -1296,22 +1273,22 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "queriedAt": "2026-12-27T12:33:02.535Z",
         "timing": {
-          "agentMs": 103890.818173,
+          "agentMs": 46521.970472999994,
           "searchMs": [
-            476.48594199999934,
-            1707.4199499999995,
-            2136.971436,
-            356.17033400000037,
-            525.5662299999985,
-            1196.4767270000011,
-            1053.9006010000012,
-            507.976200000001
+            195.78305600000022,
+            1556.083998,
+            1212.8836439999995,
+            264.83162000000084,
+            303.58550300000024,
+            458.493523000001,
+            789.68923,
+            299.7562340000004
           ]
         },
         "results": [],
-        "ndcg": 0.06471813699095282
+        "ndcg": 0.11310992845875098
       },
       "providersNeedle": {
         "bing": {
@@ -1623,9 +1600,16 @@
         "model": "deepseek/deepseek-v4.1-flash-1214",
         "indexQueries": [
           "Colorado economy job growth forecast 2026",
-          "state labor market employment projections news"
+          "state labor market employment projections news",
+          "Colorado state government economic reports statistics"
         ],
         "indexHits": [
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Find country and aggregate development statistics and compare historical observations across economies and years.",
+            "score": 7.083670298748325
+          },
           {
             "corpus": "freelawproject/courtlistener-opinions",
             "title": "CourtListener Opinions",
@@ -1648,13 +1632,25 @@
             "corpus": "wikimedia/current-events",
             "title": "Wikimedia Current Events",
             "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
-            "score": 2.8750413637282923
+            "score": 3.1147957262412276
           },
           {
-            "corpus": "worldbank/indicators",
-            "title": "World Bank Indicators",
-            "description": "Find country and aggregate development statistics and compare historical observations across economies and years.",
-            "score": 2.3358204514523946
+            "corpus": "fda/recalls",
+            "title": "FDA Recalls",
+            "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+            "score": 2.727955942503648
+          },
+          {
+            "corpus": "arxiv/papers",
+            "title": "arXiv Papers",
+            "description": "Find arXiv research papers by title or terms in the paper, then follow results to the source.",
+            "score": 2.584719352016994
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 2.2218645685550076
           },
           {
             "corpus": "usagov/ecfr",
@@ -1667,6 +1663,18 @@
             "title": "United States Code",
             "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
             "score": 2.0294833430651953
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Reported financial measures from SEC Company Facts, grouped by issuer and filing.",
+            "score": 2.0120218037470345
+          },
+          {
+            "corpus": "ror/organizations",
+            "title": "ROR Organizations",
+            "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
+            "score": 1.504536874701046
           }
         ],
         "selectedCorpus": "_/news",
@@ -1677,7 +1685,7 @@
         "searchQueries": [
           {
             "corpus": "_/news:latest",
-            "query": "Colorado labor market 2026 jobs"
+            "query": "Colorado job growth 2026 slowest nation unemployment"
           },
           {
             "corpus": "_/news:latest",
@@ -1685,38 +1693,34 @@
           },
           {
             "corpus": "gdelt/news:latest",
-            "query": "Colorado job growth lagging"
+            "query": "Colorado job growth lagging forecast"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Colorado employment growth slowest in nation jobs report"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Colorado economy labor market 2026 outlook"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Colorado job growth lag nation 2026 forecast Denver"
           },
           {
             "corpus": "gdelt/news:latest",
-            "query": "Colorado job growth slowest nation ranking"
-          },
-          {
-            "corpus": "_/news:latest",
-            "query": "Colorado economy jobs unemployment rate"
-          },
-          {
-            "corpus": "_/news:latest",
-            "query": "Colorado jobs report hiring slowdown Denver"
-          },
-          {
-            "corpus": "gdelt/news:latest",
-            "query": "Colorado employment growth 2026 forecast"
-          },
-          {
-            "corpus": "_/news:latest",
-            "query": "Colorado lagging nation job growth economy 2026"
+            "query": "Colorado jobs growth lagging nation"
           }
         ],
         "resolvedTag": "_/news:latest",
         "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
         "reasoning": "Eve returned no relevant URLs.",
         "usage": {
-          "inputTokens": 57383,
-          "outputTokens": 1812,
-          "totalTokens": 59195,
-          "cacheReadTokens": 49152,
-          "costUsd": 0.002469306
+          "inputTokens": 123138,
+          "outputTokens": 4992,
+          "totalTokens": 128130,
+          "cacheReadTokens": 107392,
+          "costUsd": 0.0056792760000000005
         }
       },
       "corpusNeedle": {
@@ -1724,18 +1728,17 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "queriedAt": "2026-12-27T12:33:02.535Z",
         "timing": {
-          "agentMs": 26395.673342000002,
+          "agentMs": 46099.560668,
           "searchMs": [
-            510.1171350000004,
-            1643.319966000001,
-            2135.8043319999997,
-            670.8602219999993,
-            416.382262000001,
-            496.088327999998,
-            437.69799799999964,
-            5.817220000000816
+            159.95129899999665,
+            1225.0870919999998,
+            973.9538080000002,
+            343.81290199999967,
+            471.587418000001,
+            6.823538000000553,
+            200.24610699999903
           ]
         },
         "results": [],
@@ -2052,15 +2055,15 @@
         "indexQueries": [
           "Neushade game demo performance RTX 4070",
           "video game reviews PC performance benchmarks",
-          "video games technology news",
-          "gaming hardware graphics cards"
+          "gaming news technology reviews",
+          "Neushade"
         ],
         "indexHits": [
           {
             "corpus": "_/news",
             "title": "News",
             "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
-            "score": 7.218555656434138
+            "score": 9.785853617435992
           },
           {
             "corpus": "gdelt/news",
@@ -2101,38 +2104,34 @@
         "searchQueries": [
           {
             "corpus": "_/news:latest",
-            "query": "RTX 4070 60 FPS demo"
+            "query": "Neushade"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Neushade demo RTX 4070"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Neushade"
           },
           {
             "corpus": "_/news:latest",
-            "query": "Neushade"
-          },
-          {
-            "corpus": "gdelt/news:latest",
-            "query": "Neushade demo RTX 4070 60 FPS"
-          },
-          {
-            "corpus": "gdelt/news:latest",
-            "query": "Neushade"
+            "query": "Neushade 60 FPS RTX 4070 demo"
           },
           {
             "corpus": "_/news:latest",
             "query": "Neushade game demo Steam"
-          },
-          {
-            "corpus": "gdelt/news:latest",
-            "query": "\"Neushade\" OR \"Neu Shade\" OR \"Neon Shade\" game"
           }
         ],
         "resolvedTag": "_/news:latest",
         "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
         "reasoning": "Eve returned no relevant URLs.",
         "usage": {
-          "inputTokens": 31806,
-          "outputTokens": 1295,
-          "totalTokens": 33101,
-          "cacheReadTokens": 27392,
-          "costUsd": 0.001521276
+          "inputTokens": 31551,
+          "outputTokens": 1290,
+          "totalTokens": 32841,
+          "cacheReadTokens": 24064,
+          "costUsd": 0.001969242
         }
       },
       "corpusNeedle": {
@@ -2140,16 +2139,15 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "queriedAt": "2026-12-27T12:33:02.535Z",
         "timing": {
-          "agentMs": 16518.413198000002,
+          "agentMs": 23240.803443,
           "searchMs": [
-            308.435845,
-            1580.000607,
-            1961.4021219999995,
-            149.9686980000006,
-            402.8563030000005,
-            305.83580500000244
+            785.7309580000001,
+            1081.5952429999998,
+            5.5097290000012435,
+            363.60221999999885,
+            97.7899980000002
           ]
         },
         "results": [],
@@ -2464,8 +2462,8 @@
         "mode": "eve",
         "model": "deepseek/deepseek-v4.1-flash-1214",
         "indexQueries": [
-          "European technology startups venture capital statistics",
-          "Europe unicorns startup companies report"
+          "European unicorns startup valuations report",
+          "Europe technology startups funding statistics 2026"
         ],
         "indexHits": [
           {
@@ -2473,12 +2471,6 @@
             "title": "Europe PMC Articles",
             "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
             "score": 4.969723575884319
-          },
-          {
-            "corpus": "sec/edgar",
-            "title": "SEC EDGAR",
-            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
-            "score": 3.8002415316737572
           },
           {
             "corpus": "_/news",
@@ -2493,28 +2485,16 @@
             "score": 3.1973935687913926
           },
           {
-            "corpus": "peopledatalabs/companies",
-            "title": "People Data Labs Companies",
-            "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
-            "score": 3.1527929744256356
-          },
-          {
             "corpus": "arxiv/papers",
             "title": "arXiv Papers",
             "description": "Find arXiv research papers by title or terms in the paper, then follow results to the source.",
             "score": 2.584719352016994
           },
           {
-            "corpus": "usagov/ecfr",
-            "title": "Electronic Code of Federal Regulations (eCFR)",
-            "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
-            "score": 2.125213689436195
-          },
-          {
-            "corpus": "ror/organizations",
-            "title": "ROR Organizations",
-            "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
-            "score": 1.9423456717443648
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 2.209770075825111
           },
           {
             "corpus": "sec/companyfacts",
@@ -2540,34 +2520,38 @@
           },
           {
             "corpus": "_/news:latest",
-            "query": "European unicorns number 2026 startup"
+            "query": "European unicorns list billion-dollar startups"
           },
           {
             "corpus": "_/news:latest",
-            "query": "\"57\" unicorns Europe 2026 new unicorn cohort"
+            "query": "new European unicorns 2026 startup reaches $1 billion valuation"
           },
           {
             "corpus": "_/news:latest",
-            "query": "State of European Tech 2026 unicorns Atomico"
+            "query": "Atomico State of European Tech 2026 unicorns report"
           },
           {
             "corpus": "_/news:latest",
-            "query": "Atomico State of European Tech report November 2026 Helsinki unicorn every week"
+            "query": "Sifted European unicorns 2026 record number"
           },
           {
             "corpus": "_/news:latest",
-            "query": "European unicorn born every week 2026 Slush Noora Saksa"
+            "query": "European startup unicorn valuation 2026 AI defense tech funding round"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"State of European Tech\" Atomico Helsinki November 2026"
           }
         ],
         "resolvedTag": "_/news:latest",
         "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
         "reasoning": "Eve submitted 1 ranked results after searching 1 corpus.",
         "usage": {
-          "inputTokens": 139782,
-          "outputTokens": 3070,
-          "totalTokens": 142852,
-          "cacheReadTokens": 117376,
-          "costUsd": 0.005555028
+          "inputTokens": 108558,
+          "outputTokens": 3424,
+          "totalTokens": 111982,
+          "cacheReadTokens": 85632,
+          "costUsd": 0.005750196000000001
         }
       },
       "corpusNeedle": {
@@ -2575,20 +2559,21 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "queriedAt": "2026-12-27T12:33:02.535Z",
         "timing": {
-          "agentMs": 46720.711809,
+          "agentMs": 35346.119752,
           "searchMs": [
-            2687.4564090000003,
-            2370.540353999999,
-            230.24811699999918,
-            342.58974899999885,
-            200.25297099999807,
-            375.9053950000016
+            1348.5425309999991,
+            1296.947881,
+            380.36738199999854,
+            259.7547689999992,
+            94.22864499999923,
+            136.9092980000023,
+            77.13191000000006
           ]
         },
         "results": [],
-        "ndcg": 0.35465556468837145
+        "ndcg": 0.23655526164714374
       },
       "providersNeedle": {
         "bing": {
@@ -2899,27 +2884,15 @@
         "mode": "eve",
         "model": "deepseek/deepseek-v4.1-flash-1214",
         "indexQueries": [
-          "news current events Middle East conflict",
-          "Israel Lebanon strikes military"
+          "Middle East conflict news 2026",
+          "Israel strikes Lebanon news"
         ],
         "indexHits": [
-          {
-            "corpus": "wikimedia/current-events",
-            "title": "Wikimedia Current Events",
-            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
-            "score": 9.578620998669628
-          },
           {
             "corpus": "gdelt/news",
             "title": "GDELT News",
             "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
             "score": 6.045069359506975
-          },
-          {
-            "corpus": "sec/edgar",
-            "title": "SEC EDGAR",
-            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
-            "score": 4.045248460578201
           },
           {
             "corpus": "_/news",
@@ -2928,35 +2901,23 @@
             "score": 3.6384704264132064
           },
           {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 2.8750413637282923
+          },
+          {
             "corpus": "usagov/federal-register",
             "title": "Federal Register",
             "description": "Find U.S. agency rules, proposals, notices, presidential documents and corrections by publication date, agency, docket, CFR citation or text.",
             "score": 1.9146069274199955
-          },
-          {
-            "corpus": "peopledatalabs/companies",
-            "title": "People Data Labs Companies",
-            "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
-            "score": 1.8578958599293929
-          },
-          {
-            "corpus": "wikimedia/enwiki",
-            "title": "English Wikipedia",
-            "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
-            "score": 1.8517215562995784
-          },
-          {
-            "corpus": "fda/drugs",
-            "title": "FDA Drugs",
-            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
-            "score": 1.351196989039558
           }
         ],
-        "selectedCorpus": "_/news",
+        "selectedCorpus": "gdelt/news",
         "searchedCorpora": [
           "_/news:latest",
-          "wikimedia/current-events:latest",
-          "gdelt/news:latest"
+          "gdelt/news:latest",
+          "wikimedia/current-events:latest"
         ],
         "searchQueries": [
           {
@@ -2964,35 +2925,35 @@
             "query": "Israel strikes eastern Lebanon"
           },
           {
-            "corpus": "wikimedia/current-events:latest",
-            "query": "Israel strikes Lebanon 2026"
+            "corpus": "gdelt/news:latest",
+            "query": "Israel Lebanon strikes"
           },
           {
             "corpus": "_/news:latest",
-            "query": "\"eastern Lebanon\" strike Hezbollah evacuation warning"
+            "query": "eastern Lebanon evacuation warning strike Hezbollah"
           },
           {
             "corpus": "gdelt/news:latest",
-            "query": "Israel strike eastern Lebanon Baalbek"
+            "query": "eastern Lebanon Baalbek strike"
           },
           {
             "corpus": "wikimedia/current-events:latest",
-            "query": "Baalbek eastern Lebanon Israeli strikes"
+            "query": "Israel Lebanon strikes December 2026"
           },
           {
             "corpus": "_/news:latest",
-            "query": "Baalbek Bekaa Israeli strike Lebanon"
+            "query": "Nabi Chit Bekaa Israeli strike Lebanon"
           }
         ],
-        "resolvedTag": "_/news:latest",
-        "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "4331b86738917fe12f184054837ca2019ad591fe4c47ca8bf81fd362a5262c61",
         "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
         "usage": {
-          "inputTokens": 123741,
-          "outputTokens": 5023,
-          "totalTokens": 128764,
-          "cacheReadTokens": 108928,
-          "costUsd": 0.005562533999999999
+          "inputTokens": 118409,
+          "outputTokens": 5001,
+          "totalTokens": 123410,
+          "cacheReadTokens": 104832,
+          "costUsd": 0.005351646
         }
       },
       "corpusNeedle": {
@@ -3000,20 +2961,20 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "queriedAt": "2026-12-27T12:33:02.535Z",
         "timing": {
-          "agentMs": 69688.597266,
+          "agentMs": 50973.954756,
           "searchMs": [
-            2734.988265,
-            662.5402610000001,
-            312.5131000000001,
-            305.66196599999967,
-            680.7547350000023,
-            509.4102550000025
+            1234.2129679999998,
+            1189.8493330000001,
+            137.12549899999976,
+            131.01593599999978,
+            411.39706200000364,
+            182.20928399999684
           ]
         },
         "results": [],
-        "ndcg": 0.21026905645024443
+        "ndcg": 0.17058731243323136
       },
       "providersNeedle": {
         "bing": {
@@ -3355,41 +3316,49 @@
         ],
         "selectedCorpus": "_/news",
         "searchedCorpora": [
-          "wikimedia/current-events:latest",
           "_/news:latest",
+          "wikimedia/current-events:latest",
           "gdelt/news:latest"
         ],
         "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "ISS spacewalk cooling system"
+          },
           {
             "corpus": "wikimedia/current-events:latest",
             "query": "ISS spacewalk cooling system December 2026"
           },
           {
             "corpus": "_/news:latest",
-            "query": "ISS spacewalk cooling system"
-          },
-          {
-            "corpus": "_/news:latest",
-            "query": "second spacewalk ISS cooling pump Sunday December 27"
+            "query": "second spacewalk Sunday replace ISS cooling pump"
           },
           {
             "corpus": "gdelt/news:latest",
-            "query": "ISS spacewalk cooling pump"
+            "query": "ISS spacewalk cooling pump December 27"
           },
           {
             "corpus": "_/news:latest",
-            "query": "US spacewalk 103 Kutryk Menon pump module"
+            "query": "spacewalk 103 pump module installed ammonia lines"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "spacewalk cooling pump ISS Sunday complete"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"spacewalk 103\" OR \"US spacewalk\" ISS Sunday Dec 27"
           }
         ],
         "resolvedTag": "_/news:latest",
         "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
         "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
         "usage": {
-          "inputTokens": 136079,
-          "outputTokens": 5057,
-          "totalTokens": 141136,
-          "cacheReadTokens": 117376,
-          "costUsd": 0.006191778
+          "inputTokens": 120538,
+          "outputTokens": 3886,
+          "totalTokens": 124424,
+          "cacheReadTokens": 106880,
+          "costUsd": 0.00470094
         }
       },
       "corpusNeedle": {
@@ -3397,19 +3366,21 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "queriedAt": "2026-12-27T12:33:02.536Z",
         "timing": {
-          "agentMs": 67402.386487,
+          "agentMs": 43512.35317,
           "searchMs": [
-            566.8790200000003,
-            2299.38055,
-            417.9080049999993,
-            493.80529600000045,
-            220.9674739999973
+            1387.2641050000002,
+            966.3753230000002,
+            5.7673020000002,
+            80.14763700000003,
+            97.73585100000128,
+            123.22305000000051,
+            201.59492899999896
           ]
         },
         "results": [],
-        "ndcg": 0.6406602567088757
+        "ndcg": 0.5531464700081437
       },
       "providersNeedle": {
         "bing": {
@@ -3720,10 +3691,16 @@
         "mode": "eve",
         "model": "deepseek/deepseek-v4.1-flash-1214",
         "indexQueries": [
-          "Roman Space Telescope astronomy news",
-          "space telescope star survey images"
+          "Roman Space Telescope news",
+          "astronomy telescope observations stars"
         ],
         "indexHits": [
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Find country and aggregate development statistics and compare historical observations across economies and years.",
+            "score": 3.848359924114191
+          },
           {
             "corpus": "gdelt/news",
             "title": "GDELT News",
@@ -3747,18 +3724,6 @@
             "title": "Wikimedia Current Events",
             "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
             "score": 2.8750413637282923
-          },
-          {
-            "corpus": "wikimedia/wikidata",
-            "title": "Wikidata",
-            "description": "Find entities by English names, aliases, identifiers, and structured facts, including dated statements and source references.",
-            "score": 2.3358204514523946
-          },
-          {
-            "corpus": "usagov/federal-register",
-            "title": "Federal Register",
-            "description": "Find U.S. agency rules, proposals, notices, presidential documents and corrections by publication date, agency, docket, CFR citation or text.",
-            "score": 1.9146069274199955
           }
         ],
         "selectedCorpus": "_/news",
@@ -3777,30 +3742,34 @@
           },
           {
             "corpus": "_/news:latest",
-            "query": "Roman Space Telescope Large Magellanic Cloud image stars"
+            "query": "Roman Space Telescope Large Magellanic Cloud 10 million stars"
           },
           {
             "corpus": "_/news:latest",
-            "query": "NASA Roman first images release Nancy Grace Roman Space Telescope"
+            "query": "NASA Releases First Images From Nancy Grace Roman Space Telescope"
           },
           {
             "corpus": "_/news:latest",
-            "query": "\"10 million stars\" Roman telescope galactic neighbor"
+            "query": "Roman telescope 10 million stars panorama galactic neighbor"
           },
           {
             "corpus": "_/news:latest",
-            "query": "NASA Releases First Images Nancy Grace Roman Space Telescope news release"
+            "query": "Roman Space Telescope Large Magellanic Cloud image"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Roman Space Telescope"
           }
         ],
         "resolvedTag": "_/news:latest",
         "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
         "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
         "usage": {
-          "inputTokens": 119751,
-          "outputTokens": 4194,
-          "totalTokens": 123945,
-          "cacheReadTokens": 103808,
-          "costUsd": 0.005219274
+          "inputTokens": 113571,
+          "outputTokens": 3626,
+          "totalTokens": 117197,
+          "cacheReadTokens": 99584,
+          "costUsd": 0.004572402
         }
       },
       "corpusNeedle": {
@@ -3808,16 +3777,17 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:58:44.769Z",
+        "queriedAt": "2026-12-27T12:33:02.536Z",
         "timing": {
-          "agentMs": 54689.246998,
+          "agentMs": 157240.025049,
           "searchMs": [
-            1812.9121790000008,
-            2127.5366139999987,
-            198.92871200000081,
-            205.70708500000183,
-            231.97571699999753,
-            522.9692030000006
+            1358.9783079999997,
+            1180.8431799999998,
+            77.49373399999968,
+            112.25689800000328,
+            98.34550800000216,
+            3.412133999998332,
+            94.91329100000075
           ]
         },
         "results": [],
@@ -4132,34 +4102,53 @@
         "mode": "eve",
         "model": "deepseek/deepseek-v4.1-flash-1214",
         "indexQueries": [
+          "API engineering tools developer products",
           "Product Hunt launches 2026",
-          "Reverse API Engineer",
-          "technology startup product launch announcements"
+          "technology news and startup product launches",
+          "Hacker News discussions"
         ],
         "indexHits": [
           {
             "corpus": "_/news",
             "title": "News",
             "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
-            "score": 3.580085230020932
-          },
-          {
-            "corpus": "fda/devices",
-            "title": "FDA Medical Devices",
-            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
-            "score": 2.927593476252376
+            "score": 7.2621687027074735
           },
           {
             "corpus": "fda/drugs",
             "title": "FDA Drugs",
             "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
-            "score": 2.8994435389807185
+            "score": 3.9249442012109905
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.7124839744360085
+          },
+          {
+            "corpus": "arxiv/papers",
+            "title": "arXiv Papers",
+            "description": "Find arXiv research papers by title or terms in the paper, then follow results to the source.",
+            "score": 3.179680960873854
+          },
+          {
+            "corpus": "fda/devices",
+            "title": "FDA Medical Devices",
+            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+            "score": 2.9710169005853917
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 2.9150515931355687
           },
           {
             "corpus": "fda/recalls",
             "title": "FDA Recalls",
             "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
-            "score": 2.8431436644374037
+            "score": 2.8861878448897818
           },
           {
             "corpus": "peopledatalabs/companies",
@@ -4178,52 +4167,66 @@
             "title": "CourtListener Opinions",
             "description": "Search CourtListener opinions across courts and years by case name, citation, docket number, court, or language from the decision.",
             "score": 1.8192352132066032
+          },
+          {
+            "corpus": "ror/organizations",
+            "title": "ROR Organizations",
+            "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
+            "score": 0.04513002179588518
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
+            "score": 0.04513002179588518
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
+            "score": 0.04513002179588518
           }
         ],
         "selectedCorpus": "_/news",
         "searchedCorpora": [
           "_/news:latest",
-          "peopledatalabs/companies:latest"
+          "gdelt/news:latest"
         ],
         "searchQueries": [
           {
             "corpus": "_/news:latest",
-            "query": "API engineer AI agent launch Product Hunt 2026"
-          },
-          {
-            "corpus": "peopledatalabs/companies:latest",
-            "query": "Reverse API Engineer"
+            "query": "\"Reverse API\""
           },
           {
             "corpus": "_/news:latest",
-            "query": "Product Hunt launch 2026"
+            "query": "\"Reverse API Engineer\" Product Hunt launch"
           },
           {
-            "corpus": "_/news:latest",
+            "corpus": "gdelt/news:latest",
             "query": "\"Reverse API Engineer\" Product Hunt"
           },
           {
             "corpus": "_/news:latest",
-            "query": "reverse engineer API Product Hunt"
+            "query": "Reverse API Engineer"
           },
           {
             "corpus": "_/news:latest",
-            "query": "\"Reverse API Engineer\""
+            "query": "Product Hunt reverse engineer API launch 2026"
           },
           {
             "corpus": "_/news:latest",
-            "query": "\"Reverse API\""
+            "query": "reverse engineering API tool launch"
           }
         ],
         "resolvedTag": "_/news:latest",
         "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
-        "reasoning": "Eve submitted 4 ranked results after searching 2 corpora.",
+        "reasoning": "Eve returned no relevant URLs.",
         "usage": {
-          "inputTokens": 39623,
-          "outputTokens": 3188,
-          "totalTokens": 42811,
-          "cacheReadTokens": 33024,
-          "costUsd": 0.003001722
+          "inputTokens": 59088,
+          "outputTokens": 1802,
+          "totalTokens": 60890,
+          "cacheReadTokens": 50688,
+          "costUsd": 0.0024932640000000002
         }
       },
       "corpusNeedle": {
@@ -4231,17 +4234,16 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:59:01.439Z",
+        "queriedAt": "2026-12-27T12:33:26.072Z",
         "timing": {
-          "agentMs": 44544.236608,
+          "agentMs": 19994.20614,
           "searchMs": [
-            240.17087100000208,
-            2431.1621909999994,
-            190.89242399999785,
-            279.18947000000117,
-            2.6300090000004275,
-            2.1254559999943012,
-            2.593403999999282
+            2.475905999999668,
+            196.91268200000195,
+            171.57345400000486,
+            2.3878079999994952,
+            86.02739699999802,
+            121.07775099999708
           ]
         },
         "results": [],
@@ -4557,28 +4559,14 @@
         "model": "deepseek/deepseek-v4.1-flash-1214",
         "indexQueries": [
           "Asahi Linux progress report",
-          "Linux kernel development news",
-          "open source software releases changelog",
-          "technology blogs and RSS feeds"
+          "Linux kernel development news"
         ],
         "indexHits": [
-          {
-            "corpus": "_/news",
-            "title": "News",
-            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
-            "score": 10.336358082583514
-          },
           {
             "corpus": "worldbank/indicators",
             "title": "World Bank Indicators",
             "description": "Find country and aggregate development statistics and compare historical observations across economies and years.",
             "score": 4.734191652856627
-          },
-          {
-            "corpus": "europepmc/articles",
-            "title": "Europe PMC Articles",
-            "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
-            "score": 4.242311170633638
           },
           {
             "corpus": "gdelt/news",
@@ -4587,10 +4575,10 @@
             "score": 3.6709567695061813
           },
           {
-            "corpus": "usagov/pubmed",
-            "title": "PubMed",
-            "description": "Find biomedical literature by title or abstract and open the source citation.",
-            "score": 3.454368286965601
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.6384704264132064
           },
           {
             "corpus": "wikimedia/current-events",
@@ -4605,70 +4593,23 @@
             "score": 2.209770075825111
           },
           {
-            "corpus": "ror/organizations",
-            "title": "ROR Organizations",
-            "description": "Find research organizations worldwide by name, alias, location, or identifier, and resolve affiliations using organization status and relationships.",
-            "score": 1.9744075127104532
-          },
-          {
             "corpus": "sec/companyfacts",
             "title": "SEC Company Facts",
             "description": "Reported financial measures from SEC Company Facts, grouped by issuer and filing.",
             "score": 1.9423456717443648
           },
           {
-            "corpus": "peopledatalabs/companies",
-            "title": "People Data Labs Companies",
-            "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
-            "score": 1.888563707809999
-          },
-          {
             "corpus": "fda/recalls",
             "title": "FDA Recalls",
             "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
             "score": 1.8719708285652215
-          },
-          {
-            "corpus": "usagov/ecfr",
-            "title": "Electronic Code of Federal Regulations (eCFR)",
-            "description": "Search U.S. federal agency rules for legal and regulatory research by CFR citation, section heading, or rule text.",
-            "score": 1.8029920416601157
-          },
-          {
-            "corpus": "gleif/lei",
-            "title": "GLEIF Legal Entity Identifiers",
-            "description": "Find legal entities by name, LEI, location, status, and reported corporate relationships.",
-            "score": 1.7454906996425748
-          },
-          {
-            "corpus": "fda/devices",
-            "title": "FDA Medical Devices",
-            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
-            "score": 1.1665611999493617
-          },
-          {
-            "corpus": "wikimedia/wikidata",
-            "title": "Wikidata",
-            "description": "Find entities by English names, aliases, identifiers, and structured facts, including dated statements and source references.",
-            "score": 0.6298990437082633
-          },
-          {
-            "corpus": "wikimedia/enwiki",
-            "title": "English Wikipedia",
-            "description": "Search English Wikipedia articles for background research, source discovery, and factual references.",
-            "score": 0.04513002179588518
-          },
-          {
-            "corpus": "fda/drugs",
-            "title": "FDA Drugs",
-            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
-            "score": 0.04475077791524748
           }
         ],
         "selectedCorpus": "_/news",
         "searchedCorpora": [
           "_/news:latest",
-          "gdelt/news:latest"
+          "gdelt/news:latest",
+          "wikimedia/current-events:latest"
         ],
         "searchQueries": [
           {
@@ -4681,26 +4622,34 @@
           },
           {
             "corpus": "_/news:latest",
+            "query": "Asahi Linux 7.4"
+          },
+          {
+            "corpus": "wikimedia/current-events:latest",
             "query": "Asahi Linux"
           },
           {
             "corpus": "_/news:latest",
-            "query": "Linux 7.4 release features"
+            "query": "asahilinux.org blog"
           },
           {
             "corpus": "_/news:latest",
-            "query": "Asahi Linux 7.4 progress report kernel Apple Silicon"
+            "query": "Asahi Linux Apple Silicon kernel support progress report 7.4"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Asahi Linux M4 GPU driver progress report Apple Silicon"
           }
         ],
         "resolvedTag": "_/news:latest",
         "resolvedSnapshotId": "c8721fcb7a32e689d8707398e5cec2811959029a640f1136e8fcafca6cce7217",
-        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
         "usage": {
-          "inputTokens": 151227,
-          "outputTokens": 5229,
-          "totalTokens": 156456,
-          "cacheReadTokens": 136064,
-          "costUsd": 0.005820041999999999
+          "inputTokens": 164766,
+          "outputTokens": 4680,
+          "totalTokens": 169446,
+          "cacheReadTokens": 131328,
+          "costUsd": 0.008217684
         }
       },
       "corpusNeedle": {
@@ -4708,19 +4657,21 @@
         "hitRank": null,
         "detRank": null,
         "searchError": null,
-        "queriedAt": "2026-12-27T11:59:11.300Z",
+        "queriedAt": "2026-12-27T12:33:29.061Z",
         "timing": {
-          "agentMs": 58902.38007099999,
+          "agentMs": 45720.866664999994,
           "searchMs": [
-            375.3381609999997,
-            472.27738500000123,
-            1.8742259999999078,
-            310.1928179999959,
-            307.3589709999942
+            331.27408199999627,
+            203.5675940000001,
+            73.34800800000085,
+            199.80135300000256,
+            205.23542199999793,
+            89.76691000000574,
+            3.6971009999979287
           ]
         },
         "results": [],
-        "ndcg": 0.2710971218999482
+        "ndcg": 0.22621985691750196
       },
       "providersNeedle": {
         "bing": {
