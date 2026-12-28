@@ -1,0 +1,213 @@
+{
+  "id": "2026-12-28T0718Z-news",
+  "upstreamRunId": "2026-12-28T0718Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-28T0718Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2026-12-28T07:18:00Z",
+  "corpusRunDate": "2026-12-28T07:35:57.606Z",
+  "vertical": "news",
+  "slice": null,
+  "queryCount": 20,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 1.4.2",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "latest",
+      "id": "b1a87ddaad35be65f056fdd0889b3bcbe7aefa4830936a899de4781e3ab1810d",
+      "uri": "https://library.runcorpus.com/v1/_/index/manifests/b1a87ddaad35be65f056fdd0889b3bcbe7aefa4830936a899de4781e3ab1810d",
+      "documents": null,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index",
+        "source.cursor": ""
+      }
+    },
+    "resolvedCorpora": {
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "latest",
+        "id": "3398dd9808b8e08122678f001f34f8dfb4d47c2c576cfbaf7cc11fb94818c0cf",
+        "uri": "https://library.runcorpus.com/v1/_/news/manifests/3398dd9808b8e08122678f001f34f8dfb4d47c2c576cfbaf7cc11fb94818c0cf",
+        "documents": null,
+        "labels": {
+          "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+          "language": "en",
+          "name": "News",
+          "source.as_of": "2026-12-28T07:28:23.616Z",
+          "source.commit": "f4f58cc64675623d817b2334fb8802904f958deb",
+          "source.url_version": "2",
+          "source.urls_sha256": "808dde82c46d46d407bb375d45648be15d4241b8f0426321a3f02da81a230db9",
+          "window": "7d"
+        }
+      },
+      "gdelt/news:latest": {
+        "ref": "gdelt/news:latest",
+        "tag": "latest",
+        "id": "16ca0e4c963af78ea48f7c05032048740430dd740bf27a4b6d0e4eea1a84d636",
+        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/16ca0e4c963af78ea48f7c05032048740430dd740bf27a4b6d0e4eea1a84d636",
+        "documents": null,
+        "labels": {
+          "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+          "language": "en",
+          "name": "GDELT News",
+          "source.cursor": "20261228073000",
+          "source.parser": "2",
+          "source.pending": "",
+          "source.pending_sha256": "",
+          "source.sha256": "a86458890eed7c033bc9d7ac801d86cd8d1ef1f81b3d98c1cf98c7ae006056c2",
+          "window": "24h"
+        }
+      },
+      "ycombinator/hacker-news:latest": {
+        "ref": "ycombinator/hacker-news:latest",
+        "tag": "latest",
+        "id": "dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "uri": "https://library.runcorpus.com/v1/ycombinator/hacker-news/manifests/dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "documents": null,
+        "labels": {
+          "attribution": "Hacker News via OpenIndex and the official Hacker News API",
+          "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+          "name": "Hacker News",
+          "source.complete": "true",
+          "source.cursor": "{\"file\":624,\"through\":51072346,\"cutoff\":51072346,\"refresh\":\"c109e92ac27b6f954692427f52739c4e79788aa42eed30e2d176d10a5cfe4adf\",\"complete\":true}",
+          "source.inventory": "6651ad67b81b9f7d1c6daa63742bf672edd777cb158b12cbcda157685ccdf627",
+          "source.profile": "hn-history-1",
+          "source.receipt": "072d18324121c0cefe95d6c545517bf98fba96f9108ee30e4d07a895d505f8be",
+          "source.revision": "c54ced5973b95d80cd934b8921f44ec8d87c3cd1",
+          "website": "https://news.ycombinator.com/"
+        }
+      },
+      "wikimedia/current-events:latest": {
+        "ref": "wikimedia/current-events:latest",
+        "tag": "latest",
+        "id": "5f323ac1bff94a1960dc2f1c644681faf9b955a2d7f7105b6c4d79b3fc6b7192",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/current-events/manifests/5f323ac1bff94a1960dc2f1c644681faf9b955a2d7f7105b6c4d79b3fc6b7192",
+        "documents": null,
+        "labels": {
+          "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+          "language": "en",
+          "name": "Wikimedia Current Events",
+          "source.archive": "e87b4f39cb71f762879fec33f35823900ea4472260bacb47972925c9724f0933",
+          "source.cursor": "",
+          "source.metadata": "1",
+          "source.pending": ""
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "latest",
+        "id": "0aacad9a81ee03ef5fd9034845ffcb770fab666e962f924bd6a20e6d4cb6b45d",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/0aacad9a81ee03ef5fd9034845ffcb770fab666e962f924bd6a20e6d4cb6b45d",
+        "documents": null,
+        "labels": {
+          "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+          "language": "en",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.complete": "true",
+          "source.cursor": "20",
+          "source.language": "en",
+          "source.last_suppressed_move": "2026-12-23T02:39:27Z",
+          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+          "source.parser": "enwiki/4",
+          "source.snapshot": "2026-12-01",
+          "source.updated_through": "2026-12-28T03:23:34Z",
+          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+          "website": "https://en.wikipedia.org/"
+        }
+      },
+      "fda/recalls:latest": {
+        "ref": "fda/recalls:latest",
+        "tag": "latest",
+        "id": "b4f7ad272b86d32181c08ba7e2e10d2d382a077c754e177cc3d5c0d3d91d7cdc",
+        "uri": "https://library.runcorpus.com/v1/fda/recalls/manifests/b4f7ad272b86d32181c08ba7e2e10d2d382a077c754e177cc3d5c0d3d91d7cdc",
+        "documents": null,
+        "labels": {
+          "attribution": "U.S. Food and Drug Administration via openFDA",
+          "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+          "language": "en",
+          "name": "FDA Recalls",
+          "region": "US",
+          "source.device.records": "60092",
+          "source.device.sha256": "86a95659ec92c9a7b82e8b533bac60295299c73497b10f0dfc875c574fc28707",
+          "source.device.snapshot": "2026-12-25",
+          "source.drug.records": "18237",
+          "source.drug.sha256": "afa0ced424e3c2ded6e8fb523c87059211f34f3b1b9048a95cb88dbfaae268eb",
+          "source.drug.snapshot": "2026-12-25",
+          "source.food.records": "29717",
+          "source.food.sha256": "09399159eb2277623f0cf9269cbe4af1932366ef2d53a48765b1111c66ff8326",
+          "source.food.snapshot": "2026-12-25",
+          "source.records": "108046"
+        }
+      },
+      "usagov/usaspending:latest": {
+        "ref": "usagov/usaspending:latest",
+        "tag": "latest",
+        "id": "976c574df75e7a1b6e60aaea166097eb0c4e7ae93bc5a3e4eff47f995fd0261b",
+        "uri": "https://library.runcorpus.com/v1/usagov/usaspending/manifests/976c574df75e7a1b6e60aaea166097eb0c4e7ae93bc5a3e4eff47f995fd0261b",
+        "documents": null,
+        "labels": {
+          "attribution": "USAspending.gov, U.S. Department of the Treasury",
+          "description": "Search US federal prime contracts and financial assistance by agency, purpose, award identifier and action history since fiscal year 2001.",
+          "language": "en",
+          "name": "USAspending Federal Awards",
+          "region": "US",
+          "source.actions": "242159037",
+          "source.cents": "7804702926921521",
+          "source.complete": "true",
+          "source.corrections": "9",
+          "source.documents": "188225245",
+          "source.next": "64",
+          "source.removed_cents": "-508439889",
+          "source.sha256": "0a0d1473437e7e2f240e50c897ef6f61d83df7fdeb537845487246d681c1e29c",
+          "source.through": "2026-12-25"
+        }
+      },
+      "wikimedia/wikidata:latest": {
+        "ref": "wikimedia/wikidata:latest",
+        "tag": "latest",
+        "id": "77133ea4c49abd3a939dfdd9e3fde18d86f84b973278dae1aed6e0e27a1102c5",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/wikidata/manifests/77133ea4c49abd3a939dfdd9e3fde18d86f84b973278dae1aed6e0e27a1102c5",
+        "documents": null,
+        "labels": {
+          "description": "Find entities by English names, aliases, identifiers, and structured facts, including dated statements and source references.",
+          "language": "en",
+          "name": "Wikidata",
+          "source.complete": "true",
+          "source.cursor": "121669191",
+          "source.documents": "121669191",
+          "source.exclusions": "0a6822f7036d2a5cd6584c3f5691753b93062f876bf4362b1f8d38f127723adf",
+          "source.mapping": "fe4248eec691591e2df130bf48ae854d4ae3a757a74343b4984b94c6f68068c5",
+          "source.names": "337a8e971e617e35488d9d7f9e25b225f27db7a7bafe8ac8aca3c26154984a6d",
+          "source.sha1": "2652ae0ada0f8a97a6ea6b7d78dc8eadd5ad41ff",
+          "source.snapshot": "2026-11-23",
+          "source.url": "https://dumps.wikimedia.org/wikidatawiki/entities/20261123/wikidata-20261123-all.json.bz2",
+          "website": "https://www.wikidata.org/"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "agent": {
+      "status": "completed",
+      "executedAt": "2026-12-28T07:35:57.608Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-28T0718Z-news/agent.json",
+      "retrieval": "/runs/2026-12-28T0718Z-news/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2026-12-28T0718Z-news/manifest.json",
+    "inputs": "/runs/2026-12-28T0718Z-news/inputs.json",
+    "agent": "/runs/2026-12-28T0718Z-news/agent.json",
+    "scoresCsv": "/runs/2026-12-28T0718Z-news/scores.csv"
+  }
+}
