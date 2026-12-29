@@ -133,6 +133,9 @@ installed CLI version, so a new release starts with fresh answers.
 Eve's default `agent` delegation is available. Delegated tasks share their question's
 virtual attachments, evidence, and sandbox. Other questions have separate workspaces.
 Socket requests forward Eve's active trace context and cancellation.
+
+Each suite runs up to 16 questions concurrently in GitHub Actions and eight
+locally. Set `EVE_MAX_CONCURRENCY` to a positive integer to override either default.
 Within one Eve host, all questions and delegates share a queue for eight
 simultaneous daemon reads and two collection attachments. Each attachment
 keeps its slot across all steps and uses one reader per daemon request.
