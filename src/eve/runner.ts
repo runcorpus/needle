@@ -258,25 +258,12 @@ async function readEveTiming(root: string, sessionId: string | undefined, search
   return { agentMs, searchMs: searches.map(({ searchMs }) => searchMs) };
 }
 
-interface NeedleEveResult {
+export interface NeedleEveResult {
   discovery: DiscoveryOutcome;
   hits: CorpusSearchHit[];
   snapshots: CorpusSnapshotRef[];
   queriedAt: string;
   timing?: EveTiming;
-}
-
-export function assertAcceptableEveErrors(suite: string, results: ReadonlyMap<number, { discovery: { status: string; reasoning: string } }>) {
-  if (!results.size) return;
-  const errors = [...results.values()].filter(({ discovery }) => discovery.status === "error");
-  if (!errors.length) return;
-  const maxAllowed = Math.max(2, Math.floor(results.size * 0.1));
-  if (errors.length === results.size || errors.length > maxAllowed) {
-    const sample = errors[0]?.discovery.reasoning ?? "Unknown error";
-    throw new Error(
-      `Eve retrieval failed for ${errors.length}/${results.size} queries in ${suite} (threshold: ${maxAllowed}). First error: ${sample}`,
-    );
-  }
 }
 
 interface CaseReport extends EveCaseDetailFile {
@@ -345,7 +332,7 @@ export function checkpointReporter(params: NeedleEveRunParams, sessionDir: strin
   };
 }
 
-function runNeedleEveGroup(params: NeedleEveRunParams, checkpoint?: { store: CaseCheckpoints; keys: Record<number, string> }): Promise<Map<number, NeedleEveResult>> {
+function runNeedleEveGroup(params: NeedleEveRunParams, checkpoint?: { store: CaseCheckpoints; keys: Record<number, string> }) {
   return runEveProject(params, async ({ reportDir, summary, sessionDir }) => {
     const evals = new Map(summary.evals?.map((entry) => [entry.id, entry]));
     const results = new Map<number, NeedleEveResult>();
@@ -375,9 +362,11 @@ export function caseCheckpointKey(params: NeedleEveRunParams, row: NeedleEveCase
   ])}`;
 }
 
-export async function runNeedleEveSuite(params: NeedleEveRunParams, checkpoints?: CaseCheckpoints) {
+export async function runNeedleEveSuite(
+  params: NeedleEveRunParams, checkpoints?: CaseCheckpoints, runGroup = runNeedleEveGroup,
+) {
   const results = new Map<number, NeedleEveResult>();
-  const pending: NeedleEveCase[] = [];
+  let pending: NeedleEveCase[] = [];
   const pins = { ...params.pinnedCorpora };
   const keys: Record<number, string> = {};
   for (const row of params.cases) {
@@ -390,10 +379,23 @@ export async function runNeedleEveSuite(params: NeedleEveRunParams, checkpoints?
     } else pending.push(row);
   }
   if (checkpoints) console.log(`[checkpoint] ${results.size}/${params.cases.length} completed questions restored. Checkpoints: ${checkpoints.directory}`);
-  if (pending.length) {
-    const fresh = await runNeedleEveGroup({ ...params, cases: pending, pinnedCorpora: pins }, checkpoints ? { store: checkpoints, keys } : undefined);
-    for (const [index, result] of fresh) results.set(index, result);
+  for (let attempt = 1; pending.length; attempt++) {
+    const fresh = await runGroup({ ...params, cases: pending, pinnedCorpora: { ...pins } }, checkpoints ? { store: checkpoints, keys } : undefined);
+    const failed: NeedleEveCase[] = [];
+    for (const row of pending) {
+      const result = fresh.get(row.index);
+      if (!result) throw new Error(`Missing Eve result for question ${row.index + 1}.`);
+      for (const snapshot of result.snapshots) pins[snapshot.ref] = snapshot;
+      if (result.discovery.status === "error") failed.push(row);
+      else results.set(row.index, result);
+    }
+    if (!failed.length) break;
+    const first = failed[0]!;
+    const reason = publicRunJson(fresh.get(first.index)!.discovery.reasoning);
+    const message = `${params.suite}: ${failed.length}/${params.cases.length} questions incomplete. Question ${first.index + 1}: ${reason}`;
+    if (attempt >= 2) throw new Error(`${message} Scoring stopped. Resume from checkpoints.`);
+    console.warn(`[eve-retrieval] ${message} Retrying incomplete questions once.`);
+    pending = failed;
   }
-  assertAcceptableEveErrors(params.suite, results);
   return new Map(params.cases.map(({ index }) => [index, results.get(index)!]));
 }

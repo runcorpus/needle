@@ -11,7 +11,6 @@ import { languageModel } from "./model";
 import { createNeedleRetrievalAgent } from "./needle-retrieval";
 import { recordExtractedFile, recordFetchedFile } from "./passages";
 import { validateRanking, type RankedResult } from "./results";
-import { assertAcceptableEveErrors } from "./runner";
 
 test("Eve removes only the spurious Gateway token-pass deprecation", async () => {
   const otherWarning = { type: "deprecated", setting: "legacy-setting", message: "Use its replacement." } as const;
@@ -177,20 +176,6 @@ test("only the Agent parent reserves a reply-only turn before hitting either tok
 });
 
 describe("Eve error guards", () => {
-  test("aborts when failure rate exceeds threshold or all queries fail", () => {
-    const makeResults = (total: number, errors: number) =>
-      new Map(Array.from({ length: total }, (_, i) => [
-        i,
-        { discovery: { status: i < errors ? "error" : "found", reasoning: i < errors ? "Eve retrieval failed: timeout" : "ok" } },
-      ]));
-
-    expect(() => assertAcceptableEveErrors("test", makeResults(20, 2))).not.toThrow();
-    expect(() => assertAcceptableEveErrors("test", makeResults(20, 3))).toThrow(/3\/20 queries/);
-    expect(() => assertAcceptableEveErrors("test", makeResults(100, 10))).not.toThrow();
-    expect(() => assertAcceptableEveErrors("test", makeResults(100, 11))).toThrow(/11\/100 queries/);
-    expect(() => assertAcceptableEveErrors("test", makeResults(1, 1))).toThrow(/1\/1 queries/);
-  });
-
   test("distinguishes account/quota errors from service timeouts", () => {
     expect(isAccountError("HTTP 429 rate limit exceeded")).toBe(true);
     expect(isAccountError("Daily spend limit reached")).toBe(true);

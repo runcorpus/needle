@@ -194,15 +194,19 @@ or retrying the Actions job restores matching completed questions and retries mi
 or failed ones. Checkpoints pin the Library index and searched collections; changes to
 questions, model settings, or retrieval code invalidate incompatible results. Actions
 uploads checkpoints while the run is in progress, so completed work can survive a
-runner timeout. A full batch is published only after the run finishes.
+runner timeout.
 
 An explicit empty ranking is valid. If Eve returns no structured answer and the
 session is still open, the parent can use its one correction turn to submit it.
 
+The runner retries incomplete questions once in fresh sessions before scoring.
+If a question still fails, scoring and publication stop. Resume from checkpoints
+after the problem clears. Completed questions retain their original answers.
+
 Eve uses a 64,000-token context window and cumulative limits of 200,000 input and 32,768
-output tokens per question. It allows up to 4,096 output tokens per research call and
+output tokens per attempt. It allows up to 4,096 output tokens per research call and
 reserves up to 16,384 for the final ranking. When Eve switches to the final ranking, it
-ends new searches and allows evidence inspection and submission. Each question has a five-minute timeout.
+ends new searches and allows evidence inspection and submission. Each attempt has a five-minute timeout.
 
 ### How each suite is scored
 
