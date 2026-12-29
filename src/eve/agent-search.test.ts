@@ -404,3 +404,31 @@ for (const outcome of ["fixed", "unsupported", "ended", "failed"] as const) {
     }
   });
 }
+
+for (const outcome of ["corrected", "missing", "ended", "invalid URL"] as const) {
+  test(`a missing parent ranking uses at most one correction turn (${outcome})`, async () => {
+    const sessionDir = await mkdtemp(join(tmpdir(), "needle-scout-"));
+    const dir = join(sessionDir, "question");
+    const prompts: string[] = [];
+    const session = { id: "question", async send(prompt: string) {
+      prompts.push(prompt);
+      if (prompts.length === 1 || outcome === "missing") {
+        return { expectOk() {}, data: undefined, sessionEnded: outcome === "ended" };
+      }
+      const results = outcome === "invalid URL" ? [{ url: "https://example.com/unknown", snippet: "" }] : [];
+      return { expectOk() {}, data: { results } };
+    } };
+    try {
+      await writeRecord(join(dir, "searches"), "catalog", { snapshot: indexSnapshot, hits: [] });
+      const [evaluation] = defineNeedleRetrievalEvals([{ index: 0, queryText: question }], { ...options, sessionDir });
+      const run = evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
+      if (outcome === "corrected") await run;
+      else await expect(run).rejects.toThrow(outcome === "invalid URL" ? "retrieved documents" : "No structured ranking");
+      expect(prompts).toHaveLength(outcome === "ended" ? 1 : 2);
+      if (outcome !== "ended") expect(prompts[1]).toContain("eve__reply");
+      expect(await readAcceptedResults(dir)).toEqual(outcome === "corrected" ? [] : null);
+    } finally {
+      await rm(sessionDir, { recursive: true, force: true });
+    }
+  });
+}

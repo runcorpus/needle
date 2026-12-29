@@ -196,6 +196,9 @@ questions, model settings, or retrieval code invalidate incompatible results. Ac
 uploads checkpoints while the run is in progress, so completed work can survive a
 runner timeout. A full batch is published only after the run finishes.
 
+An explicit empty ranking is valid. If Eve returns no structured answer and the
+session is still open, the parent can use its one correction turn to submit it.
+
 Eve uses a 64,000-token context window and cumulative limits of 200,000 input and 32,768
 output tokens per question. It allows up to 4,096 output tokens per research call and
 reserves up to 16,384 for the final ranking. When Eve switches to the final ranking, it

@@ -129,7 +129,11 @@ async function structuredTurn<T, R extends object>(
   for (let attempt = 0; ; attempt++) {
     const turn = await session.send(prompt, { outputSchema: schema });
     turn.expectOk();
-    const result = await validate(schema.parse(turn.data), !!turn.sessionEnded);
+    // After delegated work Eve can settle successfully without a parent reply.
+    // Share the existing correction turn and never infer an empty ranking.
+    const result = turn.data === undefined
+      ? "No structured ranking received. Submit the results array using eve__reply."
+      : await validate(schema.parse(turn.data), !!turn.sessionEnded);
     if (typeof result !== "string") return result;
     if (attempt || turn.sessionEnded) throw new Error(result);
     prompt = result + " Correct your response using the available evidence.";
