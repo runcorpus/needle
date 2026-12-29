@@ -20,6 +20,7 @@ import type {
 import type { NeedleEveAgentOptions, NeedleEveCase } from "./needle-retrieval";
 import { checkpointDigest, isCheckpointSnapshot, type CaseCheckpoints } from "./checkpoints";
 import { readSessionSearches, type SearchEvidence } from "./search-evidence";
+import { incompleteSearch, retryAfter } from "./search-state";
 import { readRecords, writeRecord } from "./session-files";
 import { publicRunJson } from "../lib/public-run-json";
 import type { EveEvalResult } from "eve/evals";
@@ -31,6 +32,7 @@ import { checkBubblewrap } from "./bubblewrap";
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const EVALS_WORK_DIR = join(REPO_ROOT, ".evals");
 const DEFAULT_MAX_CONCURRENCY = 8;
+const MAX_COOLDOWN_MS = 10 * 60_000;
 export const EVE_SANDBOX = "bwrap";
 
 export interface NeedleEveRunParams extends Omit<NeedleEveAgentOptions, "sessionDir"> {
@@ -292,8 +294,9 @@ async function collectCase(params: NeedleEveRunParams, report: CaseReport, sessi
   const snapshots = [...new Map([...attached, ...searches.map(({ snapshot }) => snapshot)].map((snapshot) => [snapshot.ref, snapshot])).values()];
   const selected = ranked?.[0]?.snapshot ?? searches[0]?.snapshot;
   const searchedCorpora = [...new Set(searches.map(({ snapshot }) => snapshot.ref))];
-  const failed = ranked === null || report.verdict !== "passed";
-  const eveError = report.error?.trim();
+  const incomplete = directory && ranked !== null && await incompleteSearch(directory);
+  const failed = ranked === null || report.verdict !== "passed" || incomplete;
+  const eveError = incomplete ? "Incomplete Corpus search." : report.error?.trim();
   const reasoning = failed
     ? (eveError ? `Eve retrieval failed: ${eveError}` : "Eve retrieval did not complete successfully.")
     : ranked?.length ? `Eve submitted ${ranked.length} ranked results after searching ${searchedCorpora.length} ${searchedCorpora.length === 1 ? "corpus" : "corpora"}.`
@@ -334,6 +337,7 @@ export function checkpointReporter(params: NeedleEveRunParams, sessionDir: strin
 
 function runNeedleEveGroup(params: NeedleEveRunParams, checkpoint?: { store: CaseCheckpoints; keys: Record<number, string> }) {
   return runEveProject(params, async ({ reportDir, summary, sessionDir }) => {
+    const retryAt = await retryAfter(sessionDir);
     const evals = new Map(summary.evals?.map((entry) => [entry.id, entry]));
     const results = new Map<number, NeedleEveResult>();
     for (const [position, row] of params.cases.entries()) {
@@ -343,7 +347,7 @@ function runNeedleEveGroup(params: NeedleEveRunParams, checkpoint?: { store: Cas
       if (!entry || !report) throw new Error(`Eve did not produce a retrieval report for ${id}.`);
       results.set(row.index, await collectCase(params, { ...report, verdict: entry.verdict, error: entry.error }, sessionDir));
     }
-    return results;
+    return { results, retryAt };
   }, checkpoint);
 }
 
@@ -357,7 +361,7 @@ function isCheckpointResult(value: unknown): value is NeedleEveResult {
 
 export function caseCheckpointKey(params: NeedleEveRunParams, row: NeedleEveCase) {
   return `${params.suite}-${row.index}-${checkpointDigest([
-    "agent-search-v16-body-snippets", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
+    "agent-search-v17-complete-searches", params.indexSnapshot.id, row.queryText, modelSettings("answer", params.agentModel), params.zeroDataRetention,
     params.k, params.snippetChars, params.pinnedCorpora, EVE_SANDBOX,
   ])}`;
 }
@@ -383,7 +387,7 @@ export async function runNeedleEveSuite(
     const fresh = await runGroup({ ...params, cases: pending, pinnedCorpora: { ...pins } }, checkpoints ? { store: checkpoints, keys } : undefined);
     const failed: NeedleEveCase[] = [];
     for (const row of pending) {
-      const result = fresh.get(row.index);
+      const result = fresh.results.get(row.index);
       if (!result) throw new Error(`Missing Eve result for question ${row.index + 1}.`);
       for (const snapshot of result.snapshots) pins[snapshot.ref] = snapshot;
       if (result.discovery.status === "error") failed.push(row);
@@ -391,10 +395,15 @@ export async function runNeedleEveSuite(
     }
     if (!failed.length) break;
     const first = failed[0]!;
-    const reason = publicRunJson(fresh.get(first.index)!.discovery.reasoning);
+    const reason = publicRunJson(fresh.results.get(first.index)!.discovery.reasoning);
     const message = `${params.suite}: ${failed.length}/${params.cases.length} questions incomplete. Question ${first.index + 1}: ${reason}`;
-    if (attempt >= 2) throw new Error(`${message} Scoring stopped. Resume from checkpoints.`);
-    console.warn(`[eve-retrieval] ${message} Retrying incomplete questions once.`);
+    const wait = Math.max(0, fresh.retryAt - Date.now());
+    if (attempt >= 2 || wait > MAX_COOLDOWN_MS) {
+      throw new Error(`${message} Scoring stopped. Resume from checkpoints${wait ? " after the registry cooldown" : ""}.`);
+    }
+    console.warn(`[eve-retrieval] ${message} Retrying incomplete questions once${wait ? ` in ${wait}ms` : ""}.`);
+    // Wait outside Eve so a registry cooldown does not consume the next question's timeout.
+    while (Date.now() < fresh.retryAt) await new Promise(resolve => setTimeout(resolve, fresh.retryAt - Date.now()));
     pending = failed;
   }
   return new Map(params.cases.map(({ index }) => [index, results.get(index)!]));

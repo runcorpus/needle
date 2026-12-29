@@ -8,10 +8,10 @@ import type { NeedleEveAgentOptions } from "./needle-retrieval";
 import { collections, phase, resolveCollection } from "./retrieval-flow";
 import { readSessionSearches, searchResponse, searchWithEvidence } from "./search-evidence";
 import { questionDirectory, readRecords, writeRecord } from "./session-files";
+import { guardSearch, slotPrefix } from "./search-state";
 import { activeTraceContext } from "./trace-context";
 
 export const AGENT_SEARCH_LIMIT = 10;
-const slotPrefix = "search-slot-";
 
 // Parent and delegated sessions can race across workers. Reserve each search
 // before contacting the daemon, including searches that return no hits.
@@ -81,9 +81,9 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
       if (await phase(dir) !== "research") return { error: "Discovery has ended." };
       const call = await reserveSearch(dir);
       if (!call) return exhausted;
-      const { hits } = await searchWithEvidence(client, index, q, k, dir, String(call), {
+      const { hits } = await guardSearch(sessionDir, () => searchWithEvidence(client, index, q, k, dir, String(call), {
         signal: ctx.abortSignal, traceContext: activeTraceContext(),
-      });
+      }));
       return {
         searchesRemaining: await searchesRemaining(dir),
         collections: collections(hits, index),
@@ -114,12 +114,14 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
       // A parallel search may finish while this collection is still attaching.
       await writeRecord(join(dir, "search-targets"), String(slot), snapshot?.ref ?? corpus);
       const request = { signal: ctx.abortSignal, traceContext: activeTraceContext() };
-      if (!snapshot) {
-        snapshot = await resolveCollection(client, corpus, pinnedCorpora, request);
-        await writeRecord(attachments, snapshot.ref, snapshot);
-      }
-      const result = await searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), {
-        ...request, snippets: true,
+      const result = await guardSearch(sessionDir, async () => {
+        if (!snapshot) {
+          snapshot = await resolveCollection(client, corpus, pinnedCorpora, request);
+          await writeRecord(attachments, snapshot.ref, snapshot);
+        }
+        return searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), {
+          ...request, snippets: true,
+        });
       });
       const remaining = await searchesRemaining(dir);
       const unsearched = remaining > 0 ? await unsearchedCollections(dir, index) : [];

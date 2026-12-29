@@ -10,6 +10,8 @@ import { createNeedleRetrievalAgent, defineNeedleRetrievalEvals } from "./needle
 import { recordFetchedFile } from "./passages";
 import { readAcceptedResults, validateRanking } from "./results";
 import { readSessionSearches } from "./search-evidence";
+import { checkpointReporter } from "./runner";
+import { retryAfter } from "./search-state";
 import { writeRecord } from "./session-files";
 
 const indexSnapshot = { ref: "_/index:latest", tag: "latest", id: "index", uri: null, documents: 2, labels: {} };
@@ -400,6 +402,55 @@ for (const outcome of ["fixed", "unsupported", "ended", "failed"] as const) {
       expect(accepted?.[1]?.hit.passage?.snippet).toBe(outcome === "fixed" ? fixed : undefined);
       expect(accepted?.[1]?.hit.meta.description).toBe("Evidence.");
     } finally {
+      await rm(sessionDir, { recursive: true, force: true });
+    }
+  });
+}
+
+for (const failure of ["catalog", "attach", "document"] as const) {
+  test(`a failed delegated ${failure} call invalidates an otherwise valid ranking and checkpoint`, async () => {
+    const sessionDir = await mkdtemp(join(tmpdir(), "needle-degraded-"));
+    const dir = join(sessionDir, "question");
+    const busy = new Error('corpusd returned 429: {"error":{"type":"busy","message":"V1 data readers are busy"}}');
+    const cooldown = new Error("corpusd returned 429: V1 registry returned HTTP 429; retry in 300 seconds.");
+    const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
+    const search = spyOn(CorpusClient.prototype, "search")
+      .mockResolvedValueOnce({ hits: [hit("catalog", "org/law"), hit("other", "org/other")] })
+      .mockResolvedValueOnce({ hits: [hit("source")] })
+      .mockRejectedValue(failure === "catalog" ? busy : cooldown);
+    const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockRejectedValue(cooldown);
+    try {
+      const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
+      const doc = { corpus: "org/law", q: "facts", k: 1 };
+      const cases = [{ index: 47, queryText: question }];
+      const session = { id: "question", async send() {
+        await tools.corpusDiscover.execute(catalog, parent);
+        await tools.corpusSearch.execute(doc, parent);
+        const failed = failure === "catalog" ? tools.corpusDiscover.execute(catalog, child)
+          : tools.corpusSearch.execute({ ...doc, corpus: failure === "attach" ? "org/other" : doc.corpus }, child);
+        await expect(failed).rejects.toThrow("429");
+        return { expectOk() {}, data: { results: [{ url: hit("source").url, snippet: "Evidence." }] } };
+      } };
+      const [evaluation] = defineNeedleRetrievalEvals(cases, { ...options, sessionDir });
+      const start = Date.now();
+      const run = () => evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
+      await expect(run()).rejects.toThrow("Incomplete Corpus search");
+      expect(await readAcceptedResults(dir)).toBeNull();
+
+      // Even a passed Eve report with an accepted result cannot bypass the slot check.
+      await writeRecord(dir, "accepted-results", [{ snapshot, hit: hit("source") }]);
+      await writeRecord(dir, "turn-ms", 100);
+      const reporter = checkpointReporter({ ...options, suite: "legal", cases }, sessionDir, dir, { 47: "saved" });
+      await reporter.onEvalComplete({ id: "legal/0000", verdict: "passed", result: { sessionId: session.id } } as never);
+      expect(await Bun.file(join(dir, "saved.json")).exists()).toBe(false);
+      if (failure === "catalog") {
+        expect(await retryAfter(sessionDir)).toBe(0);
+      } else {
+        expect(await retryAfter(sessionDir)).toBeGreaterThanOrEqual(start + 300_000);
+        await expect(run()).rejects.toThrow("deferred during registry cooldown");
+      }
+    } finally {
+      pinned.mockRestore(); search.mockRestore(); attach.mockRestore();
       await rm(sessionDir, { recursive: true, force: true });
     }
   });

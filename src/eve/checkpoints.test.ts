@@ -76,21 +76,24 @@ function result(error?: string): NeedleEveResult {
   };
 }
 
-test("only incomplete questions rerun, preserving snapshots, checkpoints and order", async () => {
+test("only incomplete questions rerun after cooldown, preserving snapshots, checkpoints and order", async () => {
   const root = await mkdtemp(join(tmpdir(), "needle-retry-"));
   try {
     const store = new CaseCheckpoints("retry", root);
     await store.save(caseCheckpointKey(batch, batch.cases[0]), result());
     const errors = new Map([[2, "read ECONNRESET"], [6, "MODEL_CALL_FAILED"], [15, "OUTPUT_SCHEMA_NOT_FULFILLED"]]);
     const calls: number[][] = [];
+    let deadline = 0;
     const results = await runNeedleEveSuite(batch, store, async ({ cases, pinnedCorpora }, checkpoint) => {
       calls.push(cases.map(row => row.index));
       if (calls.length === 1) {
-        return new Map(cases.map(row => [row.index, result(errors.get(row.index))]));
+        deadline = Date.now() + 25;
+        return { retryAt: deadline, results: new Map(cases.map(row => [row.index, result(errors.get(row.index))])) };
       }
+      expect(Date.now()).toBeGreaterThanOrEqual(deadline);
       expect(pinnedCorpora).toEqual({ [snapshot.ref]: snapshot });
       expect(checkpoint?.keys[15]).toBe(caseCheckpointKey(batch, batch.cases[15]));
-      return new Map(cases.map(row => [row.index, result()]));
+      return { retryAt: 0, results: new Map(cases.map(row => [row.index, result()])) };
     });
     const indexes = batch.cases.map(row => row.index);
     expect(calls).toEqual([indexes.slice(1), [2, 6, 15]]);
@@ -105,10 +108,20 @@ test("even one persistent invalid answer blocks scoring after one retry", async 
   const calls: number[] = [];
   const run = runNeedleEveSuite(batch, undefined, async ({ cases }) => {
     calls.push(cases.length);
-    return new Map(cases.map(({ index }) => [
+    return { retryAt: 0, results: new Map(cases.map(({ index }) => [
       index, result(index === 11 ? "Result 3 URL must come from the retrieved documents." : undefined),
-    ]));
+    ])) };
   });
   await expect(run).rejects.toThrow(/1\/20 questions incomplete.*Question 12.*retrieved documents.*Scoring stopped/);
   expect(calls).toEqual([20, 1]);
+});
+
+test("a long registry cooldown stops without retrying early", async () => {
+  let attempts = 0;
+  const run = runNeedleEveSuite({ ...batch, cases: batch.cases.slice(0, 1) }, undefined, async () => {
+    attempts++;
+    return { retryAt: Date.now() + 900_000, results: new Map([[0, result("registry cooldown")]]) };
+  });
+  await expect(run).rejects.toThrow("Resume from checkpoints after the registry cooldown");
+  expect(attempts).toBe(1);
 });

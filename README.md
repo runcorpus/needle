@@ -198,10 +198,15 @@ runner timeout.
 
 An explicit empty ranking is valid. If Eve returns no structured answer and the
 session is still open, the parent can use its one correction turn to submit it.
+Every reserved discovery or document search must have a recorded response,
+including searches by delegates and searches with zero hits. A failed search
+invalidates that attempt even if the parent submits a valid ranking.
 
 The runner retries incomplete questions once in fresh sessions before scoring.
-If a question still fails, scoring and publication stop. Resume from checkpoints
-after the problem clears. Completed questions retain their original answers.
+During a registry cooldown the runner defers new questions and searches.
+It waits up to ten minutes before retrying. If the wait would be longer or a question
+still fails, scoring and publication stop. Resume from checkpoints after the
+problem clears. Completed questions retain their original answers.
 
 Eve uses a 64,000-token context window and cumulative limits of 200,000 input and 32,768
 output tokens per attempt. It allows up to 4,096 output tokens per research call and

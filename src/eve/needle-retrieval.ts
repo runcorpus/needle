@@ -11,6 +11,7 @@ import { languageModel } from "./model";
 import { documents } from "./retrieval-flow";
 import { readSessionSearches, sessionPath } from "./search-evidence";
 import { validateRanking } from "./results";
+import { checkCooldown, incompleteSearch } from "./search-state";
 import { writeRecord } from "./session-files";
 
 export interface NeedleEveCase {
@@ -151,6 +152,7 @@ export function defineNeedleRetrievalEvals(cases: NeedleEveCase[], options: Pick
   return cases.map(({ queryText, index }) => defineEval({
     description: queryText,
     async test(t) {
+      await checkCooldown(sessionDir);
       const session = await t.session();
       console.info(`[eve-qa] Question index=${index} session=${session.id} started.`);
       const directory = sessionPath(sessionDir, session.id);
@@ -202,6 +204,7 @@ export function defineNeedleRetrievalEvals(cases: NeedleEveCase[], options: Pick
           return ranked;
         });
         await writeRecord(directory, "phase", "finish");
+        if (await incompleteSearch(directory)) throw new Error("Incomplete Corpus search. Discarding this ranking.");
         await writeRecord(directory, "accepted-results", ranked);
         await writeRecord(directory, "turn-ms", performance.now() - start);
       } finally {
