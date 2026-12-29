@@ -1,0 +1,236 @@
+{
+  "id": "2026-12-29T1808Z-news",
+  "upstreamRunId": "2026-12-29T1808Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-29T1808Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2026-12-29T18:08:00Z",
+  "corpusRunDate": "2026-12-29T18:52:54.341Z",
+  "vertical": "news",
+  "slice": null,
+  "queryCount": 20,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 1.9.0",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "latest",
+      "id": "5ecadb38e7ff209ba3a855cac2f13017ad1768e1c44c239c0322370602137318",
+      "uri": "https://library.runcorpus.com/v1/_/index/manifests/5ecadb38e7ff209ba3a855cac2f13017ad1768e1c44c239c0322370602137318",
+      "documents": null,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index",
+        "source.cursor": ""
+      }
+    },
+    "resolvedCorpora": {
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "latest",
+        "id": "2c8e9a760066dc4f4622e725fda6df1710732138bedb7b8b78c927751b00f71e",
+        "uri": "https://library.runcorpus.com/v1/_/news/manifests/2c8e9a760066dc4f4622e725fda6df1710732138bedb7b8b78c927751b00f71e",
+        "documents": null,
+        "labels": {
+          "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+          "language": "en",
+          "name": "News",
+          "source.as_of": "2026-12-29T17:21:11.441Z",
+          "source.commit": "0e62a49da87293a6662348a4e4f59b1553292f5c",
+          "source.url_version": "2",
+          "source.urls_sha256": "a7413dffbc9e89031dce44dbc1820b516059bb49eb6255f9858ffbc7c72b20d4",
+          "window": "7d"
+        }
+      },
+      "gdelt/news:latest": {
+        "ref": "gdelt/news:latest",
+        "tag": "latest",
+        "id": "8ec0b8b793415e71acfe0e79a9b0aa4f5e876ce50576dd77ff16953228c9938e",
+        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/8ec0b8b793415e71acfe0e79a9b0aa4f5e876ce50576dd77ff16953228c9938e",
+        "documents": null,
+        "labels": {
+          "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+          "language": "en",
+          "name": "GDELT News",
+          "source.cursor": "20261229171500",
+          "source.parser": "2",
+          "source.pending": "",
+          "source.pending_sha256": "",
+          "source.sha256": "f0a9526afcf34903672c4c9085531f08428bd9c40865a73af837a9b659dfe642",
+          "window": "24h"
+        }
+      },
+      "usagov/govinfo-court-opinions:latest": {
+        "ref": "usagov/govinfo-court-opinions:latest",
+        "tag": "latest",
+        "id": "b87905023c9f11e58fbb2e1a593d4657246eb1c2b05de538d41fd0da55e31691",
+        "uri": "https://library.runcorpus.com/v1/usagov/govinfo-court-opinions/manifests/b87905023c9f11e58fbb2e1a593d4657246eb1c2b05de538d41fd0da55e31691",
+        "documents": null,
+        "labels": {
+          "attribution": "U.S. Government Publishing Office and Administrative Office of the U.S. Courts",
+          "description": "Search U.S. federal opinions and orders by court, party, docket number or passage. Open the original filing on GovInfo.",
+          "name": "GovInfo Court Opinions",
+          "source.complete": "true",
+          "source.cursor": "3762",
+          "source.previous": "none",
+          "source.profile": "uscourts-mods-pdfium516-tesseract551-fast-200-300-v1",
+          "source.records": "4689039",
+          "source.sha256": "c853449e4bbff46991e06f3c3d691fbcea63d2617374c4cf9fa0fe2ea7f0c8da",
+          "website": "https://www.govinfo.gov/help/uscourts"
+        }
+      },
+      "ycombinator/hacker-news:latest": {
+        "ref": "ycombinator/hacker-news:latest",
+        "tag": "latest",
+        "id": "dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "uri": "https://library.runcorpus.com/v1/ycombinator/hacker-news/manifests/dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "documents": null,
+        "labels": {
+          "attribution": "Hacker News via OpenIndex and the official Hacker News API",
+          "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+          "name": "Hacker News",
+          "source.complete": "true",
+          "source.cursor": "{\"file\":624,\"through\":51072346,\"cutoff\":51072346,\"refresh\":\"c109e92ac27b6f954692427f52739c4e79788aa42eed30e2d176d10a5cfe4adf\",\"complete\":true}",
+          "source.inventory": "6651ad67b81b9f7d1c6daa63742bf672edd777cb158b12cbcda157685ccdf627",
+          "source.profile": "hn-history-1",
+          "source.receipt": "072d18324121c0cefe95d6c545517bf98fba96f9108ee30e4d07a895d505f8be",
+          "source.revision": "c54ced5973b95d80cd934b8921f44ec8d87c3cd1",
+          "website": "https://news.ycombinator.com/"
+        }
+      },
+      "europepmc/articles:latest": {
+        "ref": "europepmc/articles:latest",
+        "tag": "latest",
+        "id": "83b762862e7c585f789e04677426378fc4531caf60dc3e674550364982accd4b",
+        "uri": "https://library.runcorpus.com/v1/europepmc/articles/manifests/83b762862e7c585f789e04677426378fc4531caf60dc3e674550364982accd4b",
+        "documents": null,
+        "labels": {
+          "attribution": "Europe PMC",
+          "description": "Full-text biomedical and life sciences articles, including methods, results, tables and figure captions, with links to PubMed Central.",
+          "name": "Europe PMC Articles",
+          "source.archive": "1335",
+          "source.article": "0",
+          "source.complete": "true",
+          "source.inventory": "2692e0c38bb32851b07c8559fa7a1deb03c3465150e5f88624223945e44fe0fd",
+          "source.offset": "8252905",
+          "source.partition": "72",
+          "source.profile": "europepmc-jats-v4",
+          "source.refresh": "bf274a1553dd07e1d7782eeceb2f8e39a942255c6d98b6ca85612433875b27a4",
+          "source.repairs": "none",
+          "source.sha256": "bf274a1553dd07e1d7782eeceb2f8e39a942255c6d98b6ca85612433875b27a4",
+          "website": "https://europepmc.org/"
+        }
+      },
+      "overturemaps/places:latest": {
+        "ref": "overturemaps/places:latest",
+        "tag": "latest",
+        "id": "8db021a6003812971218edccea82d6e9d3847da51d9ab7b4c0fc729bb7feceed",
+        "uri": "https://library.runcorpus.com/v1/overturemaps/places/manifests/8db021a6003812971218edccea82d6e9d3847da51d9ab7b4c0fc729bb7feceed",
+        "documents": null,
+        "labels": {
+          "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+          "name": "Overture Places",
+          "source.complete": "true",
+          "source.count": "99022406",
+          "source.mapping": "places-v1",
+          "source.next": "16",
+          "source.release": "2026-12-16.0"
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "latest",
+        "id": "39969b0b5ba06af7be4cdfddc2bef6bbe5c0234159e2b9a69ec950aa76bc1e3c",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/39969b0b5ba06af7be4cdfddc2bef6bbe5c0234159e2b9a69ec950aa76bc1e3c",
+        "documents": null,
+        "labels": {
+          "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+          "language": "en",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.complete": "true",
+          "source.cursor": "20",
+          "source.language": "en",
+          "source.last_suppressed_move": "2026-12-23T02:39:27Z",
+          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+          "source.parser": "enwiki/4",
+          "source.snapshot": "2026-12-01",
+          "source.updated_through": "2026-12-29T13:58:33Z",
+          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+          "website": "https://en.wikipedia.org/"
+        }
+      },
+      "_/docs:latest": {
+        "ref": "_/docs:latest",
+        "tag": "latest",
+        "id": "ff6fca279ab045ea635f9200f959cd9f3b452f1fca37e3f192270f682a661446",
+        "uri": "https://library.runcorpus.com/v1/_/docs/manifests/ff6fca279ab045ea635f9200f959cd9f3b452f1fca37e3f192270f682a661446",
+        "documents": null,
+        "labels": {
+          "com.runcorpus.v1.body.max_stored": "4194304",
+          "description": "Search technical documentation for AI, databases, dataflow, infrastructure, systems, languages, runtimes, frameworks, developer tools, observability and security.",
+          "name": "Documentation",
+          "source.complete": "true",
+          "source.cursor": "3003",
+          "source.manifest": "61e0df034d1dfc66aafd1613f2c5624df719a8aac1d24d34f8313a37a3fb746f",
+          "source.mapping": "technical-docs/yaml-2",
+          "source.plan": "d96ee56c4431aada693623940b4e7a28c5a86fcfd3f4de825c8b6adf23c7ec5d"
+        }
+      },
+      "sec/edgar:latest": {
+        "ref": "sec/edgar:latest",
+        "tag": "latest",
+        "id": "4e0f58ec1ebe6e31b44feb3c7c6071d014187ba6dd4adfafa49bbf783cf720cb",
+        "uri": "https://library.runcorpus.com/v1/sec/edgar/manifests/4e0f58ec1ebe6e31b44feb3c7c6071d014187ba6dd4adfafa49bbf783cf720cb",
+        "documents": null,
+        "labels": {
+          "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+          "language": "en",
+          "name": "SEC EDGAR",
+          "region": "US",
+          "source.next": "256",
+          "source.snapshot": "edgar/1/b9123f337187aec37f17889cda10ea1239121246ab1e51308240e473de5f9f52"
+        }
+      },
+      "sec/filings:latest": {
+        "ref": "sec/filings:latest",
+        "tag": "latest",
+        "id": "8c1fb035da38977cc64cf7a85487739baab0d42f3d441d52b779f8a9824619f5",
+        "uri": "https://library.runcorpus.com/v1/sec/filings/manifests/8c1fb035da38977cc64cf7a85487739baab0d42f3d441d52b779f8a9824619f5",
+        "documents": null,
+        "labels": {
+          "description": "Search annual, quarterly and current reports filed with the SEC by company, accession, reporting period and filing text.",
+          "language": "en",
+          "name": "SEC Filings",
+          "region": "US",
+          "source.count": "2977420",
+          "source.cursor": "complete",
+          "source.mapping": "filings/1/43de32c4c3cd4a56c26757345a4ec6db04fccda0",
+          "source.phase": "done",
+          "source.snapshot": "c4b4610168f0a2841fded6efcc7a3ae3267f2c5a05146505b95b998605e2a64b"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "agent": {
+      "status": "completed",
+      "executedAt": "2026-12-29T18:52:54.342Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-29T1808Z-news/agent.json",
+      "retrieval": "/runs/2026-12-29T1808Z-news/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2026-12-29T1808Z-news/manifest.json",
+    "inputs": "/runs/2026-12-29T1808Z-news/inputs.json",
+    "agent": "/runs/2026-12-29T1808Z-news/agent.json",
+    "scoresCsv": "/runs/2026-12-29T1808Z-news/scores.csv"
+  }
+}
