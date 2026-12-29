@@ -39,7 +39,7 @@ async function run(ctx: HarnessContext): Promise<NeedleCompatibleArtifact> {
   const eveResults = await runNeedleEveSuite({
     suite: `needle-${upstream.vertical}-agent`,
     maxConcurrency: upstream.vertical === "scholar" && process.env.GITHUB_ACTIONS === "true"
-      && !process.env.EVE_MAX_CONCURRENCY?.trim() ? 12 : undefined,
+      && !process.env.EVE_MAX_CONCURRENCY?.trim() ? 16 : undefined,
     cases: upstream.queries.map(({ index, queryText }) => ({ index, queryText })),
     indexSnapshot,
     registry: config.corpusRegistry,
