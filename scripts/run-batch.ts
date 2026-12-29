@@ -43,6 +43,7 @@ async function main() {
   for (const run of latest.values()) {
     const suite = config.verticals.find((v) => v.id === run.vertical)!;
     const batch = await fetchBatch({ upstreamRepo: config.upstreamRepo, runId: run.runId, vertical: suite.id });
+    if (!batch) continue;
     if (!batch.queries.length) throw new Error(`No matching questions in ${suite.id} batch ${run.runId}`);
     const upstream = sampleSize ? {
       ...batch,

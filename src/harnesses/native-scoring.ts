@@ -4,7 +4,7 @@ import { basename, join } from "node:path";
 import { capSnippet } from "../lib/needle-scorer";
 import { publicRunJson } from "../lib/public-run-json";
 import type { CorpusSearchHit, ProviderQueryResult } from "../lib/types";
-import { relevanceSuite, type ParsedBatch } from "../lib/upstream";
+import { publishedIdeal, relevanceSuite, type ParsedBatch } from "../lib/upstream";
 
 interface CorpusScore {
   score: number | null;
@@ -62,7 +62,7 @@ export async function scoreCorpusResults(
         published_date: typeof meta?.published_date === "string" ? meta.published_date : undefined,
       })),
       snippetSources: corpusNeedle.results.flatMap(({ rank, snippetSource }) => snippetSource ? [{ rank, ...snippetSource }] : []),
-      idcg: oracle?.ndcg === 1 ? oracle.dcg : null, profile: oracle?.query_profile ?? null,
+      idcg: publishedIdeal(oracle), profile: oracle?.query_profile ?? null,
       searchError: errorType
         ? { error_type: errorType, error_message: corpusNeedle.searchError }
         : null,

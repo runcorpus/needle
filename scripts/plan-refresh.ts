@@ -1,6 +1,6 @@
 import { appendFile } from "node:fs/promises";
 import { dueSuiteRuns, loadConfig, loadLedger } from "../src/lib/refresh-plan";
-import { describeRun, discoverUpstreamRuns } from "../src/lib/upstream";
+import { describeRun, discoverUpstreamRuns, preflightBatch, relevanceSuite } from "../src/lib/upstream";
 
 const config = await loadConfig();
 const { RUN_ID: runId, VERTICAL: vertical, UPGRADE_PENDING: upgradePending, GITHUB_OUTPUT: output } = process.env;
@@ -15,12 +15,20 @@ const selected = runId
   : dueSuiteRuns(suites, upstream, await loadLedger(), upgradePending === "true");
 
 if (runId && !selected.length) throw new Error(`No matching published NEEDLE suite in ${runId}`);
-const ready = runId ? selected : (await Promise.all(selected.map(async (entry) => {
+const ready = (await Promise.all(selected.map(async (entry) => {
   const { run } = entry;
-  const archived = await describeRun(config.upstreamRepo, run.runId, { allowMissing: true });
-  if (archived.some(({ vertical }) => vertical === run.vertical)) return entry;
-  console.log(`Waiting for the ${run.vertical} archive for ${run.runId}.`);
-  return null;
+  if (!runId) {
+    const archived = await describeRun(config.upstreamRepo, run.runId, { allowMissing: true });
+    if (!archived.some(({ vertical }) => vertical === run.vertical)) {
+      console.log(`Waiting for the ${run.vertical} archive for ${run.runId}.`);
+      return null;
+    }
+  }
+  if (relevanceSuite(run.vertical)) {
+    const batch = await preflightBatch({ upstreamRepo: config.upstreamRepo, ...run });
+    if (!batch) return null;
+  }
+  return entry;
 }))).filter((entry) => entry !== null);
 
 const matrix = { include: ready.map(({ run }) => ({

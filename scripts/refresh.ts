@@ -54,7 +54,7 @@ async function main() {
       continue;
     }
     const upstream = await fetchBatch({ upstreamRepo: config.upstreamRepo, runId: run.runId, vertical: run.vertical });
-    if (upstream.queries.length < suite.minQueries) continue;
+    if (!upstream || upstream.queries.length < suite.minQueries) continue;
     console.log(`[refresh] ${dryRun ? "[dry-run] " : ""}${runSlug}: ${upstream.queries.length} queries · Agent`);
     if (!dryRun) await executeRun({ upstream, config });
     executed++;

@@ -22,6 +22,14 @@ suite it selects the latest available batch if the Agent result is missing,
 pending or outdated. Each suite rechecks the ledger before starting and
 publishes its completed results to the seven-day report.
 
+News and AgenticRare require a published nDCG ideal for at least 75% of the
+batch (15 of 20 or 75 of 100). The preflight counts Ultimate rows with
+nDCG equal to 1 and positive DCG. It checks the full batch before sampling
+or starting Agent, including manual and force-fresh runs. Below the threshold,
+the planner logs the counts and skips that suite without writing results or
+updating the ledger. A later check can pick up a corrected or newer batch.
+Eligible batches keep all questions and use the usual NEEDLE scoring rules.
+
 To run the same check manually, leave `run_id` blank and keep
 `upgrade_pending` enabled. To rerun a specific batch, enter its published
 NEEDLE batch ID.

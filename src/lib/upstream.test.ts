@@ -1,5 +1,5 @@
 import { afterEach, expect, mock, spyOn, test } from "bun:test";
-import { describeRun, fetchBatch } from "./upstream";
+import { describeRun, fetchBatch, preflightBatch } from "./upstream";
 
 const runId = "2026-11-22T1200Z";
 const upstreamRepo = "fixture/results";
@@ -28,6 +28,45 @@ test("a scheduled refresh can defer a run that the index lists before its archiv
   await expect(describeRun(upstreamRepo, runId)).rejects.toThrow("HTTP 404");
 });
 
+test("low coverage stops News and AgenticRare before fetching inputs or other providers", async () => {
+  for (const [vertical, report, total, scored] of [
+    ["news", "ndcg.json", 20, 0],
+    ["agentic_rare", "agentic_rare.json", 100, 12],
+  ] as const) {
+    const engines = { ultimate: { per_query_path: "ultimate.json" }, other: { per_query_path: "other.json" } };
+    serve({
+      [report]: { num_queries: total, engines },
+      "ultimate.json": { per_query: Array.from({ length: total }, (_, i) => ({ ndcg: i < scored ? 1 : null, dcg: 2 })) },
+    });
+    expect(await fetchBatch({ ...base, vertical })).toBeNull();
+  }
+});
+
+test("exactly 75% coverage keeps the entire batch and reuses the Ultimate archive", async () => {
+  const rows = Array.from({ length: 20 }, (_, i) => ({
+    query: String(i), results: [], search_error: null, ndcg: i < 15 ? 1 : null, dcg: 2,
+  }));
+  serve({
+    "ndcg.json": { num_queries: 20, num_results: 5, engines: { ultimate: { per_query_path: "ultimate.json" } } },
+    "ultimate.json": { per_query: rows },
+    "fresh.jsonl": rows.map(r => JSON.stringify({ query_id: r.query, query_text: r.query })).join("\n"),
+  });
+  const batch = await fetchBatch({ ...base, vertical: "news" });
+  expect(batch?.queries).toHaveLength(20);
+  expect(batch?.perEngine.ultimate).toEqual(rows);
+  expect(fetch).toHaveBeenCalledTimes(3);
+  rows[14].dcg = 0;
+  expect(await preflightBatch({ ...base, vertical: "news" })).toBeNull();
+});
+
+test("a missing Ultimate provider defers a relevance batch and an incomplete file remains an error", async () => {
+  const report = { num_queries: 1, engines: {} };
+  serve({ "ndcg.json": report, "ultimate.json": { per_query: [] } });
+  expect(await preflightBatch({ ...base, vertical: "news" })).toBeNull();
+  report.engines = { ultimate: { per_query_path: "ultimate.json" } };
+  await expect(preflightBatch({ ...base, vertical: "news" })).rejects.toThrow("Incomplete provider archive");
+});
+
 test("Scholar joins the evaluated sample to string-encoded gold by item identity", async () => {
   const input = (id: string) => ({
     query_text: "same title", query_id: id, gold: JSON.stringify({ paper_key: id, ids: { arxiv: id } }),
@@ -40,6 +79,7 @@ test("Scholar joins the evaluated sample to string-encoded gold by item identity
     "scholar.json": report, "scholar/exa.json": { per_query: [result("C"), result("A")] },
   });
   const batch = await fetchBatch({ ...base, vertical: "scholar" });
+  if (!batch) throw new Error("Unexpected Scholar skip");
   expect(batch.k).toBe(10);
   expect(batch.queries.map(q => q.queryId)).toEqual(["C", "A"]);
   expect(batch.queries[0].goldValue).toContain("Paper C");
@@ -59,6 +99,7 @@ test("Finance keeps every published field and its aligned provider results", asy
   });
 
   const batch = await fetchBatch({ ...base, vertical: "finance" });
+  if (!batch) throw new Error("Unexpected Finance skip");
   expect(batch.queries.map(query => query.field)).toEqual(fields);
   expect(batch.sourceRows.map(row => row.gold.field)).toEqual(fields);
   expect(batch.perEngine.exa).toEqual(results);

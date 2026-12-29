@@ -251,14 +251,44 @@ async function mapWithConcurrency<T, R>(
   return out;
 }
 
-export async function fetchBatch(params: { upstreamRepo: string; runId: string; vertical: VerticalId }): Promise<ParsedBatch> {
+type BatchRequest = { upstreamRepo: string; runId: string; vertical: VerticalId };
+const MIN_IDEAL_COVERAGE = 0.75;
+
+// A partly judged pool can have positive DCG without a published ideal.
+export function publishedIdeal(row: RawUpstreamPerQuery | undefined) {
+  return row?.ndcg === 1 && typeof row.dcg === "number" && Number.isFinite(row.dcg) && row.dcg > 0
+    ? row.dcg : null;
+}
+
+async function providerRows(base: string, report: Report, engine: string) {
+  const file = await fetchJson<{ per_query: RawUpstreamPerQuery[] }>(`${base}/${report.engines[engine].per_query_path}`);
+  if (file.per_query.length !== report.num_queries) throw new Error(`Incomplete provider archive: ${engine}`);
+  return file.per_query;
+}
+
+export async function preflightBatch({ upstreamRepo, runId, vertical }: BatchRequest) {
+  const base = `${HF_RAW_BASE}/${upstreamRepo}/resolve/main/runs/${runId}`;
+  const report = await fetchJson<Report>(`${base}/${suiteFiles[vertical][1]}.json`);
+  if (!relevanceSuite(vertical)) return { base, report };
+
+  const ultimate = report.engines.ultimate ? await providerRows(base, report, "ultimate") : [];
+  const scored = ultimate.filter(row => publishedIdeal(row) !== null).length;
+  const total = report.num_queries;
+  if (!total || scored < Math.ceil(total * MIN_IDEAL_COVERAGE)) {
+    const prefix = process.env.GITHUB_ACTIONS === "true" ? "::notice::" : "";
+    console.log(`${prefix}[preflight] Skipping ${runId}-${vertical}: ${scored}/${total} queries have a published nDCG ideal (minimum ${MIN_IDEAL_COVERAGE * 100}%).`);
+    return null;
+  }
+  return { base, report, ultimate };
+}
+
+export async function fetchBatch(params: BatchRequest): Promise<ParsedBatch | null> {
+  const ready = await preflightBatch(params);
+  if (!ready) return null;
   const { upstreamRepo, runId, vertical } = params;
   const [inputName, reportName] = suiteFiles[vertical];
-  const base = `${HF_RAW_BASE}/${upstreamRepo}/resolve/main/runs/${runId}`;
-  const [input, report] = await Promise.all([
-    fetchText(`${base}/${inputName}.jsonl`),
-    fetchJson<Report>(`${base}/${reportName}.json`),
-  ]);
+  const { base, report, ultimate } = ready;
+  const input = await fetchText(`${base}/${inputName}.jsonl`);
   const rows = input.trim().split(/\r?\n/).map((line) => {
     const raw: InputRow = JSON.parse(line);
     const gold: Gold = typeof raw.gold === "string" ? JSON.parse(raw.gold) : raw.gold ?? {};
@@ -267,9 +297,8 @@ export async function fetchBatch(params: { upstreamRepo: string; runId: string; 
   });
   const engines = Object.keys(report.engines).sort();
   const perEngine = Object.fromEntries(await mapWithConcurrency(engines, 8, async (engine) => {
-    const file = await fetchJson<{ per_query: RawUpstreamPerQuery[] }>(`${base}/${report.engines[engine].per_query_path}`);
-    if (file.per_query.length !== report.num_queries) throw new Error(`Incomplete provider archive: ${engine}`);
-    return [engine, file.per_query] as const;
+    const results = engine === "ultimate" && ultimate ? ultimate : await providerRows(base, report, engine);
+    return [engine, results] as const;
   }));
   const reference = perEngine.ultimate ?? perEngine[engines[0]];
   if (!reference?.length) throw new Error(`No published questions in ${runId}/${reportName}`);
