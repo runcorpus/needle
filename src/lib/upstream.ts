@@ -217,21 +217,38 @@ function parseOrigin(raw: InputRow["query_origin"]): {
   };
 }
 
-async function fetchJson<T>(url: string, ifMissing?: T): Promise<T> {
-  const res = await fetch(url, { headers: { "User-Agent": "runcorpus-needle/0.1" } });
-  if (res.status === 404 && ifMissing !== undefined) return ifMissing;
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} fetching ${url}`);
-  }
-  return (await res.json()) as T;
+function transientReadError(error: unknown) {
+  if (!(error instanceof Error) || error instanceof SyntaxError) return false;
+  const transient = /\b(ECONNRESET|ETIMEDOUT|EAI_AGAIN|EPIPE|UND_ERR_SOCKET|UND_ERR_CONNECT_TIMEOUT)\b/;
+  return [error, error.cause].some(e => e instanceof Error &&
+    transient.test(`${(e as NodeJS.ErrnoException).code} ${e.message}`));
 }
 
-async function fetchText(url: string): Promise<string> {
-  const res = await fetch(url, { headers: { "User-Agent": "runcorpus-needle/0.1" } });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} fetching ${url}`);
+async function fetchArchive<T>(url: string, read: (response: Response) => Promise<T>, ifMissing?: T): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": "runcorpus-needle/0.1" } });
+      if (res.ok) return await read(res); // A reset can also interrupt the response body.
+      await res.body?.cancel();
+      if (res.status === 404 && ifMissing !== undefined) return ifMissing;
+      if (attempt >= 2 || ![408, 500, 502, 503, 504].includes(res.status)) {
+        throw new Error(`HTTP ${res.status} fetching ${url}`);
+      }
+    } catch (error) {
+      if (attempt >= 2 || !transientReadError(error)) throw error;
+    }
+    const delay = 250 * 2 ** attempt;
+    console.warn(`[upstream] Retrying ${url} in ${delay}ms.`);
+    await new Promise(resolve => setTimeout(resolve, delay));
   }
-  return await res.text();
+}
+
+function fetchJson<T>(url: string, ifMissing?: T): Promise<T> {
+  return fetchArchive(url, res => res.json() as Promise<T>, ifMissing);
+}
+
+function fetchText(url: string): Promise<string> {
+  return fetchArchive(url, res => res.text());
 }
 
 async function mapWithConcurrency<T, R>(

@@ -186,6 +186,9 @@ The controller checks the parent’s ranking against the question's retrieved do
 validates copied snippets against indexed or fetched evidence, and sends titles, URLs,
 snippets and available publication dates to the upstream evaluator.
 
+An interrupted archive download gets two retries after 250 ms and 500 ms.
+Invalid JSON, incomplete providers and misaligned questions still stop the batch.
+
 Each completed question is checkpointed immediately. Repeating the same local command
 or retrying the Actions job restores matching completed questions and retries missing
 or failed ones. Checkpoints pin the Library index and searched collections; changes to

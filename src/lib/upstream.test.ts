@@ -8,6 +8,7 @@ const base = { upstreamRepo, runId };
 function serve(files: Record<string, unknown>) {
   const read = async (url: RequestInfo | URL) => {
     const file = files[String(url).split(runId + "/").pop()!];
+    if (typeof file === "function") return file();
     if (file === undefined) return new Response(null, { status: 404 });
     return new Response(typeof file === "string" ? file : JSON.stringify(file));
   };
@@ -104,4 +105,45 @@ test("Finance keeps every published field and its aligned provider results", asy
   expect(batch.sourceRows.map(row => row.gold.field)).toEqual(fields);
   expect(batch.perEngine.exa).toEqual(results);
   expect(batch.publishedMetrics.exa).toEqual(metrics);
+});
+
+test("Scholar retries only the interrupted provider, including resets during the body", async () => {
+  const provider = { per_query: [{ query: "paper", results: [], search_error: null }] };
+  const kagi = mock()
+    .mockRejectedValueOnce(new TypeError("ECONNRESET: The socket connection was closed unexpectedly."))
+    .mockResolvedValueOnce(new Response(new ReadableStream({
+      start(controller) { controller.error(Object.assign(new Error("read failed"), { code: "ECONNRESET" })); },
+    })))
+    .mockResolvedValueOnce(Response.json(provider));
+  serve({
+    "scholar.json": { num_queries: 1, engines: { kagi: { per_query_path: "scholar/kagi.json" } } },
+    "scholar.jsonl": JSON.stringify({ query_id: "1", query_text: "paper" }),
+    "scholar/kagi.json": kagi,
+  });
+  expect((await fetchBatch({ ...base, vertical: "scholar" }))?.perEngine.kagi).toEqual(provider.per_query);
+  expect(fetch).toHaveBeenCalledTimes(5);
+});
+
+test("transient upstream failures stop after three reads", async () => {
+  const file = mock(() => new Response(null, { status: 503 }));
+  serve({ "scholar.json": file });
+  await expect(fetchBatch({ ...base, vertical: "scholar" })).rejects.toThrow("HTTP 503");
+  expect(file).toHaveBeenCalledTimes(3);
+});
+
+test("invalid JSON and misaligned providers fail without retrying", async () => {
+  const kagi = mock(() => Response.json({ per_query: [{ query: "wrong" }] }));
+  const report = mock()
+    .mockResolvedValueOnce(new Response("{"))
+    .mockResolvedValueOnce(Response.json({ num_queries: 1, engines: {
+      ultimate: { per_query_path: "ultimate.json" }, kagi: { per_query_path: "kagi.json" },
+    } }));
+  serve({
+    "scholar.json": report, "scholar.jsonl": JSON.stringify({ query_id: "1", query_text: "correct" }),
+    "ultimate.json": { per_query: [{ query: "correct" }] }, "kagi.json": kagi,
+  });
+  const batch = () => fetchBatch({ ...base, vertical: "scholar" });
+  await expect(batch()).rejects.toThrow(SyntaxError);
+  await expect(batch()).rejects.toThrow("Misaligned kagi");
+  expect(kagi).toHaveBeenCalledTimes(1);
 });
