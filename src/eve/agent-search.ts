@@ -74,7 +74,7 @@ const exhausted = { searchesRemaining: 0, error: "Search budget exhausted. Retur
 export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOptions) {
   const { sessionDir, indexSnapshot: index, pinnedCorpora = {}, k } = options;
   const corpusDiscover = defineTool({
-    description: "Find Library collections by topic, publisher or source type. Returns collection references and descriptions.",
+    description: "Find a corpus (a collection of documents) by topic, publisher or source type. Each entry in collections includes a corpus ID, title and description. Pass the corpus ID to corpus_search.",
     inputSchema: z.strictObject({ q: query, k: depth.optional() }),
     async execute({ q, k = 10 }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);
@@ -92,7 +92,7 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
   });
 
   const corpusSearch = defineTool({
-    description: `Search documents in a collection returned by corpus_discover. The first search attaches it automatically. Returns up to ${k} hits with short body snippets when available. snippetsUnavailable means the collection has no stored bodies. An empty snippets list means no passage for that hit. Use other document evidence in either case.`,
+    description: `Search within one corpus. Copy the corpus field from a corpus_discover result and use q for the document query. The first search attaches the corpus automatically. Returns up to ${k} hits with short body snippets when available. snippetsUnavailable means the corpus has no stored bodies. An empty snippets list means no passage for that hit. Use other document evidence in either case.`,
     inputSchema: z.strictObject({ corpus: z.string().trim().min(1), q: query, k: depth, meta: z.boolean().optional().describe("Include document metadata for ranking and snippet writing.") }),
     async execute({ corpus, q, k: searchK, meta }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);
