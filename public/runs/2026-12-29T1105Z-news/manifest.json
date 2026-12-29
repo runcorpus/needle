@@ -1,0 +1,242 @@
+{
+  "id": "2026-12-29T1105Z-news",
+  "upstreamRunId": "2026-12-29T1105Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-29T1105Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2026-12-29T11:05:00Z",
+  "corpusRunDate": "2026-12-29T11:15:26.016Z",
+  "vertical": "news",
+  "slice": null,
+  "queryCount": 20,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 1.7.0",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "latest",
+      "id": "91e76b665a76ab2767c790f4825f1359107da4cf9c14522bb27a976474c1a17d",
+      "uri": "https://library.runcorpus.com/v1/_/index/manifests/91e76b665a76ab2767c790f4825f1359107da4cf9c14522bb27a976474c1a17d",
+      "documents": null,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index",
+        "source.cursor": ""
+      }
+    },
+    "resolvedCorpora": {
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "latest",
+        "id": "b1a899b75cae367f7c7c2f647903deaf016a30877ada0301be48409f097770b1",
+        "uri": "https://library.runcorpus.com/v1/_/news/manifests/b1a899b75cae367f7c7c2f647903deaf016a30877ada0301be48409f097770b1",
+        "documents": null,
+        "labels": {
+          "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+          "language": "en",
+          "name": "News",
+          "source.as_of": "2026-12-29T10:47:07.789Z",
+          "source.commit": "652411d78811a5cef269497518c6229fc7a57bb5",
+          "source.url_version": "2",
+          "source.urls_sha256": "e81f435d0ad328127813199d928a3991d7b81fb4c6fda46ca8b1f6ee256e79da",
+          "window": "7d"
+        }
+      },
+      "gdelt/news:latest": {
+        "ref": "gdelt/news:latest",
+        "tag": "latest",
+        "id": "b6436ba8f0c9692e07809bba1ee5cd8b22ec78af34ed82974d4bf71f7367eb53",
+        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/b6436ba8f0c9692e07809bba1ee5cd8b22ec78af34ed82974d4bf71f7367eb53",
+        "documents": null,
+        "labels": {
+          "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+          "language": "en",
+          "name": "GDELT News",
+          "source.cursor": "20261229104500",
+          "source.parser": "2",
+          "source.pending": "",
+          "source.pending_sha256": "",
+          "source.sha256": "a69ff747561fa45be91117e6121487c580e6687707ea6120f7ee24aef89dc841",
+          "window": "24h"
+        }
+      },
+      "wikimedia/current-events:latest": {
+        "ref": "wikimedia/current-events:latest",
+        "tag": "latest",
+        "id": "b92f6758d97c33fcff897185ab58461479f231e31956582d8ced0cd051846a98",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/current-events/manifests/b92f6758d97c33fcff897185ab58461479f231e31956582d8ced0cd051846a98",
+        "documents": null,
+        "labels": {
+          "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+          "language": "en",
+          "name": "Wikimedia Current Events",
+          "source.archive": "e4e75df345537384c125b978f57146abc950bdd0349726b63a20ce335e5d2c04",
+          "source.cursor": "",
+          "source.metadata": "1",
+          "source.pending": ""
+        }
+      },
+      "usagov/govinfo-court-opinions:latest": {
+        "ref": "usagov/govinfo-court-opinions:latest",
+        "tag": "latest",
+        "id": "b87905023c9f11e58fbb2e1a593d4657246eb1c2b05de538d41fd0da55e31691",
+        "uri": "https://library.runcorpus.com/v1/usagov/govinfo-court-opinions/manifests/b87905023c9f11e58fbb2e1a593d4657246eb1c2b05de538d41fd0da55e31691",
+        "documents": null,
+        "labels": {
+          "attribution": "U.S. Government Publishing Office and Administrative Office of the U.S. Courts",
+          "description": "Search U.S. federal opinions and orders by court, party, docket number or passage. Open the original filing on GovInfo.",
+          "name": "GovInfo Court Opinions",
+          "source.complete": "true",
+          "source.cursor": "3762",
+          "source.previous": "none",
+          "source.profile": "uscourts-mods-pdfium516-tesseract551-fast-200-300-v1",
+          "source.records": "4689039",
+          "source.sha256": "c853449e4bbff46991e06f3c3d691fbcea63d2617374c4cf9fa0fe2ea7f0c8da",
+          "website": "https://www.govinfo.gov/help/uscourts"
+        }
+      },
+      "ycombinator/hacker-news:latest": {
+        "ref": "ycombinator/hacker-news:latest",
+        "tag": "latest",
+        "id": "dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "uri": "https://library.runcorpus.com/v1/ycombinator/hacker-news/manifests/dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "documents": null,
+        "labels": {
+          "attribution": "Hacker News via OpenIndex and the official Hacker News API",
+          "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+          "name": "Hacker News",
+          "source.complete": "true",
+          "source.cursor": "{\"file\":624,\"through\":51072346,\"cutoff\":51072346,\"refresh\":\"c109e92ac27b6f954692427f52739c4e79788aa42eed30e2d176d10a5cfe4adf\",\"complete\":true}",
+          "source.inventory": "6651ad67b81b9f7d1c6daa63742bf672edd777cb158b12cbcda157685ccdf627",
+          "source.profile": "hn-history-1",
+          "source.receipt": "072d18324121c0cefe95d6c545517bf98fba96f9108ee30e4d07a895d505f8be",
+          "source.revision": "c54ced5973b95d80cd934b8921f44ec8d87c3cd1",
+          "website": "https://news.ycombinator.com/"
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "latest",
+        "id": "3f8c61e452f6058021c2c21a4fbb27965fbae58bd951ac28f9fdd4d57accba9b",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/3f8c61e452f6058021c2c21a4fbb27965fbae58bd951ac28f9fdd4d57accba9b",
+        "documents": null,
+        "labels": {
+          "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+          "language": "en",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.complete": "true",
+          "source.cursor": "20",
+          "source.language": "en",
+          "source.last_suppressed_move": "2026-12-23T02:39:27Z",
+          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+          "source.parser": "enwiki/4",
+          "source.snapshot": "2026-12-01",
+          "source.updated_through": "2026-12-29T04:57:26Z",
+          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+          "website": "https://en.wikipedia.org/"
+        }
+      },
+      "peopledatalabs/companies:latest": {
+        "ref": "peopledatalabs/companies:latest",
+        "tag": "latest",
+        "id": "64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
+        "uri": "https://library.runcorpus.com/v1/peopledatalabs/companies/manifests/64d91a3eaa25ab3e96f30c9c235ea814a7b14e0f3203299a463af626ff665578",
+        "documents": null,
+        "labels": {
+          "attribution": "People Data Labs, Free Company Dataset",
+          "description": "Search company profiles by name, industry, headquarters, employee-size range, and founding year.",
+          "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from CSV to a search document.",
+          "name": "People Data Labs Companies",
+          "source": "People Data Labs Free Company Dataset. Snapshot: 2026-12-15. https://open.peopledatalabs.com/datasets/company_dataset/free_company_dataset.csv.zip SHA-256: f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04.",
+          "source.complete": "true",
+          "source.cursor": "37078159",
+          "source.profile": "pdl-companies/2",
+          "source.sha256": "f708cbe604c883101abad807bb2fc3864d96118995643a91ed71588a55546d04",
+          "source.snapshot": "2026-12-15",
+          "source.updated_at": "2026-12-15T23:05:52.000Z",
+          "website": "https://www.peopledatalabs.com/data-lab/dataset/company-dataset"
+        }
+      },
+      "openlibrary/books:latest": {
+        "ref": "openlibrary/books:latest",
+        "tag": "latest",
+        "id": "274e980f6d84fdb05c3f5c30705645d41647047c237c572692d266f79390fea8",
+        "uri": "https://library.runcorpus.com/v1/openlibrary/books/manifests/274e980f6d84fdb05c3f5c30705645d41647047c237c572692d266f79390fea8",
+        "documents": null,
+        "labels": {
+          "description": "Find books, translations and individual editions by title, author, pen name, ISBN, publisher, language or publication date.",
+          "name": "Open Library Books",
+          "source.cursor": "",
+          "source.date": "2026-11-30",
+          "source.pin": "de8c5bc7637611ceec3545a7d25e93f41001b68f8766e51f0a0a50b337b0cdf9",
+          "source.previous": "",
+          "source.target": ""
+        }
+      },
+      "europepmc/articles:latest": {
+        "ref": "europepmc/articles:latest",
+        "tag": "latest",
+        "id": "3af45d703f44278e9ad60e8337ebe33ab23758b701ccd92675880723951ba01c",
+        "uri": "https://library.runcorpus.com/v1/europepmc/articles/manifests/3af45d703f44278e9ad60e8337ebe33ab23758b701ccd92675880723951ba01c",
+        "documents": null,
+        "labels": {
+          "attribution": "Europe PMC",
+          "description": "Find biomedical and life sciences articles by title, identifier, or details in their full text.",
+          "name": "Europe PMC Articles",
+          "source.archive": "1335",
+          "source.article": "0",
+          "source.complete": "true",
+          "source.inventory": "2692e0c38bb32851b07c8559fa7a1deb03c3465150e5f88624223945e44fe0fd",
+          "source.offset": "8252905",
+          "source.partition": "72",
+          "source.profile": "europepmc-jats-v4",
+          "source.refresh": "bf274a1553dd07e1d7782eeceb2f8e39a942255c6d98b6ca85612433875b27a4",
+          "source.repairs": "none",
+          "source.sha256": "bf274a1553dd07e1d7782eeceb2f8e39a942255c6d98b6ca85612433875b27a4",
+          "website": "https://europepmc.org/"
+        }
+      },
+      "usagov/pubmed:latest": {
+        "ref": "usagov/pubmed:latest",
+        "tag": "latest",
+        "id": "ca100da6ced4b3f83574e103280f24158ea8236e87ee1a0800dac874e4b5c635",
+        "uri": "https://library.runcorpus.com/v1/usagov/pubmed/manifests/ca100da6ced4b3f83574e103280f24158ea8236e87ee1a0800dac874e4b5c635",
+        "documents": null,
+        "labels": {
+          "attribution": "U.S. National Library of Medicine, PubMed",
+          "description": "Find biomedical literature by title or abstract and open the source citation.",
+          "name": "PubMed",
+          "source.complete": "true",
+          "source.events": "48999971",
+          "source.file": "pubmed26n1781.xml.gz",
+          "source.profile": "pubmed-article-and-book-v2",
+          "source.record": "0",
+          "source.sha256": "5e8bd6187b23995c649a39e5937b770a1821769d4cad185f5ee8c9e65193e207",
+          "website": "https://pubmed.ncbi.nlm.nih.gov/"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "agent": {
+      "status": "completed",
+      "executedAt": "2026-12-29T11:15:26.017Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-29T1105Z-news/agent.json",
+      "retrieval": "/runs/2026-12-29T1105Z-news/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2026-12-29T1105Z-news/manifest.json",
+    "inputs": "/runs/2026-12-29T1105Z-news/inputs.json",
+    "agent": "/runs/2026-12-29T1105Z-news/agent.json",
+    "scoresCsv": "/runs/2026-12-29T1105Z-news/scores.csv"
+  }
+}
