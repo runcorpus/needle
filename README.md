@@ -14,6 +14,15 @@ Agent with the provider scores from the same batch.
 NEEDLE is Keenable’s public benchmark; this mirror exists solely to track Corpus performance and
 guide development priorities.
 
+## Run archive
+
+GitHub Actions publishes run files under `public/runs/`. Vercel reads those
+files to prerender the benchmark pages, then moves the archive out of
+`public/` in the disposable build checkout before packaging the site.
+The viewer fetches each selected question's evidence and links to downloads
+on GitHub at the deployed commit. Existing `/runs/` file URLs redirect to
+the same snapshot. Local development reads files from the checkout.
+
 ## Benchmark schedule
 
 [Run Benchmarks](https://github.com/runcorpus/needle/actions/workflows/refresh.yml)

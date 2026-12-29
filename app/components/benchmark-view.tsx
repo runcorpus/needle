@@ -3,6 +3,7 @@
 import { Input } from "@ui-sdk/react/input";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { archiveUrl } from "@/lib/run-archive";
 import { corpusAgent as corpusAgentLabel } from "@/lib/report-results";
 import type {
   RunBundle,
@@ -250,7 +251,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   useEffect(() => {
     if (!file) return;
     const controller = new AbortController();
-    fetch(file, { signal: controller.signal })
+    fetch(archiveUrl(file), { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("Missing evidence");
         const rows = await response.json();
@@ -682,14 +683,14 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
               </p>
 
               <div className="mt-3 flex flex-wrap gap-2">
-                <a className="badge badge--neutral hover:text-(--ui-foreground)" href={manifest.files.manifest}>
+                <a className="badge badge--neutral hover:text-(--ui-foreground)" href={archiveUrl(manifest.files.manifest)}>
                   manifest.json
                 </a>
-                <a className="badge badge--neutral hover:text-(--ui-foreground)" href={manifest.files.inputs}>
+                <a className="badge badge--neutral hover:text-(--ui-foreground)" href={archiveUrl(manifest.files.inputs)}>
                   inputs.json
                 </a>
-                {manifest.files.agent && <a className="badge badge--neutral hover:text-(--ui-foreground)" href={manifest.files.agent}>agent.json</a>}
-                {manifest.files.scoresCsv && <a className="badge badge--neutral hover:text-(--ui-foreground)" href={manifest.files.scoresCsv}>scores.csv</a>}
+                {manifest.files.agent && <a className="badge badge--neutral hover:text-(--ui-foreground)" href={archiveUrl(manifest.files.agent)}>agent.json</a>}
+                {manifest.files.scoresCsv && <a className="badge badge--neutral hover:text-(--ui-foreground)" href={archiveUrl(manifest.files.scoresCsv)}>scores.csv</a>}
                 <a
                   className="badge badge--ultimate hover:underline"
                   href={manifest.upstreamUrl}
