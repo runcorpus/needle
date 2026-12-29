@@ -3,6 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as transport from "../../node_modules/eve/dist/src/execution/public-destination.js";
+import { executeReadFileOnSandbox } from "../../node_modules/eve/dist/src/execution/sandbox/read-file.js";
 import { validateRanking } from "./results";
 import { writeRecord } from "./session-files";
 import { webFetchTool } from "./web-fetch";
@@ -21,9 +22,9 @@ async function setup(url = http) {
   const close = mock(async () => {});
   const dispatcher = spyOn(transport, "createPublicDispatcher").mockResolvedValue({ close });
   const request = spyOn(transport, "fetchWithDispatcher").mockRejectedValue(new Error("Unexpected request"));
-  const sandbox = { writeTextFile: mock(async () => {}), writeBinaryFile: mock(async () => {}) };
+  const sandbox = { writeTextFile: mock(async (_file: { path: string; content: string }) => {}), writeBinaryFile: mock(async () => {}) };
   const tool = webFetchTool(root, "index");
-  const open = (link = url) => tool.execute({ url: link, format: "text" }, {
+  const open = (link = url, format: "text" | "markdown" = "text") => tool.execute({ url: link, format }, {
     session: { id: "question" }, abortSignal: signal, async getSandbox() { return sandbox; },
   } as never);
   const check = (snippet: string) => validateRanking([{ url, snippet }], [{ hit, snapshot }], dir, signal, 100);
@@ -104,4 +105,43 @@ test("HTTPS challenge retries keep the original scheme and non-OK text cannot su
   expect(request.mock.calls.map(([target]) => target.href)).toEqual([https, https]);
   expect(request.mock.calls[1][1].headers["User-Agent"]).toBe("eve");
   expect((await check("Only error text.")).rejected).toEqual([0]);
+});
+
+for (const format of ["text", "markdown"] as const) {
+  test(`Eve reads NUL-padded HTML saved as ${format} with matching evidence`, async () => {
+    const { open, request, sandbox, check } = await setup();
+    const html = "<html><body><pre>Heading\n\0Rules and Regulations\n\0\0Federal Register\0\0\n</pre></body></html>";
+    request.mockResolvedValueOnce(new Response(html, { headers: { "content-type": "text/html" } }));
+    const page = await open(http, format);
+    const [{ path, content }] = sandbox.writeTextFile.mock.calls[0]!;
+    expect(page).toMatchObject({ filePath: path, content });
+    expect(path.endsWith(format === "text" ? ".txt" : ".md")).toBe(true);
+    const read = await executeReadFileOnSandbox({
+      resolvePath: value => value,
+      readBinaryFile: async () => new TextEncoder().encode(content),
+    }, { filePath: path });
+    expect(read.content).toContain("Federal Register");
+    const line = content.split("\n").findIndex(row => row.includes("Federal Register")) + 1;
+    expect((await check("Federal Register")).ranked?.[0].hit.passage?.source)
+      .toEqual({ type: "web_fetch", startLine: line, endLine: line });
+  });
+
+  test(`web_fetch preserves mislabelled binary bytes instead of writing unreadable ${format}`, async () => {
+    const { open, request, sandbox } = await setup();
+    const bytes = new Uint8Array([80, 75, 3, 4, 0, 255]);
+    request.mockResolvedValueOnce(new Response(bytes, { headers: { "content-type": "text/plain" } }));
+    expect(await open(http, format)).toMatchObject({ filePath: expect.stringMatching(/\.bin$/), content: expect.stringContaining("read_document") });
+    expect(sandbox.writeBinaryFile).toHaveBeenCalledWith({ path: expect.any(String), content: bytes });
+    expect(sandbox.writeTextFile).not.toHaveBeenCalled();
+  });
+}
+
+test("UTF-16 responses become readable text and binary errors do not become evidence", async () => {
+  const { open, request, sandbox, check } = await setup();
+  request.mockResolvedValueOnce(new Response(Buffer.from("\uFEFFCourt decision", "utf16le")))
+    .mockResolvedValueOnce(new Response("Denied\0access", { status: 403 }));
+  expect(await open()).toMatchObject({ content: "Court decision" });
+  expect(sandbox.writeTextFile).toHaveBeenCalledWith({ path: expect.stringMatching(/\.txt$/), content: "Court decision" });
+  expect(await open(http, "markdown")).toMatchObject({ content: expect.stringContaining("Denied access") });
+  expect((await check("Denied access")).rejected).toEqual([0]);
 });
