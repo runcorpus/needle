@@ -332,6 +332,28 @@ test("body evidence follows the URL and snapshot across searches and stays out o
   }
 });
 
+test("a joined body snippet supports facts across gaps but only quotes within each excerpt", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "needle-body-gap-"));
+  const river = hit("river");
+  const first = "Water quality measured in 12 towns.";
+  const last = "Results published in 2025.";
+  const joined = "Survey notes. ".repeat(18) + first + " … " + last;
+  const source = async (snippet: string) => {
+    const result = await validateRanking([{ url: river.url, snippet }],
+      [{ snapshot, hit: { ...river, snippets: [joined] } }], dir, signal, 480);
+    return result.ranked?.[0].hit.passage?.source;
+  };
+  try {
+    expect(await source(first)).toEqual({ type: "body", snapshotId: snapshot.id });
+    expect(await source(last)).toEqual({ type: "body", snapshotId: snapshot.id });
+    expect(await source(joined)).toEqual({ type: "agent", bodySnapshotId: snapshot.id });
+    expect(await source("Water quality in 12 towns, published in 2025."))
+      .toEqual({ type: "agent", bodySnapshotId: snapshot.id });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test("Agent composes snippets only from the ranked document's evidence", async () => {
   const dir = await mkdtemp(join(tmpdir(), "needle-synthesis-"));
   const meta = { title: "River survey", description: "Water quality improved.", year: 2025 };

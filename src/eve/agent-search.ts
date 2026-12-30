@@ -92,7 +92,7 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
   });
 
   const corpusSearch = defineTool({
-    description: `Search within one corpus. Copy the corpus field from a corpus_discover result and use q for the document query. The first search attaches the corpus automatically. Returns up to ${k} hits with short body snippets when available. snippetsUnavailable means the corpus has no stored bodies. An empty snippets list means no passage for that hit. Use other document evidence in either case.`,
+    description: `Search within one corpus. Copy the corpus field from a corpus_discover result and use q for the document query. The first search attaches the corpus automatically. Returns up to ${k} hits with a body snippet of up to 480 characters per hit when available. A spaced ellipsis ( … ) separates excerpts. snippetsUnavailable means the corpus has no stored bodies. An empty snippets list means no passage for that hit. Use other document evidence in either case.`,
     inputSchema: z.strictObject({ corpus: z.string().trim().min(1), q: query, k: depth, meta: z.boolean().optional().describe("Include document metadata for ranking and snippet writing.") }),
     async execute({ corpus, q, k: searchK, meta }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);

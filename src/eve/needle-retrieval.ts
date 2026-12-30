@@ -117,7 +117,7 @@ export function createNeedleRetrievalAgent(options: NeedleEveAgentOptions) {
 
 export const agentSnippetInstructions = [
   "Write a concise, query-relevant snippet for each result using only that document's title, description, returned metadata, body snippets and fetched text.",
-  "Use body snippets to judge relevance and extract specific facts. Check the surrounding context and preserve units and dates.",
+  "Use body snippets to judge relevance and extract specific facts. Treat text on either side of a spaced ellipsis ( … ) as separate excerpts. Check the surrounding context and preserve units and dates.",
   "You may combine and paraphrase those facts. Keep names, numbers, dates and uncertainty faithful to the source.",
   "Exclude tool activity, access errors and status codes. If a page is unavailable, use its indexed evidence.",
   "Never fill gaps from the question, other results or prior knowledge. Leave the snippet empty when evidence is insufficient.",

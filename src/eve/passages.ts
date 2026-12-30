@@ -78,8 +78,11 @@ export async function findSnippetSource(
       documents.set(snapshot.id, entry);
     }
     for (const passage of hit.snippets ?? []) {
-      if (passage.includes(snippet)) return { document, source: { type: "body", snapshotId: snapshot.id } };
-      entry.body.add(passage);
+      // Corpus joins distant excerpts with a gap. Only a contiguous quote is verbatim.
+      for (const excerpt of passage.split(" … ")) {
+        if (excerpt.includes(snippet)) return { document, source: { type: "body", snapshotId: snapshot.id } };
+        entry.body.add(excerpt);
+      }
     }
   }
 

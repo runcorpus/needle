@@ -68,9 +68,10 @@ document searches and delegated searches. An empty result counts. After each loo
 `searchesRemaining` shows how many searches the Agent and its delegates can
 still make, accounting for calls already in progress.
 
-Document searches request short passages from stored bodies in the same call.
-Agent receives up to two query-related passages of up to 240 characters each
-in each hit's `snippets` array, even when it omits `meta`. An empty array means
+Document searches request body snippets in the same call. Starting with
+Corpus 1.10.0, each hit's `snippets` array contains at most one snippet of up
+to 480 characters, even when Agent omits `meta`. A spaced ellipsis (` … `)
+marks a gap between excerpts from the same document. An empty array means
 that hit has no extractable passage. If the collection has no stored bodies,
 the search returns `snippetsUnavailable: true` alongside its usual hits. Agent
 can still use descriptions, metadata and retrieved pages. Catalog searches
@@ -89,7 +90,9 @@ The parent Agent returns ranked URLs and snippets as structured output.
 The controller accepts only distinct URLs retrieved for that question. Agent
 can write a snippet from the same document's title, description,
 metadata, body passages and fetched text during ranking. Validation groups
-stored passages by URL and snapshot across searches. Exact body excerpts carry
+stored passages by URL and snapshot across searches. Agent can combine facts
+across gaps, but only text within a single excerpt counts as an exact body
+quote. Exact body excerpts carry
 `snippetSource.type` of `body` and a `snapshotId`. Generated snippets carry
 type `agent` and include `bodySnapshotId` when the lexical check relied on
 stored passages. Exact fetched passages retain their line references.
