@@ -50,4 +50,7 @@ jobs:
         if: steps.head.outputs.current == 'true'
         env:
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
-        run: vercel deploy --prebuilt --prod --meta "sourceSha=$REVISION"
+        run: |
+          vercel deploy --prebuilt --prod \
+            --meta githubDeployment=1 --meta githubCommitRef=main \
+            --meta "githubCommitSha=$REVISION"

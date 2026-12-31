@@ -27,6 +27,20 @@ loaded as the question inspector approaches the viewport. Evidence and
 downloads use GitHub at the deployed commit. Existing archive file URLs
 under `/runs/` redirect to the same snapshot.
 
+## Website deployment
+
+GitHub Actions builds and tests the site once on pushes to `main` and after
+benchmark refreshes publish their batches. The checked-out commit pins the
+archive links. Pull requests verify the export without deploying it. To
+redeploy the current version, run **CI** on `main`.
+
+The production job downloads the verified static artifact and uses GitHub
+OIDC to run `vercel deploy --prebuilt --prod`. Vercel's policy trusts only
+the repository's `.github/workflows/deploy.yml` on `main` for this project.
+`VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are Actions variables. No Vercel
+token is stored. Keep Git builds disabled in `vercel.json` to avoid a second
+build for each push. Static routes are defined in `scripts/package-site.ts`.
+
 ## Benchmark schedule
 
 [Run Benchmarks](https://github.com/runcorpus/needle/actions/workflows/refresh.yml)
