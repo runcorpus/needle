@@ -320,12 +320,11 @@ test("body evidence follows the URL and snapshot across searches and stays out o
     expect(exact?.hit.passage?.source).toEqual({ type: "body", snapshotId: snapshot.id });
     expect(exact?.hit).not.toHaveProperty("snippets");
     const composed = (await check("River water quality in 12 towns, published in 2025.")).ranked?.[0];
-    expect(composed?.hit.passage?.source).toEqual({ type: "agent", bodySnapshotId: snapshot.id });
+    expect(composed?.hit.passage?.source).toEqual({ type: "agent" });
     expect(composed?.hit.meta).toEqual(river.meta);
     for (const snippet of ["Water quality in 12 towns in 1999.", "Water quality in 42 towns.", "Water quality in 72 towns."]) {
       const result = await check(snippet);
-      expect(result.rejected).toEqual([0]);
-      expect(result.ranked?.[0].hit).toEqual(river);
+      expect(result.ranked?.[0].hit.passage).toEqual({ snippet, source: { type: "agent" } });
     }
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -346,15 +345,15 @@ test("a joined body snippet supports facts across gaps but only quotes within ea
   try {
     expect(await source(first)).toEqual({ type: "body", snapshotId: snapshot.id });
     expect(await source(last)).toEqual({ type: "body", snapshotId: snapshot.id });
-    expect(await source(joined)).toEqual({ type: "agent", bodySnapshotId: snapshot.id });
+    expect(await source(joined)).toEqual({ type: "agent" });
     expect(await source("Water quality in 12 towns, published in 2025."))
-      .toEqual({ type: "agent", bodySnapshotId: snapshot.id });
+      .toEqual({ type: "agent" });
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
 });
 
-test("Agent composes snippets only from the ranked document's evidence", async () => {
+test("Only quotations from the ranked document receive passage attribution", async () => {
   const dir = await mkdtemp(join(tmpdir(), "needle-synthesis-"));
   const meta = { title: "River survey", description: "Water quality improved.", year: 2025 };
   const doc = { ...hit("river"), meta };
@@ -370,8 +369,7 @@ test("Agent composes snippets only from the ranked document's evidence", async (
     await recordFetchedFile(dir, "other", hit("other").url, "Water quality improved in 30 towns.", 1);
     for (const unsupported of ["Water quality improved in 30 towns.", "Unrelated claims.", "River river confirmed an acquisition."]) {
       const result = await check(unsupported);
-      expect(result.ranked?.[0]?.hit).toEqual(doc);
-      expect(result.warnings).toHaveLength(1);
+      expect(result.ranked?.[0]?.hit.passage).toEqual({ snippet: unsupported, source: { type: "agent" } });
     }
     await recordFetchedFile(dir, "page", doc.url, "Researchers sampled 12 towns.", 1);
     expect((await check("The river survey covered 12 towns.")).ranked?.[0]?.hit.passage?.source)
@@ -384,50 +382,37 @@ test("Agent composes snippets only from the ranked document's evidence", async (
   }
 });
 
-for (const outcome of ["fixed", "unsupported", "ended", "failed"] as const) {
-  test(`Agent freezes ranking and retries rejected snippets at most once (${outcome})`, async () => {
-    const sessionDir = await mkdtemp(join(tmpdir(), "needle-repair-"));
-    const dir = join(sessionDir, "question");
-    const first = hit("first"), second = hit("second");
-    const fixed = "Second evidence.";
-    let turns = 0;
-    const prompts: string[] = [];
-    const session = { id: "question", async send(prompt: string) {
-      prompts.push(prompt);
-      turns++;
-      if (turns === 1) {
-        await writeRecord(join(dir, "searches"), "catalog", { snapshot: indexSnapshot, hits: [] });
-        await writeRecord(join(dir, "searches"), "documents", { snapshot, hits: [first, second] });
-        return { expectOk() {}, sessionEnded: outcome === "ended", data: { results: [
-          { url: first.url, snippet: "First evidence." },
-          { url: second.url, snippet: "Second evidence. Fetch failed with 403." },
-        ] } };
-      }
-      if (outcome === "failed") throw new Error("Session unavailable");
-      return { expectOk() {}, data: { results: [
-        { url: second.url, snippet: outcome === "fixed" ? fixed : "Second evidence 404." },
-        { url: first.url, snippet: "Evidence." },
-      ] } };
-    } };
-    try {
-      const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 0 }], { ...options, sessionDir });
-      await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
-      expect(turns).toBe(outcome === "ended" ? 1 : 2);
-      if (turns === 2) {
-        expect(prompts[1]).toContain("eve__reply");
-        expect(prompts[1]).toContain(second.url);
-        expect(prompts[1]).not.toContain(first.url);
-      }
-      const accepted = await readAcceptedResults(dir);
-      expect(accepted?.map(r => r.hit.url)).toEqual([first.url, second.url]);
-      expect(accepted?.[0]?.hit.passage?.snippet).toBe("First evidence.");
-      expect(accepted?.[1]?.hit.passage?.snippet).toBe(outcome === "fixed" ? fixed : undefined);
-      expect(accepted?.[1]?.hit.meta.description).toBe("Evidence.");
-    } finally {
-      await rm(sessionDir, { recursive: true, force: true });
-    }
-  });
-}
+test("one valid ranking preserves generated snippets without a second turn or description fallback", async () => {
+  const sessionDir = await mkdtemp(join(tmpdir(), "needle-ranking-"));
+  const dir = join(sessionDir, "question");
+  const first = hit("first"), second = hit("second");
+  const results = [
+    { url: first.url, snippet: "Evidence." },
+    { url: second.url, snippet: "The study surveyed 1,234 people." },
+  ];
+  const prompts: string[] = [];
+  const session = { id: "question", async send(prompt: string) {
+    prompts.push(prompt);
+    await writeRecord(join(dir, "searches"), "catalog", { snapshot: indexSnapshot, hits: [] });
+    await writeRecord(join(dir, "searches"), "documents", { snapshot, hits: [
+      first, { ...second, snippets: ["Survey size: 1234"] },
+    ] });
+    return { expectOk() {}, data: { results } };
+  } };
+  try {
+    const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 0 }], { ...options, sessionDir });
+    await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
+    expect(prompts).toEqual([question]);
+    const accepted = await readAcceptedResults(dir);
+    expect(accepted?.map(r => r.hit.url)).toEqual([first.url, second.url]);
+    expect(accepted?.[0]?.hit).toEqual(first);
+    expect(accepted?.[1]?.hit).toEqual({
+      ...second, passage: { snippet: results[1]!.snippet, source: { type: "agent" } },
+    });
+  } finally {
+    await rm(sessionDir, { recursive: true, force: true });
+  }
+});
 
 for (const failure of ["catalog", "attach", "document"] as const) {
   test(`a failed delegated ${failure} call invalidates an otherwise valid ranking and checkpoint`, async () => {

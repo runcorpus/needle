@@ -104,7 +104,7 @@ test("HTTPS challenge retries keep the original scheme and non-OK text cannot su
   expect(await open()).toMatchObject({ url: https, status: 403 });
   expect(request.mock.calls.map(([target]) => target.href)).toEqual([https, https]);
   expect(request.mock.calls[1][1].headers["User-Agent"]).toBe("eve");
-  expect((await check("Only error text.")).rejected).toEqual([0]);
+  expect((await check("Only error text.")).ranked?.[0].hit.passage?.source).toEqual({ type: "agent" });
 });
 
 for (const format of ["text", "markdown"] as const) {
@@ -143,5 +143,5 @@ test("UTF-16 responses become readable text and binary errors do not become evid
   expect(await open()).toMatchObject({ content: "Court decision" });
   expect(sandbox.writeTextFile).toHaveBeenCalledWith({ path: expect.stringMatching(/\.txt$/), content: "Court decision" });
   expect(await open(http, "markdown")).toMatchObject({ content: expect.stringContaining("Denied access") });
-  expect((await check("Denied access")).rejected).toEqual([0]);
+  expect((await check("Denied access")).ranked?.[0].hit.passage?.source).toEqual({ type: "agent" });
 });

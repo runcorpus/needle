@@ -86,21 +86,19 @@ When the parent Agent nears its input or output token limit, the harness
 reserves a turn for the final ranking. On that turn, the only available tool
 is `eve__reply`, so further research cannot use the remaining answer budget.
 
-The parent Agent returns ranked URLs and snippets as structured output.
-The controller accepts only distinct URLs retrieved for that question. Agent
-can write a snippet from the same document's title, description,
-metadata, body passages and fetched text during ranking. Validation groups
-stored passages by URL and snapshot across searches. Agent can combine facts
-across gaps, but only text within a single excerpt counts as an exact body
-quote. Exact body excerpts carry
-`snippetSource.type` of `body` and a `snapshotId`. Generated snippets carry
-type `agent` and include `bodySnapshotId` when the lexical check relied on
-stored passages. Exact fetched passages retain their line references.
-The controller checks lexical overlap and numbers before accepting generated text.
-These checks cannot verify every claim. If a generated snippet fails validation,
-Agent can retry the rejected snippets once with the ranking fixed and Corpus
-searches closed. The indexed description is the fallback for an unsuccessful repair. The artifact records the catalog queries,
-document queries and snapshots.
+The parent Agent returns ranked URLs and snippets in one structured reply.
+The controller checks the ranking depth and requires distinct document URLs
+retrieved for that question. A missing reply or invalid ranking can still
+prompt one correction. Agent checks each claim against the cited document
+before submitting. The controller caps snippet length and preserves the
+submitted text without a separate snippet repair turn or a fallback description.
+
+An exact quote from a single stored excerpt carries `snippetSource.type`
+of `body` and the matching `snapshotId`. Exact fetched quotes retain their
+line references. A snippet taken from the indexed description uses the
+description field. Other text is labeled `agent` and may include factual
+errors. Earlier runs may also include a `bodySnapshotId` for generated text.
+The artifact records the catalog queries, document queries and snapshots.
 
 Agent limits each document search and final ranking to the published depth.
 Eve can use `web_fetch` only on HTTP or HTTPS document URLs retrieved for that
