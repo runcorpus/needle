@@ -13,7 +13,7 @@ import type {
   VerticalId,
 } from "./types";
 
-const RUNS_DIR = join(process.cwd(), "public", "runs");
+const RUNS_DIR = process.env.NEEDLE_RUNS_DIR ?? join(process.cwd(), "public", "runs");
 export const LOCAL_RUNS_DIR = join(process.cwd(), ".evals", "local-runs");
 
 export function isLocalRunSlug(runSlug: string) {

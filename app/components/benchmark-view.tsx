@@ -3,20 +3,21 @@
 import { Input } from "@ui-sdk/react/input";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import type { ViewerDiscovery } from "@/lib/run-questions";
 import { archiveUrl } from "@/lib/run-archive";
 import { corpusAgent as corpusAgentLabel } from "@/lib/report-results";
 import type {
-  RunBundle,
+  RunManifest,
+  QuestionComparison,
   RunIndexEntry,
   NeedleCompatibleProviderSummary,
   ProviderQueryResult,
   RankedEvidence,
-  DiscoveryOutcome,
 } from "@/lib/types";
 import { BenchmarkPeriodToggle, type BenchmarkPeriod } from "./benchmark-period";
 import { CorpusModeMark } from "./corpus-mode-mark";
 import { LeaderboardTable, type LeaderboardTableProps } from "./leaderboard-table";
-import { RetrievalTokenCost } from "./retrieval-token-cost";
+import { useRunQuestions } from "./use-run-questions";
 import { SuiteNav, suites } from "./suite-nav";
 import { LocalTime, ReportCaption } from "./local-time";
 
@@ -68,7 +69,7 @@ function retrievalOutcome(
   result: ProviderQueryResult | null | undefined,
   k: number,
   useHitRank = true,
-  discovery?: DiscoveryOutcome | null,
+  discovery?: ViewerDiscovery | null,
 ) {
   if (!result) return { label: "Not run", style: "badge--neutral" };
   if (result.unscoredReason) return { label: "Unscored", style: "badge--neutral" };
@@ -82,7 +83,7 @@ function retrievalOutcome(
   return { label: `Top-${k} miss`, style: "badge--miss" };
 }
 
-function selectedCorpus(discovery: DiscoveryOutcome | null) {
+function selectedCorpus(discovery: ViewerDiscovery | null) {
   if (!discovery) return "No recorded route";
   if (discovery.status === "error") return "Routing error";
   if (discovery.searchedCorpora?.length) return discovery.searchedCorpora.join(", ");
@@ -104,7 +105,7 @@ function EvidenceList({
   k: number;
   isCorpus?: boolean;
   published?: boolean;
-  discovery?: DiscoveryOutcome | null;
+  discovery?: ViewerDiscovery | null;
 }) {
   const { label, style } = retrievalOutcome(result, k, published, discovery);
   const results = result?.results ?? [];
@@ -196,14 +197,22 @@ function EvidenceList({
   );
 }
 
-export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
-  bundle: RunBundle;
-  runs: RunIndexEntry[];
+export function BenchmarkView({
+  manifest, providers: needleProviders, grading, buckets, initialQuestions, runs, startDate, weeklyLeaderboard, children,
+}: {
+  manifest: RunManifest;
+  providers: NeedleCompatibleProviderSummary[];
+  grading?: "needle";
+  buckets: string[];
+  initialQuestions?: QuestionComparison[];
+  children: React.ReactNode;
+  runs: Pick<RunIndexEntry, "id" | "upstreamRunId" | "sampleSize" | "slice" | "queryCount">[];
   startDate: string;
   weeklyLeaderboard?: LeaderboardTableProps & { caption: string; latestRunAt?: string | null };
 }) {
   const router = useRouter();
-  const { manifest, agent, questions } = bundle;
+  const inspector = useRunQuestions(manifest, initialQuestions);
+  const questions = inspector.questions ?? [];
   const [showAllProviders, setShowAllProviders] = useState(false);
   const [period, setPeriod] = useState<BenchmarkPeriod>("latest");
   const showWeekly = period === "weekly" && weeklyLeaderboard !== undefined;
@@ -211,8 +220,6 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   const [searchTerm, setSearchTerm] = useState("");
   const [bucketFilter, setBucketFilter] = useState<string>("all");
   const [selectedIdx, setSelectedIdx] = useState<number>(questions[0]?.index ?? 0);
-
-  const needleProviders = agent.providers;
 
   const comparableProviders = useMemo(
     () =>
@@ -227,8 +234,6 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   );
 
   const provider = comparableProviders.find((p) => p.engine === compareEngine) ?? comparableProviders[0];
-
-  const buckets = useMemo(() => [...new Set(questions.map((q) => q.bucket))], [questions]);
 
   const filteredQuestions = useMemo(() => {
     const qLower = searchTerm.trim().toLowerCase();
@@ -269,7 +274,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
   const agentDiscovery = activeQuestion?.agentDiscovery;
   const agentOutcome = retrievalOutcome(agentRetrieval, manifest.k, true, agentDiscovery);
   const providerResult = provider && withEvidence(activeQuestion?.providersNeedle[provider.engine]);
-  const showPublishedGrade = !manifest.slice || agent.grading === "needle";
+  const showPublishedGrade = !manifest.slice || grading === "needle";
   const providerOutcome = retrievalOutcome(providerResult, manifest.k, showPublishedGrade);
 
   const relevance = manifest.vertical === "news" || manifest.vertical === "agentic_rare";
@@ -500,14 +505,18 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
           </details>}
         </section>
 
-        {!showWeekly && <RetrievalTokenCost questions={questions} localUsage={bundle.localUsage} isLocal={Boolean(manifest.sampleSize)} />}
+        {!showWeekly && children}
 
         {/* Question & Evidence Inspector */}
-        <section id="questions">
+        <section id="questions" ref={inspector.section}>
           <h2 className="section-heading">Compare by question</h2>
           {showWeekly && <p className="report-source-date">Questions and evidence from the latest full batch.</p>}
 
-          <div className="mb-3 flex flex-wrap items-center gap-3">
+          {inspector.failed && <p role="alert">
+            Questions could not be loaded. <button className="underline" onClick={inspector.retry}>Retry</button>
+          </p>}
+          {!inspector.questions && !inspector.failed && <p role="status">Loading questions…</p>}
+          <div hidden={!inspector.questions} className="mb-3 flex flex-wrap items-center gap-3">
             <div className="w-full max-w-xs">
               <Input
                 value={searchTerm}
@@ -550,7 +559,7 @@ export function BenchmarkView({ bundle, runs, startDate, weeklyLeaderboard }: {
             )}
           </div>
 
-          <div className="inspector-grid">
+          <div hidden={!inspector.questions} className="inspector-grid">
             <div className="inspector-list" role="listbox" aria-label="Benchmark questions">
               {filteredQuestions.length === 0 && (
                 <div className="p-4 text-xs text-(--ui-muted-foreground)">No matching questions.</div>

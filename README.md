@@ -16,12 +16,16 @@ guide development priorities.
 
 ## Run archive
 
-GitHub Actions publishes run files under `public/runs/`. Vercel reads those
-files to prerender the benchmark pages, then moves the archive out of
-`public/` in the disposable build checkout before packaging the site.
-The viewer fetches each selected question's evidence and links to downloads
-on GitHub at the deployed commit. Existing `/runs/` file URLs redirect to
-the same snapshot. Local development reads files from the checkout.
+GitHub Actions publishes run files under `public/runs/`. Run `bun run dev`
+to view published and local runs, or `bun run build` followed by `bun run start`
+to preview the static site. The preview serves original downloads from the
+checkout. The build leaves the archive in place.
+
+Vercel serves only `out/`. Each report includes scores and token totals in
+its HTML. Suite and run pages share one compressed question file per run,
+loaded as the question inspector approaches the viewport. Evidence and
+downloads use GitHub at the deployed commit. Existing archive file URLs
+under `/runs/` redirect to the same snapshot.
 
 ## Benchmark schedule
 

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { archiveUrl } from "./run-archive";
+import { archiveBase, archiveUrl } from "./run-archive";
 
 const base = "https://raw.githubusercontent.com/runcorpus/needle/" + "a".repeat(40) + "/public";
 
@@ -11,4 +11,10 @@ test("only published files use the deployed GitHub snapshot", () => {
     const local = `/local-runs/news-preview-1/${file}`;
     expect(archiveUrl(local, base)).toBe(local);
   }
+});
+
+test("the website build pins archive links to a full commit", () => {
+  expect(archiveBase("a".repeat(40))).toBe(base);
+  expect(archiveBase(undefined)).toBe("");
+  expect(() => archiveBase("main")).toThrow("Invalid Git commit");
 });

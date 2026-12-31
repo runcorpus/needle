@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "bun scripts/build-site.ts",
+    "start": "bun scripts/preview-site.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "bun test src/",
     "bench:run": "bun run scripts/run-batch.ts",

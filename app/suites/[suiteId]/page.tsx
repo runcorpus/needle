@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { reportLeaderboardRows } from "@/lib/report-results";
 import { loadCorpusWeeklyReport, loadRunBundle, loadViewerRunIndex } from "@/lib/runs";
 import publishedReport from "../../../data/needle-report.json";
-import { BenchmarkView } from "../../components/benchmark-view";
+import { BenchmarkReport } from "../../components/benchmark-report";
 import { SuiteNav, suites } from "../../components/suite-nav";
 
 export function generateStaticParams() {
@@ -25,7 +25,7 @@ export default async function SuitePage({ params }: { params: Promise<{ suiteId:
       logos: publishedReport.logos,
       rows: reportLeaderboardRows(suite.id, leaderboard, [], weekly),
     };
-    return <BenchmarkView key={bundle.manifest.id} bundle={bundle} runs={suiteRuns} startDate={startDate} weeklyLeaderboard={weeklyLeaderboard} />;
+    return <BenchmarkReport key={bundle.manifest.id} bundle={bundle} runs={suiteRuns} startDate={startDate} weeklyLeaderboard={weeklyLeaderboard} />;
   }
 
   return (

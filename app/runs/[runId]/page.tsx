@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { loadRunBundle, loadRunIndex, loadViewerRunIndex } from "@/lib/runs";
-import { BenchmarkView } from "../../components/benchmark-view";
+import { BenchmarkReport } from "../../components/benchmark-report";
 
 export async function generateStaticParams() {
   const index = await loadRunIndex();
@@ -16,5 +16,5 @@ export default async function RunArchivePage({
   const [index, bundle] = await Promise.all([loadViewerRunIndex(), loadRunBundle(runId)]);
   if (!bundle) notFound();
   const runs = index.runs.filter((run) => run.vertical === bundle.manifest.vertical && (!run.slice || run.id === runId));
-  return <BenchmarkView key={runId} bundle={bundle} runs={runs} startDate={index.startDate} />;
+  return <BenchmarkReport key={runId} bundle={bundle} runs={runs} startDate={index.startDate} />;
 }

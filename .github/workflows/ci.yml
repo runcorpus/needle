@@ -32,4 +32,3 @@ jobs:
       - run: bun test src/
       - run: bun run typecheck
       - run: bun run build
-      - run: node scripts/check-run-traces.mjs
