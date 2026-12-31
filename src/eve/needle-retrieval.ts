@@ -54,13 +54,13 @@ const agentSearchInstructions = `**Collection discovery**
 **Result ranking**
 
 - Prioritize direct, specific, and well-supported evidence.
-- Keep independent sources that directly corroborate the answer, even when their conclusions agree.
+- Keep independent sources that corroborate the answer or supply a useful part of it, even if no single source covers every detail.
 - Prefer distinct reporting over copies or syndications. Leave slots empty when no useful sources remain.
 
 **Snippet construction**
 
 - Treat each URL independently. Include only details you can point to in that document, even when several sources discuss the same subject.
-- Lead with the answer. Prefer the shortest complete passage that supports it. For lists, include the supported items and their requested attributes.
+- Lead with the answer and include the supporting context needed to interpret it. You may combine or paraphrase passages from the same document to cover all requested details it supports. For lists, include the supported items and their requested attributes.
 - Keep each value with its label, unit and period. Check the row and column headings before quoting a table. Preserve signs, dates, names and identifiers exactly.
 - Distinguish publication dates from event dates. Keep qualifications and uncertainty. Omit details whose context is missing.
 

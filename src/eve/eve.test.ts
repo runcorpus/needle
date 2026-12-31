@@ -111,8 +111,9 @@ test("Agent receives suite-agnostic search and snippet guidance", () => {
   expect(instructions.content).toContain("pivot to a different source type or search strategy");
   expect(instructions.content).toContain("broaden to the general category of information needed");
   expect(instructions.content).toContain("Reserve enough search budget to explore alternative collections");
-  expect(instructions.content).toContain("Keep independent sources that directly corroborate the answer");
+  expect(instructions.content).toContain("Keep independent sources that corroborate the answer or supply a useful part of it");
   expect(instructions.content).toContain("include the supported items");
+  expect(instructions.content).toContain("combine or paraphrase passages from the same document");
   expect(instructions.content).toContain("Exclude tool activity");
   expect(instructions.content).toContain("Treat each URL independently");
   expect(instructions.content).toContain("Keep each value with its label, unit and period");
