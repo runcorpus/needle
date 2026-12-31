@@ -6,6 +6,7 @@ on:
       ref:
         type: string
         required: true
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -13,10 +14,18 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      revision: ${{ steps.revision.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+          persist-credentials: false
+      # Refresh checks out main after the benchmark jobs publish their commits.
+      - id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -32,4 +41,27 @@ jobs:
       - run: bun test src/
       - run: bun run typecheck
       - run: bun run build
+        env:
+          VERCEL_GIT_COMMIT_SHA: ${{ steps.revision.outputs.sha }}
       - run: node scripts/check-run-traces.mjs
+      - run: bun scripts/package-site.ts
+        env:
+          VERCEL_GIT_COMMIT_SHA: ${{ steps.revision.outputs.sha }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: site-${{ steps.revision.outputs.sha }}
+          path: .vercel/output
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      revision: ${{ needs.verify.outputs.revision }}
