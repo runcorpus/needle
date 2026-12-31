@@ -1,0 +1,241 @@
+{
+  "id": "2026-12-31T1505Z-news",
+  "upstreamRunId": "2026-12-31T1505Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2026-12-31T1505Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2026-12-31T15:05:00Z",
+  "corpusRunDate": "2026-12-31T15:45:46.275Z",
+  "vertical": "news",
+  "slice": null,
+  "queryCount": 20,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 1.11.0",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "latest",
+      "id": "aff61cda3b8800b58d55438c0a650067f8f5e40bfc4abef4489a5826e699cd3f",
+      "uri": "https://library.runcorpus.com/v1/_/index/manifests/aff61cda3b8800b58d55438c0a650067f8f5e40bfc4abef4489a5826e699cd3f",
+      "documents": null,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index",
+        "source.cursor": ""
+      }
+    },
+    "resolvedCorpora": {
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "latest",
+        "id": "c830aa32661719a4b76fd986b832279eea6ae56bf1175b446fd96cb9c03bc132",
+        "uri": "https://library.runcorpus.com/v1/_/news/manifests/c830aa32661719a4b76fd986b832279eea6ae56bf1175b446fd96cb9c03bc132",
+        "documents": null,
+        "labels": {
+          "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+          "language": "en",
+          "name": "News",
+          "source.as_of": "2026-12-31T15:41:17.760Z",
+          "source.commit": "16c2be05f1ddc3113d409c4257def3b1137833e0",
+          "source.url_version": "2",
+          "source.urls_sha256": "ddd57602120da650dd4b6b592d70d50ced955101c511fbb52e0fd1166376efea",
+          "window": "7d"
+        }
+      },
+      "gdelt/news:latest": {
+        "ref": "gdelt/news:latest",
+        "tag": "latest",
+        "id": "0f7faa2e69792d66f694a2bb4ba8a57b6baab5f518327fd6c5d096dc88883863",
+        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/0f7faa2e69792d66f694a2bb4ba8a57b6baab5f518327fd6c5d096dc88883863",
+        "documents": null,
+        "labels": {
+          "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+          "language": "en",
+          "name": "GDELT News",
+          "source.cursor": "20261231154500",
+          "source.parser": "2",
+          "source.pending": "",
+          "source.pending_sha256": "",
+          "source.sha256": "567a87d34a641292121ef47a13a4ed7594b90392c3a15ea7870589113da85348",
+          "window": "24h"
+        }
+      },
+      "ycombinator/hacker-news:latest": {
+        "ref": "ycombinator/hacker-news:latest",
+        "tag": "latest",
+        "id": "dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "uri": "https://library.runcorpus.com/v1/ycombinator/hacker-news/manifests/dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "documents": null,
+        "labels": {
+          "attribution": "Hacker News via OpenIndex and the official Hacker News API",
+          "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+          "name": "Hacker News",
+          "source.complete": "true",
+          "source.cursor": "{\"file\":624,\"through\":51072346,\"cutoff\":51072346,\"refresh\":\"c109e92ac27b6f954692427f52739c4e79788aa42eed30e2d176d10a5cfe4adf\",\"complete\":true}",
+          "source.inventory": "6651ad67b81b9f7d1c6daa63742bf672edd777cb158b12cbcda157685ccdf627",
+          "source.profile": "hn-history-1",
+          "source.receipt": "072d18324121c0cefe95d6c545517bf98fba96f9108ee30e4d07a895d505f8be",
+          "source.revision": "c54ced5973b95d80cd934b8921f44ec8d87c3cd1",
+          "website": "https://news.ycombinator.com/"
+        }
+      },
+      "sec/edgar:latest": {
+        "ref": "sec/edgar:latest",
+        "tag": "latest",
+        "id": "4e0f58ec1ebe6e31b44feb3c7c6071d014187ba6dd4adfafa49bbf783cf720cb",
+        "uri": "https://library.runcorpus.com/v1/sec/edgar/manifests/4e0f58ec1ebe6e31b44feb3c7c6071d014187ba6dd4adfafa49bbf783cf720cb",
+        "documents": null,
+        "labels": {
+          "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+          "language": "en",
+          "name": "SEC EDGAR",
+          "region": "US",
+          "source.next": "256",
+          "source.snapshot": "edgar/1/b9123f337187aec37f17889cda10ea1239121246ab1e51308240e473de5f9f52"
+        }
+      },
+      "wikimedia/current-events:latest": {
+        "ref": "wikimedia/current-events:latest",
+        "tag": "latest",
+        "id": "bb98370c1229f4555e177bd646f39c8d268c88c51d2d8c12c4338f95b65c72b8",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/current-events/manifests/bb98370c1229f4555e177bd646f39c8d268c88c51d2d8c12c4338f95b65c72b8",
+        "documents": null,
+        "labels": {
+          "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+          "language": "en",
+          "name": "Wikimedia Current Events",
+          "source.archive": "2b27e3e80554e51443278ec8bdf8636aa88ea48afb25354f8e69a657826dd99f",
+          "source.cursor": "",
+          "source.metadata": "1",
+          "source.pending": ""
+        }
+      },
+      "_/docs:latest": {
+        "ref": "_/docs:latest",
+        "tag": "latest",
+        "id": "620c509e8ceea4496f6d5a3c201bf496ced3bea06a0ece6ac99b4fecaaf39d74",
+        "uri": "https://library.runcorpus.com/v1/_/docs/manifests/620c509e8ceea4496f6d5a3c201bf496ced3bea06a0ece6ac99b4fecaaf39d74",
+        "documents": null,
+        "labels": {
+          "com.runcorpus.v1.body.max_stored": "4194304",
+          "description": "Search technical documentation for AI, databases, dataflow, infrastructure, systems, languages, runtimes, frameworks, developer tools, observability and security.",
+          "name": "Documentation",
+          "source.complete": "true",
+          "source.cursor": "3010",
+          "source.manifest": "60a05f004eddf610312e61d3f74cc012b17f54a2927610d4be6b76fe59dba4ca",
+          "source.mapping": "technical-docs/yaml-2",
+          "source.plan": "8e44f8123266c034776a914ea7f721b0e2583fcdef88a329a2332d560957c753"
+        }
+      },
+      "wikimedia/enwiktionary:latest": {
+        "ref": "wikimedia/enwiktionary:latest",
+        "tag": "latest",
+        "id": "d3118879501baa01b723a745d2e26c705e1d0a2a4963355b2191f4e7ede75304",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiktionary/manifests/d3118879501baa01b723a745d2e26c705e1d0a2a4963355b2191f4e7ede75304",
+        "documents": null,
+        "labels": {
+          "attribution": "English Wiktionary contributors. Entry text adapted under CC BY-SA 4.0. Additional terms may apply to material from other sources. Entry histories identify contributors. https://creativecommons.org/licenses/by-sa/4.0/ https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+          "com.runcorpus.v1.body.max_stored": "4194304",
+          "description": "Look up words and phrases across languages, with English definitions, word origins, parts of speech, alternative spellings and inflected forms.",
+          "language": "en",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wiktionary",
+          "source.appendix": "14793",
+          "source.complete": "true",
+          "source.cursor": "10",
+          "source.empty": "0",
+          "source.live_sections": "11772632",
+          "source.main": "10486129",
+          "source.maintenance": "198",
+          "source.manifest": "0f97339ee11fef557397848f7fef8a06bb8ddb38461bfc11bdbc2db5b7a9279a",
+          "source.outside": "1890020",
+          "source.page_table_sha1": "98484184015ec289925f0b61461563dd5f0b3b0d",
+          "source.pages": "12495713",
+          "source.parser": "enwiktionary/3",
+          "source.reconciled_snapshot": "20261201",
+          "source.reconstructed": "46754",
+          "source.redirects": "57681",
+          "source.refresh": "false",
+          "source.sections": "11715071",
+          "source.senses": "13536365",
+          "source.shortened": "8420",
+          "source.signs": "206",
+          "source.snapshot": "20261201",
+          "source.sparse": "497457",
+          "source.translations": "130",
+          "source.unheaded": "3",
+          "source.updated_through": "2026-12-31T15:37:48Z",
+          "source.url": "https://dumps.wikimedia.org/enwiktionary/20261201/",
+          "source.url_changes": "d5bd4afb7f0e340f889ecf83a0c3896d068e8e73c0839fc021c846dd4cd00ba7",
+          "source.url_inventory": "3cc8e365b697ef6967781a488761c91d71f5748b40e41de915a39fb5c177892a"
+        }
+      },
+      "wikimedia/wikidata:latest": {
+        "ref": "wikimedia/wikidata:latest",
+        "tag": "latest",
+        "id": "12abb000d0c07fa9c9b6b926bd6f47804f2997333785f30b98eb37bed228e914",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/wikidata/manifests/12abb000d0c07fa9c9b6b926bd6f47804f2997333785f30b98eb37bed228e914",
+        "documents": null,
+        "labels": {
+          "description": "Structured facts about people, places, organizations and works. Search names, aliases and identifiers alongside dated statements and source references.",
+          "language": "en",
+          "name": "Wikidata",
+          "source.complete": "true",
+          "source.cursor": "121669191",
+          "source.documents": "121669191",
+          "source.exclusions": "0a6822f7036d2a5cd6584c3f5691753b93062f876bf4362b1f8d38f127723adf",
+          "source.mapping": "fe4248eec691591e2df130bf48ae854d4ae3a757a74343b4984b94c6f68068c5",
+          "source.names": "337a8e971e617e35488d9d7f9e25b225f27db7a7bafe8ac8aca3c26154984a6d",
+          "source.sha1": "2652ae0ada0f8a97a6ea6b7d78dc8eadd5ad41ff",
+          "source.snapshot": "2026-11-23",
+          "source.url": "https://dumps.wikimedia.org/wikidatawiki/entities/20261123/wikidata-20261123-all.json.bz2",
+          "website": "https://www.wikidata.org/"
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "latest",
+        "id": "39969b0b5ba06af7be4cdfddc2bef6bbe5c0234159e2b9a69ec950aa76bc1e3c",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/39969b0b5ba06af7be4cdfddc2bef6bbe5c0234159e2b9a69ec950aa76bc1e3c",
+        "documents": null,
+        "labels": {
+          "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+          "language": "en",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.complete": "true",
+          "source.cursor": "20",
+          "source.language": "en",
+          "source.last_suppressed_move": "2026-12-23T02:39:27Z",
+          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+          "source.parser": "enwiki/4",
+          "source.snapshot": "2026-12-01",
+          "source.updated_through": "2026-12-29T13:58:33Z",
+          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+          "website": "https://en.wikipedia.org/"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "agent": {
+      "status": "completed",
+      "executedAt": "2026-12-31T15:45:46.276Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2026-12-31T1505Z-news/agent.json",
+      "retrieval": "/runs/2026-12-31T1505Z-news/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2026-12-31T1505Z-news/manifest.json",
+    "inputs": "/runs/2026-12-31T1505Z-news/inputs.json",
+    "agent": "/runs/2026-12-31T1505Z-news/agent.json",
+    "scoresCsv": "/runs/2026-12-31T1505Z-news/scores.csv"
+  }
+}
