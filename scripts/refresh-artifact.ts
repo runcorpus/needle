@@ -47,6 +47,9 @@ async function copyAgentRun(source: string, target: string, id: string) {
   }
   await mkdir(join(target, "evidence"), { recursive: true });
   for (const question of artifact.questions) {
+    if ("providersNeedle" in question || !("ultimateScore" in question)) {
+      throw new Error(`Outdated question format for ${id}. Rebuild with the current harness.`);
+    }
     if (!question.evidenceFile) continue;
     if (!Number.isSafeInteger(question.index) || question.index < 0) throw new Error("Invalid question index.");
     const file = join("evidence", `${question.index}.json`);

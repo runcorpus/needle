@@ -851,23 +851,6 @@ button.report-corpus-row:hover {
   background: var(--panel);
 }
 
-.panel-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  border-block-end: 1px solid var(--ui-border);
-  background: var(--ui-muted);
-}
-
-.panel-header h3 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-
 .mono {
   font-family: var(--ui-font-mono);
   font-variant-numeric: tabular-nums;
@@ -1029,13 +1012,6 @@ button.report-corpus-row:hover {
   min-width: 0;
 }
 
-.evidence-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
-}
-
 .evidence-card {
   padding: 10px 12px;
   border: 1px solid var(--ui-border);
@@ -1075,29 +1051,25 @@ button.report-corpus-row:hover {
     border-block-end: 1px solid var(--ui-border);
     max-height: 280px;
   }
-  .evidence-columns {
-    grid-template-columns: 1fr;
-  }
 }
 
-.question-comparison > div {
-  padding-block: 14px;
-  border-bottom: 1px solid var(--ui-border);
+.question-result {
+  padding-top: 14px;
 }
 
-.comparison-heading {
+.question-result-heading {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 12px;
 }
 
-.comparison-heading h4 {
+.question-result-heading h4 {
   font-size: 14px;
   font-weight: 600;
 }
 
-.question-comparison p,
+.question-result p,
 .trace-detail {
   margin-top: 6px;
   font-size: 13px;
@@ -1110,7 +1082,6 @@ button.report-corpus-row:hover {
   width: fit-content;
 }
 
-.trace-detail h4,
 .trace-detail > .panel-box {
   margin-top: 10px;
 }

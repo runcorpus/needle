@@ -126,7 +126,7 @@ export interface RankedEvidence {
 
 export interface BucketMetrics {
   recall: number;
-  mrr: number;
+  mrr?: number;
   hits: number;
   scored: number;
   total: number;
@@ -205,7 +205,7 @@ export interface NeedleCompatibleQuestionResult {
   discovery: DiscoveryOutcome;
   corpusNeedle: ProviderQueryResult;
   evidenceFile?: string;
-  providersNeedle: Record<string, ProviderQueryResult>;
+  ultimateScore: number | null;
 }
 
 export interface DiagnosticCheck {
@@ -247,7 +247,7 @@ export interface QuestionComparison extends BenchmarkInputQuery {
   corpusAgent?: ProviderQueryResult;
   agentDiscovery?: DiscoveryOutcome;
   evidenceFile?: string;
-  providersNeedle: Record<string, ProviderQueryResult>;
+  ultimateScore: number | null;
 }
 
 interface RetrievalManifest {

@@ -4,7 +4,7 @@ import { basename, join } from "node:path";
 import { capSnippet } from "../lib/needle-scorer";
 import { publicRunJson } from "../lib/public-run-json";
 import type { CorpusSearchHit, ProviderQueryResult } from "../lib/types";
-import { publishedIdeal, relevanceSuite, type ParsedBatch } from "../lib/upstream";
+import { relevanceSuite, type ParsedBatch } from "../lib/upstream";
 
 interface CorpusScore {
   score: number | null;
@@ -49,7 +49,7 @@ export async function scoreCorpusResults(
     date: upstream.runDateIso, judgeModel,
   };
   const rows = questions.map(({ index, queryId, corpusNeedle }) => {
-    const oracle = upstream.perEngine.ultimate?.[index];
+    const oracle = upstream.ultimate[index];
     if (relevance && !oracle) throw new Error("Published nDCG ideal missing");
     const errorType = corpusNeedle.searchError
       ? isAccountError(corpusNeedle.searchError) ? "account_error" : "api_error"
@@ -62,7 +62,7 @@ export async function scoreCorpusResults(
         published_date: typeof meta?.published_date === "string" ? meta.published_date : undefined,
       })),
       snippetSources: corpusNeedle.results.flatMap(({ rank, snippetSource }) => snippetSource ? [{ rank, ...snippetSource }] : []),
-      idcg: publishedIdeal(oracle), profile: oracle?.query_profile ?? null,
+      idcg: oracle?.idcg ?? null, profile: oracle?.profile ?? null,
       searchError: errorType
         ? { error_type: errorType, error_message: corpusNeedle.searchError }
         : null,

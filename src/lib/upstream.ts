@@ -126,19 +126,13 @@ export interface RawUpstreamPerQuery {
   bucket?: string;
   syntax?: string;
   hit_rank?: number | null;
-  det_rank?: number | null;
   score?: number | null;
   ndcg?: number | null;
   dcg?: number | null;
   query_profile?: Record<string, unknown> | null;
-  results: Array<{
-    url: string; title: string; snippet: string;
-    det_match?: boolean; matched?: boolean; judge_match?: boolean | null;
-    rating?: number | null; reasoning?: string;
-  }>;
-  search_error: string | Record<string, unknown> | null;
-  queried_at?: string | null;
+  results?: Array<{ det_match?: boolean; matched?: boolean }>;
 }
+
 export interface PublishedProviderMetrics {
   recall_at_k?: number | null;
   mrr_at_k?: number | null;
@@ -147,19 +141,28 @@ export interface PublishedProviderMetrics {
   account_errors?: number;
   service_errors?: number;
   judge_upgrades?: number;
+  by_bucket?: Record<string, { n: number; recall_at_k: number | null }>;
 }
 
-export function applyPublishedProviderMetrics(summary: NeedleCompatibleProviderSummary, published: PublishedProviderMetrics) {
-  if (published.num_scored !== undefined) summary.scored = published.num_scored;
-  if (published.mean_ndcg !== undefined) summary.meanNdcg = published.mean_ndcg;
-  if (published.recall_at_k !== undefined) {
-    summary.recallAtK = published.recall_at_k;
-    summary.hits = summary.recallAtK === null ? null : Math.round(summary.recallAtK * summary.scored);
+// Only the suite report is needed for other providers. Its bucket rows
+// publish recall and counts, but no reciprocal ranks.
+function publishedProviderSummary(
+  engine: string, metrics: PublishedProviderMetrics, total: number,
+): NeedleCompatibleProviderSummary {
+  const scored = metrics.num_scored ?? total;
+  const recall = metrics.recall_at_k ?? null;
+  const byBucket: NeedleCompatibleProviderSummary["byBucket"] = {};
+  for (const [bucket, { n, recall_at_k }] of Object.entries(metrics.by_bucket ?? {})) {
+    if (recall_at_k == null) continue;
+    byBucket[bucket] = { recall: recall_at_k, hits: Math.round(n * recall_at_k), scored: n, total: n };
   }
-  if (published.mrr_at_k !== undefined) summary.mrrAtK = published.mrr_at_k;
-  summary.accountErrors = published.account_errors ?? summary.accountErrors;
-  summary.serviceErrors = published.service_errors ?? summary.serviceErrors;
-  summary.judgeUpgrades = published.judge_upgrades ?? summary.judgeUpgrades;
+  return {
+    engine, displayName: providerDisplayName(engine), isCorpus: false, isUltimate: engine === "ultimate",
+    recallAtK: recall, mrrAtK: metrics.mrr_at_k ?? null, meanNdcg: metrics.mean_ndcg,
+    pctOfUltimate: null, hits: recall === null ? null : Math.round(recall * scored),
+    scored, total, serviceErrors: metrics.service_errors ?? 0, accountErrors: metrics.account_errors ?? 0,
+    judgeUpgrades: metrics.judge_upgrades ?? 0, testedAt: null, byBucket,
+  };
 }
 
 interface Report {
@@ -178,11 +181,14 @@ export interface ParsedBatch {
   snippetChars: number;
   k: number;
   judgeModel?: string;
-  engines: string[];
-  publishedMetrics: Record<string, PublishedProviderMetrics>;
+  providers: NeedleCompatibleProviderSummary[];
   queries: BenchmarkInputQuery[];
   sourceRows: Array<{ gold: Gold; query_text: string; query_origin: Origin; hour_ts?: string }>;
-  perEngine: Record<string, RawUpstreamPerQuery[]>;
+  ultimate: Array<{
+    score: number | null;
+    idcg: number | null;
+    profile: Record<string, unknown> | null;
+  }>;
 }
 
 function parseOrigin(raw: InputRow["query_origin"]): {
@@ -251,23 +257,6 @@ function fetchText(url: string): Promise<string> {
   return fetchArchive(url, res => res.text());
 }
 
-async function mapWithConcurrency<T, R>(
-  items: readonly T[],
-  concurrency: number,
-  fn: (item: T) => Promise<R>,
-): Promise<R[]> {
-  const out: R[] = new Array(items.length);
-  let next = 0;
-  async function worker() {
-    while (next < items.length) {
-      const idx = next++;
-      out[idx] = await fn(items[idx]);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
-  return out;
-}
-
 type BatchRequest = { upstreamRepo: string; runId: string; vertical: VerticalId };
 const MIN_IDEAL_COVERAGE = 0.75;
 
@@ -275,6 +264,13 @@ const MIN_IDEAL_COVERAGE = 0.75;
 export function publishedIdeal(row: RawUpstreamPerQuery | undefined) {
   return row?.ndcg === 1 && typeof row.dcg === "number" && Number.isFinite(row.dcg) && row.dcg > 0
     ? row.dcg : null;
+}
+
+function ultimateScore(row: RawUpstreamPerQuery, vertical: VerticalId): number | null {
+  if (row.score === null) return null;
+  if (relevanceSuite(vertical)) return row.ndcg ?? null;
+  if (row.hit_rank !== undefined) return Number(row.hit_rank !== null);
+  return row.score ?? Number(row.results?.some(result => result.det_match ?? result.matched) ?? false);
 }
 
 async function providerRows(base: string, report: Report, engine: string) {
@@ -313,11 +309,11 @@ export async function fetchBatch(params: BatchRequest): Promise<ParsedBatch | nu
     return { ...raw, gold, query_origin: origin };
   });
   const engines = Object.keys(report.engines).sort();
-  const perEngine = Object.fromEntries(await mapWithConcurrency(engines, 8, async (engine) => {
-    const results = engine === "ultimate" && ultimate ? ultimate : await providerRows(base, report, engine);
-    return [engine, results] as const;
-  }));
-  const reference = perEngine.ultimate ?? perEngine[engines[0]];
+  // Some early recall batches only have a provider archive to identify
+  // which questions were evaluated and in what order.
+  const referenceEngine = report.engines.ultimate ? "ultimate" : engines[0];
+  if (!referenceEngine) throw new Error(`No published engines in ${runId}/${reportName}`);
+  const reference = ultimate ?? await providerRows(base, report, referenceEngine);
   if (!reference?.length) throw new Error(`No published questions in ${runId}/${reportName}`);
   const key = (text: string, item: string, bucket: string) => JSON.stringify([text, item, bucket]);
   const sourceGroups = new Map<string, typeof rows>();
@@ -333,12 +329,6 @@ export async function fetchBatch(params: BatchRequest): Promise<ParsedBatch | nu
     const id = key(ref.query, ref.field ?? ref.paper_key ?? ref.case_key ?? "", relevanceSuite(vertical) ? "" : ref.bucket ?? "");
     const row = sourceGroups.get(id)?.shift();
     if (!row) throw new Error(`No matching published input for ${vertical} query ${i}: ${ref.query}`);
-    for (const engine of engines) {
-      const other = perEngine[engine][i];
-      if (key(other.query, other.field ?? other.paper_key ?? other.case_key ?? "", relevanceSuite(vertical) ? "" : other.bucket ?? "") !== id) {
-        throw new Error(`Misaligned ${engine} archive at ${runId}/${i}`);
-      }
-    }
     sourceRows.push(row);
     const origin = parseOrigin(row.query_origin);
     const field = ref.field ?? (vertical === "scholar" ? "paper" : vertical === "legal" ? "legal item" : "relevance");
@@ -355,7 +345,14 @@ export async function fetchBatch(params: BatchRequest): Promise<ParsedBatch | nu
     });
   }
   return {
-    runId, vertical, engines, publishedMetrics: report.engines, queries, sourceRows, perEngine, k: report.num_results,
+    runId, vertical, queries, sourceRows, k: report.num_results,
+    providers: engines.map(engine =>
+      publishedProviderSummary(engine, report.engines[engine], report.num_queries)),
+    ultimate: referenceEngine !== "ultimate" ? [] : reference.map(row => ({
+      score: ultimateScore(row, vertical),
+      idcg: publishedIdeal(row),
+      profile: row.query_profile ?? null,
+    })),
     snippetChars: report.snippet_chars ?? 2000, judgeModel: report.judge_model,
     runDateIso: runIdToIso(runId), upstreamUrl: `https://huggingface.co/datasets/${upstreamRepo}/tree/main/runs/${runId}`,
   };

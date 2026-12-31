@@ -49,8 +49,9 @@ async function main() {
       ...batch,
       queries: batch.queries.slice(0, sampleSize),
       sourceRows: batch.sourceRows.slice(0, sampleSize),
-      perEngine: Object.fromEntries(Object.entries(batch.perEngine).map(([engine, rows]) => [engine, rows.slice(0, sampleSize)])),
-      publishedMetrics: {},
+      ultimate: batch.ultimate.slice(0, sampleSize),
+      // Published provider summaries cover the full batch, not this preview.
+      providers: sampleSize < batch.queries.length ? [] : batch.providers,
     } : batch;
     console.log(`[needle] ${run.runId} ${suite.id}: ${upstream.queries.length} queries${sampleSize ? " (preview)" : ""} · Agent`);
     if (!args["dry-run"]) {

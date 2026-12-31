@@ -11,6 +11,10 @@ corpus and searches it through the local Corpus daemon. This gives us a fast-mod
 Each suite uses NEEDLE’s published retrieval depth and scoring rules. The report compares
 Agent with the provider scores from the same batch.
 
+The question inspector shows Corpus searches, rankings, snippets and grades.
+Other providers appear in the score tables only. Follow **Published NEEDLE batch**
+on a run page to inspect the original provider results upstream.
+
 NEEDLE is Keenable’s public benchmark; this mirror exists solely to track Corpus performance and
 guide development priorities.
 
@@ -208,8 +212,14 @@ The controller checks the parent’s ranking against the question's retrieved do
 validates copied snippets against indexed or fetched evidence, and sends titles, URLs,
 snippets and available publication dates to the upstream evaluator.
 
+The importer reads provider scores from the batch summary. It aligns questions
+using Ultimate and keeps one `ultimateScore` per question for the seven-day
+report. News and AgenticRare also use the published ideal and query profile
+for scoring. If a recall batch lacks Ultimate, the first provider archive
+supplies the question order only. Partial previews omit full-batch comparisons.
+
 An interrupted archive download gets two retries after 250 ms and 500 ms.
-Invalid JSON, incomplete providers and misaligned questions still stop the batch.
+Invalid JSON, incomplete reference archives and misaligned inputs stop the batch.
 
 Each completed question is checkpointed immediately. Repeating the same local command
 or retrying the Actions job restores matching completed questions and retries missing

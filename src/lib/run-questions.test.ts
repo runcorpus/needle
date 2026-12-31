@@ -10,7 +10,8 @@ test("the static inspector keeps question scores, queries and evidence without i
   const bytes = gzipSync(JSON.stringify(data));
   const result = await readQuestions(new Response(bytes), manifest);
   expect(result.map(q => q.queryId)).toEqual(questions.map(q => q.queryId));
-  expect(result[0].providersNeedle).toEqual(questions[0].providersNeedle);
+  expect(result[0]).not.toHaveProperty("providersNeedle");
+  expect(result[0]).not.toHaveProperty("ultimateScore");
   expect(result[0].corpusAgent).toEqual(questions[0].corpusAgent);
   expect(result[0].agentDiscovery?.searchQueries).toEqual(questions[0].agentDiscovery?.searchQueries);
   expect(result[0].evidenceFile).toBe(questions[0].evidenceFile);

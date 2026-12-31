@@ -37,7 +37,7 @@ for (const run of runs) {
   for (const question of bundle.questions) {
     const result = question.corpusAgent;
     const measured = score(result, relevance);
-    const ultimate = score(question.providersNeedle.ultimate, relevance);
+    const ultimate = question.ultimateScore;
     if (measured !== null && ultimate !== null) {
       batch.questions.push({ queryId: question.queryId, bucket: question.bucket, score: measured, ultimate });
     }

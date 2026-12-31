@@ -85,14 +85,14 @@ export async function executeRun(params: {
     if (artifact.retrievalFile) {
       await rename(join(outputDir, artifact.retrievalFile), join(outDir, artifact.retrievalFile));
     }
-    // Full Scholar batches can exceed GitHub's per-file limit. The viewer needs evidence for one question at a time.
+    // The viewer loads Corpus evidence for one question at a time.
     await mkdir(join(outDir, "evidence"), { recursive: true });
     const questions = [];
     for (const question of artifact.questions) {
-      const results = { ...question.providersNeedle, [question.corpusNeedle.engine]: question.corpusNeedle };
+      const { engine, results } = question.corpusNeedle;
       const file = `evidence/${question.index}.json`;
       const path = join(outDir, file);
-      const evidence = Object.fromEntries(Object.entries(results).map(([engine, row]) => [engine, row.results]));
+      const evidence = { [engine]: results };
       await writeFile(path, publicRunJson(evidence));
       const evidenceFile = `${runUrlBase}/${file}`;
       question.evidenceFile = evidenceFile;
@@ -100,9 +100,6 @@ export async function executeRun(params: {
         ...question,
         evidenceFile,
         corpusNeedle: { ...question.corpusNeedle, results: [] },
-        providersNeedle: Object.fromEntries(
-          Object.entries(question.providersNeedle).map(([engine, row]) => [engine, { ...row, results: [] }]),
-        ),
       });
     }
     await writeFile(join(outDir, filename), `${publicRunJson({ ...artifact, questions }, 2)}\n`, "utf8");

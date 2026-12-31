@@ -70,7 +70,7 @@ export function assembleRunBundle(
       corpusAgent: aRow?.corpusNeedle,
       agentDiscovery: aRow?.discovery,
       evidenceFile: aRow?.evidenceFile,
-      providersNeedle: aRow?.providersNeedle ?? {},
+      ultimateScore: aRow?.ultimateScore ?? null,
     };
   });
 

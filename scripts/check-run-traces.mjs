@@ -14,9 +14,15 @@ for (const run of runs) {
   equal(data.id, id);
   equal(data.corpusRunDate, run.corpusRunDate, `Stale report for ${id}`);
   deepStrictEqual(data.questions.map(q => q.queryId), queries.map(q => q.queryId), `Question mismatch for ${id}`);
-  for (const { evidenceFile } of data.questions) {
+  for (const question of data.questions) {
+    const { evidenceFile, corpusAgent } = question;
+    equal("providersNeedle" in question, false, `Provider details in inspector: ${id}`);
     if (evidenceFile) {
-      equal(existsSync("public" + evidenceFile), true, `Missing evidence: ${evidenceFile}`);
+      const evidence = JSON.parse(readFileSync("public" + evidenceFile, "utf8"));
+      equal(Array.isArray(evidence[corpusAgent.engine]), true, `Missing Corpus evidence: ${evidenceFile}`);
+      for (const key of Object.keys(evidence)) {
+        equal(key === "corpus" || key === "corpus-agent", true, `Unexpected provider in ${evidenceFile}`);
+      }
       equal(existsSync("out" + evidenceFile), false, `Raw evidence in export: ${evidenceFile}`);
     }
   }

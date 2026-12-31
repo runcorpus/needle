@@ -45,16 +45,19 @@ test("low coverage stops News and AgenticRare before fetching inputs or other pr
 
 test("exactly 75% coverage keeps the entire batch and reuses the Ultimate archive", async () => {
   const rows = Array.from({ length: 20 }, (_, i) => ({
-    query: String(i), results: [], search_error: null, ndcg: i < 15 ? 1 : null, dcg: 2,
+    query: String(i), query_profile: { language: "en" }, results: [{ snippet: "omit" }], ndcg: i < 15 ? 1 : null, dcg: 2,
   }));
   serve({
-    "ndcg.json": { num_queries: 20, num_results: 5, engines: { ultimate: { per_query_path: "ultimate.json" } } },
+    "ndcg.json": { num_queries: 20, num_results: 5, engines: { ultimate: { per_query_path: "ultimate.json" }, other: { mean_ndcg: 0.4, num_scored: 15 } } },
     "ultimate.json": { per_query: rows },
     "fresh.jsonl": rows.map(r => JSON.stringify({ query_id: r.query, query_text: r.query })).join("\n"),
   });
   const batch = await fetchBatch({ ...base, vertical: "news" });
   expect(batch?.queries).toHaveLength(20);
-  expect(batch?.perEngine.ultimate).toEqual(rows);
+  expect(batch?.ultimate[0]).toEqual({ score: 1, idcg: 2, profile: { language: "en" } });
+  expect(batch?.ultimate[15]?.score).toBeNull();
+  expect(batch?.providers.find(p => p.engine === "other")).toMatchObject({ meanNdcg: 0.4, scored: 15 });
+  expect(JSON.stringify(batch)).not.toContain("omit");
   expect(fetch).toHaveBeenCalledTimes(3);
   rows[14].dcg = 0;
   expect(await preflightBatch({ ...base, vertical: "news" })).toBeNull();
@@ -86,25 +89,32 @@ test("Scholar joins the evaluated sample to string-encoded gold by item identity
   expect(batch.queries[0].goldValue).toContain("Paper C");
 });
 
-test("Finance keeps every published field and its aligned provider results", async () => {
+test("Finance aligns fields with Ultimate and uses only the report for provider scores", async () => {
   const fields = ["lei", "ticker"];
   const inputs = fields.map((field) => ({
     query_id: field, query_text: `Find ${field}`, gold: { field, value: field.toUpperCase() },
   }));
   const results = fields.map((field) => ({ query: `Find ${field}`, field, results: [], hit_rank: null, search_error: null }));
-  const metrics = { per_query_path: "finance/exa.json", recall_at_k: 0.5, mrr_at_k: 0.25, num_scored: 2 };
+  const metrics = {
+    per_query_path: "finance/exa.json", recall_at_k: 0.5, mrr_at_k: 0.25, num_scored: 2,
+    by_bucket: { finance: { n: 2, recall_at_k: 0.5 } },
+  };
   serve({
     "gold.jsonl": inputs.toReversed().map(row => JSON.stringify(row)).join("\n"),
-    "recall.json": { num_queries: 2, num_results: 5, engines: { exa: metrics } },
-    "finance/exa.json": { per_query: results },
+    "recall.json": { num_queries: 2, num_results: 5, engines: { exa: metrics, ultimate: { per_query_path: "ultimate.json" } } },
+    "ultimate.json": { per_query: [{ ...results[0], hit_rank: 1 }, results[1]] },
   });
 
   const batch = await fetchBatch({ ...base, vertical: "finance" });
   if (!batch) throw new Error("Unexpected Finance skip");
   expect(batch.queries.map(query => query.field)).toEqual(fields);
   expect(batch.sourceRows.map(row => row.gold.field)).toEqual(fields);
-  expect(batch.perEngine.exa).toEqual(results);
-  expect(batch.publishedMetrics.exa).toEqual(metrics);
+  expect(batch.ultimate.map(row => row.score)).toEqual([1, 0]);
+  expect(batch.providers.find(p => p.engine === "exa")).toMatchObject({
+    recallAtK: 0.5, mrrAtK: 0.25, scored: 2, hits: 1,
+    byBucket: { finance: { hits: 1, scored: 2 } },
+  });
+  expect(fetch).toHaveBeenCalledTimes(3);
 });
 
 test("Scholar retries only the interrupted provider, including resets during the body", async () => {
@@ -120,7 +130,7 @@ test("Scholar retries only the interrupted provider, including resets during the
     "scholar.jsonl": JSON.stringify({ query_id: "1", query_text: "paper" }),
     "scholar/kagi.json": kagi,
   });
-  expect((await fetchBatch({ ...base, vertical: "scholar" }))?.perEngine.kagi).toEqual(provider.per_query);
+  expect((await fetchBatch({ ...base, vertical: "scholar" }))?.queries[0].queryText).toBe("paper");
   expect(fetch).toHaveBeenCalledTimes(5);
 });
 
@@ -131,7 +141,7 @@ test("transient upstream failures stop after three reads", async () => {
   expect(file).toHaveBeenCalledTimes(3);
 });
 
-test("invalid JSON and misaligned providers fail without retrying", async () => {
+test("invalid JSON and misaligned reference questions fail without retrying", async () => {
   const kagi = mock(() => Response.json({ per_query: [{ query: "wrong" }] }));
   const report = mock()
     .mockResolvedValueOnce(new Response("{"))
@@ -140,10 +150,10 @@ test("invalid JSON and misaligned providers fail without retrying", async () => 
     } }));
   serve({
     "scholar.json": report, "scholar.jsonl": JSON.stringify({ query_id: "1", query_text: "correct" }),
-    "ultimate.json": { per_query: [{ query: "correct" }] }, "kagi.json": kagi,
+    "ultimate.json": kagi,
   });
   const batch = () => fetchBatch({ ...base, vertical: "scholar" });
   await expect(batch()).rejects.toThrow(SyntaxError);
-  await expect(batch()).rejects.toThrow("Misaligned kagi");
+  await expect(batch()).rejects.toThrow("No matching published input");
   expect(kagi).toHaveBeenCalledTimes(1);
 });

@@ -1,7 +1,7 @@
 import type { DiscoveryOutcome, QuestionComparison, RunManifest } from "./types";
 
 export type ViewerDiscovery = Omit<DiscoveryOutcome, "indexHits" | "firstRanking" | "recovery">;
-export type ViewerQuestion = Omit<QuestionComparison, "agentDiscovery"> & { agentDiscovery?: ViewerDiscovery };
+export type ViewerQuestion = Omit<QuestionComparison, "agentDiscovery" | "ultimateScore"> & { agentDiscovery?: ViewerDiscovery };
 type RunIdentity = Pick<RunManifest, "id" | "corpusRunDate" | "queryCount">;
 
 // The viewer shows search queries and outcomes. Full intermediate rankings
@@ -9,7 +9,7 @@ type RunIdentity = Pick<RunManifest, "id" | "corpusRunDate" | "queryCount">;
 export function questionPayload({ id, corpusRunDate }: RunIdentity, questions: QuestionComparison[]) {
   return {
     id, corpusRunDate,
-    questions: questions.map(({ agentDiscovery, ...question }): ViewerQuestion => {
+    questions: questions.map(({ agentDiscovery, ultimateScore, ...question }): ViewerQuestion => {
       if (!agentDiscovery) return question;
       const { indexHits, firstRanking, recovery, ...trace } = agentDiscovery;
       return { ...question, agentDiscovery: trace };

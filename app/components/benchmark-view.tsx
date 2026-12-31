@@ -68,7 +68,6 @@ function isDiscoveryMissError(error: string | null | undefined): boolean {
 function retrievalOutcome(
   result: ProviderQueryResult | null | undefined,
   k: number,
-  useHitRank = true,
   discovery?: ViewerDiscovery | null,
 ) {
   if (!result) return { label: "Not run", style: "badge--neutral" };
@@ -78,7 +77,7 @@ function retrievalOutcome(
   }
   if (result.ndcg !== undefined) return { label: result.ndcg === null ? "Unscored" : `nDCG ${result.ndcg.toFixed(3)}`, style: "badge--neutral" };
   if (result.searchError) return { label: "Search error", style: "badge--warn" };
-  const rank = useHitRank ? result.hitRank : result.detRank;
+  const rank = result.hitRank;
   if (rank !== null) return { label: `Hit at #${rank}`, style: "badge--hit" };
   return { label: `Top-${k} miss`, style: "badge--miss" };
 }
@@ -90,40 +89,11 @@ function selectedCorpus(discovery: ViewerDiscovery | null) {
   return discovery.resolvedTag ?? discovery.selectedCorpus ?? "No relevant corpus";
 }
 
-function EvidenceList({
-  title,
-  subtitle,
-  result,
-  k,
-  isCorpus = false,
-  published,
-  discovery,
-}: {
-  title: string;
-  subtitle: string;
-  result: ProviderQueryResult | null | undefined;
-  k: number;
-  isCorpus?: boolean;
-  published?: boolean;
-  discovery?: ViewerDiscovery | null;
-}) {
-  const { label, style } = retrievalOutcome(result, k, published, discovery);
-  const results = result?.results ?? [];
-  const rawError = result?.unscoredReason ?? result?.searchError;
+function EvidenceList({ result, results }: { result: ProviderQueryResult; results: RankedEvidence[] }) {
+  const rawError = result.unscoredReason ?? result.searchError;
   const error = isDiscoveryMissError(rawError) ? null : rawError;
   return (
     <div className="panel-box">
-      <div className="panel-header">
-        <div>
-          <h3 className={isCorpus ? "report-engine text-(--corpus-ink)" : undefined}>
-            {isCorpus && <CorpusModeMark />}
-            {title}
-          </h3>
-          <div className="text-[11px] text-(--ui-muted-foreground)">{subtitle}</div>
-        </div>
-        <span className={`badge ${style}`}>{label}</span>
-      </div>
-
       <div className="space-y-2 p-3">
         {error && (
           <div className="border border-(--miss-border) bg-(--miss-soft) px-3 py-2 text-xs text-(--miss-ink)">
@@ -131,7 +101,7 @@ function EvidenceList({
           </div>
         )}
         {results.length === 0 && !error && (
-          <div className="py-4 text-center text-xs text-(--ui-muted-foreground)">{result ? "No results returned." : "No saved result for this question."}</div>
+          <div className="py-4 text-center text-xs text-(--ui-muted-foreground)">No results returned.</div>
         )}
         {results.map((item) => (
           <div
@@ -146,7 +116,7 @@ function EvidenceList({
                 ) : item.detMatch ? (
                   <span className="badge badge--hit">{item.matchedIn === "none" ? "Identity match" : `Hit · ${item.matchedIn}`}</span>
                 ) : item.judgeMatch === true ? (
-                  <span className={`badge ${isCorpus ? "badge--hit" : "badge--warn"}`}>{isCorpus ? "Judge hit" : "Upstream judge hit"}</span>
+                  <span className="badge badge--hit">Judge hit</span>
                 ) : (
                   <span className="badge badge--neutral">Miss</span>
                 )}
@@ -198,11 +168,10 @@ function EvidenceList({
 }
 
 export function BenchmarkView({
-  manifest, providers: needleProviders, grading, buckets, initialQuestions, runs, startDate, weeklyLeaderboard, children,
+  manifest, providers: needleProviders, buckets, initialQuestions, runs, startDate, weeklyLeaderboard, children,
 }: {
   manifest: RunManifest;
   providers: NeedleCompatibleProviderSummary[];
-  grading?: "needle";
   buckets: string[];
   initialQuestions?: QuestionComparison[];
   children: React.ReactNode;
@@ -221,20 +190,6 @@ export function BenchmarkView({
   const [bucketFilter, setBucketFilter] = useState<string>("all");
   const [selectedIdx, setSelectedIdx] = useState<number>(questions[0]?.index ?? 0);
 
-  const comparableProviders = useMemo(
-    () =>
-      needleProviders
-        .filter((p) => !p.isCorpus && !p.isUltimate),
-    [needleProviders],
-  );
-  const [compareEngine, setCompareEngine] = useState<string>(
-    comparableProviders.find((p) => p.engine === "keenable-realtime")?.engine ??
-      comparableProviders[0]?.engine ??
-      "exa",
-  );
-
-  const provider = comparableProviders.find((p) => p.engine === compareEngine) ?? comparableProviders[0];
-
   const filteredQuestions = useMemo(() => {
     const qLower = searchTerm.trim().toLowerCase();
     return questions.filter((q) => {
@@ -251,31 +206,26 @@ export function BenchmarkView({
   const activeQuestion =
     filteredQuestions.find((q) => q.index === selectedIdx) ??
     filteredQuestions[0];
+  const agentRetrieval = activeQuestion?.corpusAgent;
+  const agentDiscovery = activeQuestion?.agentDiscovery;
+  const agentOutcome = retrievalOutcome(agentRetrieval, manifest.k, agentDiscovery);
   const file = activeQuestion?.evidenceFile;
-  const [evidence, setEvidence] = useState<{ file: string; rows?: Record<string, RankedEvidence[]> }>();
+  const engine = agentRetrieval?.engine;
+  const [evidence, setEvidence] = useState<{ file: string; results?: RankedEvidence[] }>();
   useEffect(() => {
-    if (!file) return;
+    if (!file || !engine) return;
     const controller = new AbortController();
     fetch(archiveUrl(file), { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("Missing evidence");
-        const rows = await response.json();
-        if (!controller.signal.aborted) setEvidence({ file, rows });
+        const results = (await response.json())[engine];
+        if (!Array.isArray(results)) throw new Error("Missing Corpus results");
+        if (!controller.signal.aborted) setEvidence({ file, results });
       })
       .catch(() => { if (!controller.signal.aborted) setEvidence({ file }); });
     return () => controller.abort();
-  }, [file]);
-  function withEvidence(result: ProviderQueryResult | null | undefined) {
-    if (!result || !file || evidence?.file !== file || !evidence.rows) return result;
-    return { ...result, results: evidence.rows[result.engine] ?? result.results };
-  }
-  const evidenceReady = !file || (evidence?.file === file && evidence.rows);
-  const agentRetrieval = withEvidence(activeQuestion?.corpusAgent);
-  const agentDiscovery = activeQuestion?.agentDiscovery;
-  const agentOutcome = retrievalOutcome(agentRetrieval, manifest.k, true, agentDiscovery);
-  const providerResult = provider && withEvidence(activeQuestion?.providersNeedle[provider.engine]);
-  const showPublishedGrade = !manifest.slice || grading === "needle";
-  const providerOutcome = retrievalOutcome(providerResult, manifest.k, showPublishedGrade);
+  }, [file, engine]);
+  const results = file ? (evidence?.file === file ? evidence.results : undefined) : agentRetrieval?.results;
 
   const relevance = manifest.vertical === "news" || manifest.vertical === "agentic_rare";
   const retrievalMetric = relevance ? `nDCG@${manifest.k}` : `Recall@${manifest.k}`;
@@ -293,7 +243,8 @@ export function BenchmarkView({
       rank: summary.isUltimate ? "★" : metric(summary) == null ? "—" : ++rank,
     }));
   }, [needleProviders, relevance]);
-  const topProviders = rankedProviders.filter(({ summary }) => !summary.isUltimate && !summary.isCorpus).slice(0, 5);
+  const publishedProviders = rankedProviders.filter(({ summary }) => !summary.isUltimate && !summary.isCorpus);
+  const topProviders = publishedProviders.slice(0, 5);
   const retrievalRows = showAllProviders ? rankedProviders : rankedProviders.filter(row =>
     row.summary.isUltimate || row.summary.isCorpus || topProviders.includes(row)
   );
@@ -412,13 +363,13 @@ export function BenchmarkView({
                 })}
               </tbody>
             </table>
-            {comparableProviders.length > 5 && <button
+            {publishedProviders.length > 5 && <button
               type="button"
               aria-expanded={showAllProviders}
               className="w-full cursor-pointer border-t border-(--ui-border) px-4 py-2 text-left text-xs text-(--ui-ring) hover:underline"
               onClick={() => setShowAllProviders((v) => !v)}
             >
-              {showAllProviders ? "Show fewer providers" : `Show all ${comparableProviders.length} published providers`}
+              {showAllProviders ? "Show fewer providers" : `Show all ${publishedProviders.length} published providers`}
             </button>}
           </div>
           {!relevance && <details className="trace-detail mt-3" hidden={showWeekly}>
@@ -509,7 +460,7 @@ export function BenchmarkView({
 
         {/* Question & Evidence Inspector */}
         <section id="questions" ref={inspector.section}>
-          <h2 className="section-heading">Compare by question</h2>
+          <h2 className="section-heading">Corpus results by question</h2>
           {showWeekly && <p className="report-source-date">Questions and evidence from the latest full batch.</p>}
 
           {inspector.failed && <p role="alert">
@@ -539,24 +490,6 @@ export function BenchmarkView({
                 </option>
               ))}
             </select>
-
-            {comparableProviders.length > 0 && (
-              <div className="ml-auto flex items-center gap-2 text-xs text-(--ui-muted-foreground)">
-                <label htmlFor="compare-provider">Published provider</label>
-                <select
-                  id="compare-provider"
-                  className="native-select"
-                  value={provider?.engine ?? ""}
-                  onChange={(e) => setCompareEngine(e.target.value)}
-                >
-                  {comparableProviders.map((p) => (
-                    <option key={p.engine} value={p.engine}>
-                      {p.displayName}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
           </div>
 
           <div hidden={!inspector.questions} className="inspector-grid">
@@ -566,7 +499,7 @@ export function BenchmarkView({
               )}
               {filteredQuestions.map((q) => {
                 const active = activeQuestion?.index === q.index;
-                const agentItem = q.corpusAgent && retrievalOutcome(q.corpusAgent, manifest.k, true, q.agentDiscovery);
+                const agentItem = q.corpusAgent && retrievalOutcome(q.corpusAgent, manifest.k, q.agentDiscovery);
                 return (
                   <button
                     key={q.queryId}
@@ -643,38 +576,29 @@ export function BenchmarkView({
                   </div>
                 </div>
 
-                  <div key={activeQuestion.queryId} className="question-comparison">
-                    <div>
-                      <div className="comparison-heading">
-                        <h4 className="report-engine"><CorpusModeMark />{corpusAgentLabel}</h4>
-                        <span className={`badge ${agentOutcome.style}`}>{agentOutcome.label}</span>
-                      </div>
-                      {agentDiscovery && <>
-                        <p><code>_/index</code> → <code>{selectedCorpus(agentDiscovery)}</code></p>
-                        <details className="trace-detail">
-                          <summary>Index queries and corpus searches</summary>
-                          <ul>{agentDiscovery.indexQueries.map((query, i) => <li key={i}><code>_/index</code> · {query}</li>)}</ul>
-                          <ul>{agentDiscovery.searchQueries?.map(({ corpus, query }, i) => <li key={i}><code>{corpus}</code> · {query}</li>)}</ul>
-                          <p>{agentDiscovery.reasoning}</p>
-                        </details>
-                      </>}
-                      {evidenceReady && agentRetrieval && <details className="trace-detail">
-                        <summary>Corpus retrieval evidence</summary>
-                        <EvidenceList title={corpusAgentLabel} subtitle={activeQuestion.queryText} result={agentRetrieval} k={manifest.k} isCorpus discovery={agentDiscovery} />
-                      </details>}
-                    </div>
-                    {!evidenceReady && <p role="status">{evidence?.file === file ? "Evidence could not be loaded." : "Loading evidence…"}</p>}
-                    {provider && <div>
-                      <div className="comparison-heading">
-                        <h4>{provider.displayName} <span className="font-normal text-(--ui-muted-foreground)">· Published NEEDLE</span></h4>
-                        <span className={`badge ${providerOutcome.style}`}>{providerOutcome.label}</span>
-                      </div>
-                      {evidenceReady && providerResult && <details className="trace-detail">
-                        <summary>Published retrieval evidence</summary>
-                        <EvidenceList title={provider.displayName} subtitle={activeQuestion.queryText} result={providerResult} k={manifest.k} published={showPublishedGrade} />
-                      </details>}
-                    </div>}
+                <div key={activeQuestion.queryId} className="question-result">
+                  <div className="question-result-heading">
+                    <h4 className="report-engine"><CorpusModeMark />{corpusAgentLabel}</h4>
+                    <span className={`badge ${agentOutcome.style}`}>{agentOutcome.label}</span>
                   </div>
+                  {agentDiscovery && <>
+                    <p><code>_/index</code> → <code>{selectedCorpus(agentDiscovery)}</code></p>
+                    <details className="trace-detail">
+                      <summary>Index queries and corpus searches</summary>
+                      <ul>{agentDiscovery.indexQueries.map((query, i) => <li key={i}><code>_/index</code> · {query}</li>)}</ul>
+                      <ul>{agentDiscovery.searchQueries?.map(({ corpus, query }, i) => <li key={i}><code>{corpus}</code> · {query}</li>)}</ul>
+                      <p>{agentDiscovery.reasoning}</p>
+                    </details>
+                  </>}
+                  {agentRetrieval && (results ? (
+                    <details className="trace-detail">
+                      <summary>Corpus retrieval evidence</summary>
+                      <EvidenceList result={agentRetrieval} results={results} />
+                    </details>
+                  ) : (
+                    <p role="status">{evidence?.file === file ? "Evidence could not be loaded." : "Loading evidence…"}</p>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -706,7 +630,7 @@ export function BenchmarkView({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Upstream HF Run ↗
+                  NEEDLE provider results ↗
                 </a>
                 <a
                   className="badge badge--neutral hover:underline"
