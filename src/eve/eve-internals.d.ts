@@ -28,3 +28,10 @@ declare module "*node_modules/eve/dist/src/execution/web-fetch/html.js" {
 declare module "*node_modules/eve/dist/src/shared/html-to-markdown.js" {
   export function convertHtmlToMarkdown(html: string): string;
 }
+
+declare module "*node_modules/eve/dist/src/execution/sandbox/read-file.js" {
+  export function executeReadFileOnSandbox(
+    sandbox: { resolvePath(path: string): string; readBinaryFile(options: { path: string }): Promise<Uint8Array | null> },
+    options: { filePath: string },
+  ): Promise<{ content: string }>;
+}

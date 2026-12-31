@@ -8,10 +8,10 @@ import type { NeedleEveAgentOptions } from "./needle-retrieval";
 import { collections, phase, resolveCollection } from "./retrieval-flow";
 import { readSessionSearches, searchResponse, searchWithEvidence } from "./search-evidence";
 import { questionDirectory, readRecords, writeRecord } from "./session-files";
+import { guardSearch, slotPrefix } from "./search-state";
 import { activeTraceContext } from "./trace-context";
 
 export const AGENT_SEARCH_LIMIT = 10;
-const slotPrefix = "search-slot-";
 
 // Parent and delegated sessions can race across workers. Reserve each search
 // before contacting the daemon, including searches that return no hits.
@@ -81,9 +81,9 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
       if (await phase(dir) !== "research") return { error: "Discovery has ended." };
       const call = await reserveSearch(dir);
       if (!call) return exhausted;
-      const { hits } = await searchWithEvidence(client, index, q, k, dir, String(call), {
+      const { hits } = await guardSearch(sessionDir, () => searchWithEvidence(client, index, q, k, dir, String(call), {
         signal: ctx.abortSignal, traceContext: activeTraceContext(),
-      });
+      }));
       return {
         searchesRemaining: await searchesRemaining(dir),
         collections: collections(hits, index),
@@ -92,7 +92,7 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
   });
 
   const corpusSearch = defineTool({
-    description: `Search within one corpus. Copy the corpus field from a corpus_discover result and use q for the document query. The first search attaches the corpus automatically. Returns up to ${k} hits with short body snippets when available. snippetsUnavailable means the corpus has no stored bodies. An empty snippets list means no passage for that hit. Use other document evidence in either case.`,
+    description: `Search within one corpus. Copy the corpus field from a corpus_discover result and use q for the document query. The first search attaches the corpus automatically. Returns up to ${k} hits with a body snippet of up to 480 characters per hit when available. A spaced ellipsis ( … ) separates excerpts. snippetsUnavailable means the corpus has no stored bodies. An empty snippets list means no passage for that hit. Use other document evidence in either case.`,
     inputSchema: z.strictObject({ corpus: z.string().trim().min(1), q: query, k: depth, meta: z.boolean().optional().describe("Include document metadata for ranking and snippet writing.") }),
     async execute({ corpus, q, k: searchK, meta }, ctx) {
       const dir = questionDirectory(sessionDir, ctx.session);
@@ -114,12 +114,14 @@ export function retrievalTools(client: CorpusClient, options: NeedleEveAgentOpti
       // A parallel search may finish while this collection is still attaching.
       await writeRecord(join(dir, "search-targets"), String(slot), snapshot?.ref ?? corpus);
       const request = { signal: ctx.abortSignal, traceContext: activeTraceContext() };
-      if (!snapshot) {
-        snapshot = await resolveCollection(client, corpus, pinnedCorpora, request);
-        await writeRecord(attachments, snapshot.ref, snapshot);
-      }
-      const result = await searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), {
-        ...request, snippets: true,
+      const result = await guardSearch(sessionDir, async () => {
+        if (!snapshot) {
+          snapshot = await resolveCollection(client, corpus, pinnedCorpora, request);
+          await writeRecord(attachments, snapshot.ref, snapshot);
+        }
+        return searchWithEvidence(client, snapshot, q, Math.min(k, searchK), dir, String(slot), {
+          ...request, snippets: true,
+        });
       });
       const remaining = await searchesRemaining(dir);
       const unsearched = remaining > 0 ? await unsearchedCollections(dir, index) : [];

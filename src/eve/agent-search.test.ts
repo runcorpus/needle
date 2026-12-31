@@ -10,6 +10,8 @@ import { createNeedleRetrievalAgent, defineNeedleRetrievalEvals } from "./needle
 import { recordFetchedFile } from "./passages";
 import { readAcceptedResults, validateRanking } from "./results";
 import { readSessionSearches } from "./search-evidence";
+import { checkpointReporter } from "./runner";
+import { retryAfter } from "./search-state";
 import { writeRecord } from "./session-files";
 
 const indexSnapshot = { ref: "_/index:latest", tag: "latest", id: "index", uri: null, documents: 2, labels: {} };
@@ -318,19 +320,40 @@ test("body evidence follows the URL and snapshot across searches and stays out o
     expect(exact?.hit.passage?.source).toEqual({ type: "body", snapshotId: snapshot.id });
     expect(exact?.hit).not.toHaveProperty("snippets");
     const composed = (await check("River water quality in 12 towns, published in 2025.")).ranked?.[0];
-    expect(composed?.hit.passage?.source).toEqual({ type: "agent", bodySnapshotId: snapshot.id });
+    expect(composed?.hit.passage?.source).toEqual({ type: "agent" });
     expect(composed?.hit.meta).toEqual(river.meta);
     for (const snippet of ["Water quality in 12 towns in 1999.", "Water quality in 42 towns.", "Water quality in 72 towns."]) {
       const result = await check(snippet);
-      expect(result.rejected).toEqual([0]);
-      expect(result.ranked?.[0].hit).toEqual(river);
+      expect(result.ranked?.[0].hit.passage).toEqual({ snippet, source: { type: "agent" } });
     }
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
 });
 
-test("Agent composes snippets only from the ranked document's evidence", async () => {
+test("a joined body snippet supports facts across gaps but only quotes within each excerpt", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "needle-body-gap-"));
+  const river = hit("river");
+  const first = "Water quality measured in 12 towns.";
+  const last = "Results published in 2025.";
+  const joined = "Survey notes. ".repeat(18) + first + " … " + last;
+  const source = async (snippet: string) => {
+    const result = await validateRanking([{ url: river.url, snippet }],
+      [{ snapshot, hit: { ...river, snippets: [joined] } }], dir, signal, 480);
+    return result.ranked?.[0].hit.passage?.source;
+  };
+  try {
+    expect(await source(first)).toEqual({ type: "body", snapshotId: snapshot.id });
+    expect(await source(last)).toEqual({ type: "body", snapshotId: snapshot.id });
+    expect(await source(joined)).toEqual({ type: "agent" });
+    expect(await source("Water quality in 12 towns, published in 2025."))
+      .toEqual({ type: "agent" });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("Only quotations from the ranked document receive passage attribution", async () => {
   const dir = await mkdtemp(join(tmpdir(), "needle-synthesis-"));
   const meta = { title: "River survey", description: "Water quality improved.", year: 2025 };
   const doc = { ...hit("river"), meta };
@@ -346,8 +369,7 @@ test("Agent composes snippets only from the ranked document's evidence", async (
     await recordFetchedFile(dir, "other", hit("other").url, "Water quality improved in 30 towns.", 1);
     for (const unsupported of ["Water quality improved in 30 towns.", "Unrelated claims.", "River river confirmed an acquisition."]) {
       const result = await check(unsupported);
-      expect(result.ranked?.[0]?.hit).toEqual(doc);
-      expect(result.warnings).toHaveLength(1);
+      expect(result.ranked?.[0]?.hit.passage).toEqual({ snippet: unsupported, source: { type: "agent" } });
     }
     await recordFetchedFile(dir, "page", doc.url, "Researchers sampled 12 towns.", 1);
     expect((await check("The river survey covered 12 towns.")).ranked?.[0]?.hit.passage?.source)
@@ -360,45 +382,109 @@ test("Agent composes snippets only from the ranked document's evidence", async (
   }
 });
 
-for (const outcome of ["fixed", "unsupported", "ended", "failed"] as const) {
-  test(`Agent freezes ranking and retries rejected snippets at most once (${outcome})`, async () => {
-    const sessionDir = await mkdtemp(join(tmpdir(), "needle-repair-"));
+test("one valid ranking preserves generated snippets without a second turn or description fallback", async () => {
+  const sessionDir = await mkdtemp(join(tmpdir(), "needle-ranking-"));
+  const dir = join(sessionDir, "question");
+  const first = hit("first"), second = hit("second");
+  const results = [
+    { url: first.url, snippet: "Evidence." },
+    { url: second.url, snippet: "The study surveyed 1,234 people." },
+  ];
+  const prompts: string[] = [];
+  const session = { id: "question", async send(prompt: string) {
+    prompts.push(prompt);
+    await writeRecord(join(dir, "searches"), "catalog", { snapshot: indexSnapshot, hits: [] });
+    await writeRecord(join(dir, "searches"), "documents", { snapshot, hits: [
+      first, { ...second, snippets: ["Survey size: 1234"] },
+    ] });
+    return { expectOk() {}, data: { results } };
+  } };
+  try {
+    const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 0 }], { ...options, sessionDir });
+    await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
+    expect(prompts).toEqual([question]);
+    const accepted = await readAcceptedResults(dir);
+    expect(accepted?.map(r => r.hit.url)).toEqual([first.url, second.url]);
+    expect(accepted?.[0]?.hit).toEqual(first);
+    expect(accepted?.[1]?.hit).toEqual({
+      ...second, passage: { snippet: results[1]!.snippet, source: { type: "agent" } },
+    });
+  } finally {
+    await rm(sessionDir, { recursive: true, force: true });
+  }
+});
+
+for (const failure of ["catalog", "attach", "document"] as const) {
+  test(`a failed delegated ${failure} call invalidates an otherwise valid ranking and checkpoint`, async () => {
+    const sessionDir = await mkdtemp(join(tmpdir(), "needle-degraded-"));
     const dir = join(sessionDir, "question");
-    const first = hit("first"), second = hit("second");
-    const fixed = "Second evidence.";
-    let turns = 0;
+    const busy = new Error('corpusd returned 429: {"error":{"type":"busy","message":"V1 data readers are busy"}}');
+    const cooldown = new Error("corpusd returned 429: V1 registry returned HTTP 429; retry in 300 seconds.");
+    const pinned = spyOn(CorpusClient.prototype, "attachPinned").mockResolvedValue(snapshot);
+    const search = spyOn(CorpusClient.prototype, "search")
+      .mockResolvedValueOnce({ hits: [hit("catalog", "org/law"), hit("other", "org/other")] })
+      .mockResolvedValueOnce({ hits: [hit("source")] })
+      .mockRejectedValue(failure === "catalog" ? busy : cooldown);
+    const attach = spyOn(CorpusClient.prototype, "attachAndInfo").mockRejectedValue(cooldown);
+    try {
+      const { tools } = createNeedleRetrievalAgent({ ...options, sessionDir });
+      const doc = { corpus: "org/law", q: "facts", k: 1 };
+      const cases = [{ index: 47, queryText: question }];
+      const session = { id: "question", async send() {
+        await tools.corpusDiscover.execute(catalog, parent);
+        await tools.corpusSearch.execute(doc, parent);
+        const failed = failure === "catalog" ? tools.corpusDiscover.execute(catalog, child)
+          : tools.corpusSearch.execute({ ...doc, corpus: failure === "attach" ? "org/other" : doc.corpus }, child);
+        await expect(failed).rejects.toThrow("429");
+        return { expectOk() {}, data: { results: [{ url: hit("source").url, snippet: "Evidence." }] } };
+      } };
+      const [evaluation] = defineNeedleRetrievalEvals(cases, { ...options, sessionDir });
+      const start = Date.now();
+      const run = () => evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
+      await expect(run()).rejects.toThrow("Incomplete Corpus search");
+      expect(await readAcceptedResults(dir)).toBeNull();
+
+      // Even a passed Eve report with an accepted result cannot bypass the slot check.
+      await writeRecord(dir, "accepted-results", [{ snapshot, hit: hit("source") }]);
+      await writeRecord(dir, "turn-ms", 100);
+      const reporter = checkpointReporter({ ...options, suite: "legal", cases }, sessionDir, dir, { 47: "saved" });
+      await reporter.onEvalComplete({ id: "legal/0000", verdict: "passed", result: { sessionId: session.id } } as never);
+      expect(await Bun.file(join(dir, "saved.json")).exists()).toBe(false);
+      if (failure === "catalog") {
+        expect(await retryAfter(sessionDir)).toBe(0);
+      } else {
+        expect(await retryAfter(sessionDir)).toBeGreaterThanOrEqual(start + 300_000);
+        await expect(run()).rejects.toThrow("deferred during registry cooldown");
+      }
+    } finally {
+      pinned.mockRestore(); search.mockRestore(); attach.mockRestore();
+      await rm(sessionDir, { recursive: true, force: true });
+    }
+  });
+}
+
+for (const outcome of ["corrected", "missing", "ended", "invalid URL"] as const) {
+  test(`a missing parent ranking uses at most one correction turn (${outcome})`, async () => {
+    const sessionDir = await mkdtemp(join(tmpdir(), "needle-scout-"));
+    const dir = join(sessionDir, "question");
     const prompts: string[] = [];
     const session = { id: "question", async send(prompt: string) {
       prompts.push(prompt);
-      turns++;
-      if (turns === 1) {
-        await writeRecord(join(dir, "searches"), "catalog", { snapshot: indexSnapshot, hits: [] });
-        await writeRecord(join(dir, "searches"), "documents", { snapshot, hits: [first, second] });
-        return { expectOk() {}, sessionEnded: outcome === "ended", data: { results: [
-          { url: first.url, snippet: "First evidence." },
-          { url: second.url, snippet: "Second evidence. Fetch failed with 403." },
-        ] } };
+      if (prompts.length === 1 || outcome === "missing") {
+        return { expectOk() {}, data: undefined, sessionEnded: outcome === "ended" };
       }
-      if (outcome === "failed") throw new Error("Session unavailable");
-      return { expectOk() {}, data: { results: [
-        { url: second.url, snippet: outcome === "fixed" ? fixed : "Second evidence 404." },
-        { url: first.url, snippet: "Evidence." },
-      ] } };
+      const results = outcome === "invalid URL" ? [{ url: "https://example.com/unknown", snippet: "" }] : [];
+      return { expectOk() {}, data: { results } };
     } };
     try {
-      const [evaluation] = defineNeedleRetrievalEvals([{ queryText: question, index: 0 }], { ...options, sessionDir });
-      await evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
-      expect(turns).toBe(outcome === "ended" ? 1 : 2);
-      if (turns === 2) {
-        expect(prompts[1]).toContain("eve__reply");
-        expect(prompts[1]).toContain(second.url);
-        expect(prompts[1]).not.toContain(first.url);
-      }
-      const accepted = await readAcceptedResults(dir);
-      expect(accepted?.map(r => r.hit.url)).toEqual([first.url, second.url]);
-      expect(accepted?.[0]?.hit.passage?.snippet).toBe("First evidence.");
-      expect(accepted?.[1]?.hit.passage?.snippet).toBe(outcome === "fixed" ? fixed : undefined);
-      expect(accepted?.[1]?.hit.meta.description).toBe("Evidence.");
+      await writeRecord(join(dir, "searches"), "catalog", { snapshot: indexSnapshot, hits: [] });
+      const [evaluation] = defineNeedleRetrievalEvals([{ index: 0, queryText: question }], { ...options, sessionDir });
+      const run = evaluation!.test({ async session() { return session; }, abortSignal: signal } as never);
+      if (outcome === "corrected") await run;
+      else await expect(run).rejects.toThrow(outcome === "invalid URL" ? "retrieved documents" : "No structured ranking");
+      expect(prompts).toHaveLength(outcome === "ended" ? 1 : 2);
+      if (outcome !== "ended") expect(prompts[1]).toContain("eve__reply");
+      expect(await readAcceptedResults(dir)).toEqual(outcome === "corrected" ? [] : null);
     } finally {
       await rm(sessionDir, { recursive: true, force: true });
     }

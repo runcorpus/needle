@@ -72,9 +72,10 @@ document searches and delegated searches. An empty result counts. After each loo
 `searchesRemaining` shows how many searches the Agent and its delegates can
 still make, accounting for calls already in progress.
 
-Document searches request short passages from stored bodies in the same call.
-Agent receives up to two query-related passages of up to 240 characters each
-in each hit's `snippets` array, even when it omits `meta`. An empty array means
+Document searches request body snippets in the same call. Starting with
+Corpus 1.10.0, each hit's `snippets` array contains at most one snippet of up
+to 480 characters, even when Agent omits `meta`. A spaced ellipsis (` … `)
+marks a gap between excerpts from the same document. An empty array means
 that hit has no extractable passage. If the collection has no stored bodies,
 the search returns `snippetsUnavailable: true` alongside its usual hits. Agent
 can still use descriptions, metadata and retrieved pages. Catalog searches
@@ -89,19 +90,19 @@ When the parent Agent nears its input or output token limit, the harness
 reserves a turn for the final ranking. On that turn, the only available tool
 is `eve__reply`, so further research cannot use the remaining answer budget.
 
-The parent Agent returns ranked URLs and snippets as structured output.
-The controller accepts only distinct URLs retrieved for that question. Agent
-can write a snippet from the same document's title, description,
-metadata, body passages and fetched text during ranking. Validation groups
-stored passages by URL and snapshot across searches. Exact body excerpts carry
-`snippetSource.type` of `body` and a `snapshotId`. Generated snippets carry
-type `agent` and include `bodySnapshotId` when the lexical check relied on
-stored passages. Exact fetched passages retain their line references.
-The controller checks lexical overlap and numbers before accepting generated text.
-These checks cannot verify every claim. If a generated snippet fails validation,
-Agent can retry the rejected snippets once with the ranking fixed and Corpus
-searches closed. The indexed description is the fallback for an unsuccessful repair. The artifact records the catalog queries,
-document queries and snapshots.
+The parent Agent returns ranked URLs and snippets in one structured reply.
+The controller checks the ranking depth and requires distinct document URLs
+retrieved for that question. A missing reply or invalid ranking can still
+prompt one correction. Agent checks each claim against the cited document
+before submitting. The controller caps snippet length and preserves the
+submitted text without a separate snippet repair turn or a fallback description.
+
+An exact quote from a single stored excerpt carries `snippetSource.type`
+of `body` and the matching `snapshotId`. Exact fetched quotes retain their
+line references. A snippet taken from the indexed description uses the
+description field. Other text is labeled `agent` and may include factual
+errors. Earlier runs may also include a `bodySnapshotId` for generated text.
+The artifact records the catalog queries, document queries and snapshots.
 
 Agent limits each document search and final ranking to the published depth.
 Eve can use `web_fetch` only on HTTP or HTTPS document URLs retrieved for that
@@ -137,6 +138,9 @@ installed CLI version, so a new release starts with fresh answers.
 Eve's default `agent` delegation is available. Delegated tasks share their question's
 virtual attachments, evidence, and sandbox. Other questions have separate workspaces.
 Socket requests forward Eve's active trace context and cancellation.
+
+Each suite runs up to 16 questions concurrently in GitHub Actions and eight
+locally. Set `EVE_MAX_CONCURRENCY` to a positive integer to override either default.
 Within one Eve host, all questions and delegates share a queue for eight
 simultaneous daemon reads and two collection attachments. Each attachment
 keeps its slot across all steps and uses one reader per daemon request.
@@ -190,17 +194,32 @@ The controller checks the parent’s ranking against the question's retrieved do
 validates copied snippets against indexed or fetched evidence, and sends titles, URLs,
 snippets and available publication dates to the upstream evaluator.
 
+An interrupted archive download gets two retries after 250 ms and 500 ms.
+Invalid JSON, incomplete providers and misaligned questions still stop the batch.
+
 Each completed question is checkpointed immediately. Repeating the same local command
 or retrying the Actions job restores matching completed questions and retries missing
 or failed ones. Checkpoints pin the Library index and searched collections; changes to
 questions, model settings, or retrieval code invalidate incompatible results. Actions
 uploads checkpoints while the run is in progress, so completed work can survive a
-runner timeout. A full batch is published only after the run finishes.
+runner timeout.
+
+An explicit empty ranking is valid. If Eve returns no structured answer and the
+session is still open, the parent can use its one correction turn to submit it.
+Every reserved discovery or document search must have a recorded response,
+including searches by delegates and searches with zero hits. A failed search
+invalidates that attempt even if the parent submits a valid ranking.
+
+The runner retries incomplete questions once in fresh sessions before scoring.
+During a registry cooldown the runner defers new questions and searches.
+It waits up to ten minutes before retrying. If the wait would be longer or a question
+still fails, scoring and publication stop. Resume from checkpoints after the
+problem clears. Completed questions retain their original answers.
 
 Eve uses a 64,000-token context window and cumulative limits of 200,000 input and 32,768
-output tokens per question. It allows up to 4,096 output tokens per research call and
+output tokens per attempt. It allows up to 4,096 output tokens per research call and
 reserves up to 16,384 for the final ranking. When Eve switches to the final ranking, it
-ends new searches and allows evidence inspection and submission. Each question has a five-minute timeout.
+ends new searches and allows evidence inspection and submission. Each attempt has a five-minute timeout.
 
 ### How each suite is scored
 

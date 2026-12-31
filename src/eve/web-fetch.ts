@@ -45,6 +45,15 @@ async function requestDocument(url: string, options: { headers: Record<string, s
   }
 }
 
+function decodePage(bytes: Uint8Array, contentType: string) {
+  const charset = contentType.match(/charset\s*=\s*["']?([^;\s"']+)/i)?.[1];
+  const encoding = bytes[0] === 0xff && bytes[1] === 0xfe ? "utf-16le"
+    : bytes[0] === 0xfe && bytes[1] === 0xff ? "utf-16be" : charset;
+  let decoder: TextDecoder;
+  try { decoder = new TextDecoder(encoding); } catch { decoder = new TextDecoder(); }
+  return decoder.decode(bytes);
+}
+
 async function saveFetchedPage(
   content: string,
   format: "markdown" | "text" | "html",
@@ -52,6 +61,9 @@ async function saveFetchedPage(
   directory: string,
   sourceUrl?: string,
 ) {
+  // Eve read_file rejects any NUL. Preserve line numbers and word boundaries
+  // in the preview, sandbox file and stored evidence, including converted HTML.
+  content = content.replaceAll("\0", " ");
   if (format === "markdown") content = wrapMarkdown(content);
   const extension = { markdown: "md", text: "txt", html: "html" }[format];
   const filePath = `/workspace/.web-fetch/${randomUUID()}.${extension}`;
@@ -105,7 +117,13 @@ export function webFetchTool(root: string, indexId: string) {
       const isText = !mimeType || mimeType.startsWith("text/") ||
         /^application\/(?:[\w.+-]*\+)?(?:json|xml)$/.test(mimeType) ||
         ["application/javascript", "application/x-javascript", "application/x-www-form-urlencoded"].includes(mimeType);
-      if (response.ok && (isPdf || !isText)) {
+      const binary = isPdf || !isText;
+      let content = binary ? "" : decodePage(bytes, contentType);
+      // GovInfo uses NUL padding in readable HTML. Look for other binary
+      // signals before diverting a purported text response to read_document.
+      const binaryPayload = content.includes("\0") &&
+        (/[\x01-\x08\x0e-\x1f\ufffd]/.test(content) || !/[^\0\s]/.test(content));
+      if (response.ok && (binary || binaryPayload)) {
         const filePath = `/workspace/.web-fetch/${randomUUID()}.${isPdf ? "pdf" : "bin"}`;
         await (await context.getSandbox()).writeBinaryFile({ path: filePath, content: bytes });
         await recordFetchedFile(questionDirectory(root, context.session), filePath, url, bytes);
@@ -119,8 +137,7 @@ export function webFetchTool(root: string, indexId: string) {
           truncated: false,
         };
       }
-      let content = new TextDecoder().decode(bytes);
-      const isHtml = contentType.includes("text/html") ||
+      const isHtml = mimeType === "text/html" ||
         (contentType.trim() === "" && /^\s*<(?:!doctype\s+html|html)[\s>]/i.test(content));
       if (isHtml && format === "markdown") content = convertHtmlToMarkdown(content);
       if (isHtml && format === "text") content = extractTextFromHtml(content);

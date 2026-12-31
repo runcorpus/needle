@@ -30,7 +30,6 @@ export async function validateRanking(
   const ranked: RankedResult[] = [];
   const errors: string[] = [];
   const warnings: string[] = [];
-  const rejected: number[] = [];
   for (const [index, { url, snippet: requestedSnippet }] of rows.entries()) {
     const label = `Result ${index + 1}`;
     if (submitted.has(url)) {
@@ -47,19 +46,14 @@ export async function validateRanking(
     if (cappedSnippet !== requestedSnippet) warnings.push(`${label} snippet was capped to ${snippetChars} characters.`);
     const original = byUrl.find(({ hit }) => (hit.meta.description ?? "").includes(cappedSnippet));
     const verified = original ? undefined : await findSnippetSource(directory, byUrl, cappedSnippet, signal);
-    const source = verified?.source;
+    const source = original ? undefined : verified?.source ?? { type: "agent" as const };
     // Only the submitted snippet and provenance belong in ranked evidence and checkpoints.
     const { snapshot, hit: { snippets: _passages, ...hit } } = original ?? verified?.document ?? byUrl[0]!;
-    const snippet = original || source ? cappedSnippet : capSnippet(hit.meta.description ?? "", snippetChars);
-    if (!original && !source) {
-      rejected.push(index);
-      warnings.push(`${label} snippet could not be verified and was replaced with ${snippet ? "the indexed description" : "an empty string"}.`);
-    }
     ranked.push({
       snapshot,
-      hit: source ? { ...hit, passage: { snippet, source } } : { ...hit, meta: { ...hit.meta, description: snippet } },
+      hit: source ? { ...hit, passage: { snippet: cappedSnippet, source } } : { ...hit, meta: { ...hit.meta, description: cappedSnippet } },
     });
   }
   if (errors.length) return { error: errors.join("\n") };
-  return { ranked, warnings, rejected };
+  return { ranked, warnings };
 }

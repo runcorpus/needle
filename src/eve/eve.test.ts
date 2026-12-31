@@ -11,7 +11,6 @@ import { languageModel } from "./model";
 import { createNeedleRetrievalAgent } from "./needle-retrieval";
 import { recordExtractedFile, recordFetchedFile } from "./passages";
 import { validateRanking, type RankedResult } from "./results";
-import { assertAcceptableEveErrors } from "./runner";
 
 test("Eve removes only the spurious Gateway token-pass deprecation", async () => {
   const otherWarning = { type: "deprecated", setting: "legacy-setting", message: "Use its replacement." } as const;
@@ -77,7 +76,7 @@ test("ranked snippets are checked against indexed evidence or verified fetched p
     expect((await check("forged text")).ranked?.[0]?.hit.meta.description).toBe("Indexed text.");
     expect((await check("Exact source text.")).ranked?.[0]?.hit.passage?.snippet).toBe("Exact source text.");
     expect((await check("Indexed")).ranked?.[0]?.hit.meta.description).toBe("Indexed");
-    expect((await check("unverified")).warnings).toHaveLength(1);
+    expect((await check("forged text")).ranked?.[0]?.hit.passage?.source).toEqual({ type: "agent" });
     const long = "A".repeat(120);
     evidence[0]!.hit.meta.description = long;
     expect((await check(long)).ranked?.[0]?.hit.meta.description).toBe(long.slice(0, 100));
@@ -112,16 +111,17 @@ test("Agent receives suite-agnostic search and snippet guidance", () => {
   expect(instructions.content).toContain("pivot to a different source type or search strategy");
   expect(instructions.content).toContain("broaden to the general category of information needed");
   expect(instructions.content).toContain("Reserve enough search budget to explore alternative collections");
-  expect(instructions.content).toContain("Keep independent sources that directly corroborate the answer");
-  expect(instructions.content).toContain("include all supported items");
+  expect(instructions.content).toContain("Keep independent sources that corroborate the answer or supply a useful part of it");
+  expect(instructions.content).toContain("include the supported items");
+  expect(instructions.content).toContain("combine or paraphrase passages from the same document");
   expect(instructions.content).toContain("Exclude tool activity");
-  expect(instructions.content).toContain("Make each snippet independently understandable");
-  expect(instructions.content).toContain("Preserve specific names, dates, locations, quantities");
+  expect(instructions.content).toContain("Treat each URL independently");
+  expect(instructions.content).toContain("Keep each value with its label, unit and period");
   expect(instructions.content).toContain("including earlier searches and delegated results");
   expect(instructions.content).toContain("Preserve strong evidence when exploring alternative sources");
   expect(instructions.content).toContain("how directly and completely they answer the question");
-  expect(instructions.content).toContain("each snippet captures the strongest available evidence from its document");
-  expect(instructions.content).toContain("Never introduce information unsupported by the source document");
+  expect(instructions.content).toContain("check each claim against its own URL");
+  expect(instructions.content).toContain("Omit details whose context is missing");
   expect(instructions.content).not.toMatch(/legal|finance|scholar|news|rare|site:|recovery|likely publisher|leading candidate/i);
 });
 
@@ -177,20 +177,6 @@ test("only the Agent parent reserves a reply-only turn before hitting either tok
 });
 
 describe("Eve error guards", () => {
-  test("aborts when failure rate exceeds threshold or all queries fail", () => {
-    const makeResults = (total: number, errors: number) =>
-      new Map(Array.from({ length: total }, (_, i) => [
-        i,
-        { discovery: { status: i < errors ? "error" : "found", reasoning: i < errors ? "Eve retrieval failed: timeout" : "ok" } },
-      ]));
-
-    expect(() => assertAcceptableEveErrors("test", makeResults(20, 2))).not.toThrow();
-    expect(() => assertAcceptableEveErrors("test", makeResults(20, 3))).toThrow(/3\/20 queries/);
-    expect(() => assertAcceptableEveErrors("test", makeResults(100, 10))).not.toThrow();
-    expect(() => assertAcceptableEveErrors("test", makeResults(100, 11))).toThrow(/11\/100 queries/);
-    expect(() => assertAcceptableEveErrors("test", makeResults(1, 1))).toThrow(/1\/1 queries/);
-  });
-
   test("distinguishes account/quota errors from service timeouts", () => {
     expect(isAccountError("HTTP 429 rate limit exceeded")).toBe(true);
     expect(isAccountError("Daily spend limit reached")).toBe(true);

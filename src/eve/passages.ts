@@ -46,59 +46,20 @@ function passageSource(text: string, snippet: string): SnippetSource | undefined
   return { type: "web_fetch", startLine, endLine };
 }
 
-// A lexical sanity check, not a factual verifier. Keep generated text distinct
-// from exact passages, whose line ranges can be checked against the page.
-function supportedTerms(snippet: string, evidence: string) {
-  const tokens = (text: string) => text.toLowerCase().match(/\p{N}+(?:[.,]\p{N}+)*|\p{L}+/gu) ?? [];
-  const available = new Set(tokens(evidence));
-  const matched = new Set<string>();
-  for (const token of tokens(snippet)) {
-    if (/\p{N}/u.test(token)) {
-      if (!available.has(token)) return false;
-    } else if (token.length >= 3 && available.has(token)) {
-      matched.add(token);
-    }
-  }
-  return matched.size >= 2;
-}
-
 export async function findSnippetSource(
   directory: string, byUrl: RankedResult[], snippet: string, signal: AbortSignal,
 ): Promise<{ document: RankedResult; source: SnippetSource } | undefined> {
-  // Different searches can expose different parts of one document. A URL
-  // shared by two snapshots must not let their stored evidence mix.
-  const documents = new Map<string, { document: RankedResult; metadata: string; body: Set<string> }>();
   for (const document of byUrl) {
-    const { hit, snapshot } = document;
-    let entry = documents.get(snapshot.id);
-    if (!entry) {
-      const metadata = Object.values(hit.meta).map(value =>
-        typeof value === "string" ? value : JSON.stringify(value)).join("\n");
-      entry = { document, metadata, body: new Set() };
-      documents.set(snapshot.id, entry);
-    }
-    for (const passage of hit.snippets ?? []) {
-      if (passage.includes(snippet)) return { document, source: { type: "body", snapshotId: snapshot.id } };
-      entry.body.add(passage);
-    }
-  }
-
-  function support(page = "") {
-    for (const { document, metadata, body } of documents.values()) {
-      const evidence = metadata + "\n" + page;
-      if (supportedTerms(snippet, evidence)) return { document, source: { type: "agent" as const } };
-      if (body.size && supportedTerms(snippet, evidence + "\n" + [...body].join("\n"))) {
-        return { document, source: { type: "agent" as const, bodySnapshotId: document.snapshot.id } };
+    for (const passage of document.hit.snippets ?? []) {
+      // Distant excerpts joined by Corpus are not one continuous quotation.
+      if (passage.split(" … ").some(excerpt => excerpt.includes(snippet))) {
+        return { document, source: { type: "body", snapshotId: document.snapshot.id } };
       }
     }
   }
-
-  let supported = support();
   const first = byUrl[0]!;
   for await (const text of fetchedPages(directory, first.hit.url, signal)) {
     const source = passageSource(text, snippet);
     if (source) return { document: first, source };
-    supported ??= support(text);
   }
-  return supported;
 }

@@ -5,7 +5,7 @@ import type { CorpusSearchHit, CorpusSnapshotRef } from "../lib/types";
 import type { RequestOptions } from "../lib/corpus-socket";
 import type { SearchEvidence } from "./search-evidence";
 
-type Phase = "research" | "rank" | "finish";
+type Phase = "research" | "finish";
 
 export async function phase(directory: string): Promise<Phase> {
   return JSON.parse(await readFile(join(directory, "phase.json"), "utf8"));
