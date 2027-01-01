@@ -1,0 +1,333 @@
+{
+  "id": "2027-01-01T0207Z-news",
+  "upstreamRunId": "2027-01-01T0207Z",
+  "upstreamUrl": "https://huggingface.co/datasets/keenable-ai/needle-results/tree/main/runs/2027-01-01T0207Z",
+  "upstreamCodeUrl": "https://github.com/keenableai/needle",
+  "upstreamRunDate": "2027-01-01T02:07:00Z",
+  "corpusRunDate": "2027-01-01T03:10:40.575Z",
+  "vertical": "news",
+  "slice": null,
+  "queryCount": 20,
+  "k": 5,
+  "snippetChars": 2000,
+  "corpus": {
+    "cliVersion": "corpus 1.11.0",
+    "registry": "https://library.runcorpus.com",
+    "indexRef": "_/index:latest",
+    "indexSnapshot": {
+      "ref": "_/index:latest",
+      "tag": "latest",
+      "id": "763adc2a4aa911f2f1318ce725f9a38c67b55cd6ff67b42abbdd646569bbe0f1",
+      "uri": "https://library.runcorpus.com/v1/_/index/manifests/763adc2a4aa911f2f1318ce725f9a38c67b55cd6ff67b42abbdd646569bbe0f1",
+      "documents": null,
+      "labels": {
+        "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+        "name": "Corpus Index",
+        "source.cursor": ""
+      }
+    },
+    "resolvedCorpora": {
+      "_/news:latest": {
+        "ref": "_/news:latest",
+        "tag": "latest",
+        "id": "f5a083f516da772c0518dd8ebd2fca7b0734acba13c41ce28127d4329bfc1ca7",
+        "uri": "https://library.runcorpus.com/v1/_/news/manifests/f5a083f516da772c0518dd8ebd2fca7b0734acba13c41ce28127d4329bfc1ca7",
+        "documents": null,
+        "labels": {
+          "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+          "language": "en",
+          "name": "News",
+          "source.as_of": "2026-12-31T23:45:11.295Z",
+          "source.commit": "f818b614c1c2096ea6886f34625ee5e4366b4a99",
+          "source.url_version": "2",
+          "source.urls_sha256": "93a33b9a1425d14db4716e85ad2b17d1e1d5f775318a1ac626280fdcc3d78310",
+          "window": "7d"
+        }
+      },
+      "gdelt/news:latest": {
+        "ref": "gdelt/news:latest",
+        "tag": "latest",
+        "id": "04967313decd85521ec00cf9e3e445d22eb586cf7512890dbe3d4c825cb8e3ec",
+        "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/04967313decd85521ec00cf9e3e445d22eb586cf7512890dbe3d4c825cb8e3ec",
+        "documents": null,
+        "labels": {
+          "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+          "language": "en",
+          "name": "GDELT News",
+          "source.cursor": "20270101004500",
+          "source.parser": "2",
+          "source.pending": "",
+          "source.pending_sha256": "",
+          "source.sha256": "8b4c20b843fbdd68b8de1a65922a4df652c8bbb3b176b0059f64c580183cca5d",
+          "window": "24h"
+        }
+      },
+      "sec/filings:latest": {
+        "ref": "sec/filings:latest",
+        "tag": "latest",
+        "id": "d8effe507b5e5e18e07c0341829a8b0112620a5c09a5c6602c761d8af425884d",
+        "uri": "https://library.runcorpus.com/v1/sec/filings/manifests/d8effe507b5e5e18e07c0341829a8b0112620a5c09a5c6602c761d8af425884d",
+        "documents": null,
+        "labels": {
+          "description": "Search annual, quarterly and current reports filed with the SEC by company, accession, reporting period and filing text.",
+          "language": "en",
+          "name": "SEC Filings",
+          "region": "US",
+          "source.count": "2977909",
+          "source.cursor": "complete",
+          "source.mapping": "filings/1/43de32c4c3cd4a56c26757345a4ec6db04fccda0",
+          "source.phase": "done",
+          "source.snapshot": "9ddd64c4f69f3a4d1b3d8738b0e68465b07741b4f472c7301e3d008c730a8075"
+        }
+      },
+      "overturemaps/places:latest": {
+        "ref": "overturemaps/places:latest",
+        "tag": "latest",
+        "id": "8db021a6003812971218edccea82d6e9d3847da51d9ab7b4c0fc729bb7feceed",
+        "uri": "https://library.runcorpus.com/v1/overturemaps/places/manifests/8db021a6003812971218edccea82d6e9d3847da51d9ab7b4c0fc729bb7feceed",
+        "documents": null,
+        "labels": {
+          "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+          "name": "Overture Places",
+          "source.complete": "true",
+          "source.count": "99022406",
+          "source.mapping": "places-v1",
+          "source.next": "16",
+          "source.release": "2026-12-16.0"
+        }
+      },
+      "fda/devices:latest": {
+        "ref": "fda/devices:latest",
+        "tag": "latest",
+        "id": "3cf0ddd3eb0b6da6d1f63824d3fd51c0dddefc6151a51465539686bda77550fc",
+        "uri": "https://library.runcorpus.com/v1/fda/devices/manifests/3cf0ddd3eb0b6da6d1f63824d3fd51c0dddefc6151a51465539686bda77550fc",
+        "documents": null,
+        "labels": {
+          "attribution": "FDA via openFDA and the National Library of Medicine’s AccessGUDID",
+          "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+          "language": "en",
+          "name": "FDA Medical Devices",
+          "region": "US",
+          "source.510k.inventory": "2e6bd1ec0ea6ab7b1dbb65369a3e1924a52224804254d79adf5f0d58b924bd88",
+          "source.510k.records": "177032",
+          "source.510k.sha256": "e4a0f10f33e1620541994d3665afd5852ba1fae772088d555ffa9c773b52241f",
+          "source.510k.snapshot": "2026-12-25",
+          "source.catalog.records": "241861",
+          "source.classification.inventory": "d9c403dbf619bb86c87b8bf88a4ac62e32ef30389c948fa99a28d5912467129f",
+          "source.classification.records": "7108",
+          "source.classification.sha256": "7b002af495e1f3306ab76e6b10ad4814c86de2d054ae83221544d406f118c102",
+          "source.classification.snapshot": "2026-12-25",
+          "source.cursor": "20261225",
+          "source.part": "",
+          "source.pending": "",
+          "source.pma.inventory": "cec6c823dcad377df7a2370b156ab88a19192a3a9c778e66dee616ef1dadaeeb",
+          "source.pma.records": "57721",
+          "source.pma.sha256": "e9b38d9fb8dd2b9e37f50bfa9080930a6e2e8bab1ffd90931938ddacd0be2b09",
+          "source.pma.snapshot": "2026-12-25",
+          "source.processed": ""
+        }
+      },
+      "fda/drugs:latest": {
+        "ref": "fda/drugs:latest",
+        "tag": "latest",
+        "id": "0162b2bc0f8ad417733c021d79a78476e54d4bd08e96ba2e92033df48364fe0f",
+        "uri": "https://library.runcorpus.com/v1/fda/drugs/manifests/0162b2bc0f8ad417733c021d79a78476e54d4bd08e96ba2e92033df48364fe0f",
+        "documents": null,
+        "labels": {
+          "attribution": "U.S. Food and Drug Administration, openFDA and Orange Book",
+          "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+          "language": "en",
+          "name": "FDA Drugs",
+          "region": "US",
+          "source.crl.records": "471",
+          "source.crl.sha256": "fa3657659dd6b6849b7822b37a97f83d8851aaf3b378ac68247465cbcc7b0e78",
+          "source.crl.snapshot": "2026-12-25",
+          "source.date": "2026-12-29",
+          "source.drugsfda.records": "29550",
+          "source.drugsfda.sha256": "27f18343fc0d7a75e5744575a9499784c0dcf532981406c913619c7421b6a2e1",
+          "source.drugsfda.snapshot": "2026-12-29",
+          "source.labels.records": "266577",
+          "source.labels.sha256": "340942653937a44290f065008358dce89d59d152c4d2ddd80a6b4e477853fdfc",
+          "source.labels.snapshot": "2026-12-29",
+          "source.ndc.records": "139128",
+          "source.ndc.sha256": "134537a2974136a3e478f122d47a2975872f805f8f03e0974fd76f6cef4567ab",
+          "source.ndc.snapshot": "2026-12-29",
+          "source.orange.records": "49166",
+          "source.orange.sha256": "6fcd9fda20cbfde1f089722b80e90cb1b5ff57d772685205c68b16eef9f920da",
+          "source.records": "661759",
+          "source.shortages.records": "1584",
+          "source.shortages.sha256": "3827b51d565d6c9e9aef267f76c3c2e671816ef9cb53565879fe18fe6bb8ed7f",
+          "source.shortages.snapshot": "2026-12-29",
+          "source.unii.records": "175283",
+          "source.unii.sha256": "85f3fe57239f4399ea2dc0b79d1560ea2076f16c21747073319c9dd1d7036a99",
+          "source.unii.snapshot": "2026-12-29"
+        }
+      },
+      "fda/recalls:latest": {
+        "ref": "fda/recalls:latest",
+        "tag": "latest",
+        "id": "264fc02fdf4cb335abbe92443d109d83034b782b2a8d1da755540544166c336a",
+        "uri": "https://library.runcorpus.com/v1/fda/recalls/manifests/264fc02fdf4cb335abbe92443d109d83034b782b2a8d1da755540544166c336a",
+        "documents": null,
+        "labels": {
+          "attribution": "U.S. Food and Drug Administration via openFDA",
+          "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+          "language": "en",
+          "name": "FDA Recalls",
+          "region": "US",
+          "source.device.records": "60094",
+          "source.device.sha256": "dcc6f03315d5a9383aa659fbb26594a2ccc54c538441a91e9ddfb63a55f642f2",
+          "source.device.snapshot": "2026-12-28",
+          "source.drug.records": "18237",
+          "source.drug.sha256": "afa0ced424e3c2ded6e8fb523c87059211f34f3b1b9048a95cb88dbfaae268eb",
+          "source.drug.snapshot": "2026-12-25",
+          "source.food.records": "29717",
+          "source.food.sha256": "09399159eb2277623f0cf9269cbe4af1932366ef2d53a48765b1111c66ff8326",
+          "source.food.snapshot": "2026-12-25",
+          "source.records": "108048"
+        }
+      },
+      "ycombinator/hacker-news:latest": {
+        "ref": "ycombinator/hacker-news:latest",
+        "tag": "latest",
+        "id": "dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "uri": "https://library.runcorpus.com/v1/ycombinator/hacker-news/manifests/dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "documents": null,
+        "labels": {
+          "attribution": "Hacker News via OpenIndex and the official Hacker News API",
+          "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+          "name": "Hacker News",
+          "source.complete": "true",
+          "source.cursor": "{\"file\":624,\"through\":51072346,\"cutoff\":51072346,\"refresh\":\"c109e92ac27b6f954692427f52739c4e79788aa42eed30e2d176d10a5cfe4adf\",\"complete\":true}",
+          "source.inventory": "6651ad67b81b9f7d1c6daa63742bf672edd777cb158b12cbcda157685ccdf627",
+          "source.profile": "hn-history-1",
+          "source.receipt": "072d18324121c0cefe95d6c545517bf98fba96f9108ee30e4d07a895d505f8be",
+          "source.revision": "c54ced5973b95d80cd934b8921f44ec8d87c3cd1",
+          "website": "https://news.ycombinator.com/"
+        }
+      },
+      "arxiv/papers:latest": {
+        "ref": "arxiv/papers:latest",
+        "tag": "latest",
+        "id": "4fb52c9683de0489692c7336010e2c635a39dc411d0016bca24535bd49ba9b34",
+        "uri": "https://library.runcorpus.com/v1/arxiv/papers/manifests/4fb52c9683de0489692c7336010e2c635a39dc411d0016bca24535bd49ba9b34",
+        "documents": null,
+        "labels": {
+          "description": "Research preprints in physics, mathematics, computer science and related fields. Search manuscript text, authors and subject categories.",
+          "name": "arXiv Papers",
+          "source.complete": "true",
+          "source.metadata_through": "2026-12-30",
+          "source.oai_through": "2026-12-30",
+          "source.offset": "3257308",
+          "source.paper": "0",
+          "source.partial_day": "2026-12-31",
+          "source.partition": "347",
+          "source.profile": "arxiv-parquet-partitions",
+          "source.revisions_pending": "0",
+          "source.sha256": "c0433265c984f368550a33747993ee145bb25ac0755be49d3325bf32f4e73fb1",
+          "source.text_pending": "0",
+          "source.text_queue": "f013cf62370522fe11d3f19ee8c50e37ed48cfaec8985cb1975379bef15c24e3",
+          "source.text_through": "2026-12-30",
+          "source.text_unavailable": "192",
+          "source.url": "https://huggingface.co/datasets/t14n/arxiv-complete-with-pdf-text/tree/953179ab022061df191982102ba247e8e285e0c5",
+          "website": "https://arxiv.org/"
+        }
+      },
+      "wikimedia/current-events:latest": {
+        "ref": "wikimedia/current-events:latest",
+        "tag": "latest",
+        "id": "4e702d4aae4ad4ac7a6919c2837140c220b643a98eebb5d2be6b4cf0626482e9",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/current-events/manifests/4e702d4aae4ad4ac7a6919c2837140c220b643a98eebb5d2be6b4cf0626482e9",
+        "documents": null,
+        "labels": {
+          "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+          "language": "en",
+          "name": "Wikimedia Current Events",
+          "source.archive": "fddae905ebed4d3fbcc7f1e48130b5892bcb6e22432656066e3a6f06623c4a03",
+          "source.cursor": "",
+          "source.metadata": "1",
+          "source.pending": ""
+        }
+      },
+      "wikimedia/enwiki:latest": {
+        "ref": "wikimedia/enwiki:latest",
+        "tag": "latest",
+        "id": "8713e8a91258b4692337c6ce2d99e440102ea36995a7fbb286fed031b230bcde",
+        "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/8713e8a91258b4692337c6ce2d99e440102ea36995a7fbb286fed031b230bcde",
+        "documents": null,
+        "labels": {
+          "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
+          "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+          "language": "en",
+          "license": "CC BY-SA 4.0",
+          "name": "English Wikipedia",
+          "source.complete": "true",
+          "source.cursor": "20",
+          "source.language": "en",
+          "source.last_suppressed_move": "2026-12-23T02:39:27Z",
+          "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+          "source.parser": "enwiki/4",
+          "source.snapshot": "2026-12-01",
+          "source.updated_through": "2026-12-31T13:58:33Z",
+          "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+          "website": "https://en.wikipedia.org/"
+        }
+      },
+      "_/docs:latest": {
+        "ref": "_/docs:latest",
+        "tag": "latest",
+        "id": "620c509e8ceea4496f6d5a3c201bf496ced3bea06a0ece6ac99b4fecaaf39d74",
+        "uri": "https://library.runcorpus.com/v1/_/docs/manifests/620c509e8ceea4496f6d5a3c201bf496ced3bea06a0ece6ac99b4fecaaf39d74",
+        "documents": null,
+        "labels": {
+          "com.runcorpus.v1.body.max_stored": "4194304",
+          "description": "Search technical documentation for AI, databases, dataflow, infrastructure, systems, languages, runtimes, frameworks, developer tools, observability and security.",
+          "name": "Documentation",
+          "source.complete": "true",
+          "source.cursor": "3010",
+          "source.manifest": "60a05f004eddf610312e61d3f74cc012b17f54a2927610d4be6b76fe59dba4ca",
+          "source.mapping": "technical-docs/yaml-2",
+          "source.plan": "8e44f8123266c034776a914ea7f721b0e2583fcdef88a329a2332d560957c753"
+        }
+      },
+      "crossref/works:latest": {
+        "ref": "crossref/works:latest",
+        "tag": "latest",
+        "id": "26e682f264dc1595508c3bd13d1b28b11c9b122d4b51a0f68d1da8114fa2eeb3",
+        "uri": "https://library.runcorpus.com/v1/crossref/works/manifests/26e682f264dc1595508c3bd13d1b28b11c9b122d4b51a0f68d1da8114fa2eeb3",
+        "documents": null,
+        "labels": {
+          "description": "Find scholarly works by DOI, title, author, journal or date and trace references, funding, corrections and retractions.",
+          "name": "Crossref Works",
+          "source.complete": "true",
+          "source.cursor": "35908",
+          "source.files": "35908",
+          "source.inventory": "576abfcf11f7620e19dff50b9ba8e342f5ece63c310a68986787925097977f7c",
+          "source.mapping": "works-v1",
+          "source.native_descriptions": "2623129",
+          "source.native_titles": "169913157",
+          "source.release": "2026-03",
+          "source.rows": "179536204"
+        }
+      }
+    }
+  },
+  "harnesses": {
+    "agent": {
+      "status": "completed",
+      "executedAt": "2027-01-01T03:10:40.576Z",
+      "discoveryMode": "eve",
+      "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
+      "primaryMetric": "nDCG@5",
+      "secondaryMetric": "",
+      "artifact": "/runs/2027-01-01T0207Z-news/agent.json",
+      "retrieval": "/runs/2027-01-01T0207Z-news/agent.retrieval.jsonl"
+    }
+  },
+  "files": {
+    "manifest": "/runs/2027-01-01T0207Z-news/manifest.json",
+    "inputs": "/runs/2027-01-01T0207Z-news/inputs.json",
+    "agent": "/runs/2027-01-01T0207Z-news/agent.json",
+    "scoresCsv": "/runs/2027-01-01T0207Z-news/scores.csv"
+  }
+}
