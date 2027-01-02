@@ -1,0 +1,3892 @@
+{
+  "harness": "agent",
+  "retrievalFile": "agent.retrieval.jsonl",
+  "status": "completed",
+  "executedAt": "2027-01-02T15:46:33.279Z",
+  "method": "Agent snippets may synthesize retrieved evidence. Eve-ranked Corpus URLs graded with NEEDLE's openai/gpt-6-luna rubric against the published pooled ideal.",
+  "k": 5,
+  "snippetChars": 2000,
+  "discoveryMode": "eve",
+  "discoveryModel": "deepseek/deepseek-v4.1-flash-1214",
+  "sandbox": "bwrap",
+  "grading": "needle",
+  "corpusCliVersion": "corpus 1.12.0",
+  "indexSnapshot": {
+    "ref": "_/index:latest",
+    "tag": "latest",
+    "id": "f271c19bbe64d0a68d5b914bdc8e276749df91ccab01b77a4feddebedfb67e59",
+    "uri": "https://library.runcorpus.com/v1/_/index/manifests/f271c19bbe64d0a68d5b914bdc8e276749df91ccab01b77a4feddebedfb67e59",
+    "documents": null,
+    "labels": {
+      "description": "Find a published corpus by name or topic so you can add it and search it locally.",
+      "name": "Corpus Index",
+      "source.cursor": ""
+    }
+  },
+  "resolvedCorpora": {
+    "_/news:latest": {
+      "ref": "_/news:latest",
+      "tag": "latest",
+      "id": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+      "uri": "https://library.runcorpus.com/v1/_/news/manifests/1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+      "documents": null,
+      "labels": {
+        "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+        "language": "en",
+        "name": "News",
+        "source.as_of": "2027-01-02T08:36:22.657Z",
+        "source.commit": "c596ca4e579dccc8e41da80e9b2450d6b5909af5",
+        "source.url_version": "2",
+        "source.urls_sha256": "5ea463093b9ed1dbf7e26d9d9e8a928d6fcf68895c2faf0b4f71d4fa06f6e6f2",
+        "window": "7d"
+      }
+    },
+    "gdelt/news:latest": {
+      "ref": "gdelt/news:latest",
+      "tag": "latest",
+      "id": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+      "uri": "https://library.runcorpus.com/v1/gdelt/news/manifests/9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+      "documents": null,
+      "labels": {
+        "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+        "language": "en",
+        "name": "GDELT News",
+        "source.cursor": "20270102153000",
+        "source.parser": "2",
+        "source.pending": "",
+        "source.pending_sha256": "",
+        "source.sha256": "0372ff7dc789472478d87458653b4f55711789982997965d127308f58ea89e41",
+        "window": "24h"
+      }
+    },
+    "wikimedia/current-events:latest": {
+      "ref": "wikimedia/current-events:latest",
+      "tag": "latest",
+      "id": "8d5707bd2b8835603614586eea0c205b2a84820afbf43d61039a680eb47851bf",
+      "uri": "https://library.runcorpus.com/v1/wikimedia/current-events/manifests/8d5707bd2b8835603614586eea0c205b2a84820afbf43d61039a680eb47851bf",
+      "documents": null,
+      "labels": {
+        "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+        "language": "en",
+        "name": "Wikimedia Current Events",
+        "source.archive": "3497a48ffd3a0b04ebb9af5f7199e55a5b5348d7277e6bd4599237de20eab20f",
+        "source.cursor": "",
+        "source.metadata": "1",
+        "source.pending": ""
+      }
+    },
+    "usagov/scotus:latest": {
+      "ref": "usagov/scotus:latest",
+      "tag": "latest",
+      "id": "fba796faa265383fb78458223b3c5905afd375c8a4b45ae435d73189a76986a1",
+      "uri": "https://library.runcorpus.com/v1/usagov/scotus/manifests/fba796faa265383fb78458223b3c5905afd375c8a4b45ae435d73189a76986a1",
+      "documents": null,
+      "labels": {
+        "com.runcorpus.v1.body.max_stored": "4194304",
+        "description": "Search Supreme Court decisions, concurrences, dissents, orders and revisions by party, docket, U.S. Reports citation, term, date or text.",
+        "language": "en",
+        "name": "U.S. Supreme Court Opinions and Orders",
+        "region": "US",
+        "source.checked": "2026-12-29",
+        "source.cursor": "",
+        "source.files": "2965",
+        "source.initial": "",
+        "source.pending": "",
+        "source.snapshot": "1cd9281a93222d8de592349f70767a5f9c4c0fb18bd96c7139e634eeb8b1f332",
+        "source.versions": "{\"orders2026\":\"5f84bf554e0c1e68c58b1065\",\"orders2025\":\"a3748ac99330230003ad1711\",\"orders2024\":\"99e60640ee93af90d4117231\",\"orders2023\":\"4591d94dd75fda39009d0338\",\"orders2022\":\"452f6174dd04494d913b8095\",\"orders2021\":\"1fcee55e7431970b53e8e9f7\",\"orders2020\":\"13efccf69bde2f67f374005a\",\"orders2019\":\"9bbfe4b041380f6c3556c940\",\"orders2018\":\"e0906e99c8edbadb25a733bb\",\"orders2017\":\"5561334e4cb3f9a0cd1b8d10\",\"orders2016\":\"6d1ad05d8f72a07d1e44ab20\",\"orders2015\":\"43db0fc2c3bf363196103b6a\",\"orders2014\":\"7d2c1693753e72867fabf261\",\"orders2013\":\"c27920c7f4c8b9681d388d6d\",\"orders2012\":\"afb683ac4c94ed423b535acf\",\"orders2011\":\"8f3472f2141f4ca525191866\",\"orders2010\":\"68d1b2a89b072e66d0a998d2\",\"opinions2026\":\"30393512feb4e937ecfe1970\",\"opinions2025\":\"803e97d06f79b67d39b6c052\",\"opinions2024\":\"ca4b8530786965f8b3b0065d\",\"opinions2023\":\"06e8818e27a44f8e8c966c48\",\"opinions2022\":\"1998d84bf0236c3d067cc41d\",\"opinions2021\":\"30462c4a6e82b57b52efcc38\",\"opinions2020\":\"834522dfd7332daf67e6fed4\",\"reports2025\":\"3de3a9f128b9d30aa32b3a04\",\"reports2024\":\"d1756f7001074c80becb9786\",\"reports2023\":\"2491e999f050b19aca2eba96\",\"reports2022\":\"69a3e8a009fa2eccc9f9b3af\",\"reports2021\":\"4e83bfcb7ed2ceaadfe70e0f\",\"reports2020\":\"5afcdae047fb64a2fb5caab7\",\"reports2019\":\"d32ca9308cf454484e25bc73\",\"reports2018\":\"85f2f5f71a967c39a7568c45\",\"bound\":\"ebda81dedfa26a19df6e9d20\"}"
+      }
+    },
+    "arxiv/papers:latest": {
+      "ref": "arxiv/papers:latest",
+      "tag": "latest",
+      "id": "11bf43e0b4b7c2906be7b3640bf89f3d89e350b2846e2858c2e3006ab4791cec",
+      "uri": "https://library.runcorpus.com/v1/arxiv/papers/manifests/11bf43e0b4b7c2906be7b3640bf89f3d89e350b2846e2858c2e3006ab4791cec",
+      "documents": null,
+      "labels": {
+        "description": "Research preprints in physics, mathematics, computer science and related fields. Search manuscript text, authors and subject categories.",
+        "name": "arXiv Papers",
+        "source.complete": "true",
+        "source.metadata_through": "2027-01-01",
+        "source.oai_through": "2027-01-01",
+        "source.offset": "3257308",
+        "source.paper": "0",
+        "source.partial_day": "none",
+        "source.partition": "347",
+        "source.profile": "arxiv-parquet-partitions",
+        "source.revisions_pending": "0",
+        "source.sha256": "c0433265c984f368550a33747993ee145bb25ac0755be49d3325bf32f4e73fb1",
+        "source.text_pending": "0",
+        "source.text_queue": "e2cd5417be020b8dafcfe1f6fdc1c36185a36e088f92d961234500f42e35e966",
+        "source.text_through": "2027-01-01",
+        "source.text_unavailable": "217",
+        "source.url": "https://huggingface.co/datasets/t14n/arxiv-complete-with-pdf-text/tree/953179ab022061df191982102ba247e8e285e0c5",
+        "website": "https://arxiv.org/"
+      }
+    },
+    "dblp/publications:latest": {
+      "ref": "dblp/publications:latest",
+      "tag": "latest",
+      "id": "e8451ef268a0c548b23cbed6732416d4b4443391dc11c801de1ecc96e838a7cb",
+      "uri": "https://library.runcorpus.com/v1/dblp/publications/manifests/e8451ef268a0c548b23cbed6732416d4b4443391dc11c801de1ecc96e838a7cb",
+      "documents": null,
+      "labels": {
+        "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+        "name": "DBLP Computer Science Publications",
+        "source.mapping": "1",
+        "source.sha256": "39a7fe2ee1cd2fe55923f4ec185d22a75df78000d2037fe07684799ec0dc4edf",
+        "source.snapshot": "2026-12-01"
+      }
+    },
+    "wikimedia/enwiki:latest": {
+      "ref": "wikimedia/enwiki:latest",
+      "tag": "latest",
+      "id": "9133c1de8013062efce11fb1c5465daf3bc4a28c5db16f07df992bf33c6385f4",
+      "uri": "https://library.runcorpus.com/v1/wikimedia/enwiki/manifests/9133c1de8013062efce11fb1c5465daf3bc4a28c5db16f07df992bf33c6385f4",
+      "documents": null,
+      "labels": {
+        "attribution": "English Wikipedia contributors. Article links lead to author histories. Wikitext converted to plain text for indexing. https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+        "language": "en",
+        "license": "CC BY-SA 4.0",
+        "name": "English Wikipedia",
+        "source.complete": "true",
+        "source.cursor": "20",
+        "source.language": "en",
+        "source.last_suppressed_move": "2026-12-23T02:39:27Z",
+        "source.manifest": "826f85c5340a104d580c5153e2b984be2e0161564e1c8d1aef24b3de2ab8d395",
+        "source.parser": "enwiki/4",
+        "source.snapshot": "2026-12-01",
+        "source.updated_through": "2027-01-02T08:32:51Z",
+        "source.url": "https://dumps.wikimedia.org/other/mediawiki_content_current/enwiki/2026-12-01/xml/bzip2/",
+        "website": "https://en.wikipedia.org/"
+      }
+    },
+    "ycombinator/hacker-news:latest": {
+      "ref": "ycombinator/hacker-news:latest",
+      "tag": "latest",
+      "id": "dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+      "uri": "https://library.runcorpus.com/v1/ycombinator/hacker-news/manifests/dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+      "documents": null,
+      "labels": {
+        "attribution": "Hacker News via OpenIndex and the official Hacker News API",
+        "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+        "name": "Hacker News",
+        "source.complete": "true",
+        "source.cursor": "{\"file\":624,\"through\":51072346,\"cutoff\":51072346,\"refresh\":\"c109e92ac27b6f954692427f52739c4e79788aa42eed30e2d176d10a5cfe4adf\",\"complete\":true}",
+        "source.inventory": "6651ad67b81b9f7d1c6daa63742bf672edd777cb158b12cbcda157685ccdf627",
+        "source.profile": "hn-history-1",
+        "source.receipt": "072d18324121c0cefe95d6c545517bf98fba96f9108ee30e4d07a895d505f8be",
+        "source.revision": "c54ced5973b95d80cd934b8921f44ec8d87c3cd1",
+        "website": "https://news.ycombinator.com/"
+      }
+    },
+    "fda/devices:latest": {
+      "ref": "fda/devices:latest",
+      "tag": "latest",
+      "id": "3cf0ddd3eb0b6da6d1f63824d3fd51c0dddefc6151a51465539686bda77550fc",
+      "uri": "https://library.runcorpus.com/v1/fda/devices/manifests/3cf0ddd3eb0b6da6d1f63824d3fd51c0dddefc6151a51465539686bda77550fc",
+      "documents": null,
+      "labels": {
+        "attribution": "FDA via openFDA and the National Library of Medicine’s AccessGUDID",
+        "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+        "language": "en",
+        "name": "FDA Medical Devices",
+        "region": "US",
+        "source.510k.inventory": "2e6bd1ec0ea6ab7b1dbb65369a3e1924a52224804254d79adf5f0d58b924bd88",
+        "source.510k.records": "177032",
+        "source.510k.sha256": "e4a0f10f33e1620541994d3665afd5852ba1fae772088d555ffa9c773b52241f",
+        "source.510k.snapshot": "2026-12-25",
+        "source.catalog.records": "241861",
+        "source.classification.inventory": "d9c403dbf619bb86c87b8bf88a4ac62e32ef30389c948fa99a28d5912467129f",
+        "source.classification.records": "7108",
+        "source.classification.sha256": "7b002af495e1f3306ab76e6b10ad4814c86de2d054ae83221544d406f118c102",
+        "source.classification.snapshot": "2026-12-25",
+        "source.cursor": "20261225",
+        "source.part": "",
+        "source.pending": "",
+        "source.pma.inventory": "cec6c823dcad377df7a2370b156ab88a19192a3a9c778e66dee616ef1dadaeeb",
+        "source.pma.records": "57721",
+        "source.pma.sha256": "e9b38d9fb8dd2b9e37f50bfa9080930a6e2e8bab1ffd90931938ddacd0be2b09",
+        "source.pma.snapshot": "2026-12-25",
+        "source.processed": ""
+      }
+    },
+    "fda/drugs:latest": {
+      "ref": "fda/drugs:latest",
+      "tag": "latest",
+      "id": "1f110d714a7ff87da421b21d7c90451118ad11f854ca3296542471a69780fc63",
+      "uri": "https://library.runcorpus.com/v1/fda/drugs/manifests/1f110d714a7ff87da421b21d7c90451118ad11f854ca3296542471a69780fc63",
+      "documents": null,
+      "labels": {
+        "attribution": "U.S. Food and Drug Administration, openFDA and Orange Book",
+        "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+        "language": "en",
+        "name": "FDA Drugs",
+        "region": "US",
+        "source.crl.records": "471",
+        "source.crl.sha256": "fa3657659dd6b6849b7822b37a97f83d8851aaf3b378ac68247465cbcc7b0e78",
+        "source.crl.snapshot": "2026-12-25",
+        "source.date": "2027-01-01",
+        "source.drugsfda.records": "29551",
+        "source.drugsfda.sha256": "c60b0d0e51de3d0bd635f6c735b841bdb3331437b52b172e31002934aa426cde",
+        "source.drugsfda.snapshot": "2027-01-01",
+        "source.labels.records": "266707",
+        "source.labels.sha256": "c9c9857a48cddc06c5f61125f50aedd078ac0ea25cbcddbb4908f0fe60fa4b0f",
+        "source.labels.snapshot": "2027-01-01",
+        "source.ndc.records": "139148",
+        "source.ndc.sha256": "747d9dbc4c64cf2398fc0865689b9300606612b7f11c42b79d18b2643473c0d3",
+        "source.ndc.snapshot": "2027-01-01",
+        "source.orange.records": "49166",
+        "source.orange.sha256": "6fcd9fda20cbfde1f089722b80e90cb1b5ff57d772685205c68b16eef9f920da",
+        "source.records": "662032",
+        "source.shortages.records": "1586",
+        "source.shortages.sha256": "5a705629ae510cba82d339564489938fb95dd8afa9730c58bc82d38f15231732",
+        "source.shortages.snapshot": "2027-01-01",
+        "source.unii.records": "175403",
+        "source.unii.sha256": "63b450fb627567f91f979a6757605fd10a3b5b4e526639762e2c229c5ffd3ac8",
+        "source.unii.snapshot": "2027-01-01"
+      }
+    },
+    "fda/recalls:latest": {
+      "ref": "fda/recalls:latest",
+      "tag": "latest",
+      "id": "09ca3033fdb5991be6ed0d15b7be44b59774f9d98b451428cce986ef77dd7515",
+      "uri": "https://library.runcorpus.com/v1/fda/recalls/manifests/09ca3033fdb5991be6ed0d15b7be44b59774f9d98b451428cce986ef77dd7515",
+      "documents": null,
+      "labels": {
+        "attribution": "U.S. Food and Drug Administration via openFDA",
+        "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+        "language": "en",
+        "name": "FDA Recalls",
+        "region": "US",
+        "source.device.records": "60112",
+        "source.device.sha256": "d08aa9cfaf20d6eb9a0a996dd9a03e6a38c75a2943673231fb03d72c263566cf",
+        "source.device.snapshot": "2027-01-01",
+        "source.drug.records": "18237",
+        "source.drug.sha256": "afa0ced424e3c2ded6e8fb523c87059211f34f3b1b9048a95cb88dbfaae268eb",
+        "source.drug.snapshot": "2026-12-25",
+        "source.food.records": "29717",
+        "source.food.sha256": "09399159eb2277623f0cf9269cbe4af1932366ef2d53a48765b1111c66ff8326",
+        "source.food.snapshot": "2026-12-25",
+        "source.records": "108066"
+      }
+    },
+    "overturemaps/places:latest": {
+      "ref": "overturemaps/places:latest",
+      "tag": "latest",
+      "id": "8db021a6003812971218edccea82d6e9d3847da51d9ab7b4c0fc729bb7feceed",
+      "uri": "https://library.runcorpus.com/v1/overturemaps/places/manifests/8db021a6003812971218edccea82d6e9d3847da51d9ab7b4c0fc729bb7feceed",
+      "documents": null,
+      "labels": {
+        "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+        "name": "Overture Places",
+        "source.complete": "true",
+        "source.count": "99022406",
+        "source.mapping": "places-v1",
+        "source.next": "16",
+        "source.release": "2026-12-16.0"
+      }
+    }
+  },
+  "ultimateRecallAtK": null,
+  "ultimateMrrAtK": null,
+  "providers": [
+    {
+      "engine": "ultimate",
+      "displayName": "Ultimate (Oracle Ceiling)",
+      "isCorpus": false,
+      "isUltimate": true,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 1,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "epochal",
+      "displayName": "epochal",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.7447847867161348,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "perplexity",
+      "displayName": "Perplexity",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.7193856993709786,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "octen",
+      "displayName": "Octen",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6983259652115791,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "perplexity-fast",
+      "displayName": "Perplexity Fast",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6983028639658933,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "parallel-fast",
+      "displayName": "Parallel Fast",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.692834590550568,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "octen-premier",
+      "displayName": "octen-premier",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6880026263417335,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "parallel",
+      "displayName": "Parallel Advanced",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6677966697324699,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "exa",
+      "displayName": "Exa",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6641002192278904,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "parallel-turbo",
+      "displayName": "Parallel Turbo",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6541711102943938,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "keenable-lite",
+      "displayName": "keenable-lite",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6399964899897872,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "exa-lite",
+      "displayName": "Exa Lite",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6368001659775576,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "keenable",
+      "displayName": "Keenable (Standard)",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6199869879814702,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "webiq",
+      "displayName": "Web IQ",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6186042491313237,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "brave-llmcontext",
+      "displayName": "Brave LLM Context",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6169657912279046,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "keenable-realtime",
+      "displayName": "Keenable",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6165929779697963,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "sofya",
+      "displayName": "sofya",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.6038719181692922,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "linkup",
+      "displayName": "Linkup",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.5690901980376177,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "you",
+      "displayName": "You.com",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.5507198044968121,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "context",
+      "displayName": "Context",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.5438584412893953,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "brave",
+      "displayName": "Brave",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.5377712702885324,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "kagi",
+      "displayName": "Kagi",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.5000604738112862,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "claude-search",
+      "displayName": "Claude Search",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.48907107875337363,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "seltz",
+      "displayName": "Seltz",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.48371487942060504,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "deepseek",
+      "displayName": "DeepSeek",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.4742189262198395,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "tinyfish",
+      "displayName": "TinyFish",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.4654767503936651,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "yep",
+      "displayName": "yep",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.45898539374402797,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "tavily",
+      "displayName": "Tavily",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.45851506872460995,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "firecrawl",
+      "displayName": "Firecrawl",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.43564014545924373,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "google",
+      "displayName": "Google",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.4226863761090904,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "corpus-agent",
+      "displayName": "Corpus (Agent)",
+      "isCorpus": true,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.3901482939874971,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": "2027-01-02T15:46:33.279Z",
+      "byBucket": {},
+      "discoveryHits": 20,
+      "discoveryTotal": 20,
+      "inCorpusRecallAtK": null
+    },
+    {
+      "engine": "jina",
+      "displayName": "Jina",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.3066639392475358,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "bing",
+      "displayName": "Bing",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.28914910860994436,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "chatgpt-search",
+      "displayName": "ChatGPT Search",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.24874942086194496,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    },
+    {
+      "engine": "ceramic",
+      "displayName": "Ceramic",
+      "isCorpus": false,
+      "isUltimate": false,
+      "recallAtK": null,
+      "mrrAtK": null,
+      "meanNdcg": 0.09121214997671444,
+      "pctOfUltimate": null,
+      "hits": null,
+      "scored": 20,
+      "total": 20,
+      "serviceErrors": 0,
+      "accountErrors": 0,
+      "judgeUpgrades": 0,
+      "testedAt": null,
+      "byBucket": {}
+    }
+  ],
+  "questions": [
+    {
+      "queryId": "60a364227c7c405c_2027-01-02T13",
+      "index": 0,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "US Israel Iran strikes January 2027",
+          "news articles international conflict military strikes Middle East"
+        ],
+        "indexHits": [
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 10.838945463323807
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 8.897847241790968
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 6.666319899239217
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 6.349434682248894
+          },
+          {
+            "corpus": "usagov/open-payments",
+            "title": "CMS Open Payments",
+            "description": "Find payments reported by drug and device companies by recipient, product, program year and payment type. Compare general and research payments with physician ownership interests.",
+            "score": 3.6069227142994427
+          },
+          {
+            "corpus": "europepmc/articles",
+            "title": "Europe PMC Articles",
+            "description": "Full-text biomedical and life sciences articles, including methods, results, tables and figure captions, with links to PubMed Central.",
+            "score": 3.4390865430627935
+          },
+          {
+            "corpus": "sec/13f",
+            "title": "SEC Form 13F Holdings",
+            "description": "Find institutional managers’ reported positions by quarter, security, CUSIP and filing date, including restatements and added holdings.",
+            "score": 3.403715800817784
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+            "score": 3.3633357381495164
+          },
+          {
+            "corpus": "sec/insider-transactions",
+            "title": "SEC Insider Transactions",
+            "description": "Find holdings and transactions reported on Forms 3, 4 and 5 by issuer, reporting owner, role, security, date and transaction code, including amendments.",
+            "score": 3.2259097515213324
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Daily U.S. rulemaking documents since 2000, including proposed and final rules, agency explanations, public notices, corrections and presidential orders.",
+            "score": 3.040131165891238
+          },
+          {
+            "corpus": "gleif/lei",
+            "title": "GLEIF Legal Entity Identifiers",
+            "description": "Identify legal entities by LEI, name or jurisdiction and trace reported corporate relationships, including direct and ultimate accounting parents.",
+            "score": 2.9155567418489823
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 2.87029765292843
+          },
+          {
+            "corpus": "dblp/publications",
+            "title": "DBLP Computer Science Publications",
+            "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+            "score": 2.8330801037565743
+          },
+          {
+            "corpus": "usagov/pubmed",
+            "title": "PubMed",
+            "description": "Biomedical citations and English abstracts for journal articles, books and chapters. Find clinical studies and reviews by author, journal, PMID or topic.",
+            "score": 2.8330801037565743
+          },
+          {
+            "corpus": "usagov/uspto-patents",
+            "title": "USPTO Patents",
+            "description": "Search US patent grants and published applications by technical description, claims, figure references, inventor, assignee and classification.",
+            "score": 1.4930084700572024
+          },
+          {
+            "corpus": "usagov/usaspending",
+            "title": "USAspending Federal Awards",
+            "description": "Search US federal prime contracts and financial assistance by agency, purpose, award identifier and action history since fiscal year 2001.",
+            "score": 1.4441717444011257
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 1.3953350187450488
+          },
+          {
+            "corpus": "fda/device-events",
+            "title": "FDA Medical Device Reports",
+            "description": "Find medical device reports by brand, device type, event classification or problem.",
+            "score": 0.9906878633089848
+          },
+          {
+            "corpus": "fda/drug-events",
+            "title": "FDA Drug Adverse Event Reports",
+            "description": "Find drug safety reports by medicine, reported reaction and seriousness.",
+            "score": 0.9837111882152595
+          }
+        ],
+        "selectedCorpus": "gdelt/news",
+        "searchedCorpora": [
+          "gdelt/news:latest",
+          "wikimedia/current-events:latest",
+          "_/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "US Israel Iran strikes January 2027"
+          },
+          {
+            "corpus": "wikimedia/current-events:latest",
+            "query": "US Israel Iran strikes January 2027"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "US Israel Iran strikes January 2027"
+          }
+        ],
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+        "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
+        "usage": {
+          "inputTokens": 148440,
+          "outputTokens": 5604,
+          "totalTokens": 154044,
+          "cacheReadTokens": 127872,
+          "costUsd": 0.006831215999999999
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.398Z",
+        "timing": {
+          "agentMs": 57677.048948,
+          "searchMs": [
+            7794.092207999998,
+            5199.888125999998,
+            7260.2159790000005
+          ]
+        },
+        "results": [],
+        "ndcg": 0.6866712919058696
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/0.json"
+    },
+    {
+      "queryId": "ff426ea2558393c3_2027-01-02T13",
+      "index": 1,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Quadrantids meteor shower 2027 peak date viewing"
+        ],
+        "indexHits": [
+          {
+            "corpus": "sec/13f",
+            "title": "SEC Form 13F Holdings",
+            "description": "Find institutional managers’ reported positions by quarter, security, CUSIP and filing date, including restatements and added holdings.",
+            "score": 1.562611502937227
+          },
+          {
+            "corpus": "sec/insider-transactions",
+            "title": "SEC Insider Transactions",
+            "description": "Find holdings and transactions reported on Forms 3, 4 and 5 by issuer, reporting owner, role, security, date and transaction code, including amendments.",
+            "score": 1.4452322351109563
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Financial figures reported in SEC filings, from revenue and earnings to assets and shares outstanding. Compare XBRL values by company, filing and reporting period.",
+            "score": 1.4232236223935306
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 1.364533988480395
+          },
+          {
+            "corpus": "openlibrary/books",
+            "title": "Open Library Books",
+            "description": "Find books, translations and individual editions by title, author, pen name, ISBN, publisher, language or publication date.",
+            "score": 1.364533988480395
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Daily U.S. rulemaking documents since 2000, including proposed and final rules, agency explanations, public notices, corrections and presidential orders.",
+            "score": 1.3205167630455439
+          },
+          {
+            "corpus": "usagov/scotus",
+            "title": "U.S. Supreme Court Opinions and Orders",
+            "description": "Search Supreme Court decisions, concurrences, dissents, orders and revisions by party, docket, U.S. Reports citation, term, date or text.",
+            "score": 1.3058443545672598
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 1.2911719460889761
+          },
+          {
+            "corpus": "fda/recalls",
+            "title": "FDA Recalls",
+            "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+            "score": 1.2911719460889761
+          },
+          {
+            "corpus": "sec/form-d",
+            "title": "SEC Form D Private Offerings",
+            "description": "Find private offering notices and amendments by issuer, first sale, security type and amounts offered, sold and remaining.",
+            "score": 1.2618271291324086
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Quadrantids meteor shower 2027"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "NASA Quadrantids 2027 peak January 4 03:30 UTC"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve submitted 5 ranked results after searching 1 corpus.",
+        "usage": {
+          "inputTokens": 148988,
+          "outputTokens": 3743,
+          "totalTokens": 152731,
+          "cacheReadTokens": 113792,
+          "costUsd": 0.007866576
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.399Z",
+        "timing": {
+          "agentMs": 35335.189587999994,
+          "searchMs": [
+            4775.363257000001,
+            2422.638231000001
+          ]
+        },
+        "results": [],
+        "ndcg": 0.5021415476174742
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/1.json"
+    },
+    {
+      "queryId": "d3972abbc241136b_2027-01-02T13",
+      "index": 2,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Lopez Musso Frank 2027 quiz",
+          "quiz questions and answers"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.40529020226441
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Compare annual development statistics across countries and regions, with definitions and values for economic, health, education and environmental indicators.",
+            "score": 0.019224773242214485
+          },
+          {
+            "corpus": "geonames/cities",
+            "title": "GeoNames Cities",
+            "description": "Find cities, towns and villages worldwide by local name, alternate spelling, country or administrative division.",
+            "score": 0.01906719313367174
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "U.S. federal agency rules by CFR section. Search the text of a regulation for legal requirements, definitions, exceptions and compliance procedures.",
+            "score": 0.01906719313367174
+          },
+          {
+            "corpus": "inaturalist/taxa",
+            "title": "iNaturalist Taxa",
+            "description": "Find organisms by scientific and common names, trace taxonomic ranks and ancestry, and search selected English Wikipedia introductions.",
+            "score": 0.01906719313367174
+          },
+          {
+            "corpus": "usagov/scotus",
+            "title": "U.S. Supreme Court Opinions and Orders",
+            "description": "Search Supreme Court decisions, concurrences, dissents, orders and revisions by party, docket, U.S. Reports citation, term, date or text.",
+            "score": 0.01898840307940037
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Financial figures reported in SEC filings, from revenue and earnings to assets and shares outstanding. Compare XBRL values by company, filing and reporting period.",
+            "score": 0.01898840307940037
+          },
+          {
+            "corpus": "catalogueoflife/species",
+            "title": "Catalogue of Life",
+            "description": "Find scientific names of living and extinct species, resolve synonyms and compare taxonomic ranks, classification and source checklists.",
+            "score": 0.018909613025129002
+          },
+          {
+            "corpus": "wikimedia/enwiktionary",
+            "title": "English Wiktionary",
+            "description": "Look up words and phrases across languages, with English definitions, word origins, parts of speech, alternative spellings and inflected forms.",
+            "score": 0.018909613025129002
+          },
+          {
+            "corpus": "usagov/nara",
+            "title": "National Archives Catalog",
+            "description": "Find U.S. National Archives records by person, place, agency, record group or archival identifier. Search descriptions and available transcriptions.",
+            "score": 0.018909613025129002
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "usagov/scotus:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Musso & Frank\""
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Lopez Musso Frank 2027"
+          },
+          {
+            "corpus": "usagov/scotus:latest",
+            "query": "Lopez Musso Frank"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Musso quiz"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Musso\" \"Frank\" \"Lopez\""
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Frank Musso\""
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "quiz 2027 Lopez"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Musso"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve returned no relevant URLs.",
+        "usage": {
+          "inputTokens": 84216,
+          "outputTokens": 6300,
+          "totalTokens": 90516,
+          "cacheReadTokens": 73600,
+          "costUsd": 0.0055931999999999996
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.399Z",
+        "timing": {
+          "agentMs": 65255.088636,
+          "searchMs": [
+            2.224567000004754,
+            7247.067065999998,
+            4316.614799999999,
+            9.415046999994956,
+            148.80103000000236,
+            569.904174999996,
+            574.509570000002,
+            2.377433999994537
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/2.json"
+    },
+    {
+      "queryId": "99b83b838ce005c8_2027-01-02T13",
+      "index": 3,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Morris worm source code 1988",
+          "computer worm history cybersecurity archive",
+          "technology news blog cybersecurity"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 8.44993228638471
+          },
+          {
+            "corpus": "arxiv/papers",
+            "title": "arXiv Papers",
+            "description": "Research preprints in physics, mathematics, computer science and related fields. Search manuscript text, authors and subject categories.",
+            "score": 8.439061129718572
+          },
+          {
+            "corpus": "dblp/publications",
+            "title": "DBLP Computer Science Publications",
+            "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+            "score": 5.25204721324541
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "usagov/usaspending",
+            "title": "USAspending Federal Awards",
+            "description": "Search US federal prime contracts and financial assistance by agency, purpose, award identifier and action history since fiscal year 2001.",
+            "score": 4.466164450461266
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Compare annual development statistics across countries and regions, with definitions and values for economic, health, education and environmental indicators.",
+            "score": 3.7825851833151374
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+            "score": 3.588502847059081
+          },
+          {
+            "corpus": "usagov/usc",
+            "title": "United States Code",
+            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
+            "score": 3.5286080166961478
+          },
+          {
+            "corpus": "_/docs",
+            "title": "Documentation",
+            "description": "Search technical documentation for AI, databases, dataflow, infrastructure, systems, languages, runtimes, frameworks, developer tools, observability and security.",
+            "score": 3.0942952076326757
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 3.0543597062828125
+          },
+          {
+            "corpus": "fda/devices",
+            "title": "FDA Medical Devices",
+            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+            "score": 2.985919432651463
+          },
+          {
+            "corpus": "sec/insider-transactions",
+            "title": "SEC Insider Transactions",
+            "description": "Find holdings and transactions reported on Forms 3, 4 and 5 by issuer, reporting owner, role, security, date and transaction code, including amendments.",
+            "score": 2.948599730118386
+          },
+          {
+            "corpus": "usagov/bookshelf",
+            "title": "NCBI Bookshelf",
+            "description": "Search medical chapters, drug entries, books and evidence reports from NLM Bookshelf. Search-only results link to the source without a preview.",
+            "score": 2.8042605029998113
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "U.S. federal agency rules by CFR section. Search the text of a regulation for legal requirements, definitions, exceptions and compliance procedures.",
+            "score": 2.8001923866013723
+          },
+          {
+            "corpus": "bhl/literature",
+            "title": "Biodiversity Heritage Library",
+            "description": "Search natural history books, journals, field notes and expedition reports by scientific name, author or passage and open the digitized page.",
+            "score": 2.480902223389116
+          },
+          {
+            "corpus": "europepmc/articles",
+            "title": "Europe PMC Articles",
+            "description": "Full-text biomedical and life sciences articles, including methods, results, tables and figure captions, with links to PubMed Central.",
+            "score": 2.326750644354855
+          },
+          {
+            "corpus": "geonames/cities",
+            "title": "GeoNames Cities",
+            "description": "Find cities, towns and villages worldwide by local name, alternate spelling, country or administrative division.",
+            "score": 2.022834190533267
+          },
+          {
+            "corpus": "inaturalist/taxa",
+            "title": "iNaturalist Taxa",
+            "description": "Find organisms by scientific and common names, trace taxonomic ranks and ancestry, and search selected English Wikipedia introductions.",
+            "score": 1.963195856174409
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Daily U.S. rulemaking documents since 2000, including proposed and final rules, agency explanations, public notices, corrections and presidential orders.",
+            "score": 1.9542635400067159
+          },
+          {
+            "corpus": "overturemaps/places",
+            "title": "Overture Places",
+            "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+            "score": 1.6827682852636137
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "wikimedia/enwiki:latest",
+          "arxiv/papers:latest",
+          "dblp/publications:latest",
+          "_/news:latest",
+          "ycombinator/hacker-news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "wikimedia/enwiki:latest",
+            "query": "Morris worm source code"
+          },
+          {
+            "corpus": "arxiv/papers:latest",
+            "query": "Morris worm source code analysis"
+          },
+          {
+            "corpus": "dblp/publications:latest",
+            "query": "Morris worm source code"
+          },
+          {
+            "corpus": "wikimedia/enwiki:latest",
+            "query": "Stratosphere Laboratory Morris worm source code recovery 38 years"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Morris worm source code recovered"
+          },
+          {
+            "corpus": "ycombinator/hacker-news:latest",
+            "query": "Morris worm source code"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve submitted 5 ranked results after searching 5 corpora.",
+        "usage": {
+          "inputTokens": 140100,
+          "outputTokens": 5076,
+          "totalTokens": 145176,
+          "cacheReadTokens": 121856,
+          "costUsd": 0.006147768
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 68865.610006,
+          "searchMs": [
+            9714.957887,
+            12901.884094000001,
+            3777.4367820000043,
+            3996.325904999998,
+            167.1775209999978,
+            5172.346128000005
+          ]
+        },
+        "results": [],
+        "ndcg": 0.5188199127916492
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/3.json"
+    },
+    {
+      "queryId": "683ab7f7e7e51d95_2027-01-02T13",
+      "index": 4,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Google Pixel 11 price leak 2027",
+          "tech news smartphone rumors"
+        ],
+        "indexHits": [
+          {
+            "corpus": "usagov/uspto-patents",
+            "title": "USPTO Patents",
+            "description": "Search US patent grants and published applications by technical description, claims, figure references, inventor, assignee and classification.",
+            "score": 5.573573804133936
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 4.837664519808682
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          },
+          {
+            "corpus": "overturemaps/places",
+            "title": "Overture Places",
+            "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+            "score": 0.6525737457378156
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Google Pixel 11 price increase"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Pixel 11 price"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 94558,
+          "outputTokens": 3084,
+          "totalTokens": 97642,
+          "cacheReadTokens": 78848,
+          "costUsd": 0.004443444
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 28172.363371999996,
+          "searchMs": [
+            5029.725135000001,
+            7385.434620000002
+          ]
+        },
+        "results": [],
+        "ndcg": 1
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/4.json"
+    },
+    {
+      "queryId": "cea1a2723952de76_2027-01-02T13",
+      "index": 5,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "shim Secure Boot bypass vulnerability",
+          "UEFI shim bootloader CVE security advisory",
+          "cybersecurity news vulnerabilities advisories",
+          "Linux kernel bootloader firmware security"
+        ],
+        "indexHits": [
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 4.837664519808682
+          },
+          {
+            "corpus": "sec/insider-transactions",
+            "title": "SEC Insider Transactions",
+            "description": "Find holdings and transactions reported on Forms 3, 4 and 5 by issuer, reporting owner, role, security, date and transaction code, including amendments.",
+            "score": 4.4921170541080615
+          },
+          {
+            "corpus": "sec/13f",
+            "title": "SEC Form 13F Holdings",
+            "description": "Find institutional managers’ reported positions by quarter, security, CUSIP and filing date, including restatements and added holdings.",
+            "score": 4.405730187682907
+          },
+          {
+            "corpus": "_/docs",
+            "title": "Documentation",
+            "description": "Search technical documentation for AI, databases, dataflow, infrastructure, systems, languages, runtimes, frameworks, developer tools, observability and security.",
+            "score": 4.16816630501373
+          },
+          {
+            "corpus": "sec/form-d",
+            "title": "SEC Form D Private Offerings",
+            "description": "Find private offering notices and amendments by issuer, first sale, security type and amounts offered, sold and remaining.",
+            "score": 4.038586005375997
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          }
+        ],
+        "selectedCorpus": "ycombinator/hacker-news",
+        "searchedCorpora": [
+          "ycombinator/hacker-news:latest",
+          "_/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "ycombinator/hacker-news:latest",
+            "query": "Secure Boot bypass shim Microsoft signed"
+          },
+          {
+            "corpus": "ycombinator/hacker-news:latest",
+            "query": "shim 15.7 Secure Boot bypass"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "shim Secure Boot bypass vulnerability"
+          },
+          {
+            "corpus": "ycombinator/hacker-news:latest",
+            "query": "shim 15.7"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "shim 15.7 Secure Boot"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Secure Boot bypass shim Microsoft-signed bootloader vulnerability"
+          }
+        ],
+        "resolvedTag": "ycombinator/hacker-news:latest",
+        "resolvedSnapshotId": "dfdeee0b9619b557d027772f22a98691abf7f44556b1d689f2e67263875af099",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 100508,
+          "outputTokens": 5718,
+          "totalTokens": 106226,
+          "cacheReadTokens": 91008,
+          "costUsd": 0.005128824
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 64362.574024999994,
+          "searchMs": [
+            5994.898012999998,
+            12688.104308999998,
+            4332.203616000001,
+            1797.5311020000008,
+            13.329846000000543,
+            1250.9425130000018
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/5.json"
+    },
+    {
+      "queryId": "a3f28f59abd847fb_2027-01-02T13",
+      "index": 6,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Iran retaliation US airstrikes news",
+          "Iran United States military strike Middle East"
+        ],
+        "indexHits": [
+          {
+            "corpus": "usagov/usc",
+            "title": "United States Code",
+            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
+            "score": 9.37297500712932
+          },
+          {
+            "corpus": "usagov/scotus",
+            "title": "U.S. Supreme Court Opinions and Orders",
+            "description": "Search Supreme Court decisions, concurrences, dissents, orders and revisions by party, docket, U.S. Reports citation, term, date or text.",
+            "score": 7.8180114114765304
+          },
+          {
+            "corpus": "usagov/govinfo-court-opinions",
+            "title": "GovInfo Court Opinions",
+            "description": "Search U.S. federal opinions and orders by court, party, docket number or passage. Open the original filing on GovInfo.",
+            "score": 5.917500350123119
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 4.837664519808682
+          },
+          {
+            "corpus": "freelawproject/courtlistener-opinions",
+            "title": "CourtListener Opinions",
+            "description": "Case law from U.S. federal and state courts, including Supreme Court decisions, appeals and dissents. Search opinion text, party names, citations and docket numbers.",
+            "score": 4.794471086596104
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          },
+          {
+            "corpus": "usagov/uspto-patents",
+            "title": "USPTO Patents",
+            "description": "Search US patent grants and published applications by technical description, claims, figure references, inventor, assignee and classification.",
+            "score": 1.4930084700572024
+          },
+          {
+            "corpus": "usagov/usaspending",
+            "title": "USAspending Federal Awards",
+            "description": "Search US federal prime contracts and financial assistance by agency, purpose, award identifier and action history since fiscal year 2001.",
+            "score": 1.4441717444011257
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 1.3953350187450488
+          },
+          {
+            "corpus": "fda/device-events",
+            "title": "FDA Medical Device Reports",
+            "description": "Find medical device reports by brand, device type, event classification or problem.",
+            "score": 0.9906878633089848
+          },
+          {
+            "corpus": "usagov/open-payments",
+            "title": "CMS Open Payments",
+            "description": "Find payments reported by drug and device companies by recipient, product, program year and payment type. Compare general and research payments with physician ownership interests.",
+            "score": 0.9906878633089848
+          },
+          {
+            "corpus": "fda/drug-events",
+            "title": "FDA Drug Adverse Event Reports",
+            "description": "Find drug safety reports by medicine, reported reaction and seriousness.",
+            "score": 0.9837111882152595
+          }
+        ],
+        "selectedCorpus": "gdelt/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Iran retaliation US airstrikes"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Iran retaliation US airstrikes"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Iran missile attack Israel retaliation January 2027"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Iran retaliates missile strike US base casualties"
+          }
+        ],
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 109987,
+          "outputTokens": 3354,
+          "totalTokens": 113341,
+          "cacheReadTokens": 92800,
+          "costUsd": 0.004868849999999999
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 38645.529612,
+          "searchMs": [
+            4578.241560999999,
+            7414.481827,
+            4929.477568999999,
+            4953.576736999999
+          ]
+        },
+        "results": [],
+        "ndcg": 0.7790349818809239
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/6.json"
+    },
+    {
+      "queryId": "3e8a6dab35b25d64_2027-01-02T13",
+      "index": 7,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Billionaire Boys Club store closures news",
+          "retail store closures 2027"
+        ],
+        "indexHits": [
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 8.497669517655208
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 4.837664519808682
+          },
+          {
+            "corpus": "ror/organizations",
+            "title": "ROR Organizations",
+            "description": "Match research affiliations to universities, hospitals and other institutions worldwide by name, acronym, location, domain or ROR identifier.",
+            "score": 3.9735047694543377
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          },
+          {
+            "corpus": "overturemaps/places",
+            "title": "Overture Places",
+            "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+            "score": 0.5600241621378597
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest",
+          "ycombinator/hacker-news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Billionaire Boys Club\""
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Billionaire Boys Club store closures"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Billionaire Boys Club"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Billionaire Boys Club BBC Icecream store closing 2027"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Billionaire Boys Club\" streetwear"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Pharrell Billionaire Boys Club retail stores closing"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Billionaire Boys Club store closing Pharrell"
+          },
+          {
+            "corpus": "ycombinator/hacker-news:latest",
+            "query": "Billionaire Boys Club store closing"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve returned no relevant URLs.",
+        "usage": {
+          "inputTokens": 45368,
+          "outputTokens": 1582,
+          "totalTokens": 46950,
+          "cacheReadTokens": 40832,
+          "costUsd": 0.0017520959999999999
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 35502.853415,
+          "searchMs": [
+            2.365741000001435,
+            4565.316787,
+            7532.643112,
+            3681.6347309999983,
+            3826.1100650000008,
+            2476.31942,
+            2648.0404930000004,
+            7233.081868999998
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/7.json"
+    },
+    {
+      "queryId": "eac685605bc9425a_2027-01-02T13",
+      "index": 8,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Ford Farley automakers perfect storm news",
+          "automotive industry news coverage"
+        ],
+        "indexHits": [
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 5.541850847802333
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 5.502434516845647
+          },
+          {
+            "corpus": "peopledatalabs/companies",
+            "title": "People Data Labs Companies",
+            "description": "Company profiles by name, website domain, industry and headquarters, with founding year and employee count range where available.",
+            "score": 5.493570352399956
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 5.3584181456614
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 4.264539803252456
+          },
+          {
+            "corpus": "sec/form-d",
+            "title": "SEC Form D Private Offerings",
+            "description": "Find private offering notices and amendments by issuer, first sale, security type and amounts offered, sold and remaining.",
+            "score": 3.9578395350717384
+          },
+          {
+            "corpus": "usagov/govinfo-court-opinions",
+            "title": "GovInfo Court Opinions",
+            "description": "Search U.S. federal opinions and orders by court, party, docket number or passage. Open the original filing on GovInfo.",
+            "score": 0.7478662466665865
+          },
+          {
+            "corpus": "_/docs",
+            "title": "Documentation",
+            "description": "Search technical documentation for AI, databases, dataflow, infrastructure, systems, languages, runtimes, frameworks, developer tools, observability and security.",
+            "score": 0.706318121851776
+          },
+          {
+            "corpus": "crossref/works",
+            "title": "Crossref Works",
+            "description": "Find scholarly works by DOI, title, author, journal or date and trace references, funding, corrections and retractions.",
+            "score": 0.657215792525182
+          },
+          {
+            "corpus": "pubchem/compounds",
+            "title": "PubChem Compounds",
+            "description": "Find chemical structures by compound name, synonym, molecular formula, PubChem CID or InChIKey and compare computed properties.",
+            "score": 0.6307760767339391
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest",
+          "ycombinator/hacker-news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Ford Motor earnings tariffs EV losses Farley 2026 outlook"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Ford Farley perfect storm automakers"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Ford Farley perfect storm automakers"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"perfect storm\" auto industry Ford Farley tariffs EV"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Farley \"perfect storm\" Ford"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Jim Farley Ford CEO warns automakers crisis affordability tariffs China"
+          },
+          {
+            "corpus": "ycombinator/hacker-news:latest",
+            "query": "Ford Farley automakers perfect storm"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"perfect storm\" automakers"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve submitted 5 ranked results after searching 3 corpora.",
+        "usage": {
+          "inputTokens": 129400,
+          "outputTokens": 4586,
+          "totalTokens": 133986,
+          "cacheReadTokens": 108672,
+          "costUsd": 0.0061868159999999995
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 51573.714888999995,
+          "searchMs": [
+            38.23466300000291,
+            3931.0755339999996,
+            7489.525125999999,
+            5224.296789,
+            5232.767327000001,
+            1944.3592839999983,
+            5887.676401999997,
+            41.64907800000219
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/8.json"
+    },
+    {
+      "queryId": "084a63bea9f0f20e_2027-01-02T13",
+      "index": 9,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "energy market outlook crude oil projections",
+          "oil price forecast 2027 Iran conflict US strikes"
+        ],
+        "indexHits": [
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Daily U.S. rulemaking documents since 2000, including proposed and final rules, agency explanations, public notices, corrections and presidential orders.",
+            "score": 3.835472126575916
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Compare annual development statistics across countries and regions, with definitions and values for economic, health, education and environmental indicators.",
+            "score": 3.573487510784438
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 3.3068093383378376
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "U.S. federal agency rules by CFR section. Search the text of a regulation for legal requirements, definitions, exceptions and compliance procedures.",
+            "score": 3.146802434869878
+          },
+          {
+            "corpus": "usagov/uspto-patents",
+            "title": "USPTO Patents",
+            "description": "Search US patent grants and published applications by technical description, claims, figure references, inventor, assignee and classification.",
+            "score": 1.4930084700572024
+          },
+          {
+            "corpus": "usagov/usaspending",
+            "title": "USAspending Federal Awards",
+            "description": "Search US federal prime contracts and financial assistance by agency, purpose, award identifier and action history since fiscal year 2001.",
+            "score": 1.4441717444011257
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 1.3953350187450488
+          },
+          {
+            "corpus": "fda/device-events",
+            "title": "FDA Medical Device Reports",
+            "description": "Find medical device reports by brand, device type, event classification or problem.",
+            "score": 0.9906878633089848
+          },
+          {
+            "corpus": "usagov/open-payments",
+            "title": "CMS Open Payments",
+            "description": "Find payments reported by drug and device companies by recipient, product, program year and payment type. Compare general and research payments with physician ownership interests.",
+            "score": 0.9906878633089848
+          },
+          {
+            "corpus": "fda/drug-events",
+            "title": "FDA Drug Adverse Event Reports",
+            "description": "Find drug safety reports by medicine, reported reaction and seriousness.",
+            "score": 0.9837111882152595
+          },
+          {
+            "corpus": "usagov/irs-990",
+            "title": "IRS Form 990 Series",
+            "description": "Search nonprofit filings by name, EIN or tax period to compare finances, trace grants and review programs and reported compensation.",
+            "score": 0.9558044878403585
+          },
+          {
+            "corpus": "fda/recalls",
+            "title": "FDA Recalls",
+            "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+            "score": 0.9348744625591828
+          }
+        ],
+        "selectedCorpus": "gdelt/news",
+        "searchedCorpora": [
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "US attacks Iran oil prices 2027"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Iran oil price forecast 2027"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "oil price seen surging towards $100 after US attacks on Iran"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "oil market 2027 outlook forecast Brent average analysts Iran war"
+          }
+        ],
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+        "reasoning": "Eve submitted 5 ranked results after searching 1 corpus.",
+        "usage": {
+          "inputTokens": 120484,
+          "outputTokens": 4549,
+          "totalTokens": 125033,
+          "cacheReadTokens": 96768,
+          "costUsd": 0.006577104
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 41907.123178,
+          "searchMs": [
+            7593.512557000002,
+            7959.574571000001,
+            2050.5299239999986,
+            288.4398250000013
+          ]
+        },
+        "results": [],
+        "ndcg": 0.5948372073682121
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/9.json"
+    },
+    {
+      "queryId": "c435d6445290b20b_2027-01-02T13",
+      "index": 10,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Ahsoka Season 2 premiere date Star Wars Disney+",
+          "entertainment news television streaming release dates"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 8.224833009590677
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "musicbrainz/releases",
+            "title": "MusicBrainz Releases",
+            "description": "Find MusicBrainz release editions worldwide by artist, title, format, date, country, record label, catalog number or barcode.",
+            "score": 4.768744659655907
+          },
+          {
+            "corpus": "musicbrainz/albums",
+            "title": "MusicBrainz Albums",
+            "description": "Find albums, singles, EPs and other MusicBrainz release groups worldwide by title, artist, type or earliest known release date.",
+            "score": 4.392272817705433
+          },
+          {
+            "corpus": "overturemaps/places",
+            "title": "Overture Places",
+            "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+            "score": 3.9148084471803686
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          },
+          {
+            "corpus": "crossref/works",
+            "title": "Crossref Works",
+            "description": "Find scholarly works by DOI, title, author, journal or date and trace references, funding, corrections and retractions.",
+            "score": 3.550929983382397
+          },
+          {
+            "corpus": "usagov/scotus",
+            "title": "U.S. Supreme Court Opinions and Orders",
+            "description": "Search Supreme Court decisions, concurrences, dissents, orders and revisions by party, docket, U.S. Reports citation, term, date or text.",
+            "score": 3.359224182664342
+          },
+          {
+            "corpus": "gleif/lei",
+            "title": "GLEIF Legal Entity Identifiers",
+            "description": "Identify legal entities by LEI, name or jurisdiction and trace reported corporate relationships, including direct and ultimate accounting parents.",
+            "score": 3.2082641347879197
+          },
+          {
+            "corpus": "sec/filings",
+            "title": "SEC Filings",
+            "description": "Search annual, quarterly and current reports filed with the SEC by company, accession, reporting period and filing text.",
+            "score": 2.9857078805845885
+          },
+          {
+            "corpus": "inaturalist/taxa",
+            "title": "iNaturalist Taxa",
+            "description": "Find organisms by scientific and common names, trace taxonomic ranks and ancestry, and search selected English Wikipedia introductions.",
+            "score": 2.7193218714523715
+          },
+          {
+            "corpus": "catalogueoflife/species",
+            "title": "Catalogue of Life",
+            "description": "Find scientific names of living and extinct species, resolve synonyms and compare taxonomic ranks, classification and source checklists.",
+            "score": 2.435817080808989
+          },
+          {
+            "corpus": "sec/13f",
+            "title": "SEC Form 13F Holdings",
+            "description": "Find institutional managers’ reported positions by quarter, security, CUSIP and filing date, including restatements and added holdings.",
+            "score": 1.562611502937227
+          },
+          {
+            "corpus": "sec/insider-transactions",
+            "title": "SEC Insider Transactions",
+            "description": "Find holdings and transactions reported on Forms 3, 4 and 5 by issuer, reporting owner, role, security, date and transaction code, including amendments.",
+            "score": 1.4452322351109563
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Financial figures reported in SEC filings, from revenue and earnings to assets and shares outstanding. Compare XBRL values by company, filing and reporting period.",
+            "score": 1.4232236223935306
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 1.364533988480395
+          },
+          {
+            "corpus": "openlibrary/books",
+            "title": "Open Library Books",
+            "description": "Find books, translations and individual editions by title, author, pen name, ISBN, publisher, language or publication date.",
+            "score": 1.364533988480395
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Daily U.S. rulemaking documents since 2000, including proposed and final rules, agency explanations, public notices, corrections and presidential orders.",
+            "score": 1.3205167630455439
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Ahsoka Season 2 premiere date"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Ahsoka season 2"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Ahsoka January 20 2027 two-episode premiere Disney+"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 124897,
+          "outputTokens": 2823,
+          "totalTokens": 127720,
+          "cacheReadTokens": 105984,
+          "costUsd": 0.004848702
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 30782.934727999997,
+          "searchMs": [
+            3879.879008,
+            7362.735315,
+            974.5814659999996
+          ]
+        },
+        "results": [],
+        "ndcg": 0.7642477299023833
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/10.json"
+    },
+    {
+      "queryId": "2a1e300c18c9db16_2027-01-02T13",
+      "index": 11,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "college football Big 12 schedule news",
+          "BYU Cougars football"
+        ],
+        "indexHits": [
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 4.837664519808682
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          },
+          {
+            "corpus": "fda/drug-events",
+            "title": "FDA Drug Adverse Event Reports",
+            "description": "Find drug safety reports by medicine, reported reaction and seriousness.",
+            "score": 3.7601622314970577
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 2.6401139072213384
+          }
+        ],
+        "selectedCorpus": "gdelt/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "BYU Arizona State basketball Big 12 opener Tempe Desert Financial Arena"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "BYU Arizona State Big 12 opener 2027"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "BYU Arizona State Big 12 football schedule 2027"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Arizona State BYU Big 12 opener basketball Tempe"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "BYU Arizona State Jan. 2 2027 basketball preview"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Arizona State BYU final score Sun Devils Cougars Big 12"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "\"Arizona State tips off Big 12 play against high-scoring BYU\""
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Sun Devils Cougars basketball Tempe January 2 2027 result"
+          }
+        ],
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+        "reasoning": "Eve submitted 3 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 77951,
+          "outputTokens": 3632,
+          "totalTokens": 81583,
+          "cacheReadTokens": 68352,
+          "costUsd": 0.003824106
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 41508.756779999996,
+          "searchMs": [
+            204.46209400000225,
+            4518.921228000001,
+            7509.477912999999,
+            3853.0553590000018,
+            2437.8367639999997,
+            90.66537400000016,
+            143.920600999998,
+            94.18435600000521
+          ]
+        },
+        "results": [],
+        "ndcg": 0.5531464700081437
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/11.json"
+    },
+    {
+      "queryId": "ea62c6c1b575a4e0_2027-01-02T13",
+      "index": 12,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Asha Sharma 2027 New Year message",
+          "news articles current events press releases speeches"
+        ],
+        "indexHits": [
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 11.457026137096879
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 7.532136124985968
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 6.666319899239217
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+            "score": 5.574238429127368
+          },
+          {
+            "corpus": "sec/exhibits",
+            "title": "SEC Exhibits",
+            "description": "Search earnings releases, agreements and other exhibits attached to SEC current reports and amendments by issuer, accession and exhibit number.",
+            "score": 5.0529482237900645
+          },
+          {
+            "corpus": "europepmc/articles",
+            "title": "Europe PMC Articles",
+            "description": "Full-text biomedical and life sciences articles, including methods, results, tables and figure captions, with links to PubMed Central.",
+            "score": 4.922842508795054
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 4.837664519808682
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 4.61116485481859
+          },
+          {
+            "corpus": "sec/filings",
+            "title": "SEC Filings",
+            "description": "Search annual, quarterly and current reports filed with the SEC by company, accession, reporting period and filing text.",
+            "score": 4.6040389795126995
+          },
+          {
+            "corpus": "fda/drug-events",
+            "title": "FDA Drug Adverse Event Reports",
+            "description": "Find drug safety reports by medicine, reported reaction and seriousness.",
+            "score": 4.219590438397027
+          },
+          {
+            "corpus": "usagov/pubmed",
+            "title": "PubMed",
+            "description": "Biomedical citations and English abstracts for journal articles, books and chapters. Find clinical studies and reviews by author, journal, PMID or topic.",
+            "score": 3.0667641871211933
+          },
+          {
+            "corpus": "usagov/irs-990",
+            "title": "IRS Form 990 Series",
+            "description": "Search nonprofit filings by name, EIN or tax period to compare finances, trace grants and review programs and reported compensation.",
+            "score": 2.9176853724694687
+          },
+          {
+            "corpus": "usagov/census-acs",
+            "title": "American Community Survey Detailed Tables",
+            "description": "U.S. Census Bureau estimates of population, households, income and housing by geography, with one-year and five-year survey periods, variable definitions and margins of error.",
+            "score": 2.67153634477237
+          },
+          {
+            "corpus": "usagov/open-payments",
+            "title": "CMS Open Payments",
+            "description": "Find payments reported by drug and device companies by recipient, product, program year and payment type. Compare general and research payments with physician ownership interests.",
+            "score": 2.5820590509283194
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Compare annual development statistics across countries and regions, with definitions and values for economic, health, education and environmental indicators.",
+            "score": 2.505364227633419
+          },
+          {
+            "corpus": "peopledatalabs/companies",
+            "title": "People Data Labs Companies",
+            "description": "Company profiles by name, website domain, industry and headquarters, with founding year and employee count range where available.",
+            "score": 2.4414518748876683
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Financial figures reported in SEC filings, from revenue and earnings to assets and shares outstanding. Compare XBRL values by company, filing and reporting period.",
+            "score": 2.4065580079492697
+          },
+          {
+            "corpus": "dblp/publications",
+            "title": "DBLP Computer Science Publications",
+            "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+            "score": 2.3903219926910677
+          },
+          {
+            "corpus": "usagov/usaspending",
+            "title": "USAspending Federal Awards",
+            "description": "Search US federal prime contracts and financial assistance by agency, purpose, award identifier and action history since fiscal year 2001.",
+            "score": 1.9685004645691146
+          },
+          {
+            "corpus": "wikimedia/wikidata",
+            "title": "Wikidata",
+            "description": "Structured facts about people, places, organizations and works. Search names, aliases and identifiers alongside dated statements and source references.",
+            "score": 1.725633524135263
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "wikimedia/enwiki:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Asha Sharma\" \"New Year\" 2027"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Asha Sharma New Year message Xbox 2027"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Asha Sharma\" memo 2027"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Asha Sharma\""
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Asha Sharma 2027"
+          },
+          {
+            "corpus": "wikimedia/enwiki:latest",
+            "query": "\"Asha Sharma\""
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Asha Sharma\" \"New Year's\" OR \"New Year message\" OR \"happy new year\""
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve returned no relevant URLs.",
+        "usage": {
+          "inputTokens": 157608,
+          "outputTokens": 3032,
+          "totalTokens": 160640,
+          "cacheReadTokens": 138752,
+          "costUsd": 0.005063855999999999
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.400Z",
+        "timing": {
+          "agentMs": 44392.99607,
+          "searchMs": [
+            3930.9049749999995,
+            3197.0077260000016,
+            5027.887252,
+            441.6722370000025,
+            1982.252145999999,
+            2457.294947000002,
+            44.48057199999312
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/12.json"
+    },
+    {
+      "queryId": "2bcc615f3487f26e_2027-01-02T13",
+      "index": 13,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "FDA novel drug approvals annual report new molecular entities",
+          "FDA news press announcements drug approvals 2026"
+        ],
+        "indexHits": [
+          {
+            "corpus": "fda/devices",
+            "title": "FDA Medical Devices",
+            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+            "score": 11.37270786348503
+          },
+          {
+            "corpus": "fda/drug-events",
+            "title": "FDA Drug Adverse Event Reports",
+            "description": "Find drug safety reports by medicine, reported reaction and seriousness.",
+            "score": 11.164685534980151
+          },
+          {
+            "corpus": "fda/recalls",
+            "title": "FDA Recalls",
+            "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+            "score": 9.902820003186257
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 8.395517531459458
+          },
+          {
+            "corpus": "usagov/open-payments",
+            "title": "CMS Open Payments",
+            "description": "Find payments reported by drug and device companies by recipient, product, program year and payment type. Compare general and research payments with physician ownership interests.",
+            "score": 7.821396461802477
+          },
+          {
+            "corpus": "pubchem/compounds",
+            "title": "PubChem Compounds",
+            "description": "Find chemical structures by compound name, synonym, molecular formula, PubChem CID or InChIKey and compare computed properties.",
+            "score": 6.8245613964121645
+          },
+          {
+            "corpus": "fda/device-events",
+            "title": "FDA Medical Device Reports",
+            "description": "Find medical device reports by brand, device type, event classification or problem.",
+            "score": 6.756402763956608
+          },
+          {
+            "corpus": "sec/filings",
+            "title": "SEC Filings",
+            "description": "Search annual, quarterly and current reports filed with the SEC by company, accession, reporting period and filing text.",
+            "score": 5.836812971795099
+          },
+          {
+            "corpus": "usagov/bookshelf",
+            "title": "NCBI Bookshelf",
+            "description": "Search medical chapters, drug entries, books and evidence reports from NLM Bookshelf. Search-only results link to the source without a preview.",
+            "score": 5.649904428418914
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 5.050920079449352
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 4.837664519808682
+          },
+          {
+            "corpus": "catalogueoflife/species",
+            "title": "Catalogue of Life",
+            "description": "Find scientific names of living and extinct species, resolve synonyms and compare taxonomic ranks, classification and source checklists.",
+            "score": 4.34094003786404
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          }
+        ],
+        "selectedCorpus": "gdelt/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "\"novel drug\" approvals 2026 FDA report CDER"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "FDA novel drugs 61 approvals"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "FDA 61 novel drugs approved record"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"61 novel drugs\" 2026 FDA record approvals"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "FDA approved more novel drugs in 2026 than any other year new molecular entities"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "novel drug approvals 2026 record CDER new molecular entities"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "FDA 2026 drug approvals year in review novel therapies"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "FDA approvals 2026 record year drugmakers new medicines"
+          }
+        ],
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+        "reasoning": "Eve submitted 2 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 93338,
+          "outputTokens": 3257,
+          "totalTokens": 96595,
+          "cacheReadTokens": 83456,
+          "costUsd": 0.0036868680000000003
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.401Z",
+        "timing": {
+          "agentMs": 46018.253321,
+          "searchMs": [
+            39.33707499999582,
+            8017.257125,
+            3843.8000059999995,
+            4219.288677999997,
+            2034.2653120000032,
+            3754.9473450000005,
+            72.18049900000187,
+            57.43760699999984
+          ]
+        },
+        "results": [],
+        "ndcg": 0.36419659824755585
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/13.json"
+    },
+    {
+      "queryId": "29fa9365e6164a0c_2027-01-02T13",
+      "index": 14,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "astronomy meteor shower calendar Quadrantids 2027 peak date time",
+          "Quadrantid meteor shower 2027",
+          "meteor astronomy space science reference",
+          "NASA meteor shower annual calendar"
+        ],
+        "indexHits": [
+          {
+            "corpus": "arxiv/papers",
+            "title": "arXiv Papers",
+            "description": "Research preprints in physics, mathematics, computer science and related fields. Search manuscript text, authors and subject categories.",
+            "score": 8.422792853173739
+          },
+          {
+            "corpus": "dblp/publications",
+            "title": "DBLP Computer Science Publications",
+            "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+            "score": 4.7728743699898155
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Financial figures reported in SEC filings, from revenue and earnings to assets and shares outstanding. Compare XBRL values by company, filing and reporting period.",
+            "score": 4.522232265199635
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+            "score": 3.8658122725256874
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 3.4565049080496513
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Compare annual development statistics across countries and regions, with definitions and values for economic, health, education and environmental indicators.",
+            "score": 3.42689917101567
+          },
+          {
+            "corpus": "sec/filings",
+            "title": "SEC Filings",
+            "description": "Search annual, quarterly and current reports filed with the SEC by company, accession, reporting period and filing text.",
+            "score": 3.242657280100849
+          },
+          {
+            "corpus": "usagov/open-payments",
+            "title": "CMS Open Payments",
+            "description": "Find payments reported by drug and device companies by recipient, product, program year and payment type. Compare general and research payments with physician ownership interests.",
+            "score": 2.616234850990458
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 2.4633145622304933
+          },
+          {
+            "corpus": "crossref/works",
+            "title": "Crossref Works",
+            "description": "Find scholarly works by DOI, title, author, journal or date and trace references, funding, corrections and retractions.",
+            "score": 2.4319929600756374
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 2.081933367337477
+          },
+          {
+            "corpus": "openlibrary/books",
+            "title": "Open Library Books",
+            "description": "Find books, translations and individual editions by title, author, pen name, ISBN, publisher, language or publication date.",
+            "score": 2.0781583559558183
+          },
+          {
+            "corpus": "usagov/fooddata-central",
+            "title": "USDA FoodData Central",
+            "description": "Find packaged foods by barcode or ingredients and compare reported nutrients, preparations and portion weights across USDA food records.",
+            "score": 2.0620486012584864
+          },
+          {
+            "corpus": "sec/exhibits",
+            "title": "SEC Exhibits",
+            "description": "Search earnings releases, agreements and other exhibits attached to SEC current reports and amendments by issuer, accession and exhibit number.",
+            "score": 1.9976095824691584
+          },
+          {
+            "corpus": "wikimedia/enwiktionary",
+            "title": "English Wiktionary",
+            "description": "Look up words and phrases across languages, with English definitions, word origins, parts of speech, alternative spellings and inflected forms.",
+            "score": 1.9331705636798309
+          },
+          {
+            "corpus": "usagov/bookshelf",
+            "title": "NCBI Bookshelf",
+            "description": "Search medical chapters, drug entries, books and evidence reports from NLM Bookshelf. Search-only results link to the source without a preview.",
+            "score": 1.900951054285167
+          },
+          {
+            "corpus": "sec/13f",
+            "title": "SEC Form 13F Holdings",
+            "description": "Find institutional managers’ reported positions by quarter, security, CUSIP and filing date, including restatements and added holdings.",
+            "score": 1.562611502937227
+          },
+          {
+            "corpus": "sec/insider-transactions",
+            "title": "SEC Insider Transactions",
+            "description": "Find holdings and transactions reported on Forms 3, 4 and 5 by issuer, reporting owner, role, security, date and transaction code, including amendments.",
+            "score": 1.4452322351109563
+          },
+          {
+            "corpus": "usagov/federal-register",
+            "title": "Federal Register",
+            "description": "Daily U.S. rulemaking documents since 2000, including proposed and final rules, agency explanations, public notices, corrections and presidential orders.",
+            "score": 1.3205167630455439
+          }
+        ],
+        "selectedCorpus": "gdelt/news",
+        "searchedCorpora": [
+          "wikimedia/enwiki:latest",
+          "arxiv/papers:latest",
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "wikimedia/enwiki:latest",
+            "query": "Quadrantids 2027 peak"
+          },
+          {
+            "corpus": "arxiv/papers:latest",
+            "query": "Quadrantid meteor shower 2027 peak"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Quadrantid meteor shower 2027 peak January"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Quadrantid meteor shower 2027 peak"
+          }
+        ],
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+        "reasoning": "Eve submitted 5 ranked results after searching 4 corpora.",
+        "usage": {
+          "inputTokens": 89678,
+          "outputTokens": 3246,
+          "totalTokens": 92924,
+          "cacheReadTokens": 67712,
+          "costUsd": 0.005445636
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.401Z",
+        "timing": {
+          "agentMs": 42774.291481,
+          "searchMs": [
+            9476.872915,
+            9906.126473,
+            6.607637999997678,
+            139.2102629999972
+          ]
+        },
+        "results": [],
+        "ndcg": 0.9513592395023788
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/14.json"
+    },
+    {
+      "queryId": "62bd3a591f2113ae_2027-01-02T13",
+      "index": 15,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "one-dimensional quantum behavior compound discovery materials science",
+          "1D quantum materials discovery compounds"
+        ],
+        "indexHits": [
+          {
+            "corpus": "pubchem/compounds",
+            "title": "PubChem Compounds",
+            "description": "Find chemical structures by compound name, synonym, molecular formula, PubChem CID or InChIKey and compare computed properties.",
+            "score": 7.676108337864891
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+            "score": 4.7911766618191525
+          },
+          {
+            "corpus": "dblp/publications",
+            "title": "DBLP Computer Science Publications",
+            "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+            "score": 4.7728743699898155
+          },
+          {
+            "corpus": "arxiv/papers",
+            "title": "arXiv Papers",
+            "description": "Research preprints in physics, mathematics, computer science and related fields. Search manuscript text, authors and subject categories.",
+            "score": 4.103376155194864
+          },
+          {
+            "corpus": "sec/edgar",
+            "title": "SEC EDGAR",
+            "description": "Find SEC filings by registrant, ticker, form, filing date, reporting period or accession number.",
+            "score": 3.8848481485645907
+          },
+          {
+            "corpus": "usagov/nara",
+            "title": "National Archives Catalog",
+            "description": "Find U.S. National Archives records by person, place, agency, record group or archival identifier. Search descriptions and available transcriptions.",
+            "score": 3.2001380693591983
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 2.3540421100854743
+          },
+          {
+            "corpus": "usagov/census-acs",
+            "title": "American Community Survey Detailed Tables",
+            "description": "U.S. Census Bureau estimates of population, households, income and housing by geography, with one-year and five-year survey periods, variable definitions and margins of error.",
+            "score": 1.3649124742078604
+          },
+          {
+            "corpus": "sec/companyfacts",
+            "title": "SEC Company Facts",
+            "description": "Financial figures reported in SEC filings, from revenue and earnings to assets and shares outstanding. Compare XBRL values by company, filing and reporting period.",
+            "score": 1.2029737060815042
+          },
+          {
+            "corpus": "musicbrainz/releases",
+            "title": "MusicBrainz Releases",
+            "description": "Find MusicBrainz release editions worldwide by artist, title, format, date, country, record label, catalog number or barcode.",
+            "score": 1.1412827467952733
+          }
+        ],
+        "selectedCorpus": "arxiv/papers",
+        "searchedCorpora": [
+          "arxiv/papers:latest",
+          "_/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "arxiv/papers:latest",
+            "query": "new quasi-one-dimensional compound quantum behavior discovery superconductivity charge density wave"
+          },
+          {
+            "corpus": "arxiv/papers:latest",
+            "query": "one-dimensional quantum behavior compound discovery"
+          },
+          {
+            "corpus": "arxiv/papers:latest",
+            "query": "1D quantum material compound discovery one-dimensional"
+          },
+          {
+            "corpus": "arxiv/papers:latest",
+            "query": "quasi-one-dimensional superconductivity PtPb3Bi"
+          },
+          {
+            "corpus": "arxiv/papers:latest",
+            "query": "one-dimensional quantum behavior discovered compound quasi-1D"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "quasi-one-dimensional superconductor PtPb3Bi discovery"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "one-dimensional quantum behavior compound discovery"
+          },
+          {
+            "corpus": "arxiv/papers:latest",
+            "query": "\"one-dimensional quantum\" behavior compound"
+          }
+        ],
+        "resolvedTag": "arxiv/papers:latest",
+        "resolvedSnapshotId": "11bf43e0b4b7c2906be7b3640bf89f3d89e350b2846e2858c2e3006ab4791cec",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 126463,
+          "outputTokens": 4738,
+          "totalTokens": 131201,
+          "cacheReadTokens": 107136,
+          "costUsd": 0.006063258
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:46:43.401Z",
+        "timing": {
+          "agentMs": 69212.099306,
+          "searchMs": [
+            8414.454586,
+            14086.578286000004,
+            13256.492172999999,
+            3439.066310000002,
+            2417.8721279999954,
+            16.973034999995434,
+            18.25969400000031,
+            2990.002696000003
+          ]
+        },
+        "results": [],
+        "ndcg": 0.42123055850447905
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/15.json"
+    },
+    {
+      "queryId": "facf4dae19b10867_2027-01-02T13",
+      "index": 16,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Trump Iran strikes news conference",
+          "news wire politics White House"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 8.224833009590677
+          },
+          {
+            "corpus": "dblp/publications",
+            "title": "DBLP Computer Science Publications",
+            "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+            "score": 6.712187099017532
+          },
+          {
+            "corpus": "usagov/usc",
+            "title": "United States Code",
+            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
+            "score": 5.407039607541901
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          }
+        ],
+        "selectedCorpus": "gdelt/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Trump Iran strikes news conference"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Trump Iran strikes news conference"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Trump press conference Iran strikes Hegseth"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Trump press conference renewed Iran strikes January 2027"
+          }
+        ],
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 120343,
+          "outputTokens": 2835,
+          "totalTokens": 123178,
+          "cacheReadTokens": 104448,
+          "costUsd": 0.0043985940000000005
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:47:11.860Z",
+        "timing": {
+          "agentMs": 21951.761475,
+          "searchMs": [
+            151.75998399999662,
+            48.584578000001784,
+            31.85205500000302,
+            30.33503400000336
+          ]
+        },
+        "results": [],
+        "ndcg": 0.34183030089713357
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/16.json"
+    },
+    {
+      "queryId": "a133b412e5b498fc_2027-01-02T13",
+      "index": 17,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "news transcripts White House press conference",
+          "Trump Iran strikes press conference"
+        ],
+        "indexHits": [
+          {
+            "corpus": "dblp/publications",
+            "title": "DBLP Computer Science Publications",
+            "description": "Find computer science journal articles and conference papers by title, author, venue, year or DOI.",
+            "score": 6.712187099017532
+          },
+          {
+            "corpus": "usagov/usc",
+            "title": "United States Code",
+            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
+            "score": 5.407039607541901
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 4.837664519808682
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          },
+          {
+            "corpus": "usagov/scotus",
+            "title": "U.S. Supreme Court Opinions and Orders",
+            "description": "Search Supreme Court decisions, concurrences, dissents, orders and revisions by party, docket, U.S. Reports citation, term, date or text.",
+            "score": 3.542543191148142
+          }
+        ],
+        "selectedCorpus": "gdelt/news",
+        "searchedCorpora": [
+          "_/news:latest",
+          "gdelt/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "_/news:latest",
+            "query": "Trump Iran strikes press conference"
+          },
+          {
+            "corpus": "gdelt/news:latest",
+            "query": "Trump Iran strikes press conference"
+          }
+        ],
+        "resolvedTag": "gdelt/news:latest",
+        "resolvedSnapshotId": "9489ec90a5008511661533da032abb32d3efc305cded0bfb6b31bbfad3b39b26",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 123293,
+          "outputTokens": 4050,
+          "totalTokens": 127343,
+          "cacheReadTokens": 100608,
+          "costUsd": 0.006134574
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:47:14.425Z",
+        "timing": {
+          "agentMs": 30112.153158,
+          "searchMs": [
+            3.9786820000008447,
+            12.367574000003515
+          ]
+        },
+        "results": [],
+        "ndcg": 0.3035381129004889
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/17.json"
+    },
+    {
+      "queryId": "958b5e1842ebef44_2027-01-02T13",
+      "index": 18,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Skope Product Hunt launch",
+          "Product Hunt product launches 2027"
+        ],
+        "indexHits": [
+          {
+            "corpus": "fda/devices",
+            "title": "FDA Medical Devices",
+            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+            "score": 6.33276729074999
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 6.302466968784679
+          },
+          {
+            "corpus": "fda/recalls",
+            "title": "FDA Recalls",
+            "description": "Search drug, food and medical device recalls by product, firm, hazard, recall number, lot or device model.",
+            "score": 6.150965358958125
+          },
+          {
+            "corpus": "usagov/open-payments",
+            "title": "CMS Open Payments",
+            "description": "Find payments reported by drug and device companies by recipient, product, program year and payment type. Compare general and research payments with physician ownership interests.",
+            "score": 5.575259241617217
+          },
+          {
+            "corpus": "fda/device-events",
+            "title": "FDA Medical Device Reports",
+            "description": "Find medical device reports by brand, device type, event classification or problem.",
+            "score": 5.514658597686594
+          },
+          {
+            "corpus": "fda/drug-events",
+            "title": "FDA Drug Adverse Event Reports",
+            "description": "Find drug safety reports by medicine, reported reaction and seriousness.",
+            "score": 4.272345397108845
+          },
+          {
+            "corpus": "worldbank/indicators",
+            "title": "World Bank Indicators",
+            "description": "Compare annual development statistics across countries and regions, with definitions and values for economic, health, education and environmental indicators.",
+            "score": 4.060243143351669
+          },
+          {
+            "corpus": "usagov/fooddata-central",
+            "title": "USDA FoodData Central",
+            "description": "Find packaged foods by barcode or ingredients and compare reported nutrients, preparations and portion weights across USDA food records.",
+            "score": 3.878441211559803
+          },
+          {
+            "corpus": "overturemaps/places",
+            "title": "Overture Places",
+            "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+            "score": 0.6363067612715301
+          }
+        ],
+        "selectedCorpus": "overturemaps/places",
+        "searchedCorpora": [
+          "overturemaps/places:latest",
+          "fda/devices:latest",
+          "fda/drugs:latest",
+          "fda/recalls:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "overturemaps/places:latest",
+            "query": "Skope"
+          },
+          {
+            "corpus": "fda/devices:latest",
+            "query": "Skope"
+          },
+          {
+            "corpus": "fda/drugs:latest",
+            "query": "Skope"
+          },
+          {
+            "corpus": "fda/recalls:latest",
+            "query": "Skope"
+          }
+        ],
+        "resolvedTag": "overturemaps/places:latest",
+        "resolvedSnapshotId": "8db021a6003812971218edccea82d6e9d3847da51d9ab7b4c0fc729bb7feceed",
+        "reasoning": "Eve returned no relevant URLs.",
+        "usage": {
+          "inputTokens": 19490,
+          "outputTokens": 1001,
+          "totalTokens": 20491,
+          "cacheReadTokens": 17792,
+          "costUsd": 0.000908676
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:47:18.966Z",
+        "timing": {
+          "agentMs": 20886.932179000003,
+          "searchMs": [
+            5738.341665,
+            1564.754664,
+            592.5088960000066,
+            7354.582573
+          ]
+        },
+        "results": [],
+        "ndcg": 0
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/18.json"
+    },
+    {
+      "queryId": "6ba8aac27cb39276_2027-01-02T13",
+      "index": 19,
+      "discovery": {
+        "status": "found",
+        "mode": "eve",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "indexQueries": [
+          "Windows 3.1 source code leak",
+          "technology news software leaks"
+        ],
+        "indexHits": [
+          {
+            "corpus": "_/news",
+            "title": "News",
+            "description": "Recent English-language reporting from local, national and international publishers. Search headlines, summaries and available article text from the past day, week or month.",
+            "score": 8.44993228638471
+          },
+          {
+            "corpus": "sec/13f",
+            "title": "SEC Form 13F Holdings",
+            "description": "Find institutional managers’ reported positions by quarter, security, CUSIP and filing date, including restatements and added holdings.",
+            "score": 7.0580020218554225
+          },
+          {
+            "corpus": "sec/insider-transactions",
+            "title": "SEC Insider Transactions",
+            "description": "Find holdings and transactions reported on Forms 3, 4 and 5 by issuer, reporting owner, role, security, date and transaction code, including amendments.",
+            "score": 6.857605435856652
+          },
+          {
+            "corpus": "overturemaps/places",
+            "title": "Overture Places",
+            "description": "Find businesses, public services and landmarks worldwide by name, category, locality or street address.",
+            "score": 5.773855281434857
+          },
+          {
+            "corpus": "usagov/usc",
+            "title": "United States Code",
+            "description": "Federal statutes organized by subject in the United States Code. Search laws enacted by Congress using a U.S.C. citation, section heading or statutory wording.",
+            "score": 5.350704935934408
+          },
+          {
+            "corpus": "ycombinator/hacker-news",
+            "title": "Hacker News",
+            "description": "Search Hacker News story titles, individual comments and whole discussions with links to each reply and its parent.",
+            "score": 4.924051386233836
+          },
+          {
+            "corpus": "gdelt/news",
+            "title": "GDELT News",
+            "description": "Global news coverage observed by GDELT in the last 24 hours. Find articles by headline or by the people, organizations, places and themes mentioned in them.",
+            "score": 4.880857953021259
+          },
+          {
+            "corpus": "_/docs",
+            "title": "Documentation",
+            "description": "Search technical documentation for AI, databases, dataflow, infrastructure, systems, languages, runtimes, frameworks, developer tools, observability and security.",
+            "score": 3.946836952209678
+          },
+          {
+            "corpus": "wikimedia/current-events",
+            "title": "Wikimedia Current Events",
+            "description": "A daily chronology of world events since 2002, with summaries by English Wikipedia contributors and links to the news reports they cite.",
+            "score": 3.8226188393131095
+          },
+          {
+            "corpus": "wikimedia/enwiki",
+            "title": "English Wikipedia",
+            "description": "Encyclopedia articles in English on people, places, history, science, technology and culture. Search article text for background and follow links to the references.",
+            "score": 3.588502847059081
+          },
+          {
+            "corpus": "gleif/lei",
+            "title": "GLEIF Legal Entity Identifiers",
+            "description": "Identify legal entities by LEI, name or jurisdiction and trace reported corporate relationships, including direct and ultimate accounting parents.",
+            "score": 3.4109239851987847
+          },
+          {
+            "corpus": "fda/drugs",
+            "title": "FDA Drugs",
+            "description": "Find US drug applications, Orange Book products, label identifiers, ingredients, NDC packages, shortages and complete response letters.",
+            "score": 3.0543597062828125
+          },
+          {
+            "corpus": "ror/organizations",
+            "title": "ROR Organizations",
+            "description": "Match research affiliations to universities, hospitals and other institutions worldwide by name, acronym, location, domain or ROR identifier.",
+            "score": 2.986788493543192
+          },
+          {
+            "corpus": "fda/devices",
+            "title": "FDA Medical Devices",
+            "description": "Find FDA device identifiers, models, classifications, 510(k) decisions, premarket approvals and supplements by company, product code or submission number.",
+            "score": 2.985919432651463
+          },
+          {
+            "corpus": "usagov/bookshelf",
+            "title": "NCBI Bookshelf",
+            "description": "Search medical chapters, drug entries, books and evidence reports from NLM Bookshelf. Search-only results link to the source without a preview.",
+            "score": 2.8042605029998113
+          },
+          {
+            "corpus": "usagov/ecfr",
+            "title": "Electronic Code of Federal Regulations (eCFR)",
+            "description": "U.S. federal agency rules by CFR section. Search the text of a regulation for legal requirements, definitions, exceptions and compliance procedures.",
+            "score": 2.8001923866013723
+          }
+        ],
+        "selectedCorpus": "_/news",
+        "searchedCorpora": [
+          "ycombinator/hacker-news:latest",
+          "_/news:latest"
+        ],
+        "searchQueries": [
+          {
+            "corpus": "ycombinator/hacker-news:latest",
+            "query": "Windows 3.1 source code leak"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Windows 3.1 source code leak"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Windows 3.1 source code leak 2027"
+          },
+          {
+            "corpus": "ycombinator/hacker-news:latest",
+            "query": "Windows 3.1 source code leaked 2026"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "Windows 3.1 source code archive.org Microsoft response"
+          },
+          {
+            "corpus": "_/news:latest",
+            "query": "\"Windows 3.1\" source code"
+          }
+        ],
+        "resolvedTag": "_/news:latest",
+        "resolvedSnapshotId": "1696c50a8089e3e1a4021e588a95110fb033d7ab1a6bdfc9828f0545d48b83b9",
+        "reasoning": "Eve submitted 5 ranked results after searching 2 corpora.",
+        "usage": {
+          "inputTokens": 128119,
+          "outputTokens": 4579,
+          "totalTokens": 132698,
+          "cacheReadTokens": 109568,
+          "costUsd": 0.005858754
+        }
+      },
+      "corpusNeedle": {
+        "engine": "corpus-agent",
+        "hitRank": null,
+        "detRank": null,
+        "searchError": null,
+        "queriedAt": "2027-01-02T15:47:19.257Z",
+        "timing": {
+          "agentMs": 44659.376029,
+          "searchMs": [
+            12178.698370999999,
+            407.5288109999965,
+            33.452244000000064,
+            888.4043519999977,
+            551.435798999999,
+            5.531369000003906
+          ]
+        },
+        "results": [],
+        "ndcg": 0.02191192822325113
+      },
+      "ultimateScore": 1,
+      "evidenceFile": "/runs/2027-01-02T1429Z-news/evidence/19.json"
+    }
+  ],
+  "diagnostics": []
+}
